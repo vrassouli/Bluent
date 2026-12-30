@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Elements.Basic;
+using Bluent.UI.Diagrams.Elements.Basic;
 using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Diagrams.Components;
@@ -16,7 +16,26 @@ public class Circle : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        Canvas.RemoveElement(_element);
+        if (Canvas is not null && _element is not null)
+            Canvas.RemoveElement(_element);
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_element is not null)
+            UpdateElement();
+
+        base.OnParametersSet();
+    }
+
+    private void UpdateElement()
+    {
+        _element.CX = Cx;
+        _element.CY = Cy;
+        _element.R = R;
+        _element.Fill = Fill;
+        _element.Stroke = Stroke;
+        _element.StrokeWidth = StrokeWidth;
     }
 
     protected override void OnInitialized()
@@ -31,6 +50,7 @@ public class Circle : ComponentBase, IDisposable
             StrokeWidth = StrokeWidth,
         };
         Canvas.AddElement(_element);
+        UpdateElement();
 
         base.OnInitialized();
     }

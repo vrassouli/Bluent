@@ -1,8 +1,13 @@
+using Bluent.UI.Utilities.Extensions;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 using Blazored.LocalStorage;
 using Bluent.UI.Demo;
 using Bluent.UI.Demo.Interactive.Client.Pages;
 using Bluent.UI.Extensions;
 using Bluent.UI.Demo.SSR.Components;
+using Bluent.UI.Demo.Pages.Components;
+using Bluent.UI.Services.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +16,10 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
 builder.Services.AddBlazoredLocalStorage()
-    .AddBluentUI();
+    .AddBluentUI()
+    .AddBluentUtilities()
+    .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>()
+    .AddSingleton<IPropertyEditorTypeRegistry, PropertyEditorDemoTypeRegistry>();
 
 var app = builder.Build();
 
@@ -29,6 +37,19 @@ else
 
 app.UseHttpsRedirection();
 
+var supportedCultures = new[]
+{
+    new CultureInfo("en-US"),
+    new CultureInfo("de-DE"),
+    new CultureInfo("fa-IR"),
+    new CultureInfo("ar-EG"),
+};
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en-US"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+});
 
 app.UseAntiforgery();
 

@@ -1,0 +1,484 @@
+{
+  "status": "passed",
+  "browserName": "Chrome",
+  "browserVersion": "Chrome/158.0.8127.108",
+  "runtimeMode": "InteractiveServer",
+  "url": "http://127.0.0.1:57646/components/data-grids",
+  "checks": [
+    {
+      "name": "three named grid instances are rendered",
+      "passed": true,
+      "details": {
+        "title": "",
+        "gridCount": 3,
+        "grids": [
+          {
+            "label": "People records",
+            "rowCount": "1001",
+            "columnCount": "6",
+            "busy": "false",
+            "headerCells": 6,
+            "dataRows": 17,
+            "dataCells": 96,
+            "frozenCells": 0,
+            "bodyRowGroups": 1,
+            "headerRowGroups": 1,
+            "bodyScrollWidth": 930,
+            "bodyClientWidth": 462,
+            "headerScrollWidth": 930,
+            "frozenPosition": null
+          },
+          {
+            "label": "People records with frozen name columns",
+            "rowCount": "1001",
+            "columnCount": "6",
+            "busy": "false",
+            "headerCells": 6,
+            "dataRows": 17,
+            "dataCells": 96,
+            "frozenCells": 34,
+            "bodyRowGroups": 1,
+            "headerRowGroups": 1,
+            "bodyScrollWidth": 850,
+            "bodyClientWidth": 462,
+            "headerScrollWidth": 850,
+            "frozenPosition": "sticky"
+          },
+          {
+            "label": "People records with custom cell content",
+            "rowCount": "1001",
+            "columnCount": "5",
+            "busy": "false",
+            "headerCells": 5,
+            "dataRows": 17,
+            "dataCells": 80,
+            "frozenCells": 17,
+            "bodyRowGroups": 1,
+            "headerRowGroups": 1,
+            "bodyScrollWidth": 780,
+            "bodyClientWidth": 462,
+            "headerScrollWidth": 780,
+            "frozenPosition": "sticky"
+          }
+        ],
+        "fontFamily": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+        "theme": "light"
+      }
+    },
+    {
+      "name": "each grid has exactly one body virtualization row group",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "header and cells expose column semantics",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "all grid roots expose accessible names",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "frozen specimen renders sticky cells",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "provider reaches a non-busy rendered state",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "ArrowRight moves active cell and retains root focus",
+      "passed": true,
+      "details": {
+        "beforeRight": "f101fb4d9-cell-0-0",
+        "afterRight": {
+          "id": "f101fb4d9-cell-0-1",
+          "exists": true,
+          "focusOnRoot": true
+        }
+      }
+    },
+    {
+      "name": "ArrowDown moves to a rendered gridcell",
+      "passed": true,
+      "details": {
+        "beforeDown": "f101fb4d9-cell-0-1",
+        "afterDown": {
+          "id": "f101fb4d9-cell-1-1",
+          "exists": true
+        }
+      }
+    },
+    {
+      "name": "RTL ArrowLeft moves toward next logical column",
+      "passed": true,
+      "details": {
+        "beforeRtlLeft": "f101fb4d9-cell-1-1",
+        "afterRtlLeft": "f101fb4d9-cell-1-2"
+      }
+    },
+    {
+      "name": "frozen cells stay sticky and header scroll follows body",
+      "passed": true,
+      "details": {
+        "scrollBefore": {
+          "position": "sticky",
+          "inlineStart": "0px",
+          "body": 260,
+          "header": 260,
+          "overflow": true
+        },
+        "scrollAfter": {
+          "body": 260,
+          "header": 260
+        }
+      }
+    },
+    {
+      "name": "320px viewport avoids document-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 305,
+        "gridWidth": 237,
+        "bodyWidth": 222,
+        "bodyScrollWidth": 930
+      }
+    },
+    {
+      "name": "dark theme mode is applied to page",
+      "passed": true,
+      "details": {
+        "theme": "dark",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "forced-colors browser emulation activated (not native OS acceptance)",
+      "passed": true,
+      "details": {
+        "active": true
+      }
+    }
+  ],
+  "initial": {
+    "title": "",
+    "gridCount": 3,
+    "grids": [
+      {
+        "label": "People records",
+        "rowCount": "1001",
+        "columnCount": "6",
+        "busy": "false",
+        "headerCells": 6,
+        "dataRows": 17,
+        "dataCells": 96,
+        "frozenCells": 0,
+        "bodyRowGroups": 1,
+        "headerRowGroups": 1,
+        "bodyScrollWidth": 930,
+        "bodyClientWidth": 462,
+        "headerScrollWidth": 930,
+        "frozenPosition": null
+      },
+      {
+        "label": "People records with frozen name columns",
+        "rowCount": "1001",
+        "columnCount": "6",
+        "busy": "false",
+        "headerCells": 6,
+        "dataRows": 17,
+        "dataCells": 96,
+        "frozenCells": 34,
+        "bodyRowGroups": 1,
+        "headerRowGroups": 1,
+        "bodyScrollWidth": 850,
+        "bodyClientWidth": 462,
+        "headerScrollWidth": 850,
+        "frozenPosition": "sticky"
+      },
+      {
+        "label": "People records with custom cell content",
+        "rowCount": "1001",
+        "columnCount": "5",
+        "busy": "false",
+        "headerCells": 5,
+        "dataRows": 17,
+        "dataCells": 80,
+        "frozenCells": 17,
+        "bodyRowGroups": 1,
+        "headerRowGroups": 1,
+        "bodyScrollWidth": 780,
+        "bodyClientWidth": 462,
+        "headerScrollWidth": 780,
+        "frozenPosition": "sticky"
+      }
+    ],
+    "fontFamily": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+    "theme": "light"
+  },
+  "narrow": {
+    "viewport": 320,
+    "documentWidth": 305,
+    "gridWidth": 237,
+    "bodyWidth": 222,
+    "bodyScrollWidth": 930
+  },
+  "dark": {
+    "theme": "dark",
+    "color": "rgb(255, 255, 255)"
+  },
+  "forcedColorsEmulated": true,
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "evidenceDirectory": "D:\\projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-474\\browser-local"
+}

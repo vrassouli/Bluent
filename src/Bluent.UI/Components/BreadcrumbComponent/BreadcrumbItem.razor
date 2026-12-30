@@ -1,24 +1,70 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-<li @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <a href="@Href" target="@Target">
-        @if (Icon.HasValue)
-        {
-            @if (Icon.Value.Filled.HasValue)
+<li @attributes=AdditionalAttributes aria-current="@(IsCurrent ? "page" : null)" id="@Id" class="@GetComponentClass()" style="@Style">
+    @if (IsCurrent)
+    {
+        <span class="current">
+            @if (Icon.HasValue)
             {
-                <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" />
+                @if (Icon.Value.Filled.HasValue)
+                {
+                    <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                }
+                <Icon Class="icon" Value="@Icon" aria-hidden="true" />
             }
-            <Icon Class="icon" Value="@Icon"/>
+            <span class="title">@Title</span>
+        </span>
+    }
+    else if (IsLink)
+    {
+        @if (OnClick.HasDelegate)
+        {
+            <a href="@Href" target="@Target" @onclick="ClickHandler">
+                @if (Icon.HasValue)
+                {
+                    @if (Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                    }
+                    <Icon Class="icon" Value="@Icon" aria-hidden="true" />
+                }
+                <span class="title">@Title</span>
+            </a>
         }
-        <div class="title">
-            @Title
-        </div>
-    </a>
+        else
+        {
+            <a href="@Href" target="@Target">
+                @if (Icon.HasValue)
+                {
+                    @if (Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                    }
+                    <Icon Class="icon" Value="@Icon" aria-hidden="true" />
+                }
+                <span class="title">@Title</span>
+            </a>
+        }
+    }
+    else
+    {
+        <button type="button" @onclick="ClickHandler">
+            @if (Icon.HasValue)
+            {
+                @if (Icon.Value.Filled.HasValue)
+                {
+                    <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                }
+                <Icon Class="icon" Value="@Icon" aria-hidden="true" />
+            }
+            <span class="title">@Title</span>
+        </button>
+    }
 </li>
 @if (!IsCurrent)
 {
-    <li class="seperator">
-        <Icon Class="icon" Value="@FluentIcons.ChevronRight" />
+    <li class="separator" aria-hidden="true">
+        <Icon Class="icon" Value="@FluentIcons.ChevronRight" aria-hidden="true" />
     </li>
 }

@@ -5,13 +5,14 @@ namespace Bluent.UI.Charts.Components
 {
     public class Colors : ComponentBase, IDisposable
     {
-        private ChartColorsPlugin _plugin = default!;
+        private ChartColorsPlugin? _plugin;
 
         [CascadingParameter] public ChartJs Chart { get; set; } = default!;
     
         public void Dispose()
         {
-            Chart.Remove(_plugin);
+            if (_plugin is not null)
+                Chart?.Remove(_plugin);
         }
 
         protected override void OnInitialized()

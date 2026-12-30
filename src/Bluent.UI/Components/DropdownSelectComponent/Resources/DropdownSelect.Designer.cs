@@ -59,6 +59,24 @@ namespace Bluent.UI.Components.DropdownSelectComponent.Resources {
                 resourceCulture = value;
             }
         }
+
+/// <summary>
+        ///   Looks up a localized string similar to Clear selected value: {0}.
+        /// </summary>
+        internal static string ClearSelectedValue {
+            get {
+                return ResourceManager.GetString("ClearSelectedValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open selection list.
+        /// </summary>
+        internal static string OpenSelectionList {
+            get {
+                return ResourceManager.GetString("OpenSelectionList", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Select....

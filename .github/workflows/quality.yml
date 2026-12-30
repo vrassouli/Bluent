@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - Dev
+      - dev
       - release/sprint-3-reliability
   pull_request:
     branches:
-      - Dev
+      - dev
 
 permissions:
   contents: read

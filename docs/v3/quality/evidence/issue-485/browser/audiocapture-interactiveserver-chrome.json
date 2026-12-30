@@ -1,0 +1,374 @@
+{
+  "issue": 485,
+  "mode": "InteractiveServer",
+  "browser": "Chrome/159.0.8154.58",
+  "origin": "http://127.0.0.1:5187",
+  "route": "/compatibility/audio-captures-server",
+  "generatedAt": "2026-12-14T05:05:47.886Z",
+  "checksPassed": 21,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "name": "dedicated Chrome DevTools endpoint is reachable",
+      "pass": true,
+      "details": {
+        "browser": "Chrome/159.0.8154.58"
+      }
+    },
+    {
+      "name": "InteractiveServer circuit is hydrated and two capture controls are enabled",
+      "pass": true,
+      "details": {
+        "ready": true,
+        "roots": 2,
+        "buttons": [
+          {
+            "text": "Record audio",
+            "disabled": false,
+            "pressed": "false"
+          },
+          {
+            "text": "Record audio",
+            "disabled": false,
+            "pressed": "false"
+          }
+        ],
+        "live": true,
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "polite atomic live status is present",
+      "pass": true,
+      "details": {
+        "ready": true,
+        "roots": 2,
+        "buttons": [
+          {
+            "text": "Record audio",
+            "disabled": false,
+            "pressed": "false"
+          },
+          {
+            "text": "Record audio",
+            "disabled": false,
+            "pressed": "false"
+          }
+        ],
+        "live": true,
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "microphone toggle uses aria-pressed",
+      "pass": true,
+      "details": [
+        {
+          "text": "Record audio",
+          "disabled": false,
+          "pressed": "false"
+        },
+        {
+          "text": "Record audio",
+          "disabled": false,
+          "pressed": "false"
+        }
+      ]
+    },
+    {
+      "name": "browser exposes secure getUserMedia and MediaRecorder",
+      "pass": true,
+      "details": {
+        "MediaRecorder": "function",
+        "getUserMedia": "function",
+        "secureContext": true,
+        "ogg": false,
+        "webm": true
+      }
+    },
+    {
+      "name": "capture Button can receive keyboard focus",
+      "pass": true,
+      "details": {
+        "focusable": true
+      }
+    },
+    {
+      "name": "Tab moves through the native capture controls in DOM order",
+      "pass": true,
+      "details": {
+        "tabOrder": true
+      }
+    },
+    {
+      "name": "native InteractiveServer event dispatch is active",
+      "pass": true,
+      "details": {
+        "nativeCount": 1
+      }
+    },
+    {
+      "name": "shared Bluent Button forwards OnClick in InteractiveServer",
+      "pass": true,
+      "details": {
+        "sharedCount": 1
+      }
+    },
+    {
+      "name": "capture Button owns focus immediately before Enter",
+      "pass": true,
+      "details": {
+        "keyFocus": true
+      }
+    },
+    {
+      "name": "Enter starts recording through native keyboard activation",
+      "pass": true,
+      "details": {
+        "started": {
+          "pressed": "true",
+          "status": "Recording started.",
+          "state": "recording",
+          "recorders": 1
+        },
+        "keyboardStart": {
+          "events": [
+            "down:Enter",
+            "up:Enter"
+          ],
+          "clicks": 1
+        }
+      }
+    },
+    {
+      "name": "Space stops recording through native keyboard activation",
+      "pass": true,
+      "details": {
+        "completed": {
+          "status": "Recording complete.",
+          "controls": true,
+          "src": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+          "pressed": "false"
+        },
+        "keyboardStop": {
+          "events": [
+            "down:Enter",
+            "up:Enter",
+            "down: ",
+            "up: "
+          ],
+          "clicks": 2
+        }
+      }
+    },
+    {
+      "name": "captured bytes form a non-empty Blob with actual browser MIME",
+      "pass": true,
+      "details": {
+        "completed": {
+          "status": "Recording complete.",
+          "controls": true,
+          "src": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+          "pressed": "false"
+        },
+        "blob": {
+          "type": "audio/webm;codecs=opus",
+          "size": 13618
+        },
+        "capabilities": {
+          "MediaRecorder": "function",
+          "getUserMedia": "function",
+          "secureContext": true,
+          "ogg": false,
+          "webm": true
+        }
+      }
+    },
+    {
+      "name": "playback is a native audio control with a blob URL",
+      "pass": true,
+      "details": {
+        "status": "Recording complete.",
+        "controls": true,
+        "src": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+        "pressed": "false"
+      }
+    },
+    {
+      "name": "microphone stream tracks stop after recording",
+      "pass": true,
+      "details": {
+        "streams": 1,
+        "tracks": [
+          {
+            "state": "ended",
+            "stops": 1
+          }
+        ],
+        "urls": [
+          {
+            "url": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+            "type": "audio/webm;codecs=opus",
+            "size": 13618
+          }
+        ]
+      }
+    },
+    {
+      "name": "playback URL uses the real Blob type and bytes",
+      "pass": true,
+      "details": [
+        {
+          "url": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+          "type": "audio/webm;codecs=opus",
+          "size": 13618
+        }
+      ]
+    },
+    {
+      "name": "320px page has no horizontal overflow",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304,
+        "roots": [
+          {
+            "width": 226.40625,
+            "player": 226.40625
+          },
+          {
+            "width": 226.40625,
+            "player": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL host direction is inherited without narrow overflow",
+      "pass": true,
+      "details": {
+        "dir": "rtl",
+        "computed": "rtl",
+        "overflow": 320
+      }
+    },
+    {
+      "name": "unmounting AudioCapture disposes media and revokes playback URL",
+      "pass": true,
+      "details": {
+        "states": [
+          "ended"
+        ],
+        "created": 1,
+        "revoked": 1
+      }
+    },
+    {
+      "name": "InteractiveServer WebSocket handshake succeeds",
+      "pass": true,
+      "details": {
+        "websocketStatuses": [
+          101
+        ]
+      }
+    },
+    {
+      "name": "no page exceptions or console errors",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "audiocapture-interactiveserver-chrome-desktop.png",
+    "audiocapture-interactiveserver-chrome-320px.png"
+  ],
+  "capabilities": {
+    "MediaRecorder": "function",
+    "getUserMedia": "function",
+    "secureContext": true,
+    "ogg": false,
+    "webm": true
+  },
+  "initial": {
+    "ready": true,
+    "roots": 2,
+    "buttons": [
+      {
+        "text": "Record audio",
+        "disabled": false,
+        "pressed": "false"
+      },
+      {
+        "text": "Record audio",
+        "disabled": false,
+        "pressed": "false"
+      }
+    ],
+    "live": true,
+    "direction": "ltr"
+  },
+  "started": {
+    "pressed": "true",
+    "status": "Recording started.",
+    "state": "recording",
+    "recorders": 1
+  },
+  "completed": {
+    "status": "Recording complete.",
+    "controls": true,
+    "src": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+    "pressed": "false"
+  },
+  "blob": {
+    "type": "audio/webm;codecs=opus",
+    "size": 13618
+  },
+  "resources": {
+    "streams": 1,
+    "tracks": [
+      {
+        "state": "ended",
+        "stops": 1
+      }
+    ],
+    "urls": [
+      {
+        "url": "blob:http://127.0.0.1:5187/3ce2ddce-8f78-4e1c-97f7-643e924d8972",
+        "type": "audio/webm;codecs=opus",
+        "size": 13618
+      }
+    ]
+  },
+  "narrow": {
+    "viewport": 320,
+    "document": 320,
+    "body": 304,
+    "roots": [
+      {
+        "width": 226.40625,
+        "player": 226.40625
+      },
+      {
+        "width": 226.40625,
+        "player": 0
+      }
+    ]
+  },
+  "rtl": {
+    "dir": "rtl",
+    "computed": "rtl",
+    "overflow": 320
+  },
+  "disposed": {
+    "states": [
+      "ended"
+    ],
+    "created": 1,
+    "revoked": 1
+  },
+  "websocketStatuses": [
+    101
+  ],
+  "errors": []
+}

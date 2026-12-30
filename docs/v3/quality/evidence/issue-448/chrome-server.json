@@ -1,0 +1,209 @@
+{
+  "issue": 448,
+  "capturedAt": "2026-12-02T13:15:35.401Z",
+  "browser": "Chrome",
+  "mode": "Server",
+  "route": "/compatibility/spinners-server",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "labelled Spinner exposes status named by its visible label",
+      "pass": true,
+      "detail": {
+        "count": 17,
+        "found": true,
+        "role": "status",
+        "labelledBy": "f4d52e471-label",
+        "labelId": "f4d52e471-label",
+        "labelText": "Loading account details",
+        "ringHidden": "true",
+        "duplicateLive": false
+      }
+    },
+    {
+      "name": "unlabelled Spinner remains decorative and creates no tab stop",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": null,
+        "labelledBy": null,
+        "tabindex": null,
+        "ringHidden": "true",
+        "childTabStops": 0
+      }
+    },
+    {
+      "name": "all eight existing size variants render in the showcase",
+      "pass": true,
+      "detail": [
+        {
+          "label": "ExtraTiny",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "Tiny",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "ExtraSmall",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "Small",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "Medium",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "Large",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "ExtraLarge",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "label": "Huge",
+          "found": true,
+          "classPresent": true
+        }
+      ]
+    },
+    {
+      "name": "all four label positions render with their established layout classes",
+      "pass": true,
+      "detail": [
+        {
+          "position": "before",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "position": "after",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "position": "above",
+          "found": true,
+          "classPresent": true
+        },
+        {
+          "position": "below",
+          "found": true,
+          "classPresent": true
+        }
+      ]
+    },
+    {
+      "name": "primary and inverted appearances remain distinct",
+      "pass": true,
+      "detail": {
+        "primary": true,
+        "inverted": true
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes the named loading status",
+      "pass": true,
+      "detail": [
+        {
+          "role": "status",
+          "name": "Loading account details"
+        },
+        {
+          "role": "status",
+          "name": "Loading account details"
+        }
+      ]
+    },
+    {
+      "name": "reduced-motion switches to a static partial ring",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "animation": "none",
+        "tailDisplay": "none",
+        "borderStyle": "solid",
+        "borderWidth": "3px"
+      }
+    },
+    {
+      "name": "forced-colors uses a system-color ring and removes decorative tail",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "borderStyle": "solid",
+        "borderWidth": "3px",
+        "borderColor": "rgb(26, 235, 255)",
+        "backgroundColor": "rgb(0, 0, 0)",
+        "tailDisplay": "none"
+      }
+    },
+    {
+      "name": "logical label placements preserve their layout in RTL",
+      "pass": true,
+      "detail": [
+        {
+          "position": "before",
+          "flexDirection": "row-reverse"
+        },
+        {
+          "position": "after",
+          "flexDirection": "row"
+        },
+        {
+          "position": "above",
+          "flexDirection": "column-reverse"
+        },
+        {
+          "position": "below",
+          "flexDirection": "column"
+        }
+      ]
+    },
+    {
+      "name": "Spinner showcase has no horizontal overflow at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 305,
+        "body": 289,
+        "spinnerCount": 18
+      }
+    },
+    {
+      "name": "dark-theme rendering keeps the Spinner gallery mounted",
+      "pass": true,
+      "detail": {
+        "theme": "dark",
+        "spinnerCount": 18
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or HTTP failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "viewportChecks": [
+    "1440x1200",
+    "320x900"
+  ],
+  "emulation": [
+    "prefers-reduced-motion: reduce",
+    "forced-colors: active"
+  ],
+  "note": "Browser-emulated forced-colors is not native Windows Contrast Themes. No spoken screen-reader output is claimed."
+}

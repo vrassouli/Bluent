@@ -1,0 +1,77 @@
+@page "/compatibility/data-pagers-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+
+@* An isolated production InteractiveServer host for the DataPager callback and URL contracts. *@
+<Containers />
+
+<section class="p-5 d-flex flex-column gap-3">
+    <h1>DataPager InteractiveServer acceptance</h1>
+    <p id="datapagers-current-page" aria-live="polite">Current page: @_callbackPage of 200</p>
+    <DataPager Page="@_callbackPage"
+               PageChanged="@OnPageChangedAsync"
+               PageCount="200"
+               MaxPageButtons="5"
+               ShowFirstPage="true"
+               ShowPreviousPage="true"
+               ShowNextPage="true"
+               ShowLastPage="true"
+               FirstPageText="First"
+               PreviousPageText="Previous"
+               NextPageText="Next"
+               LastPageText="Last"
+               aria-label="Orders pages" />
+
+    <p>Current URL page: @UrlPage. This pager reads the route's pageIndex query value.</p>
+    <DataPager Page="@UrlPage"
+               PageCount="200"
+               MaxPageButtons="5"
+               PageQueryParameter="pageIndex"
+               ShowFirstPage="true"
+               ShowPreviousPage="true"
+               ShowNextPage="true"
+               ShowLastPage="true"
+               aria-label="URL page navigation" />
+
+    <div dir="rtl">
+        <p>RTL page navigation</p>
+        <DataPager Page="10"
+                   PageCount="20"
+                   MaxPageButtons="5"
+                   ShowFirstPage="true"
+                   ShowPreviousPage="true"
+                   ShowNextPage="true"
+                   ShowLastPage="true"
+                   aria-label="RTL page navigation" />
+    </div>
+</section>
+
+<div id="datapagers-interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></div>
+
+@code {
+    private bool _interactiveReady;
+    private int _callbackPage = 10;
+
+    [Parameter]
+    [SupplyParameterFromQuery(Name = "pageIndex")]
+    public int? QueryPage { get; set; }
+
+    private int UrlPage => QueryPage is > 0 ? QueryPage.Value : 1;
+
+    private Task OnPageChangedAsync(int page)
+    {
+        _callbackPage = page;
+        return Task.CompletedTask;
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

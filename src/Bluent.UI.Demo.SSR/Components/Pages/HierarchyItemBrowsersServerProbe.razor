@@ -1,0 +1,229 @@
+@page "/compatibility/hierarchy-item-browsers-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Utilities
+
+<section style="max-width: 72rem; padding: 1.5rem">
+    <h1>Hierarchy Item Browser · InteractiveServer</h1>
+    <p>Production-published runtime fixture for Bluent v3 Issue #539.</p>
+
+    <HierarchyItemBrowser @ref="_browser"
+                          GetHierarchyItems="ReadHierarchyItemsAsync"
+                          MustExist="true"
+                          OnSelect="OnSelect"
+                          OnCancel="OnCancel"
+                          OnCreateRootItem="OnCreateFolder"
+                          OnRenameItem="OnRenameItem"
+                          OnDeleteItem="OnDeleteItem"
+                          LabelTitle="File name"
+                          SelectButtonTitle="Use this name"
+                          CancelButtonTitle="Cancel"
+                          CreateButtonTitle="New folder"
+                          RootTitle="Workspace"
+                          BackButtonTitle="Back"
+                          ForwardButtonTitle="Forward"
+                          UpButtonTitle="Up one level"
+                          RenameButtonTitle="Rename item"
+                          DeleteButtonTitle="Delete item"
+                          NavigationTreeTitle="Folder locations"
+                          PathNavigationTitle="Current folder path"
+                          ItemsListTitle="Files and folders"
+                          NewItemNameLabel="New folder name"
+                          RenameItemNameLabel="New item name"
+                          EmptyMessage="This location is empty."
+                          aria-label="Server file and folder browser"
+                          data-testid="server-hierarchy-item-browser" />
+
+    <div class="mt-3 d-flex gap-2 flex-wrap">
+        <button id="server-add-file" type="button" @onclick="AddFileAsync">Add sample file</button>
+        <button id="server-refresh" type="button" @onclick="RefreshFromWorkerAsync">Refresh from worker thread</button>
+    </div>
+
+    <output id="server-last-action" aria-live="polite">@_lastAction</output>
+    <output id="server-provider-reads">@_providerReads</output>
+    <div id="server-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></div>
+</section>
+
+@code {
+    private HierarchyItemBrowser? _browser;
+    private bool _interactiveReady;
+    private int _providerReads;
+    private string _lastAction = "Ready";
+
+    private readonly Dictionary<string, List<HierarchyItem>> _paths = new(StringComparer.Ordinal)
+    {
+        [""] =
+        [
+            new HierarchyRootItem("Engineering"),
+            new HierarchyRootItem("Operations"),
+            new HierarchyItem("Shared runbook")
+        ],
+        ["Engineering"] =
+        [
+            new HierarchyRootItem("Platform"),
+            new HierarchyRootItem("Experience"),
+            new HierarchyItem("Architecture overview")
+        ],
+        ["Engineering/Platform"] =
+        [
+            new HierarchyItem("API contract.md"),
+            new HierarchyItem("Deployment checklist.md"),
+            new HierarchyItem("Service map.pdf")
+        ],
+        ["Engineering/Experience"] =
+        [
+            new HierarchyItem("Design system.fig"),
+            new HierarchyItem("Accessibility review.md")
+        ],
+        ["Operations"] =
+        [
+            new HierarchyRootItem("Monitoring"),
+            new HierarchyRootItem("Incident response")
+        ],
+        ["Operations/Monitoring"] =
+        [
+            new HierarchyItem("Service health dashboard"),
+            new HierarchyItem("Alert catalogue.md")
+        ],
+        ["Operations/Incident response"] =
+        [
+            new HierarchyItem("On-call handbook.md"),
+            new HierarchyItem("Escalation matrix.xlsx")
+        ]
+    };
+
+    private async ValueTask<List<HierarchyItem>> ReadHierarchyItemsAsync(string? path)
+    {
+        _providerReads++;
+        await Task.Delay(35);
+        var key = Normalize(path);
+        return _paths.TryGetValue(key, out var items) ? items.ToList() : [];
+    }
+
+    private Task OnSelect(HierarchyItemSelection selection)
+    {
+        _lastAction = $"Selected {selection.FullPath}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnCancel()
+    {
+        _lastAction = "Selection cancelled";
+        return Task.CompletedTask;
+    }
+
+    private Task OnCreateFolder(HierarchyPathSelection selection)
+    {
+        var fullPath = Normalize(selection.Path);
+        var (parent, name) = SplitPath(fullPath);
+        if (string.IsNullOrWhiteSpace(name))
+            return Task.CompletedTask;
+
+        var siblings = GetItems(parent);
+        if (siblings.All(item => !string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase)))
+            siblings.Add(new HierarchyRootItem(name));
+
+        _paths.TryAdd(fullPath, []);
+        _lastAction = $"Created folder {fullPath}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnRenameItem((HierarchyPathSelection item, string name) request)
+    {
+        var fullPath = request.item is HierarchyItemSelection leaf
+            ? Combine(leaf.Path, leaf.Name)
+            : Normalize(request.item.Path);
+        var (parent, oldName) = SplitPath(fullPath);
+        var existing = GetItems(parent).FirstOrDefault(item =>
+            string.Equals(item.Name, oldName, StringComparison.OrdinalIgnoreCase));
+        if (existing is null || string.IsNullOrWhiteSpace(request.name))
+            return Task.CompletedTask;
+
+        existing.Name = request.name;
+        if (existing is HierarchyRootItem)
+            RenameChildPaths(fullPath, Combine(parent, request.name));
+
+        _lastAction = $"Renamed {fullPath} to {request.name}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnDeleteItem(HierarchyPathSelection selection)
+    {
+        var fullPath = selection is HierarchyItemSelection leaf
+            ? Combine(leaf.Path, leaf.Name)
+            : Normalize(selection.Path);
+        var (parent, name) = SplitPath(fullPath);
+        GetItems(parent).RemoveAll(item =>
+            string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase));
+
+        foreach (var key in _paths.Keys.Where(key => key == fullPath || key.StartsWith(fullPath + "/", StringComparison.Ordinal)).ToArray())
+            _paths.Remove(key);
+
+        _lastAction = $"Deleted {fullPath}";
+        return Task.CompletedTask;
+    }
+
+    private void RenameChildPaths(string oldPath, string newPath)
+    {
+        foreach (var key in _paths.Keys.Where(key => key.StartsWith(oldPath + "/", StringComparison.Ordinal)).ToArray())
+        {
+            var replacement = newPath + key[oldPath.Length..];
+            var values = _paths[key];
+            _paths.Remove(key);
+            _paths[replacement] = values;
+        }
+
+        if (_paths.Remove(oldPath, out var childItems))
+            _paths[newPath] = childItems;
+    }
+
+    private async Task AddFileAsync()
+    {
+        var items = GetItems("Engineering/Platform");
+        if (items.All(item => item.Name != "Architecture decision record.md"))
+            items.Add(new HierarchyItem("Architecture decision record.md"));
+        _lastAction = "Added Engineering/Platform/Architecture decision record.md";
+        await RefreshFromWorkerAsync();
+    }
+
+    private async Task RefreshFromWorkerAsync()
+    {
+        if (_browser is not null)
+            await Task.Run(() => _browser.RefreshAsync());
+        _lastAction = "RefreshAsync completed from a worker thread";
+    }
+
+    private List<HierarchyItem> GetItems(string? path)
+    {
+        var key = Normalize(path);
+        if (!_paths.TryGetValue(key, out var items))
+        {
+            items = [];
+            _paths[key] = items;
+        }
+        return items;
+    }
+
+    private static string Normalize(string? path) =>
+        string.Join('/', (path ?? string.Empty).Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries));
+
+    private static string Combine(string? parent, string name) =>
+        string.IsNullOrEmpty(Normalize(parent)) ? name : $"{Normalize(parent)}/{name}";
+
+    private static (string? Parent, string Name) SplitPath(string path)
+    {
+        var separator = path.LastIndexOf('/');
+        return separator < 0 ? (null, path) : (path[..separator], path[(separator + 1)..]);
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

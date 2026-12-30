@@ -1,0 +1,158 @@
+{
+  "issue": 525,
+  "capturedAt": "2026-12-17T16:46:16.348Z",
+  "browser": "Chrome",
+  "mode": "WebAssembly",
+  "route": "/components/action-card-groups",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Named semantic group, three direct cards, wrapper is not tabbable",
+      "pass": true,
+      "detail": {
+        "role": "group",
+        "name": "Workspace settings",
+        "tabindex": null,
+        "overflow": "clip",
+        "count": 3,
+        "titles": [
+          "Profile",
+          "Security",
+          "Activity history"
+        ]
+      }
+    },
+    {
+      "name": "Native link/action and child disclosure controls are preserved",
+      "pass": true,
+      "detail": [
+        {
+          "link": true,
+          "button": false,
+          "disclosure": true
+        },
+        {
+          "link": false,
+          "button": true,
+          "disclosure": true
+        },
+        {
+          "link": false,
+          "button": true,
+          "disclosure": false
+        }
+      ]
+    },
+    {
+      "name": "HeaderAction remains a separate control",
+      "pass": true,
+      "detail": {
+        "button": true,
+        "nested": false
+      }
+    },
+    {
+      "name": "Persian fa-IR group is RTL and named",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "lang": "fa-IR",
+        "name": "تنظیمات فضای کاری"
+      }
+    },
+    {
+      "name": "Keyboard Tab reaches first and last child actions with visible unclipped focus",
+      "pass": true,
+      "detail": {
+        "first": {
+          "active": true,
+          "visible": true,
+          "outline": "solid",
+          "width": "2px",
+          "offset": "2px",
+          "shadow": "none",
+          "inside": true,
+          "rect": {
+            "left": 291,
+            "top": 196.59375,
+            "right": 674,
+            "bottom": 272.59375
+          },
+          "group": {
+            "left": 282,
+            "top": 187.59375,
+            "right": 731,
+            "bottom": 443.59375
+          }
+        },
+        "last": {
+          "active": true,
+          "visible": true,
+          "outline": "solid",
+          "width": "2px",
+          "offset": "2px",
+          "shadow": "none",
+          "inside": true,
+          "rect": {
+            "left": 291,
+            "top": 364.59375,
+            "right": 722,
+            "bottom": 428.59375
+          },
+          "group": {
+            "left": 282,
+            "top": 181.59375,
+            "right": 731,
+            "bottom": 437.59375
+          }
+        }
+      }
+    },
+    {
+      "name": "HeaderAction callback runs independently",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Enter activates child-owned disclosure",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "320px RTL/LTR reflow avoids horizontal page overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "doc": 320,
+        "body": 320,
+        "rtl": "rtl"
+      }
+    },
+    {
+      "name": "Dark theme variant can be rendered",
+      "pass": true,
+      "detail": {
+        "theme": "dark",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "Reduced-motion emulation active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Forced-colors emulation active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No unexpected browser runtime/console/network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "limits": "Browser-emulated forced-colors/reduced-motion and Chromium focus styles do not certify native Windows Contrast Themes or spoken assistive technology."
+}

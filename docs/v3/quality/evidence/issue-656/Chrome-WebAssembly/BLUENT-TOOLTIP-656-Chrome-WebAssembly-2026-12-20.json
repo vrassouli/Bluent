@@ -1,0 +1,808 @@
+{
+  "issue": 656,
+  "component": "Tooltip",
+  "browser": "Chrome",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:60361/components/tooltips",
+  "generatedAt": "2026-12-20T14:25:45.468Z",
+  "classification": "Real browser CDP test. Reduced-motion and forced-colors are Chromium emulation, not native OS or spoken assistive technology certification.",
+  "passed": 31,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Showcase contains all 12 unique placement values and three appearances",
+      "passed": true,
+      "details": {
+        "buttons": 42,
+        "placements": [
+          "Top",
+          "TopStart",
+          "TopEnd",
+          "Right",
+          "RightStart",
+          "RightEnd",
+          "Bottom",
+          "BottomStart",
+          "BottomEnd",
+          "Left",
+          "LeftStart",
+          "LeftEnd",
+          "TopStart",
+          "TopEnd",
+          "BottomStart",
+          "BottomEnd",
+          "Left",
+          "Right"
+        ],
+        "appearances": [
+          "Default",
+          "Brand",
+          "Inverted"
+        ]
+      }
+    },
+    {
+      "name": "Placement Top resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "Top",
+        "actualPlacement": "top",
+        "gap": 6,
+        "centerDistance": 39,
+        "firstFrame": {
+          "x": 658.734375,
+          "y": 465.13250732421875,
+          "right": 841.265625,
+          "bottom": 499.13250732421875,
+          "opacity": "0.889874"
+        },
+        "triggerRect": {
+          "x": 702,
+          "y": 504.03125,
+          "right": 798,
+          "bottom": 536.03125,
+          "cx": 750,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 658.734375,
+          "y": 464.03125,
+          "width": 182.53125,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center bottom",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement TopStart resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "TopStart",
+        "actualPlacement": "top-start",
+        "gap": 6,
+        "centerDistance": 70.10037446404975,
+        "firstFrame": {
+          "x": 804,
+          "y": 465.1318054199219,
+          "right": 1016.5,
+          "bottom": 499.1318054199219,
+          "opacity": "0.889944"
+        },
+        "triggerRect": {
+          "x": 804,
+          "y": 504.03125,
+          "right": 900,
+          "bottom": 536.03125,
+          "cx": 852,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 804,
+          "y": 464.03125,
+          "width": 212.5,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "left bottom",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement TopEnd resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "TopEnd",
+        "actualPlacement": "top-end",
+        "gap": 6,
+        "centerDistance": 67.08033786822801,
+        "firstFrame": {
+          "x": 796.84375,
+          "y": 464.9302673339844,
+          "right": 1002,
+          "bottom": 498.9302673339844,
+          "opacity": "0.910098"
+        },
+        "triggerRect": {
+          "x": 906,
+          "y": 504.03125,
+          "right": 1002,
+          "bottom": 536.03125,
+          "cx": 954,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 796.84375,
+          "y": 464.03125,
+          "width": 205.15625,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right bottom",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement Right resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "Right",
+        "actualPlacement": "right",
+        "gap": 6,
+        "centerDistance": 150.390625,
+        "firstFrame": {
+          "x": 801.4307861328125,
+          "y": 503.03125,
+          "right": 994.2120361328125,
+          "bottom": 537.03125,
+          "opacity": "0.889952"
+        },
+        "triggerRect": {
+          "x": 700.53125,
+          "y": 504.03125,
+          "right": 796.53125,
+          "bottom": 536.03125,
+          "cx": 748.53125,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 802.53125,
+          "y": 503.03125,
+          "width": 192.78125,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "left center",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement RightStart resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "RightStart",
+        "actualPlacement": "right-start",
+        "gap": 6,
+        "centerDistance": 166.84674678896945,
+        "firstFrame": {
+          "x": 906.3676147460938,
+          "y": 504.03125,
+          "right": 1129.11767578125,
+          "bottom": 538.03125,
+          "opacity": "0.889889"
+        },
+        "triggerRect": {
+          "x": 802.53125,
+          "y": 504.03125,
+          "right": 901.46875,
+          "bottom": 536.03125,
+          "cx": 852,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 907.46875,
+          "y": 504.03125,
+          "width": 222.75,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "left top",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement RightEnd resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "RightEnd",
+        "actualPlacement": "right-end",
+        "gap": 6,
+        "centerDistance": 161.70621705662904,
+        "firstFrame": {
+          "x": 1008.5692749023438,
+          "y": 502.03125,
+          "right": 1223.9755859375,
+          "bottom": 536.03125,
+          "opacity": "0.91005"
+        },
+        "triggerRect": {
+          "x": 907.46875,
+          "y": 504.03125,
+          "right": 1003.46875,
+          "bottom": 536.03125,
+          "cx": 955.46875,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 1009.46875,
+          "y": 502.03125,
+          "width": 215.40625,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "left bottom",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement Bottom resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "Bottom",
+        "actualPlacement": "bottom",
+        "gap": 6,
+        "centerDistance": 39.00000313000788,
+        "firstFrame": {
+          "x": 635.09375,
+          "y": 540.9310913085938,
+          "right": 839.78125,
+          "bottom": 574.9310913085938,
+          "opacity": "0.889983"
+        },
+        "triggerRect": {
+          "x": 689.453125,
+          "y": 504.03125,
+          "right": 785.453125,
+          "bottom": 536.03125,
+          "cx": 737.453125,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 635.09375,
+          "y": 542.03125,
+          "width": 204.6875,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement BottomStart resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "BottomStart",
+        "actualPlacement": "bottom-start",
+        "gap": 6,
+        "centerDistance": 72.32926800579352,
+        "firstFrame": {
+          "x": 791.453125,
+          "y": 540.930908203125,
+          "right": 1026.109375,
+          "bottom": 574.930908203125,
+          "opacity": "0.889965"
+        },
+        "triggerRect": {
+          "x": 791.453125,
+          "y": 504.03125,
+          "right": 904.28125,
+          "bottom": 536.03125,
+          "cx": 847.8671875,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 791.453125,
+          "y": 542.03125,
+          "width": 234.65625,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "left top",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement BottomEnd resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "BottomEnd",
+        "actualPlacement": "bottom-end",
+        "gap": 6,
+        "centerDistance": 72.84321081484812,
+        "firstFrame": {
+          "x": 787.234375,
+          "y": 540.9307250976562,
+          "right": 1014.546875,
+          "bottom": 574.9307250976562,
+          "opacity": "0.889947"
+        },
+        "triggerRect": {
+          "x": 910.28125,
+          "y": 504.03125,
+          "right": 1014.546875,
+          "bottom": 536.03125,
+          "cx": 962.4140625,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 787.234375,
+          "y": 542.03125,
+          "width": 227.3125,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right top",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement Left resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "Left",
+        "actualPlacement": "left",
+        "gap": 6.015625,
+        "centerDistance": 145.9140625,
+        "firstFrame": {
+          "x": 513.0861206054688,
+          "y": 503.03125,
+          "right": 696.8829956054688,
+          "bottom": 537.03125,
+          "opacity": "0.910139"
+        },
+        "triggerRect": {
+          "x": 702,
+          "y": 504.03125,
+          "right": 798,
+          "bottom": 536.03125,
+          "cx": 750,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 512.1875,
+          "y": 503.03125,
+          "width": 183.796875,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right center",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement LeftStart resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "LeftStart",
+        "actualPlacement": "left-start",
+        "gap": 6,
+        "centerDistance": 160.87810797308626,
+        "firstFrame": {
+          "x": 585.351318359375,
+          "y": 504.03125,
+          "right": 799.101318359375,
+          "bottom": 538.03125,
+          "opacity": "0.889869"
+        },
+        "triggerRect": {
+          "x": 804,
+          "y": 504.03125,
+          "right": 900,
+          "bottom": 536.03125,
+          "cx": 852,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 584.25,
+          "y": 504.03125,
+          "width": 213.75,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right top",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Placement LeftEnd resolves near trigger and never animates from viewport origin",
+      "passed": true,
+      "details": {
+        "requested": "LeftEnd",
+        "actualPlacement": "left-end",
+        "gap": 6.015625,
+        "centerDistance": 157.22974259206305,
+        "firstFrame": {
+          "x": 694.6627197265625,
+          "y": 502.03125,
+          "right": 901.0845947265625,
+          "bottom": 536.03125,
+          "opacity": "0.88998"
+        },
+        "triggerRect": {
+          "x": 906,
+          "y": 504.03125,
+          "right": 1002,
+          "bottom": 536.03125,
+          "cx": 954,
+          "cy": 520.03125
+        },
+        "rect": {
+          "x": 693.5625,
+          "y": 502.03125,
+          "width": 206.421875,
+          "height": 34
+        },
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right bottom",
+        "sampleCount": 24
+      }
+    },
+    {
+      "name": "Text tooltip renders role=tooltip and links its trigger with aria-describedby",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show bottom",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f6f5920e7_surface",
+        "rect": {
+          "x": 419.96875,
+          "y": 281.2433776855469,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "419.977px",
+        "inlineTop": "282.344px"
+      }
+    },
+    {
+      "name": "Tooltip applies dedicated class and constrained CSS width",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show bottom",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f6f5920e7_surface",
+        "rect": {
+          "x": 419.96875,
+          "y": 281.2433776855469,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "419.977px",
+        "inlineTop": "282.344px"
+      }
+    },
+    {
+      "name": "Existing aria-describedby references are preserved while Tooltip is visible",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show bottom",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f6f5920e7_surface",
+        "rect": {
+          "x": 419.96875,
+          "y": 281.2433776855469,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "419.977px",
+        "inlineTop": "282.344px"
+      }
+    },
+    {
+      "name": "Pointer can move from trigger into tooltip surface without dismissal",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show bottom",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f6f5920e7_surface",
+        "rect": {
+          "x": 419.96875,
+          "y": 282.34375,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "419.977px",
+        "inlineTop": "282.344px"
+      }
+    },
+    {
+      "name": "Tooltip hide removes only its own aria-describedby reference",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": "demo-description-a demo-description-b"
+      }
+    },
+    {
+      "name": "Keyboard focus opens the Tooltip surface",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show bottom",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f6f5920e7_surface",
+        "rect": {
+          "x": 419.96875,
+          "y": 272.34375,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "419.977px",
+        "inlineTop": "282.344px"
+      }
+    },
+    {
+      "name": "Escape hides Tooltip without stealing trigger focus",
+      "passed": true,
+      "details": {
+        "info": {
+          "trigger": true,
+          "surface": false,
+          "describedBy": "demo-description-a demo-description-b"
+        },
+        "focusState": {
+          "active": "f6f5920e7",
+          "trigger": "f6f5920e7"
+        }
+      }
+    },
+    {
+      "name": "Brand appearance uses shared Brand class",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip brand show bottom",
+        "text": "Tooltip appearance: Brand.",
+        "describedBy": "f61b5712c_surface",
+        "rect": {
+          "x": 547.71875,
+          "y": 443.85546875,
+          "width": 181.0625,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "547.719px",
+        "inlineTop": "445.188px"
+      }
+    },
+    {
+      "name": "Inverted appearance uses shared Inverted class",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip inverted show bottom",
+        "text": "Tooltip appearance: Inverted.",
+        "describedBy": "f125f5cde_surface",
+        "rect": {
+          "x": 643.4375,
+          "y": 443.8547668457031,
+          "width": 197.625,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "643.438px",
+        "inlineTop": "445.188px"
+      }
+    },
+    {
+      "name": "Dynamic Tooltip shows initial text",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "Initial tooltip text.",
+        "describedBy": "f598aaa60_surface",
+        "rect": {
+          "x": 490.25,
+          "y": 550.0521850585938,
+          "width": 129.234375,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center bottom",
+        "inlineLeft": "490.258px",
+        "inlineTop": "548.719px"
+      }
+    },
+    {
+      "name": "Live parameter changes refresh content, appearance and placement",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip brand show bottom-end",
+        "text": "Updated tooltip content after the trigger was mounted.",
+        "describedBy": "f598aaa60_surface",
+        "rect": {
+          "x": 383.5,
+          "y": 625.1217651367188,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right top",
+        "inlineLeft": "383.5px",
+        "inlineTop": "626.719px"
+      }
+    },
+    {
+      "name": "Updated Tooltip shows its decorative arrow",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip brand show bottom-end",
+        "text": "Updated tooltip content after the trigger was mounted.",
+        "describedBy": "f598aaa60_surface",
+        "rect": {
+          "x": 383.5,
+          "y": 625.1217651367188,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "right top",
+        "inlineLeft": "383.5px",
+        "inlineTop": "626.719px"
+      }
+    },
+    {
+      "name": "Long Tooltip is constrained within a narrow viewport",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "This is a longer help message to demonstrate line wrapping and the constrained tooltip width on narrow viewports.",
+        "describedBy": "f860345_surface",
+        "rect": {
+          "x": 5,
+          "y": 336.34375,
+          "width": 240,
+          "height": 82
+        },
+        "maxWidth": "240px",
+        "transition": "0.4s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center bottom",
+        "inlineLeft": "5px",
+        "inlineTop": "326.344px"
+      }
+    },
+    {
+      "name": "RTL showcase section inherits RTL direction",
+      "passed": true,
+      "details": {
+        "dir": "rtl",
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "Reduced-motion preference suppresses Tooltip transition",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show bottom",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f6f5920e7_surface",
+        "rect": {
+          "x": 419.96875,
+          "y": 282.34375,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0s",
+        "transitionProperty": "opacity, transform",
+        "transformOrigin": "center top",
+        "inlineLeft": "419.977px",
+        "inlineTop": "282.344px"
+      }
+    },
+    {
+      "name": "Forced-colors emulation exposes system color border",
+      "passed": true,
+      "details": {
+        "active": true,
+        "bg": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "No unhandled browser runtime errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network requests",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+    "browserProcessId":  29008,
+    "browserWindow":  "127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft​ Edge",
+    "nvdaProcessId":  33952,
+    "nvdaVersion":  "2026.3.2",
+    "speechViewerWindow":  "NVDA Speech Viewer",
+    "meter":  {
+                  "Name":  "Server CPU utilization",
+                  "ControlType":  "ControlType.ProgressBar",
+                  "LocalizedControlType":  "meter",
+                  "IsKeyboardFocusable":  false,
+                  "ClassName":  " ",
+                  "AutomationId":  "gauge-server-meter"
+              },
+    "nativeKeyboardFocusable":  false,
+    "initialSpeech":  "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading NVDA. Please wait...\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot\u0027, CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027clickable\u0027, \u0027Palette bar\u0027, \u0027region\u0027, \u0027list\u0027, \u0027with 2 items\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of list\u0027, \u0027out of region\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027￼\\n￼\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027clickable\u0027, \u0027Palette bar\u0027, \u0027region\u0027, \u0027list\u0027, \u0027with 2 items\u0027, \u0027button\u0027, \u0027Color Palette (Alt+P)\u0027, CallbackCommand(name=say-all:lineReached), \u0027Drawing tools\u0027, \u0027tool bar\u0027, \u0027list\u0027, \u0027with 8 items\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Typographies (Alt+T)\u0027, CallbackCommand(name=say-all:lineReached), \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of list\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027clickable\u0027, CallbackCommand(name=say-all:lineReached), \u0027R\u0027, \u0027ectangle (R)\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of region\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Drawing tools\u0027, \u0027tool bar\u0027, \u0027list\u0027, \u0027with 8 items\u0027, \u0027toggle button\u0027, \u0027pressed\u0027, \u0027Move (V)\u0027, CallbackCommand(name=say-all:lineReached), \u0027￼\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027Board (B)\u0027, CallbackCommand(name=say-all:lineReached), \u0027￼\u0027]\r\nSpeaking [CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Options: Rectangle (R)\u0027, \u0027grouping\u0027, \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027collapsed\u0027, \u0027subMenu\u0027, \u0027Rectangle (R)\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of grouping\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027Text (T)\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Image (Shift+K)\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Options: Path (P)\u0027, \u0027grouping\u0027, \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027collapsed\u0027, \u0027subMenu\u0027, \u0027Path (P)\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of grouping\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Plugins (Ctrl+Alt+P)\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002742\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027document\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002742 percent\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]",
+    "initialViewerText":  "",
+    "initialAnnouncedName":  true,
+    "initialAnnouncedValue":  true,
+    "initialAnnouncedMeterRole":  false,
+    "incrementButtonPresent":  true,
+    "incrementButtonFocus":  {
+                                 "Name":  "Increment server value",
+                                 "ControlType":  "ControlType.Button"
+                             },
+    "updatedSpeech":  "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading NVDA. Please wait...\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot\u0027, CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027clickable\u0027, \u0027Palette bar\u0027, \u0027region\u0027, \u0027list\u0027, \u0027with 2 items\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of list\u0027, \u0027out of region\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Bluent v3 Design System - Penpot\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027￼\\n￼\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027clickable\u0027, \u0027Palette bar\u0027, \u0027region\u0027, \u0027list\u0027, \u0027with 2 items\u0027, \u0027button\u0027, \u0027Color Palette (Alt+P)\u0027, CallbackCommand(name=say-all:lineReached), \u0027Drawing tools\u0027, \u0027tool bar\u0027, \u0027list\u0027, \u0027with 8 items\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Typographies (Alt+T)\u0027, CallbackCommand(name=say-all:lineReached), \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of list\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027clickable\u0027, CallbackCommand(name=say-all:lineReached), \u0027R\u0027, \u0027ectangle (R)\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of region\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Drawing tools\u0027, \u0027tool bar\u0027, \u0027list\u0027, \u0027with 8 items\u0027, \u0027toggle button\u0027, \u0027pressed\u0027, \u0027Move (V)\u0027, CallbackCommand(name=say-all:lineReached), \u0027￼\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027Board (B)\u0027, CallbackCommand(name=say-all:lineReached), \u0027￼\u0027]\r\nSpeaking [CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Options: Rectangle (R)\u0027, \u0027grouping\u0027, \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027collapsed\u0027, \u0027subMenu\u0027, \u0027Rectangle (R)\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of grouping\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027Text (T)\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Image (Shift+K)\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Options: Path (P)\u0027, \u0027grouping\u0027, \u0027toggle button\u0027, \u0027not pressed\u0027, \u0027collapsed\u0027, \u0027subMenu\u0027, \u0027Path (P)\u0027, CallbackCommand(name=say-all:lineReached), \u0027out of grouping\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Plugins (Ctrl+Alt+P)\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002742\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027document\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002742 percent\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Increment server value\u0027, \u0027button\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752 \u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002752 percent\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]",
+    "updatedViewerText":  "",
+    "inventory":  [
+                      {
+                          "Name":  "127.0.0.1:54862/compatibility/gauge-server - Microsoft Edge",
+                          "Type":  "ControlType.Pane",
+                          "LocalizedType":  "region",
+                          "Focusable":  false,
+                          "Class":  "BrowserRootView"
+                      },
+                      {
+                          "Name":  "Minimize",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeWindowsCaptionButton"
+                      },
+                      {
+                          "Name":  "Restore",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeWindowsCaptionButton"
+                      },
+                      {
+                          "Name":  "Close",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeWindowsCaptionButton"
+                      },
+                      {
+                          "Name":  "App bar",
+                          "Type":  "ControlType.ToolBar",
+                          "LocalizedType":  "tool bar",
+                          "Focusable":  false,
+                          "Class":  "EdgeToolbarView"
+                      },
+                      {
+                          "Name":  "Back",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "BackForwardButton"
+                      },
+                      {
+                          "Name":  "Refresh",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "ReloadButton"
+                      },
+                      {
+                          "Name":  "View site information",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "LocationIconView"
+                      },
+                      {
+                          "Name":  "Address and search bar",
+                          "Type":  "ControlType.Edit",
+                          "LocalizedType":  "edit",
+                          "Focusable":  true,
+                          "Class":  "OmniboxViewViews"
+                      },
+                      {
+                          "Name":  "Add this page to favorites (Ctrl+D)",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "StarView"
+                      },
+                      {
+                          "Name":  "Favorites",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "HubToggleToolbarButton"
+                      },
+                      {
+                          "Name":  "Sign in, Personal Profile",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeAvatarToolbarButton"
+                      },
+                      {
+                          "Name":  "Settings and more (Alt+F)",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "BrowserAppMenuButton"
+                      },
+                      {
+                          "Name":  "Chat",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeCopilotToolbarLabelButton"
+                      },
+                      {
+                          "Name":  "For quick access, place your favorites here on the favorites bar.",
+                          "Type":  "ControlType.Text",
+                          "LocalizedType":  "text",
+                          "Focusable":  false,
+                          "Class":  "Label"
+                      },
+                      {
+                          "Name":  "Manage favorites now",
+                          "Type":  "ControlType.Hyperlink",
+                          "LocalizedType":  "link",
+                          "Focusable":  true,
+                          "Class":  "Link"
+                      },
+                      {
+                          "Name":  "Gauge InteractiveServer compatibility probe",
+                          "Type":  "ControlType.Text",
+                          "LocalizedType":  "heading",
+                          "Focusable":  false,
+                          "Class":  ""
+                      },
+                      {
+                          "Name":  "Server CPU utilization",
+                          "Type":  "ControlType.ProgressBar",
+                          "LocalizedType":  "meter",
+                          "Focusable":  false,
+                          "Class":  " "
+                      },
+                      {
+                          "Name":  "Increment server value",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "bui-button "
+                      },
+                      {
+                          "Name":  "42",
+                          "Type":  "ControlType.Text",
+                          "LocalizedType":  "text",
+                          "Focusable":  false,
+                          "Class":  ""
+                      },
+                      {
+                          "Name":  "Tab bar",
+                          "Type":  "ControlType.Tab",
+                          "LocalizedType":  "tab",
+                          "Focusable":  false,
+                          "Class":  "EdgeTabStripRegionView"
+                      },
+                      {
+                          "Name":  "Search tabs",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeTabActionsMenuButton"
+                      },
+                      {
+                          "Name":  "127.0.0.1:54862/compatibility/gauge-server - Memory usage - 37.4 MB",
+                          "Type":  "ControlType.TabItem",
+                          "LocalizedType":  "tab item",
+                          "Focusable":  true,
+                          "Class":  "EdgeTab"
+                      },
+                      {
+                          "Name":  "Close tab",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeTabCloseButton"
+                      },
+                      {
+                          "Name":  "New Tab",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeNewTabButton"
+                      }
+                  ]
+}

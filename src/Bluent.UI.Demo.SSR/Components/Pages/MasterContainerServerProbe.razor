@@ -1,0 +1,28 @@
+@page "/compatibility/master-containers-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+
+@* Issue #548: run the exact public MasterContainers showcase in a live InteractiveServer circuit. *@
+<MasterContainers />
+
+<span id="master-container-server-ready"
+      data-testid="master-container-server-ready"
+      data-ready="@(_interactiveReady ? "true" : "false")"
+      role="status"
+      class="visually-hidden">InteractiveServer ready</span>
+
+@code {
+    private bool _interactiveReady;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

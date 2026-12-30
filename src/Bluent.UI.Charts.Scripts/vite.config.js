@@ -1,6 +1,5 @@
 import { resolve } from 'path'
 import { defineConfig } from 'vite'
-import { viteCommonjs } from "@originjs/vite-plugin-commonjs"
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
 export default defineConfig({
@@ -27,7 +26,7 @@ export default defineConfig({
         format: 'es', // Use ES modules for workers
     },
     plugins: [
-        viteCommonjs(), viteSingleFile()
+        viteSingleFile()
     ],
     optimizeDeps: {
     },

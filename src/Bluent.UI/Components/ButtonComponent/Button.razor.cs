@@ -1,6 +1,7 @@
-﻿using Bluent.UI.Enums;
+using Bluent.UI.Enums;
 using Humanizer;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bluent.UI.Components;
 
@@ -27,9 +28,13 @@ public partial class Button
     [Parameter] public bool Compact { get; set; }
     [Parameter] public Placement DropdownPlacement { get; set; } = Placement.Bottom;
     [CascadingParameter] public Popover? ParentPopover { get; set; }
+    [CascadingParameter(Name = "BluentButtonManagedMenuTrigger")] private bool IsButtonManagedMenuTrigger { get; set; }
+    private bool CaptureFocusReference => AdditionalAttributes?.ContainsKey("data-bui-dropdown-select-trigger") == true;
     [CascadingParameter] public Overflow? Overflow { get; set; } = default!;
 
     private Popover? _popover;
+    private ElementReference _elementReference;
+    internal ValueTask FocusAsync() => _elementReference.FocusAsync();
     private bool IsLink => !string.IsNullOrEmpty(Href);
     private bool IsDropdownButton => Dropdown != null && !OnClick.HasDelegate;
     private bool IsSplitButton => Dropdown != null && OnClick.HasDelegate;
@@ -80,9 +85,27 @@ public partial class Button
         base.OnAfterRender(firstRender);
     }
 
+    private IEnumerable<KeyValuePair<string, object>>? GetButtonAdditionalAttributes()
+    {
+        var ownsToggleState = Toggled.HasValue && (!IsLink || IsDisabled);
+        var ownsPopupState = IsButtonManagedMenuTrigger;
+
+        if (AdditionalAttributes is null)
+            return null;
+
+        // Component state takes precedence over conflicting caller attributes only when this Button owns that state.
+        // The private marker is reserved for Button-managed Popover triggers and is never caller-controlled.
+        return AdditionalAttributes.Where(attribute =>
+            !string.Equals(attribute.Key, "data-bui-managed-menu-trigger", StringComparison.OrdinalIgnoreCase) &&
+            !(ownsToggleState && string.Equals(attribute.Key, "aria-pressed", StringComparison.OrdinalIgnoreCase)) &&
+            !(ownsPopupState && (
+                string.Equals(attribute.Key, "aria-haspopup", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(attribute.Key, "aria-expanded", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(attribute.Key, "aria-controls", StringComparison.OrdinalIgnoreCase))));
+    }
     private string GetButtonTag()
     {
-        if (IsLink)
+        if (IsLink && !IsDisabled)
             return "a";
 
         return "button";
@@ -102,15 +125,25 @@ public partial class Button
         };
     }
 
-    private void ClickHandler()
+    private async Task ClickHandler()
     {
+        if (IsDisabled)
+            return;
+
+        if (IsButtonManagedMenuTrigger)
+        {
+            if (ParentPopover is not null)
+                await ParentPopover.ShowAsync();
+            return;
+        }
+
         if (Toggled != null)
         {
             Toggled = !Toggled.Value;
-            InvokeAsync(() => ToggledChanged.InvokeAsync(Toggled.Value));
+            await InvokeAsync(() => ToggledChanged.InvokeAsync(Toggled.Value));
         }
 
-        InvokeAsync(OnClick.InvokeAsync);
+        await InvokeAsync(OnClick.InvokeAsync);
     }
 
     public void RefreshPopoverSurface()

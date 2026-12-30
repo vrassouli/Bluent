@@ -1,0 +1,1322 @@
+﻿{
+    "browserProcessId":  26044,
+    "browserWindowTitle":  "Lists - Profile 1 - Microsoft​ Edge",
+    "nvdaProcessId":  24644,
+    "nvdaVersion":  "2026.3.2",
+    "speechViewerWindow":  "NVDA Speech Viewer",
+    "speechCaptureSource":  "NVDA debug speech.speech.speak events",
+    "singleListbox":  "Workspace sections",
+    "singleFirstOption":  " My files",
+    "singleNextOption":  " Recent",
+    "multiListbox":  "Choose categories",
+    "multiOptions":  [
+                         " Books",
+                         " Computers"
+                     ],
+    "focusFirst":  {
+                       "Name":  " My files",
+                       "Type":  "ControlType.ListItem",
+                       "ProcessId":  26044,
+                       "HasKeyboardFocus":  true
+                   },
+    "focusAfterArrow":  {
+                            "Name":  " Recent",
+                            "Type":  "ControlType.ListItem",
+                            "ProcessId":  26044,
+                            "HasKeyboardFocus":  true
+                        },
+    "recentReceivedNativeFocus":  true,
+    "before":  "",
+    "afterFirstFocus":  "",
+    "afterArrowDown":  "",
+    "beforeMultiSpace":  "",
+    "afterMultiSpace":  "",
+    "focusAfterSpace":  {
+                            "Name":  " Books",
+                            "Type":  "ControlType.ListItem",
+                            "ProcessId":  26044,
+                            "HasKeyboardFocus":  true
+                        },
+    "speechAnnouncements":  [
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists\u0027, \u0027document\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Choose categories\u0027, \u0027list\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue23c Books\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists\u0027, \u0027document\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Choose categories\u0027, \u0027list\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue23c Books\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027about:blank - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027about:blank - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027App bar\u0027, \u0027navigation landmark\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Address and search bar\u0027, \u0027search landmark\u0027, \u0027collapsed\u0027, \u0027Search or enter web address\u0027, \u0027Ctrl+\u0027, CharacterModeCommand(True), \u0027L\u0027, CharacterModeCommand(False), CancellableSpeech (still valid), \u0027selected about:blank\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u00271162/compatibility/lists-server selected\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading complete\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027heading\u0027, \u0027level 1\u0027, \u0027Lists\u0027, CallbackCommand(name=say-all:lineReached)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Workspace sections\u0027, \u0027list\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue8eb My files\u0027, \u0027not selected\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\uea2d Recent\u0027, \u00272 of 4\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Choose categories\u0027, \u0027list\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue23d Books\u0027, \u0027not selected\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027selected\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue685 Computers\u0027, \u0027not selected\u0027, \u00272 of 4\u0027, CancellableSpeech (still valid)]"
+                            ],
+    "transcript":  "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists\u0027, \u0027document\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Choose categories\u0027, \u0027list\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue23c Books\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists\u0027, \u0027document\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Choose categories\u0027, \u0027list\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue23c Books\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027about:blank - Profile 1 - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027about:blank - Microsoft Edge\u0027, \u0027region\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027App bar\u0027, \u0027navigation landmark\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Address and search bar\u0027, \u0027search landmark\u0027, \u0027collapsed\u0027, \u0027Search or enter web address\u0027, \u0027Ctrl+\u0027, CharacterModeCommand(True), \u0027L\u0027, CharacterModeCommand(False), CancellableSpeech (still valid), \u0027selected about:blank\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u00271162/compatibility/lists-server selected\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading complete\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Lists\u0027, CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027heading\u0027, \u0027level 1\u0027, \u0027Lists\u0027, CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Workspace sections\u0027, \u0027list\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue8eb My files\u0027, \u0027not selected\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\uea2d Recent\u0027, \u00272 of 4\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Choose categories\u0027, \u0027list\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue23d Books\u0027, \u0027not selected\u0027, \u00271 of 4\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027selected\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027\\ue685 Computers\u0027, \u0027not selected\u0027, \u00272 of 4\u0027, CancellableSpeech (still valid)]",
+    "requiredSpeechTokens":  [
+                                 "My files",
+                                 "Recent",
+                                 "Books",
+                                 "Computers"
+                             ],
+    "matchedSpeechTokens":  [
+                                "My files",
+                                "Recent",
+                                "Books",
+                                "Computers"
+                            ],
+    "missingSpeechTokens":  [
+
+                            ],
+    "uiaNodeSummary":  [
+                           {
+                               "Name":  "Lists - Microsoft Edge",
+                               "Type":  "ControlType.Pane",
+                               "ClassName":  "BrowserRootView",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Minimize",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeWindowsCaptionButton",
+                               "AutomationId":  "view_2",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Restore",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeWindowsCaptionButton",
+                               "AutomationId":  "view_4",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Close",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeWindowsCaptionButton",
+                               "AutomationId":  "view_7",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "App bar",
+                               "Type":  "ControlType.ToolBar",
+                               "ClassName":  "EdgeToolbarView",
+                               "AutomationId":  "view_1000",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Back",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "BackForwardButton",
+                               "AutomationId":  "view_1001",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Refresh",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "ReloadButton",
+                               "AutomationId":  "view_1003",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "View site information",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "LocationIconView",
+                               "AutomationId":  "view_1015",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Address and search bar",
+                               "Type":  "ControlType.Edit",
+                               "ClassName":  "OmniboxViewViews",
+                               "AutomationId":  "view_1017",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  true
+                           },
+                           {
+                               "Name":  "Add this page to favorites (Ctrl+D)",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "StarView",
+                               "AutomationId":  "view_1006",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Favorites",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "HubToggleToolbarButton",
+                               "AutomationId":  "view_1007",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Profile 1 Profile, Please sign in",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeAvatarToolbarButton",
+                               "AutomationId":  "view_1009",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Settings and more (Alt+F)",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "BrowserAppMenuButton",
+                               "AutomationId":  "view_1011",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Chat",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeCopilotToolbarLabelButton",
+                               "AutomationId":  "view_1079",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Copilot menu",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeCopilotDropdownMenuButton",
+                               "AutomationId":  "view_1096",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "For quick access, place your favorites here on the favorites bar.",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "Label",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Manage favorites now",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "Link",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Infobar Container",
+                               "Type":  "ControlType.Group",
+                               "ClassName":  "InfoBarContainerView",
+                               "AutomationId":  "view_1064",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Infobar",
+                               "Type":  "ControlType.Window",
+                               "ClassName":  "ConfirmInfoBarWithNormalLabel",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "You\u0027re using an unsupported command-line flag: --no-sandbox. This poses stability and security risks.",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "Label",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Close",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "ImageButton",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Lists",
+                               "Type":  "ControlType.Document",
+                               "ClassName":  "",
+                               "AutomationId":  "RootWebArea",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  true
+                           },
+                           {
+                               "Name":  "Lists",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Default",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Workspace sections",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list single ",
+                               "AutomationId":  "f2b9db988",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " My files",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f318bc879",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Recent",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem selected ",
+                               "AutomationId":  "f30e5210c",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Shared",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f2f7b2135",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Recycle bin",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f43055006",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Multiselect",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Choose categories",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list multiple ",
+                               "AutomationId":  "f5aebb18f",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Books",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f1d5ad858",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Computers",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f50eddce0",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Cars",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem selected ",
+                               "AutomationId":  "f47d003e0",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Animals",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f4914b903",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Selected Items: ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Cars",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "No selection",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Available categories",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list none ",
+                               "AutomationId":  "f49cd95cf",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Books",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Books",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Computers",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Computers",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Cars",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Cars",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Animals",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Animals",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Refresh lists",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Refresh lists",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "content",
+                               "AutomationId":  "f63992033",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Refresh invoked: ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "0",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "No icon",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Books without icons",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list single ",
+                               "AutomationId":  "f5b53e5f5",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Books",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f3cdc1d87",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Computers",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f1f9f05bf",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Cars",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f5712da22",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Animals",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f47612510",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Mixed icon",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Mixed icon items",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list single ",
+                               "AutomationId":  "f7f516104",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Books",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f3470f8d2",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Computers",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f2f634529",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " Cars",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f46f9f02d",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Animals",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f66262706",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Navigation",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "External and internal destinations",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list navigation ",
+                               "AutomationId":  "f63b19abe",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Github",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Github",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "ff6ea07f",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Microsoft",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Microsoft",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "f2bc13072",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Google",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Google",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "f796efc34",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Apple",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Apple",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "f17858ee8",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Bluent Lists",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Bluent Lists",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "fd0636b4",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Bluent Lists 1",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Bluent Lists 1",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "f2dea3de6",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Bluent Lists 2",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Bluent Lists 2",
+                               "Type":  "ControlType.Hyperlink",
+                               "ClassName":  "content",
+                               "AutomationId":  "f32427550",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Custom content",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Recent documents",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "bui-list single ",
+                               "AutomationId":  "f511ae046",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "MM Meeting notes Max Mustermann",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f1f220e2f",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "MM",
+                               "Type":  "ControlType.Image",
+                               "ClassName":  "bui-avatar color-berry-2 bg-berry-2 ",
+                               "AutomationId":  "f44abd1f1",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "JD Purchase order Jane Doe",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f53d9931c",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "JD",
+                               "Type":  "ControlType.Image",
+                               "ClassName":  "bui-avatar color-magenta-2 bg-magenta-2 ",
+                               "AutomationId":  "feba9c24",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "EM Thursday presentation Erika Mustermann",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f492d29f8",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "EM",
+                               "Type":  "ControlType.Image",
+                               "ClassName":  "bui-avatar color-platinum-2 bg-platinum-2 ",
+                               "AutomationId":  "f1e91021e",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "JD Training recording John Doe",
+                               "Type":  "ControlType.ListItem",
+                               "ClassName":  "listitem ",
+                               "AutomationId":  "f3e2cc3cf",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "JD",
+                               "Type":  "ControlType.Image",
+                               "ClassName":  "bui-avatar color-magenta-2 bg-magenta-2 ",
+                               "AutomationId":  "f5473fd07",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Accordion Integration",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Category 1",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Category 2",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Data List",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 0",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 0",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/11/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 1",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 1",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/10/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 2",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 2",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/9/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 3",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 3",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/8/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 4",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 4",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/7/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 5",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 5",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/6/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 6",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 6",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/5/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 7",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 7",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/4/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 8",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 8",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/3/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 9",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 9",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/2/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 10",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 10",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "12/1/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Name 11",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  " ",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Last name 11",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "11/30/2026",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Selected Items:",
+                               "Type":  "ControlType.Text",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "",
+                               "Type":  "ControlType.List",
+                               "ClassName":  "",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Tab bar",
+                               "Type":  "ControlType.Tab",
+                               "ClassName":  "EdgeTabStripRegionView",
+                               "AutomationId":  "",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Search tabs",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeTabActionsMenuButton",
+                               "AutomationId":  "view_1052",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Lists - Memory usage - 46.3 MB",
+                               "Type":  "ControlType.TabItem",
+                               "ClassName":  "EdgeTab",
+                               "AutomationId":  "view_24",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "Close tab",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeTabCloseButton",
+                               "AutomationId":  "view_27",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           },
+                           {
+                               "Name":  "New Tab",
+                               "Type":  "ControlType.Button",
+                               "ClassName":  "EdgeNewTabButton",
+                               "AutomationId":  "view_28",
+                               "ProcessId":  26044,
+                               "HasKeyboardFocus":  false
+                           }
+                       ]
+}

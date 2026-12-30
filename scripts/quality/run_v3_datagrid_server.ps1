@@ -1,0 +1,114 @@
+param(
+    [ValidateSet("Chrome", "Edge", "Both")]
+    [string]$Browser = "Both",
+    [string]$OutputDirectory = "docs/v3/quality/evidence/issue-474/browser-local"
+)
+$ErrorActionPreference = "Stop"
+$repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$qaRunId = [guid]::NewGuid().ToString("N")
+$profilePrefix = "bluent-v3-474-datagrid-server-$qaRunId-"
+$listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+try { $listener.Start(); $port = $listener.LocalEndpoint.Port }
+finally { $listener.Stop() }
+$baseUrl = "http://127.0.0.1:$port"
+$project = Join-Path $repo "src\Bluent.UI.Demo.SSR\Bluent.UI.Demo.SSR.csproj"
+$publishDirectory = Join-Path $env:TEMP "bluent-v3-474-server-publish-$qaRunId"
+$publishedDll = Join-Path $publishDirectory "Bluent.UI.Demo.SSR.dll"
+$outputPath = Join-Path $repo $OutputDirectory
+New-Item -ItemType Directory -Force -Path $outputPath | Out-Null
+
+$stdout = Join-Path $env:TEMP "bluent-v3-474-server-$qaRunId-stdout.log"
+$stderr = Join-Path $env:TEMP "bluent-v3-474-server-$qaRunId-stderr.log"
+$server = $null
+$oldEnvironment = $env:ASPNETCORE_ENVIRONMENT
+$oldProfilePrefix = $env:BLUENT_DATAGRID_PROFILE_PREFIX
+$oldRuntimeMode = $env:BLUENT_DATAGRID_RUNTIME_MODE
+$oldRoute = $env:BLUENT_DATAGRID_ROUTE
+try {
+    Push-Location $repo
+    try {
+        & dotnet publish $project --configuration Release --no-restore --output $publishDirectory --nologo --verbosity quiet -warnaserror
+        if ($LASTEXITCODE -ne 0) { throw "Production InteractiveServer publish failed: $LASTEXITCODE" }
+    } finally { Pop-Location }
+    if (-not (Test-Path $publishedDll)) { throw "Published SSR host not found: $publishedDll" }
+
+    $env:ASPNETCORE_ENVIRONMENT = "Production"
+    $env:BLUENT_DATAGRID_PROFILE_PREFIX = $profilePrefix
+    $env:BLUENT_DATAGRID_RUNTIME_MODE = "InteractiveServer"
+    $env:BLUENT_DATAGRID_ROUTE = "/components/data-grids-server"
+
+    $arguments = @($publishedDll, "--urls", $baseUrl)
+    $server = Start-Process dotnet -WorkingDirectory $publishDirectory -ArgumentList $arguments -PassThru -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+
+    $ready = $false
+    for ($i = 0; $i -lt 100; $i++) {
+        if ($server.HasExited) { throw "Published InteractiveServer host exited; inspect $stderr" }
+        try {
+            $response = Invoke-WebRequest ($baseUrl + "/components/data-grids-server") -UseBasicParsing -TimeoutSec 2
+            if ($response.StatusCode -eq 200 -and $response.Content.Contains('role="grid"')) {
+                $ready = $true; break
+            }
+        } catch { }
+        Start-Sleep -Milliseconds 300
+    }
+    if (-not $ready) { throw "Published InteractiveServer DataGrid route did not prerender at $baseUrl; inspect $stdout and $stderr" }
+    Write-Output "Published production InteractiveServer DataGrid prerender ready: $baseUrl"
+
+    $browsers = @()
+    if ($Browser -in @("Chrome", "Both")) {
+        $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+        if (-not (Test-Path $chrome)) { throw "Chrome executable not found: $chrome" }
+        $browsers += @{ Name = "Chrome"; Path = $chrome }
+    }
+    if ($Browser -in @("Edge", "Both")) {
+        $edgeCandidates = @("C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "C:\Program Files\Microsoft\Edge\Application\msedge.exe")
+        $edge = $edgeCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if (-not $edge) { throw "Microsoft Edge executable not found" }
+        $browsers += @{ Name = "Edge"; Path = $edge }
+    }
+
+    foreach ($item in $browsers) {
+        Write-Output "Running $($item.Name) published production InteractiveServer DataGrid probe..."
+        Push-Location $repo
+        try {
+            & node scripts/quality/probe_v3_datagrid.mjs $baseUrl $item.Path $item.Name $outputPath
+            if ($LASTEXITCODE -ne 0) { throw "$($item.Name) InteractiveServer browser probe failed with exit code $LASTEXITCODE" }
+        } finally { Pop-Location }
+    }
+    Write-Output "Published production InteractiveServer evidence: $outputPath"
+}
+finally {
+    if ($oldEnvironment) { $env:ASPNETCORE_ENVIRONMENT = $oldEnvironment }
+    else { Remove-Item Env:\ASPNETCORE_ENVIRONMENT -ErrorAction SilentlyContinue }
+    if ($oldProfilePrefix) { $env:BLUENT_DATAGRID_PROFILE_PREFIX = $oldProfilePrefix }
+    else { Remove-Item Env:\BLUENT_DATAGRID_PROFILE_PREFIX -ErrorAction SilentlyContinue }
+    if ($oldRuntimeMode) { $env:BLUENT_DATAGRID_RUNTIME_MODE = $oldRuntimeMode }
+    else { Remove-Item Env:\BLUENT_DATAGRID_RUNTIME_MODE -ErrorAction SilentlyContinue }
+    if ($oldRoute) { $env:BLUENT_DATAGRID_ROUTE = $oldRoute }
+    else { Remove-Item Env:\BLUENT_DATAGRID_ROUTE -ErrorAction SilentlyContinue }
+
+    if ($server -and -not $server.HasExited) { Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue }
+    foreach ($process in @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'")) {
+        if ($process.CommandLine -and $process.CommandLine.Contains($profilePrefix)) {
+            Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
+        }
+    }
+
+    $remaining = @()
+    for ($attempt = 0; $attempt -lt 20; $attempt++) {
+        $remaining = @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profilePrefix) })
+        if ($remaining.Count -eq 0) { break }
+        foreach ($process in $remaining) {
+            Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
+        }
+        Start-Sleep -Milliseconds 250
+    }
+    if ($remaining.Count -gt 0) { throw "InteractiveServer QA browser cleanup incomplete: $($remaining.Count) owned browser processes remain" }
+
+    foreach ($process in @(Get-CimInstance Win32_Process -Filter "Name='dotnet.exe'")) {
+        if ($process.CommandLine -and $process.CommandLine.Contains($publishedDll)) {
+            Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
+        }
+    }
+    Remove-Item $publishDirectory -Recurse -Force -ErrorAction SilentlyContinue
+}

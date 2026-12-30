@@ -1,0 +1,35 @@
+﻿@page "/components/tab-items"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using Microsoft.AspNetCore.Components.Routing
+
+<PageTitle>Tab | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="Tab" Purpose="One item inside TabList. The parent owns tablist semantics, roving focus, selection, overflow and keyboard activation; this component provides either a panel tab or a route link." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Text, MenuLabel, Icon, Href, Match, Data, DeferredLoading, OnClick, Orientation, ChildContent and Actions. Popover is cascading context for the overflow menu." SourcePath="TabItems.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Do not mix Href navigation tabs and panel tabs in the same TabList. Actions is a sibling action slot, not nested inside the native tab button. MenuLabel supplies accessible/overflow naming when visible Text is empty." />
+    <h2 class="h4 mt-5">Panel tab with actions and deferred content</h2>
+    <section class="p-4 rounded-4 shadow-2"><TabList aria-label="Document details" @bind-SelectedIndex="_selected" Orientation="Orientation.Horizontal">
+        <Tab Text="Summary" Icon="@FluentIcons.Document" Orientation="Orientation.Horizontal" Data="@_summaryData" OnClick="OnSummaryInvoked"><ChildContent><p>Summary panel content. The TabList owns selection and panel relationships.</p></ChildContent></Tab>
+        <Tab Text="Activity" Icon="@FluentIcons.History" DeferredLoading><p>Activity content mounts when this tab first becomes active.</p></Tab>
+        <Tab Text="Settings" Icon="@FluentIcons.Settings" MenuLabel="Document settings"><ChildContent><p>Settings panel content.</p></ChildContent><Actions><button type="button" class="btn btn-sm" aria-label="More settings" @onclick="OpenSettings"><Icon Value="@FluentIcons.MoreHorizontal" aria-hidden="true" /></button></Actions></Tab>
+    </TabList><p class="small mt-3 mb-0" role="status" aria-live="polite">Selected panel index: @_selected · @_status</p></section>
+    <h2 class="h4 mt-5">Route navigation tabs</h2>
+    <p>Href tabs are links, not tab panels. Keep them in their own TabList.</p>
+    <section class="p-4 rounded-4 shadow-2"><TabList aria-label="Component documentation">
+        <Tab Text="Components" Icon="@FluentIcons.Apps" Href="/components" Match="NavLinkMatch.All" />
+        <Tab Text="Lists" Icon="@FluentIcons.List" Href="/components/lists" />
+        <Tab Text="Tabs" Icon="@FluentIcons.TabDesktop" Href="/components/tablists" />
+    </TabList></section>
+</div></div>
+@code {
+    private int _selected;
+    private string _status = "Choose a tab.";
+    private readonly object _summaryData = new { DocumentId = "DOC-421", Name = "Component coverage" };
+
+    private Task OnSummaryInvoked()
+    {
+        _status = "Summary tab OnClick invoked.";
+        return Task.CompletedTask;
+    }
+
+    private void OpenSettings() => _status = "Tab action invoked without selecting the tab.";
+}

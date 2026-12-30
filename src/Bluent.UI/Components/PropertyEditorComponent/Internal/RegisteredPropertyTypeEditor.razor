@@ -1,33 +1,12 @@
 ﻿@using Bluent.UI.Extensions
-
 <div class="editor-row">
-    <Bluent.UI.Components.Label Text="@Property.GetDisplayName()" Style="@($"width: {LabelWidth}px;")"  for="@Property.Name" />
-
-    <SelectField @bind-Value="SelectedType"
-                 Class="flex-fill">
-        <option value="">Select...</option>
-        @foreach (var type in GetPossibleTypes())
-        {
-            <option value="@type.FullName" 
-                    selected="@(GetCurrentType() == type)">@type.GetDisplayName()</option>
-        }
+    <Bluent.UI.Components.Label Text="@Property.GetDisplayName()" Style="@($"width: {LabelWidth}px;")" for="@InputId" />
+    <SelectField TValue="string" Value="@SelectedType" ValueChanged="@OnSelectedTypeChanged" id="@InputId" disabled="@IsReadOnly" Class="flex-fill">
+        @if (!Property.PropertyType.IsValueType || Nullable.GetUnderlyingType(Property.PropertyType) is not null) { <option value="">Select...</option> }
+        @foreach (var type in GetPossibleTypes()) { <option value="@type.FullName">@type.GetDisplayName()</option> }
     </SelectField>
-    @* <Button Text="@GetDropdownTitle()" ShowDropdownIndicator Class="flex-fill"> *@
-    @*     <Dropdown> *@
-    @*         <MenuList> *@
-    @*             @foreach (var type in GetPossibleTypes()) *@
-    @*             { *@
-    @*                 <MenuItem Title="@type.GetDisplayName()" OnClick="() => CreateInstance(type)" Checked="GetCurrentType() == type" /> *@
-    @*             } *@
-    @*         </MenuList> *@
-    @*     </Dropdown> *@
-    @* </Button> *@
 </div>
-@if (GetPropertyValue() is not null)
+@if (GetPropertyValue() is { } propertyValue)
 {
-    <PropertyEditor Categorize="false"
-                    Object="GetPropertyValue()"
-                    PropertyUpdated="ValueUpdated"
-                    LabelWidth="LabelWidth"
-                    CommandManager="Editor.CommandManager"/>
+    <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly"><PropertyEditor Categorize="false" Object="@propertyValue" PropertyUpdated="@ValueUpdated" LabelWidth="@LabelWidth" CommandManager="@Editor.CommandManager" /></CascadingValue>
 }

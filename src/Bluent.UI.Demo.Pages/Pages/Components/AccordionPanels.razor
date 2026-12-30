@@ -1,0 +1,165 @@
+@page "/components/accordion-panels"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using Microsoft.JSInterop
+
+<PageTitle>AccordionPanel | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="AccordionPanel"
+                        Purpose="Explore one disclosure panel as a consumer component. The parent Accordion supplies required composition context; this page focuses on the child panel API, Disabled semantics, state notifications, slots and styling hooks."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="14 direct parameters: ChildContent, HeaderAction, Header (required), HeaderIcon, PanelClasses, DeferredLoading, Disabled, Expanded, ExpandedClasses, CollapsedClasses, ExpandedHeaderClasses, CollapsedHeaderClasses, HeadingLevel and ExpandedChanged. Requires a cascading Accordion parent; exposes Toggle(), Expand() and Collapse()."
+                        SourcePath="AccordionPanels.razor"
+                        SourceBranch="v3/issue-421-component-lab-coverage-completion"
+                        Notes="Disabled disables only the native disclosure trigger. It does not collapse an expanded panel, disable the independent HeaderAction slot, or prevent application code from calling the public state methods. See Issue #507 and the AccordionPanel Skill for the complete public contract." />
+
+        <h2 class="h4 mt-5">Disabled is trigger-only</h2>
+        <p>Compare a disabled collapsed panel with a disabled expanded panel. The separate header action remains operable and does not change disclosure state.</p>
+        <section class="p-4 p-md-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle" Multiple>
+                <AccordionPanel Id="disabled-collapsed-panel" Header="Unavailable configuration" HeaderIcon="@FluentIcons.Settings" Disabled HeadingLevel="3">
+                    <ChildContent><p>This panel starts collapsed. Its native disclosure button is disabled.</p></ChildContent>
+                </AccordionPanel>
+                <AccordionPanel Id="disabled-expanded-panel" Header="Read-only service snapshot" HeaderIcon="@FluentIcons.Info" Disabled Expanded HeadingLevel="3">
+                    <HeaderAction>
+                        <Button Text="Refresh snapshot" OnClick="RefreshSnapshot" />
+                    </HeaderAction>
+                    <ChildContent><p>This panel remains expanded while disabled. Its independent action is still enabled.</p></ChildContent>
+                </AccordionPanel>
+            </Accordion>
+            <p class="mt-3" role="status" aria-live="polite">@_snapshotStatus</p>
+        </section>
+
+        <h2 class="h4 mt-5">Controlled state and ExpandedChanged</h2>
+        <p>The callback is the component's state notification. Use a component reference only for imperative operations; a disabled trigger does not block those operations.</p>
+        <section class="p-4 p-md-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel @ref="_controlledPanel"
+                                Id="controlled-panel"
+                                Header="Controlled panel"
+                                HeaderIcon="@FluentIcons.Settings"
+                                Expanded="@_isExpanded"
+                                ExpandedChanged="OnExpandedChanged"
+                                HeadingLevel="3"
+                                PanelClasses="p-3"
+                                ExpandedClasses="border-start border-3 ps-4"
+                                CollapsedClasses="opacity-75"
+                                ExpandedHeaderClasses="fw-semibold"
+                                CollapsedHeaderClasses="fw-normal">
+                    <ChildContent><p>The same instance is controlled through ExpandedChanged and the buttons below.</p></ChildContent>
+                </AccordionPanel>
+            </Accordion>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <Button Text="Expand()" OnClick="ExpandPanel" />
+                <Button Text="Collapse()" OnClick="CollapsePanel" />
+                <Button Text="Toggle()" OnClick="TogglePanel" />
+            </div>
+            <p class="mt-3" role="status" aria-live="polite">Expanded: @_isExpanded · ExpandedChanged notifications: @_changeCount</p>
+        </section>
+
+        <h2 class="h4 mt-5">HeaderAction and deferred ChildContent</h2>
+        <p>HeaderAction is rendered as a sibling of the disclosure button. DeferredLoading leaves the panel shell present while delaying the child subtree until expansion.</p>
+        <section class="p-4 p-md-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel Id="deferred-child-panel" Header="Load audit details" HeaderIcon="@FluentIcons.History" DeferredLoading HeadingLevel="3">
+                    <HeaderAction>
+                        <Button Text="Open audit page" OnClick="OpenAuditAction" />
+                    </HeaderAction>
+                    <ChildContent>
+                        <p>The deferred child subtree has now mounted. In an application this slot can host expensive content or a data-loading child.</p>
+                        <ul><li>Recent sign-ins</li><li>Profile changes</li><li>Billing events</li></ul>
+                    </ChildContent>
+                </AccordionPanel>
+            </Accordion>
+            <p class="mt-3" role="status" aria-live="polite">@_headerActionStatus</p>
+        </section>
+
+        <h2 class="h4 mt-5">Heading level, identity and content styling</h2>
+        <p>HeadingLevel is normalized to the semantic heading range. The root Id is used to derive the reciprocal disclosure and panel IDs; state-specific class hooks are applied to the root and header separately.</p>
+        <section class="p-4 p-md-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel Id="profile-preferences" Header="Profile preferences" HeaderIcon="@FluentIcons.Person" HeadingLevel="4" Tooltip="Preferences for this profile" PanelClasses="p-3" ExpandedClasses="border-start border-3 ps-4" CollapsedClasses="opacity-75" ExpandedHeaderClasses="fw-semibold" CollapsedHeaderClasses="fw-normal">
+                    <ChildContent><p>Inspect the generated <code>profile-preferences-header</code> and <code>profile-preferences-panel</code> relationships in the DOM.</p></ChildContent>
+                </AccordionPanel>
+            </Accordion>
+        </section>
+
+        <h2 class="h4 mt-5">RTL composition</h2>
+        <p>Logical inline placement is inherited from the Accordion family styles. Mixed-direction content retains its own direction.</p>
+        <section class="p-4 p-md-7 rounded-5 shadow-3 mb-8" dir="rtl" lang="fa">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel Id="rtl-account-panel" Header="جزئیات حساب کاربری" HeaderIcon="@FluentIcons.Person" HeadingLevel="3">
+                    <ChildContent><p>نام کاربر: علی رضایی</p><p dir="ltr">user@example.test · ID 2026-507</p></ChildContent>
+                </AccordionPanel>
+            </Accordion>
+        </section>
+
+        <h2 class="h4 mt-5">Copyable Razor</h2>
+        <p>The live source pattern for the controlled-state example is shown below.</p>
+        <pre class="p-4 rounded-3 bg-neutral-95 overflow-auto"><code>@_controlledSource</code></pre>
+        <Button Text="Copy Razor" OnClick="CopyControlledSource" />
+        <p class="mt-2" role="status" aria-live="polite">@_copyStatus</p>
+    </div>
+</div>
+
+@code {
+    private AccordionPanel? _controlledPanel;
+    private bool _isExpanded;
+    private int _changeCount;
+    private string _snapshotStatus = "No snapshot action activated.";
+    private string _headerActionStatus = "No independent header action activated.";
+    private string _copyStatus = "";
+
+    private static readonly string _controlledSource = string.Join("\n", new[]
+    {
+        "<Accordion HeaderAction=\"AccordionHeaderAction.Toggle\">",
+        "    <AccordionPanel @ref=\"_controlledPanel\"",
+        "                    Id=\"controlled-panel\"",
+        "                    Header=\"Controlled panel\"",
+        "                    Expanded=\"@_isExpanded\"",
+        "                    ExpandedChanged=\"OnExpandedChanged\"",
+        "                    HeadingLevel=\"3\"",
+        "                    PanelClasses=\"p-3\"",
+        "                    ExpandedClasses=\"border-start border-3 ps-4\"",
+        "                    CollapsedClasses=\"opacity-75\"",
+        "                    ExpandedHeaderClasses=\"fw-semibold\"",
+        "                    CollapsedHeaderClasses=\"fw-normal\">",
+        "        <ChildContent><p>The same instance is controlled through ExpandedChanged and the buttons below.</p></ChildContent>",
+        "    </AccordionPanel>",
+        "</Accordion>",
+        "<div class=\"d-flex flex-wrap gap-2 mt-4\">",
+        "    <Button Text=\"Expand()\" OnClick=\"ExpandPanel\" />",
+        "    <Button Text=\"Collapse()\" OnClick=\"CollapsePanel\" />",
+        "    <Button Text=\"Toggle()\" OnClick=\"TogglePanel\" />",
+        "</div>",
+        "@code {",
+        "    private AccordionPanel? _controlledPanel;",
+        "    private bool _isExpanded;",
+        "    private int _changeCount;",
+        "    private Task OnExpandedChanged(bool expanded) { _isExpanded = expanded; _changeCount++; return Task.CompletedTask; }",
+        "    private void ExpandPanel() => _controlledPanel?.Expand();",
+        "    private void CollapsePanel() => _controlledPanel?.Collapse();",
+        "    private void TogglePanel() => _controlledPanel?.Toggle();",
+        "}"
+    });
+
+    private void RefreshSnapshot() => _snapshotStatus = "Header action activated. The panel remains disabled and expanded.";
+    private void OpenAuditAction() => _headerActionStatus = "Independent header action activated; disclosure state is unchanged.";
+    private Task OnExpandedChanged(bool expanded)
+    {
+        _isExpanded = expanded;
+        _changeCount++;
+        return Task.CompletedTask;
+    }
+    private void ExpandPanel() => _controlledPanel?.Expand();
+    private void CollapsePanel() => _controlledPanel?.Collapse();
+    private void TogglePanel() => _controlledPanel?.Toggle();
+    private async Task CopyControlledSource()
+    {
+        await JS.InvokeVoidAsync("navigator.clipboard.writeText", _controlledSource);
+        _copyStatus = "Razor source copied.";
+    }
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+}

@@ -1,0 +1,79 @@
+{
+  "issue": 521,
+  "route": "/compatibility/wizardstep-521-wasm",
+  "mode": "InteractiveWebAssembly",
+  "baseUrl": "http://127.0.0.1:5197",
+  "capturedAt": "2026-12-16T12:35:34.612Z",
+  "checks": [
+    {
+      "name": "route responds HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "four stable named group panel shells render",
+      "passed": true
+    },
+    {
+      "name": "all panel aria-labelledby references resolve",
+      "passed": true
+    },
+    {
+      "name": "panel receives consumer id/class/style/data attributes",
+      "passed": true
+    },
+    {
+      "name": "only current panel is exposed and the others are hidden",
+      "passed": true
+    },
+    {
+      "name": "deferred child fragment is initially unmounted",
+      "passed": true
+    },
+    {
+      "name": "parent Wizard navigates into the consumer-validation step",
+      "passed": true
+    },
+    {
+      "name": "consumer-owned validation disables Next until required data exists",
+      "passed": true
+    },
+    {
+      "name": "valid consumer data enables the parent navigation control",
+      "passed": true
+    },
+    {
+      "name": "valid consumer data allows transition to the deferred step",
+      "passed": true
+    },
+    {
+      "name": "active deferred panel becomes the focus target after navigation",
+      "passed": true
+    },
+    {
+      "name": "deferred child content mounts when its panel becomes active",
+      "passed": true
+    },
+    {
+      "name": "deferred child unmounts again while the stable panel shell remains",
+      "passed": true
+    },
+    {
+      "name": "Persian content keeps explicit fa-IR RTL direction and language",
+      "passed": true
+    },
+    {
+      "name": "active panel becomes the focus target after navigation",
+      "passed": true
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "failures": [],
+  "browser": "159.0.8154.59",
+  "engine": "chromium",
+  "signalRConnected": false
+}

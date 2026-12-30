@@ -1,0 +1,388 @@
+{
+  "issue": 511,
+  "capturedAt": "2026-12-10T10:26:20.789Z",
+  "browser": "Chrome",
+  "mode": "Server",
+  "route": "/compatibility/breadcrumbs-server",
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "shared showcase and named navigation landmarks render",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 6,
+        "namedNavCount": 6,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 9,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f15f1d6cf\" class=\"item current \"><span class=\"current\"><!--!--><i aria-hidden=\"true\" id=\"f49bb09af\" class=\"bui-icon icon-ic_fluent_document_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f413fec77\" class=\"bui-icon icon-ic_fluent_document_20_regular icon\"></i><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "ancestor items are native anchors and current page is a single non-link node",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 6,
+        "namedNavCount": 6,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 9,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f15f1d6cf\" class=\"item current \"><span class=\"current\"><!--!--><i aria-hidden=\"true\" id=\"f49bb09af\" class=\"bui-icon icon-ic_fluent_document_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f413fec77\" class=\"bui-icon icon-ic_fluent_document_20_regular icon\"></i><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "current-page node preserves its visible title and aria-current semantics",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 6,
+        "namedNavCount": 6,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 9,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f15f1d6cf\" class=\"item current \"><span class=\"current\"><!--!--><i aria-hidden=\"true\" id=\"f49bb09af\" class=\"bui-icon icon-ic_fluent_document_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f413fec77\" class=\"bui-icon icon-ic_fluent_document_20_regular icon\"></i><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "native Target is forwarded to the ancestor anchor only",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 6,
+        "namedNavCount": 6,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 9,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f15f1d6cf\" class=\"item current \"><span class=\"current\"><!--!--><i aria-hidden=\"true\" id=\"f49bb09af\" class=\"bui-icon icon-ic_fluent_document_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f413fec77\" class=\"bui-icon icon-ic_fluent_document_20_regular icon\"></i><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "each ancestor separator is hidden from the accessibility tree",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 6,
+        "namedNavCount": 6,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 9,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f15f1d6cf\" class=\"item current \"><span class=\"current\"><!--!--><i aria-hidden=\"true\" id=\"f49bb09af\" class=\"bui-icon icon-ic_fluent_document_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f413fec77\" class=\"bui-icon icon-ic_fluent_document_20_regular icon\"></i><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "item icons are decorative and hidden from assistive technology",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 6,
+        "namedNavCount": 6,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 9,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f15f1d6cf\" class=\"item current \"><span class=\"current\"><!--!--><i aria-hidden=\"true\" id=\"f49bb09af\" class=\"bui-icon icon-ic_fluent_document_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f413fec77\" class=\"bui-icon icon-ic_fluent_document_20_regular icon\"></i><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "Small, Medium and Large root sizes are inherited by the current item",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Order details",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Small breadcrumb",
+          "classes": "bui-breadcrumb small ",
+          "height": "24px",
+          "currentHeight": 24,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Medium breadcrumb",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Large breadcrumb",
+          "classes": "bui-breadcrumb large ",
+          "height": "40px",
+          "currentHeight": 40,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Long project hierarchy",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "مسیر صفحه",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        }
+      ]
+    },
+    {
+      "name": "native Tab traverses ancestor links and skips the non-link current location",
+      "pass": true,
+      "detail": {
+        "beforeTab": {
+          "count": 3,
+          "first": true,
+          "currentTabIndex": -1
+        },
+        "tabTwo": {
+          "second": true,
+          "activeText": "Projects"
+        },
+        "tabThree": {
+          "third": true,
+          "activeText": "Orders"
+        },
+        "tabAfter": false
+      }
+    },
+    {
+      "name": "Persian RTL inherits direction and mirrors separator while preserving current semantics",
+      "pass": true,
+      "detail": {
+        "nav": true,
+        "dir": "rtl",
+        "separatorTransform": "matrix(-1, 0, 0, -1, 0, 0)",
+        "currentTag": "LI",
+        "ariaCurrent": "page"
+      }
+    },
+    {
+      "name": "320px viewport does not create document-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 305,
+        "body": 289,
+        "listWidth": 211,
+        "listScrollWidth": 705,
+        "currentTag": "LI",
+        "currentCount": 1
+      }
+    },
+    {
+      "name": "long hierarchy stays inside root horizontal scrollport at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 305,
+        "body": 289,
+        "listWidth": 211,
+        "listScrollWidth": 705,
+        "currentTag": "LI",
+        "currentCount": 1
+      }
+    },
+    {
+      "name": "reduced-motion suppresses ancestor link transition",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "forced-colors preserves current-page and decorative separator semantics",
+      "pass": true,
+      "detail": {
+        "separatorHidden": "true",
+        "current": true,
+        "linkAdjust": "auto"
+      }
+    },
+    {
+      "name": "Chromium AX tree maps the current breadcrumb item to a list item",
+      "pass": true,
+      "detail": {
+        "pageAx": [
+          {
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "namedCurrent": [
+          {
+            "role": "StaticText",
+            "name": "Order 42",
+            "properties": []
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Order 42",
+            "properties": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chromium AX tree preserves the non-link current item and its accessible title",
+      "pass": true,
+      "detail": {
+        "pageAx": [
+          {
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "namedCurrent": [
+          {
+            "role": "StaticText",
+            "name": "Order 42"
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Order 42"
+          }
+        ],
+        "ariaCurrentDom": "page",
+        "chromiumCurrentProperty": false
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes named ancestor links",
+      "pass": true,
+      "detail": [
+        "Home",
+        "Projects",
+        "Orders",
+        "Home",
+        "Projects",
+        "Home",
+        "Projects",
+        "Home",
+        "Projects",
+        "Home",
+        "Organisation",
+        "Regional operations",
+        "Planning",
+        "Quarterly reviews",
+        "خانه",
+        "پروژه‌ها",
+        "عملیات منطقه‌ای"
+      ]
+    },
+    {
+      "name": "no uncaught browser exceptions, console errors or failed network responses",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "axCurrentPage": 1
+}

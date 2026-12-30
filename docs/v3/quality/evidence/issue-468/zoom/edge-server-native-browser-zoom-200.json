@@ -1,0 +1,357 @@
+{
+  "issue": 468,
+  "capturedAt": "2026-12-11T07:14:54.660Z",
+  "browser": "Microsoft Edge",
+  "host": "production InteractiveServer",
+  "route": "/compatibility/lists-server",
+  "zoomMethod": "Native Win32 keybd_event Ctrl+Shift+OEM_PLUS five times; Ctrl+0 to reset",
+  "checks": [
+    {
+      "name": "Baseline production List showcase and named options are present",
+      "pass": true,
+      "detail": {
+        "devicePixelRatio": 1,
+        "innerWidth": 1016,
+        "innerHeight": 589,
+        "clientWidth": 1001,
+        "scrollWidth": 1001,
+        "visualViewportScale": 1,
+        "rootWidth": 364.5,
+        "optionNames": [
+          "My files",
+          "Recent",
+          "Shared",
+          "Recycle bin"
+        ],
+        "optionRects": [
+          {
+            "width": 364.5,
+            "height": 36,
+            "left": 318.25,
+            "right": 682.75,
+            "top": 181.875,
+            "bottom": 217.875
+          },
+          {
+            "width": 364.5,
+            "height": 36,
+            "left": 318.25,
+            "right": 682.75,
+            "top": 217.875,
+            "bottom": 253.875
+          },
+          {
+            "width": 364.5,
+            "height": 36,
+            "left": 318.25,
+            "right": 682.75,
+            "top": 253.875,
+            "bottom": 289.875
+          },
+          {
+            "width": 364.5,
+            "height": 36,
+            "left": 318.25,
+            "right": 682.75,
+            "top": 289.875,
+            "bottom": 325.875
+          }
+        ]
+      }
+    },
+    {
+      "name": "Native browser page zoom reached approximately 200 percent (DPR doubled)",
+      "pass": true,
+      "detail": {
+        "baselineDpr": 1,
+        "zoomedDpr": 2,
+        "ratio": 2,
+        "viewportWidthRatio": 0.5
+      }
+    },
+    {
+      "name": "Actual CSS viewport narrowed to approximately half",
+      "pass": true,
+      "detail": {
+        "baselineWidth": 1016,
+        "zoomedWidth": 508,
+        "ratio": 0.5
+      }
+    },
+    {
+      "name": "No horizontal page overflow at 200 percent browser zoom",
+      "pass": true,
+      "detail": {
+        "scrollWidth": 500,
+        "clientWidth": 500
+      }
+    },
+    {
+      "name": "List names and option hit targets remain rendered at 200 percent",
+      "pass": true,
+      "detail": {
+        "devicePixelRatio": 2,
+        "innerWidth": 508,
+        "innerHeight": 294,
+        "clientWidth": 500,
+        "scrollWidth": 500,
+        "visualViewportScale": 1,
+        "rootWidth": 391.875,
+        "rootRight": 446.1875,
+        "optionNames": [
+          "My files",
+          "Recent",
+          "Shared",
+          "Recycle bin"
+        ],
+        "optionRects": [
+          {
+            "width": 391.875,
+            "height": 36,
+            "left": 54.3125,
+            "right": 446.1875,
+            "top": 148.203125,
+            "bottom": 184.203125
+          },
+          {
+            "width": 391.875,
+            "height": 36,
+            "left": 54.3125,
+            "right": 446.1875,
+            "top": 184.203125,
+            "bottom": 220.203125
+          },
+          {
+            "width": 391.875,
+            "height": 36,
+            "left": 54.3125,
+            "right": 446.1875,
+            "top": 220.203125,
+            "bottom": 256.203125
+          },
+          {
+            "width": 391.875,
+            "height": 36,
+            "left": 54.3125,
+            "right": 446.1875,
+            "top": 256.203125,
+            "bottom": 292.203125
+          }
+        ],
+        "horizontalOverflow": false,
+        "visibleOptions": [
+          "My files",
+          "Recent",
+          "Shared",
+          "Recycle bin"
+        ]
+      }
+    },
+    {
+      "name": "Ctrl+0 restored the actual browser zoom to its initial setting",
+      "pass": true,
+      "detail": {
+        "baseline": {
+          "devicePixelRatio": 1,
+          "innerWidth": 1016,
+          "innerHeight": 589,
+          "clientWidth": 1001,
+          "scrollWidth": 1001,
+          "visualViewportScale": 1,
+          "rootWidth": 364.5,
+          "optionNames": [
+            "My files",
+            "Recent",
+            "Shared",
+            "Recycle bin"
+          ],
+          "optionRects": [
+            {
+              "width": 364.5,
+              "height": 36,
+              "left": 318.25,
+              "right": 682.75,
+              "top": 181.875,
+              "bottom": 217.875
+            },
+            {
+              "width": 364.5,
+              "height": 36,
+              "left": 318.25,
+              "right": 682.75,
+              "top": 217.875,
+              "bottom": 253.875
+            },
+            {
+              "width": 364.5,
+              "height": 36,
+              "left": 318.25,
+              "right": 682.75,
+              "top": 253.875,
+              "bottom": 289.875
+            },
+            {
+              "width": 364.5,
+              "height": 36,
+              "left": 318.25,
+              "right": 682.75,
+              "top": 289.875,
+              "bottom": 325.875
+            }
+          ]
+        },
+        "restored": {
+          "devicePixelRatio": 1,
+          "innerWidth": 1016,
+          "clientWidth": 1001,
+          "scrollWidth": 1001
+        }
+      }
+    },
+    {
+      "name": "No unexpected console, exception, HTTP or network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "baseline": {
+    "devicePixelRatio": 1,
+    "innerWidth": 1016,
+    "innerHeight": 589,
+    "clientWidth": 1001,
+    "scrollWidth": 1001,
+    "visualViewportScale": 1,
+    "rootWidth": 364.5,
+    "optionNames": [
+      "My files",
+      "Recent",
+      "Shared",
+      "Recycle bin"
+    ],
+    "optionRects": [
+      {
+        "width": 364.5,
+        "height": 36,
+        "left": 318.25,
+        "right": 682.75,
+        "top": 181.875,
+        "bottom": 217.875
+      },
+      {
+        "width": 364.5,
+        "height": 36,
+        "left": 318.25,
+        "right": 682.75,
+        "top": 217.875,
+        "bottom": 253.875
+      },
+      {
+        "width": 364.5,
+        "height": 36,
+        "left": 318.25,
+        "right": 682.75,
+        "top": 253.875,
+        "bottom": 289.875
+      },
+      {
+        "width": 364.5,
+        "height": 36,
+        "left": 318.25,
+        "right": 682.75,
+        "top": 289.875,
+        "bottom": 325.875
+      }
+    ]
+  },
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-468\\zoom\\edge-server-zoom-100-percent.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-468\\zoom\\edge-server-zoom-200-percent.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-468\\zoom\\edge-server-zoom-reset-100-percent.png"
+  ],
+  "nativeZoomInput": {
+    "success": true,
+    "action": "Increase",
+    "steps": 5,
+    "edgePid": 24632,
+    "foregroundPid": 24632,
+    "profilePrefix": "bluent-v3-468-list-zoom-5a27105dce3849259fbbb680641e732b-"
+  },
+  "zoomed": {
+    "devicePixelRatio": 2,
+    "innerWidth": 508,
+    "innerHeight": 294,
+    "clientWidth": 500,
+    "scrollWidth": 500,
+    "visualViewportScale": 1,
+    "rootWidth": 391.875,
+    "rootRight": 446.1875,
+    "optionNames": [
+      "My files",
+      "Recent",
+      "Shared",
+      "Recycle bin"
+    ],
+    "optionRects": [
+      {
+        "width": 391.875,
+        "height": 36,
+        "left": 54.3125,
+        "right": 446.1875,
+        "top": 148.203125,
+        "bottom": 184.203125
+      },
+      {
+        "width": 391.875,
+        "height": 36,
+        "left": 54.3125,
+        "right": 446.1875,
+        "top": 184.203125,
+        "bottom": 220.203125
+      },
+      {
+        "width": 391.875,
+        "height": 36,
+        "left": 54.3125,
+        "right": 446.1875,
+        "top": 220.203125,
+        "bottom": 256.203125
+      },
+      {
+        "width": 391.875,
+        "height": 36,
+        "left": 54.3125,
+        "right": 446.1875,
+        "top": 256.203125,
+        "bottom": 292.203125
+      }
+    ],
+    "horizontalOverflow": false,
+    "visibleOptions": [
+      "My files",
+      "Recent",
+      "Shared",
+      "Recycle bin"
+    ]
+  },
+  "zoomRatio": 2,
+  "viewportWidthRatio": 0.5,
+  "nativeReset": {
+    "success": true,
+    "action": "Reset",
+    "steps": 5,
+    "edgePid": 24632,
+    "foregroundPid": 24632,
+    "profilePrefix": "bluent-v3-468-list-zoom-5a27105dce3849259fbbb680641e732b-"
+  },
+  "restored": {
+    "devicePixelRatio": 1,
+    "innerWidth": 1016,
+    "clientWidth": 1001,
+    "scrollWidth": 1001
+  },
+  "zoomRestored": true,
+  "passed": 7,
+  "failed": 0,
+  "completedAt": "2026-12-11T07:15:07.590Z"
+}

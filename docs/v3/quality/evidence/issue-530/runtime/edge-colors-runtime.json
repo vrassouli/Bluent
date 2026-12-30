@@ -1,0 +1,1391 @@
+{
+  "issue": 530,
+  "browser": "Microsoft Edge (headless CDP)",
+  "route": "/components/charts",
+  "base": "http://127.0.0.1:55185",
+  "capturedAt": "2026-12-17T22:42:34.442Z",
+  "checks": [
+    {
+      "name": "Charts route and showcase title render",
+      "passed": true,
+      "detail": "Charts"
+    },
+    {
+      "name": "chart gallery renders multiple non-zero canvas surfaces",
+      "passed": true,
+      "detail": {
+        "gauge": {
+          "label": "Service availability",
+          "value": "64",
+          "svg": true,
+          "text": "64 %"
+        },
+        "title": "Charts",
+        "canvasCount": 16,
+        "firstCanvas": {
+          "width": 485,
+          "height": 242,
+          "clientWidth": 484.984375,
+          "clientHeight": 241.984375,
+          "role": "img",
+          "label": "Revenue performance. Dynamic chart preview.",
+          "tabIndex": 0,
+          "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+          "describedBy": "f7b55f4b6-chart-keyboard-help f7b55f4b6-chart-keyboard-status"
+        },
+        "tableRows": [
+          [
+            "Jan",
+            "8.2",
+            "7.9",
+            "8.0"
+          ],
+          [
+            "Feb",
+            "9.5",
+            "8.8",
+            "9.2"
+          ],
+          [
+            "Mar",
+            "7.8",
+            "8.7",
+            "9.0"
+          ],
+          [
+            "Apr",
+            "11.2",
+            "9.6",
+            "10.4"
+          ],
+          [
+            "May",
+            "10.4",
+            "11.1",
+            "11.0"
+          ],
+          [
+            "Jun",
+            "12.6",
+            "11.8",
+            "12.0"
+          ]
+        ],
+        "trendSummary": "Actual revenue increased by 53.7% from Jan to Jun, finishing 0.8 thousand USD above forecast.",
+        "darkTheme": {
+          "foreground": "#fff",
+          "background": "#292929",
+          "direction": "ltr"
+        },
+        "rtl": {
+          "direction": "rtl",
+          "role": "img",
+          "label": "نمودار درآمد ماهانه"
+        },
+        "buttons": [
+          "Undo",
+          "Redo",
+          "Reset sample",
+          "Axes",
+          "Chart",
+          "Series",
+          "Add",
+          "Add",
+          "Add",
+          "Add",
+          "Update data",
+          "Reverse series order",
+          "Hide legend",
+          "Disable tooltip",
+          "Hide X scale",
+          "Hide Y scale",
+          "Legend: Bottom",
+          "Month ↑",
+          "Actual",
+          "Forecast",
+          "Target",
+          "Update dataset values",
+          "Hide value text",
+          "Percent",
+          "Range",
+          "Currency",
+          "Fluent defaults",
+          "Availability",
+          "Reversed severity"
+        ]
+      }
+    },
+    {
+      "name": "primary canvas exposes a consumer-provided accessible name",
+      "passed": true,
+      "detail": {
+        "width": 485,
+        "height": 242,
+        "clientWidth": 484.984375,
+        "clientHeight": 241.984375,
+        "role": "img",
+        "label": "Revenue performance. Dynamic chart preview.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "f7b55f4b6-chart-keyboard-help f7b55f4b6-chart-keyboard-status"
+      }
+    },
+    {
+      "name": "chart canvas is keyboard focusable and documents its shortcuts",
+      "passed": true,
+      "detail": {
+        "width": 485,
+        "height": 242,
+        "clientWidth": 484.984375,
+        "clientHeight": 241.984375,
+        "role": "img",
+        "label": "Revenue performance. Dynamic chart preview.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "f7b55f4b6-chart-keyboard-help f7b55f4b6-chart-keyboard-status"
+      }
+    },
+    {
+      "name": "Colors demo renders an accessible chart and complete companion table",
+      "passed": true,
+      "detail": {
+        "found": true,
+        "width": 730,
+        "height": 365,
+        "role": "img",
+        "label": "Automatic Fluent colors chart comparing actual, forecast and target monthly revenue.",
+        "direction": "ltr",
+        "colors": [
+          {
+            "name": "--colorBrandForeground1",
+            "value": "#1267b4",
+            "rgb": [
+              18,
+              103,
+              180
+            ],
+            "pixels": 2540
+          },
+          {
+            "name": "--colorPaletteGreenBorder2",
+            "value": "#107c10",
+            "rgb": [
+              16,
+              124,
+              16
+            ],
+            "pixels": 896
+          },
+          {
+            "name": "--colorPaletteDarkOrangeBorder2",
+            "value": "#da3b01",
+            "rgb": [
+              218,
+              59,
+              1
+            ],
+            "pixels": 690
+          }
+        ],
+        "table": true,
+        "rows": 6
+      }
+    },
+    {
+      "name": "Colors auto palette draws all three Fluent series colors on the canvas",
+      "passed": true,
+      "detail": [
+        {
+          "name": "--colorBrandForeground1",
+          "value": "#1267b4",
+          "rgb": [
+            18,
+            103,
+            180
+          ],
+          "pixels": 2540
+        },
+        {
+          "name": "--colorPaletteGreenBorder2",
+          "value": "#107c10",
+          "rgb": [
+            16,
+            124,
+            16
+          ],
+          "pixels": 896
+        },
+        {
+          "name": "--colorPaletteDarkOrangeBorder2",
+          "value": "#da3b01",
+          "rgb": [
+            218,
+            59,
+            1
+          ],
+          "pixels": 690
+        }
+      ]
+    },
+    {
+      "name": "PropertyEditor dynamic sample renders its initial chart and semantic data table",
+      "passed": true,
+      "detail": {
+        "root": true,
+        "canvas": {
+          "label": "Revenue performance. Dynamic chart preview.",
+          "width": 484,
+          "height": 242
+        },
+        "table": {
+          "rows": 6,
+          "headers": [
+            "Category",
+            "Actual",
+            "Forecast",
+            "Target"
+          ]
+        },
+        "titleInput": true,
+        "firstValueInput": "f59c05498-Value",
+        "chartTypeSelect": {
+          "id": "f1599c053-ChartType",
+          "value": "Bar",
+          "options": [
+            "Bar",
+            "Line",
+            "Pie",
+            "Doughnut",
+            "PolarArea",
+            "Radar"
+          ]
+        },
+        "seriesCollection": {
+          "text": "Data seriesAdd",
+          "addButton": "<button type=\"button\" id=\"f162323ec\" class=\"bui-button small \" aria-haspopup=\"menu\" aria-controls=\"f162323ec_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f6264cbf6\" class=\"bui-icon icon-ic_fluent_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f710dc1de\" class=\"bui-icon icon-ic_fluent_add_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Add</div></div><!--!--><i aria-hidden=\"true\" id=\"f45aa9650\" class=\"bui-icon icon-ic_fluent_caret_down_20_filled dropdown-active-icon\"></i><!--!-->\n        <!--!--><i aria-hidden=\"true\" id=\"f66dcc1e5\" class=\"bui-icon icon-ic_fluent_caret_down_20_regular dropdown-icon\"></i></button>",
+          "after": "row-group property-editor-collection-item"
+        }
+      }
+    },
+    {
+      "name": "PropertyEditor exposes editable chart title, series value and series collection",
+      "passed": true,
+      "detail": {
+        "root": true,
+        "canvas": {
+          "label": "Revenue performance. Dynamic chart preview.",
+          "width": 484,
+          "height": 242
+        },
+        "table": {
+          "rows": 6,
+          "headers": [
+            "Category",
+            "Actual",
+            "Forecast",
+            "Target"
+          ]
+        },
+        "titleInput": true,
+        "firstValueInput": "f59c05498-Value",
+        "chartTypeSelect": {
+          "id": "f1599c053-ChartType",
+          "value": "Bar",
+          "options": [
+            "Bar",
+            "Line",
+            "Pie",
+            "Doughnut",
+            "PolarArea",
+            "Radar"
+          ]
+        },
+        "seriesCollection": {
+          "text": "Data seriesAdd",
+          "addButton": "<button type=\"button\" id=\"f162323ec\" class=\"bui-button small \" aria-haspopup=\"menu\" aria-controls=\"f162323ec_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f6264cbf6\" class=\"bui-icon icon-ic_fluent_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f710dc1de\" class=\"bui-icon icon-ic_fluent_add_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Add</div></div><!--!--><i aria-hidden=\"true\" id=\"f45aa9650\" class=\"bui-icon icon-ic_fluent_caret_down_20_filled dropdown-active-icon\"></i><!--!-->\n        <!--!--><i aria-hidden=\"true\" id=\"f66dcc1e5\" class=\"bui-icon icon-ic_fluent_caret_down_20_regular dropdown-icon\"></i></button>",
+          "after": "row-group property-editor-collection-item"
+        }
+      }
+    },
+    {
+      "name": "PropertyEditor title edits immediately update the Chart preview name",
+      "passed": true,
+      "detail": "Quarterly growth. Dynamic chart preview."
+    },
+    {
+      "name": "PropertyEditor data-point edits update the chart's companion table",
+      "passed": true,
+      "detail": "8.6"
+    },
+    {
+      "name": "PropertyEditor renders editable series collection actions",
+      "passed": true,
+      "detail": {
+        "items": 21,
+        "addButton": "<button type=\"button\" id=\"f162323ec\" class=\"bui-button small \" aria-haspopup=\"menu\" aria-controls=\"f162323ec_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f6264cbf6\" class=\"bui-icon icon-ic_fluent_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f710dc1de\" class=\"bui-icon icon-ic_fluent_add_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Add</div></div><!--!--><i aria-hidden=\"true\" id=\"f45aa9650\" class=\"bui-icon icon-ic_fluent_caret_down_20_filled dropdown-active-icon\"></i><!--!-->\n        <!--!--><i aria-hidden=\"true\" id=\"f66dcc1e5\" class=\"bui-icon icon-ic_fluent_caret_down_20_regular dropdown-icon\"></i></button>",
+        "addText": "Data seriesAdd"
+      }
+    },
+    {
+      "name": "PropertyEditor chart-type selection changes the selected dataset configuration",
+      "passed": true,
+      "detail": "f1599c053-ChartType"
+    },
+    {
+      "name": "PropertyEditor Add creates a new chart series and companion table column",
+      "passed": true,
+      "detail": {
+        "addMenuItems": [
+          {
+            "text": "Home",
+            "visible": false,
+            "display": "none",
+            "id": "f5dd93aa2",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"http://127.0.0.1:55185/\" id=\"f5dd93aa2\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7a34edb2\" class=\"bui-icon icon-ic_fluent_home_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5d383445\" "
+          },
+          {
+            "text": "Getting started",
+            "visible": false,
+            "display": "none",
+            "id": "f699c0f6f",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"getting-started\" id=\"f699c0f6f\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3e1b756c\" class=\"bui-icon icon-ic_fluent_book_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f32b2db4d\" cla"
+          },
+          {
+            "text": "Component Lab (v3)",
+            "visible": false,
+            "display": "none",
+            "id": "f51697a70",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"component-lab\" id=\"f51697a70\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f71cd117c\" class=\"bui-icon icon-ic_fluent_apps_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4d7dcbd3\" class=\"bui"
+          },
+          {
+            "text": "Charts",
+            "visible": false,
+            "display": "none",
+            "id": "f6fe916dd",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/charts\" id=\"f6fe916dd\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f2f8702ba\" class=\"bui-icon icon-ic_fluent_chart_multiple_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3bde44"
+          },
+          {
+            "text": "Diagrams",
+            "visible": false,
+            "display": "none",
+            "id": "f6ca70260",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/diagrams\" id=\"f6ca70260\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7ceefa11\" class=\"bui-icon icon-ic_fluent_diagram_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f590aec91\" c"
+          },
+          {
+            "text": "Customer profile",
+            "visible": false,
+            "display": "none",
+            "id": "f1b3982cc",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"scenarios/customer-profile\" id=\"f1b3982cc\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f1df5340\" class=\"bui-icon icon-ic_fluent_person_edit_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f7"
+          },
+          {
+            "text": "Operations dashboard",
+            "visible": false,
+            "display": "none",
+            "id": "f3dc264b",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"scenarios/operations-dashboard\" id=\"f3dc264b\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"ff60ae07\" class=\"bui-icon icon-ic_fluent_data_trending_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" i"
+          },
+          {
+            "text": "Confirmation flow",
+            "visible": false,
+            "display": "none",
+            "id": "f7edb5a3f",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"scenarios/confirmation-flow\" id=\"f7edb5a3f\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7b4d78fa\" class=\"bui-icon icon-ic_fluent_shield_task_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\""
+          },
+          {
+            "text": "Buttons",
+            "visible": false,
+            "display": "none",
+            "id": "f148ea862",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/buttons\" id=\"f148ea862\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f48825ce4\" class=\"bui-icon icon-ic_fluent_button_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2a5211e9\" cla"
+          },
+          {
+            "text": "Links",
+            "visible": false,
+            "display": "none",
+            "id": "f26d9a9bc",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/links\" id=\"f26d9a9bc\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3fb9cfcf\" class=\"bui-icon icon-ic_fluent_link_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5be5e2c5\" class=\""
+          },
+          {
+            "text": "Toolbars",
+            "visible": false,
+            "display": "none",
+            "id": "f592d0201",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/toolbars\" id=\"f592d0201\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f749c566e\" class=\"bui-icon icon-ic_fluent_apps_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f11eb3840\" clas"
+          },
+          {
+            "text": "Toolbar buttons",
+            "visible": false,
+            "display": "none",
+            "id": "f2a857609",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/toolbar-buttons\" id=\"f2a857609\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3703f8ec\" class=\"bui-icon icon-ic_fluent_save_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f14e87d6"
+          },
+          {
+            "text": "Fields",
+            "visible": false,
+            "display": "none",
+            "id": "f2639d8a0",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/fields\" id=\"f2639d8a0\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f1f9488db\" class=\"bui-icon icon-ic_fluent_text_field_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f1751449e\" "
+          },
+          {
+            "text": "Text fields",
+            "visible": false,
+            "display": "none",
+            "id": "f3649a81a",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/text-fields\" id=\"f3649a81a\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f10d48164\" class=\"bui-icon icon-ic_fluent_text_field_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5de61"
+          },
+          {
+            "text": "Masked fields",
+            "visible": false,
+            "display": "none",
+            "id": "ff424d2f",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/masked-fields\" id=\"ff424d2f\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4b4d82e1\" class=\"bui-icon icon-ic_fluent_text_field_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f326f"
+          },
+          {
+            "text": "OTP field",
+            "visible": false,
+            "display": "none",
+            "id": "f6d4896d8",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/otp-fields\" id=\"f6d4896d8\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f2606ed93\" class=\"bui-icon icon-ic_fluent_shield_task_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f234c8"
+          },
+          {
+            "text": "TimeField",
+            "visible": false,
+            "display": "none",
+            "id": "f3ba21508",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/time-fields\" id=\"f3ba21508\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f6b6a9945\" class=\"bui-icon icon-ic_fluent_clock_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3c380d8e\" "
+          },
+          {
+            "text": "Numeric fields",
+            "visible": false,
+            "display": "none",
+            "id": "f97cc8b6",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/numeric-fields\" id=\"f97cc8b6\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f664c041d\" class=\"bui-icon icon-ic_fluent_number_symbol_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f"
+          },
+          {
+            "text": "SelectField",
+            "visible": false,
+            "display": "none",
+            "id": "f42896acb",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/select-fields\" id=\"f42896acb\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f1a18384\" class=\"bui-icon icon-ic_fluent_list_bar_tree_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f7"
+          },
+          {
+            "text": "Checkboxes",
+            "visible": false,
+            "display": "none",
+            "id": "f272fcae",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/checkboxes\" id=\"f272fcae\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3dc04899\" class=\"bui-icon icon-ic_fluent_checkbox_checked_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f6"
+          },
+          {
+            "text": "Switch",
+            "visible": false,
+            "display": "none",
+            "id": "f3722e693",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/switches\" id=\"f3722e693\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f298aec8f\" class=\"bui-icon icon-ic_fluent_checkbox_checked_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f75"
+          },
+          {
+            "text": "Radio",
+            "visible": false,
+            "display": "none",
+            "id": "f3d6bdcce",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/radios\" id=\"f3d6bdcce\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f62baf9f2\" class=\"bui-icon icon-ic_fluent_radio_button_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5a706305"
+          },
+          {
+            "text": "Dropdowns",
+            "visible": false,
+            "display": "none",
+            "id": "f71c9fdd",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/dropdowns\" id=\"f71c9fdd\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3af4d878\" class=\"bui-icon icon-ic_fluent_list_bar_tree_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f670b0"
+          },
+          {
+            "text": "Dropdown lists",
+            "visible": false,
+            "display": "none",
+            "id": "f596cc3ec",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/dropdown-lists\" id=\"f596cc3ec\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f5fd18a4a\" class=\"bui-icon icon-ic_fluent_list_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f65ee7c6b"
+          },
+          {
+            "text": "Calendar",
+            "visible": false,
+            "display": "none",
+            "id": "f7fa0d776",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/calendars\" id=\"f7fa0d776\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3a52c3f2\" class=\"bui-icon icon-ic_fluent_calendar_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f6e747e07\""
+          },
+          {
+            "text": "Sliders",
+            "visible": false,
+            "display": "none",
+            "id": "f50c2a478",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/sliders\" id=\"f50c2a478\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f296c08b0\" class=\"bui-icon icon-ic_fluent_line_flow_diagonal_up_right_20_filled active-icon\"></i><!--!--><i aria-hidden=\"tru"
+          },
+          {
+            "text": "File selects",
+            "visible": false,
+            "display": "none",
+            "id": "f36646743",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/file-selects\" id=\"f36646743\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f31ad7f00\" class=\"bui-icon icon-ic_fluent_attach_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f20f10952"
+          },
+          {
+            "text": "Breadcrumbs",
+            "visible": false,
+            "display": "none",
+            "id": "f3fe578d1",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/breadcrumbs\" id=\"f3fe578d1\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f2ea2fb63\" class=\"bui-icon icon-ic_fluent_document_chevron_double_20_filled active-icon\"></i><!--!--><i aria-hidden=\"tru"
+          },
+          {
+            "text": "Menus",
+            "visible": false,
+            "display": "none",
+            "id": "f7fd3a84d",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/menus\" id=\"f7fd3a84d\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f392cfb9a\" class=\"bui-icon icon-ic_fluent_text_bullet_list_square_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id="
+          },
+          {
+            "text": "Nav lists",
+            "visible": false,
+            "display": "none",
+            "id": "f7549cff9",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/nav-lists\" id=\"f7549cff9\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f71b8b0f4\" class=\"bui-icon icon-ic_fluent_navigation_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f63c73ac"
+          },
+          {
+            "text": "Tab lists",
+            "visible": false,
+            "display": "none",
+            "id": "f7cd6e5ae",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/tablists\" id=\"f7cd6e5ae\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3a5c1eb3\" class=\"bui-icon icon-ic_fluent_tab_desktop_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f40a41bd"
+          },
+          {
+            "text": "Tabs",
+            "visible": false,
+            "display": "none",
+            "id": "f29fa69df",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/tabs\" id=\"f29fa69df\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f602e944a\" class=\"bui-icon icon-ic_fluent_tab_desktop_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f6db017a8\" c"
+          },
+          {
+            "text": "Trees",
+            "visible": false,
+            "display": "none",
+            "id": "f7cf584c1",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/trees\" id=\"f7cf584c1\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f59c5fbaa\" class=\"bui-icon icon-ic_fluent_text_bullet_list_tree_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f"
+          },
+          {
+            "text": "Tree items",
+            "visible": false,
+            "display": "none",
+            "id": "f4bd900d2",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/tree-items\" id=\"f4bd900d2\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3ffb927d\" class=\"bui-icon icon-ic_fluent_text_bullet_list_tree_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" "
+          },
+          {
+            "text": "Wizards",
+            "visible": false,
+            "display": "none",
+            "id": "f6ac3d7c",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/wizards\" id=\"f6ac3d7c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f47b51940\" class=\"bui-icon icon-ic_fluent_slide_text_sparkle_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f76"
+          },
+          {
+            "text": "Dialogs",
+            "visible": false,
+            "display": "none",
+            "id": "f1fefc00d",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/dialogs\" id=\"f1fefc00d\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f681c8346\" class=\"bui-icon icon-ic_fluent_window_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f6644f029\" cla"
+          },
+          {
+            "text": "Drawers",
+            "visible": false,
+            "display": "none",
+            "id": "f31ca35e6",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/drawers\" id=\"f31ca35e6\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4138b348\" class=\"bui-icon icon-ic_fluent_slide_arrow_right_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f60"
+          },
+          {
+            "text": "Overlays",
+            "visible": false,
+            "display": "none",
+            "id": "f3ba739d5",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/overlays\" id=\"f3ba739d5\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f5ba9273c\" class=\"bui-icon icon-ic_fluent_window_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f92f3b\" class"
+          },
+          {
+            "text": "Message bars",
+            "visible": false,
+            "display": "none",
+            "id": "f1b065d64",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/message-bars\" id=\"f1b065d64\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"fc7bbaa8\" class=\"bui-icon icon-ic_fluent_info_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f1012971d\" c"
+          },
+          {
+            "text": "Popovers",
+            "visible": false,
+            "display": "none",
+            "id": "f567866ac",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/popovers\" id=\"f567866ac\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f5b314884\" class=\"bui-icon icon-ic_fluent_tooltip_quote_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f69565"
+          },
+          {
+            "text": "Toasts",
+            "visible": false,
+            "display": "none",
+            "id": "f10d777c",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/toasts\" id=\"f10d777c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f37666195\" class=\"bui-icon icon-ic_fluent_alert_urgent_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f90e8ac1\" "
+          },
+          {
+            "text": "Tooltips",
+            "visible": false,
+            "display": "none",
+            "id": "f277a4f28",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/tooltips\" id=\"f277a4f28\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7fdcae76\" class=\"bui-icon icon-ic_fluent_tooltip_quote_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f283e4"
+          },
+          {
+            "text": "Data grids",
+            "visible": false,
+            "display": "none",
+            "id": "f3fd6d7b6",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/data-grids\" id=\"f3fd6d7b6\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3b8317c5\" class=\"bui-icon icon-ic_fluent_grid_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f70ffdd23\" cl"
+          },
+          {
+            "text": "Property editor",
+            "visible": false,
+            "display": "none",
+            "id": "f28e96b59",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/property-editors\" id=\"f28e96b59\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f5a3d7663\" class=\"bui-icon icon-ic_fluent_edit_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4384c5"
+          },
+          {
+            "text": "Data pagers",
+            "visible": false,
+            "display": "none",
+            "id": "f194c894c",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/data-pagers\" id=\"f194c894c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3e8c2964\" class=\"bui-icon icon-ic_fluent_arrow_fit_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f31eae0"
+          },
+          {
+            "text": "Data lists",
+            "visible": false,
+            "display": "none",
+            "id": "f315b836e",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/data-lists\" id=\"f315b836e\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f116c8043\" class=\"bui-icon icon-ic_fluent_list_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"fd9556bc\" cla"
+          },
+          {
+            "text": "Lists",
+            "visible": false,
+            "display": "none",
+            "id": "f76399e5c",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/lists\" id=\"f76399e5c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7d6e44c2\" class=\"bui-icon icon-ic_fluent_list_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f87ff0a6\" class=\"b"
+          },
+          {
+            "text": "Cards",
+            "visible": false,
+            "display": "none",
+            "id": "f2f55269e",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/cards\" id=\"f2f55269e\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"fa482cce\" class=\"bui-icon icon-ic_fluent_card_ui_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f270d3c8e\" class"
+          },
+          {
+            "text": "Dock panels",
+            "visible": false,
+            "display": "none",
+            "id": "f19b5b686",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/dock-panels\" id=\"f19b5b686\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f75be4112\" class=\"bui-icon icon-ic_fluent_layout_column_two_split_left_20_filled active-icon\"></i><!--!--><i aria-hidden"
+          },
+          {
+            "text": "Split panels",
+            "visible": false,
+            "display": "none",
+            "id": "f42fe7f60",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/split-panels\" id=\"f42fe7f60\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f705e3bab\" class=\"bui-icon icon-ic_fluent_split_hint_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3070"
+          },
+          {
+            "text": "Stacks",
+            "visible": false,
+            "display": "none",
+            "id": "f1a81d771",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/stacks\" id=\"f1a81d771\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f5d0e9b41\" class=\"bui-icon icon-ic_fluent_stack_vertical_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3b4149"
+          },
+          {
+            "text": "Tile layouts",
+            "visible": false,
+            "display": "none",
+            "id": "f6fa8f5ea",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/tile-layouts\" id=\"f6fa8f5ea\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"fbcc0969\" class=\"bui-icon icon-ic_fluent_grid_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f26833a17\" c"
+          },
+          {
+            "text": "Spacer",
+            "visible": false,
+            "display": "none",
+            "id": "f10e8f510",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/spacers\" id=\"f10e8f510\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f50fa1b8d\" class=\"bui-icon icon-ic_fluent_spacebar_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f1ecd5eeb\" c"
+          },
+          {
+            "text": "Avatars",
+            "visible": false,
+            "display": "none",
+            "id": "f3a2f636d",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/avatars\" id=\"f3a2f636d\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f66794389\" class=\"bui-icon icon-ic_fluent_person_circle_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f44f1e0"
+          },
+          {
+            "text": "Badges",
+            "visible": false,
+            "display": "none",
+            "id": "f3dd70e70",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/badges\" id=\"f3dd70e70\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f1c18dd66\" class=\"bui-icon icon-ic_fluent_badge_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f72da4d0d\" class"
+          },
+          {
+            "text": "Icons",
+            "visible": false,
+            "display": "none",
+            "id": "f3fe21dc4",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/icons\" id=\"f3fe21dc4\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f74ef966c\" class=\"bui-icon icon-ic_fluent_icons_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f45dc7aaa\" class="
+          },
+          {
+            "text": "Labels",
+            "visible": false,
+            "display": "none",
+            "id": "f7819220b",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/labels\" id=\"f7819220b\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3952c582\" class=\"bui-icon icon-ic_fluent_tag_circle_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"fd2d3953\" c"
+          },
+          {
+            "text": "Tags",
+            "visible": false,
+            "display": "none",
+            "id": "f764ce091",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/tags\" id=\"f764ce091\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f72983439\" class=\"bui-icon icon-ic_fluent_tag_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f354a3633\" class=\"bu"
+          },
+          {
+            "text": "Progress bars",
+            "visible": false,
+            "display": "none",
+            "id": "f3a110768",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/progress-bars\" id=\"f3a110768\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f705522b9\" class=\"bui-icon icon-ic_fluent_apps_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f76f3e5e0\""
+          },
+          {
+            "text": "Skeletons",
+            "visible": false,
+            "display": "none",
+            "id": "faa3d513",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/skeletons\" id=\"faa3d513\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f2a236e62\" class=\"bui-icon icon-ic_fluent_apps_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f465311f7\" clas"
+          },
+          {
+            "text": "Spinners",
+            "visible": false,
+            "display": "none",
+            "id": "f5c20b313",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/spinners\" id=\"f5c20b313\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f6930cb76\" class=\"bui-icon icon-ic_fluent_spinner_ios_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"ff9819ea"
+          },
+          {
+            "text": "App busy indicator",
+            "visible": false,
+            "display": "none",
+            "id": "f57823229",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"compatibility/app-busy-indicators-server\" id=\"f57823229\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f11e8893b\" class=\"bui-icon icon-ic_fluent_apps_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true"
+          },
+          {
+            "text": "Drawing",
+            "visible": false,
+            "display": "none",
+            "id": "f7f83b0ab",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/drawing-canvases\" id=\"f7f83b0ab\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f44cf55e7\" class=\"bui-icon icon-ic_fluent_draw_image_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f"
+          },
+          {
+            "text": "Basic shapes",
+            "visible": false,
+            "display": "none",
+            "id": "f7f816ce8",
+            "cls": "menu-item",
+            "disabled": null,
+            "html": "<a href=\"components/basic-shapes\" id=\"f7f816ce8\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"fa74947e\" class=\"bui-icon icon-ic_fluent_circle_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f6c05834f\""
+          },
+          {
+            "text": "Chart builder series",
+            "visible": true,
+            "display": "flex",
+            "id": "f5bdecc69",
+            "cls": "menu-item ",
+            "disabled": null,
+            "html": "<div id=\"f5bdecc69\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Chart builder series</div></div>"
+          },
+          {
+            "text": "Chart builder point",
+            "visible": false,
+            "display": "flex",
+            "id": "f1be2ebd2",
+            "cls": "menu-item ",
+            "disabled": null,
+            "html": "<div id=\"f1be2ebd2\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Chart builder point</div></div>"
+          },
+          {
+            "text": "Chart builder point",
+            "visible": false,
+            "display": "flex",
+            "id": "f5ef74d3e",
+            "cls": "menu-item ",
+            "disabled": null,
+            "html": "<div id=\"f5ef74d3e\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Chart builder point</div></div>"
+          },
+          {
+            "text": "Chart builder point",
+            "visible": false,
+            "display": "flex",
+            "id": "f31ffb6bd",
+            "cls": "menu-item ",
+            "disabled": null,
+            "html": "<div id=\"f31ffb6bd\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Chart builder point</div></div>"
+          }
+        ],
+        "columnsAfterAdd": 5
+      }
+    },
+    {
+      "name": "PropertyEditor collection Add participates in the shared Undo history",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "PropertyEditor collection Add participates in the shared Redo history",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "name": "Tab transfers focus to the chart and announces the first series and data point",
+      "passed": true,
+      "detail": {
+        "focusAnchor": {
+          "anchorActive": true,
+          "canvasTabIndex": 0
+        },
+        "focusSnapshot": {
+          "active": true,
+          "ids": [
+            "f7b55f4b6-chart-keyboard-help",
+            "f7b55f4b6-chart-keyboard-status"
+          ],
+          "regions": [
+            {
+              "id": "f7b55f4b6-chart-keyboard-help",
+              "role": null,
+              "text": "Use Left and Right to move between data points. Up and Down change the series. Home and End move to the first and last points. Escape clears the selection."
+            },
+            {
+              "id": "f7b55f4b6-chart-keyboard-status",
+              "role": "status",
+              "text": "Actual, Jan: 8.6."
+            }
+          ],
+          "chartHtml": "<canvas role=\"img\" aria-label=\"Quarterly growth. Dynamic chart preview.\" id=\"f7b55f4b6\" class=\"  bui-chart-canvas\" width=\"485\" height=\"242\" style=\"display: block; box-sizing: border-box; height: 242.5px; width: 485px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f7b55f4b6-chart-keyboard-help f7b55f4b6-chart-keyboard-status\"></canvas>"
+        },
+        "focusAnnouncement": "Actual, Jan: 8.6."
+      }
+    },
+    {
+      "name": "ArrowRight advances through data points",
+      "passed": true,
+      "detail": "Actual, Feb: 9.5."
+    },
+    {
+      "name": "ArrowDown changes the active data series",
+      "passed": true,
+      "detail": "Forecast, Feb: 8.8."
+    },
+    {
+      "name": "second ArrowDown reaches the target series",
+      "passed": true,
+      "detail": "Target, Feb: 9.2."
+    },
+    {
+      "name": "End moves to the last data point",
+      "passed": true,
+      "detail": "Target, Jun: 12."
+    },
+    {
+      "name": "Home moves to the first data point",
+      "passed": true,
+      "detail": "Target, Jan: 8."
+    },
+    {
+      "name": "Escape clears the chart point selection",
+      "passed": true,
+      "detail": "Chart point selection cleared."
+    },
+    {
+      "name": "Tab is not trapped by chart keyboard navigation",
+      "passed": true,
+      "detail": {
+        "continued": true,
+        "activeElement": "CANVAS"
+      }
+    },
+    {
+      "name": "mixed-chart example has a six-row, four-column HTML data table",
+      "passed": true,
+      "detail": [
+        [
+          "Jan",
+          "8.2",
+          "7.9",
+          "8.0"
+        ],
+        [
+          "Feb",
+          "9.5",
+          "8.8",
+          "9.2"
+        ],
+        [
+          "Mar",
+          "7.8",
+          "8.7",
+          "9.0"
+        ],
+        [
+          "Apr",
+          "11.2",
+          "9.6",
+          "10.4"
+        ],
+        [
+          "May",
+          "10.4",
+          "11.1",
+          "11.0"
+        ],
+        [
+          "Jun",
+          "12.6",
+          "11.8",
+          "12.0"
+        ]
+      ]
+    },
+    {
+      "name": "companion data view includes a concise live trend summary",
+      "passed": true,
+      "detail": "Actual revenue increased by 53.7% from Jan to Jun, finishing 0.8 thousand USD above forecast."
+    },
+    {
+      "name": "companion table sorts actual values ascending",
+      "passed": true,
+      "detail": [
+        7.8,
+        8.2,
+        9.5,
+        10.4,
+        11.2,
+        12.6
+      ]
+    },
+    {
+      "name": "companion table sorts actual values descending",
+      "passed": true,
+      "detail": [
+        12.6,
+        11.2,
+        10.4,
+        9.5,
+        8.2,
+        7.8
+      ]
+    },
+    {
+      "name": "Gauge remains a separate named SVG meter and exposes its accessible value",
+      "passed": true,
+      "detail": {
+        "label": "Service availability",
+        "value": "64",
+        "svg": true,
+        "text": "64 %"
+      }
+    },
+    {
+      "name": "dark chart resolves Fluent dark foreground and surface tokens",
+      "passed": true,
+      "detail": {
+        "foreground": "#fff",
+        "background": "#292929",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "Persian chart inherits RTL direction and accessible naming",
+      "passed": true,
+      "detail": {
+        "direction": "rtl",
+        "role": "img",
+        "label": "نمودار درآمد ماهانه"
+      }
+    },
+    {
+      "name": "existing chart updates when its nearest Fluent theme changes",
+      "passed": true,
+      "detail": {
+        "darkBefore": "#fff",
+        "lightAfter": "#242424",
+        "pixelsChanged": true
+      }
+    },
+    {
+      "name": "chart restores its original dark theme",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "live data update changes the companion table",
+      "passed": true,
+      "detail": [
+        [
+          "Jan",
+          "11.6",
+          "15.2",
+          "7.4"
+        ],
+        [
+          "Feb",
+          "8.1",
+          "8.9",
+          "13.4"
+        ],
+        [
+          "Mar",
+          "9.7",
+          "8.9",
+          "8.8"
+        ],
+        [
+          "Apr",
+          "9.5",
+          "10.2",
+          "12.4"
+        ],
+        [
+          "May",
+          "14.1",
+          "5.9",
+          "11.4"
+        ],
+        [
+          "Jun",
+          "7.8",
+          "8.5",
+          "14.7"
+        ]
+      ]
+    },
+    {
+      "name": "trend summary remains populated and is recalculated after data changes",
+      "passed": true,
+      "detail": "Actual revenue decreased by 32.8% from Jan to Jun, finishing 0.7 thousand USD below forecast."
+    },
+    {
+      "name": "series-order control updates its state",
+      "passed": true,
+      "detail": {
+        "reverseClicked": true,
+        "restoreAvailable": true
+      }
+    },
+    {
+      "name": "Legend visibility control updates dynamically",
+      "passed": true,
+      "detail": {
+        "hideLegend": true,
+        "showLegend": true
+      }
+    },
+    {
+      "name": "Tooltip enablement control updates dynamically",
+      "passed": true,
+      "detail": {
+        "disableTooltip": true,
+        "enableTooltip": true
+      }
+    },
+    {
+      "name": "Y scale visibility control updates dynamically",
+      "passed": true,
+      "detail": {
+        "hideScale": true,
+        "showScale": true
+      }
+    },
+    {
+      "name": "X scale visibility control updates dynamically",
+      "passed": true,
+      "detail": {
+        "hideXScale": true,
+        "showXScale": true
+      }
+    },
+    {
+      "name": "Legend position updates dynamically",
+      "passed": true,
+      "detail": {
+        "legendPositionChanged": true,
+        "legendTopAvailable": true
+      }
+    },
+    {
+      "name": "320px viewport does not cause page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "canvas": [
+          {
+            "width": 269,
+            "height": 134,
+            "clientWidth": 269,
+            "clientHeight": 134
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 233,
+            "height": 116,
+            "clientWidth": 233,
+            "clientHeight": 116
+          },
+          {
+            "width": 233,
+            "height": 116,
+            "clientWidth": 233,
+            "clientHeight": 116
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 126,
+            "height": 63,
+            "clientWidth": 126.5,
+            "clientHeight": 63.25
+          },
+          {
+            "width": 126,
+            "height": 63,
+            "clientWidth": 126.5,
+            "clientHeight": 63.25
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126
+          }
+        ]
+      }
+    },
+    {
+      "name": "chart canvas reflows to a visible narrow width",
+      "passed": true,
+      "detail": {
+        "width": 269,
+        "height": 134,
+        "clientWidth": 269,
+        "clientHeight": 134
+      }
+    },
+    {
+      "name": "Forced Colors emulation is active with charts present",
+      "passed": true,
+      "detail": {
+        "matches": true,
+        "canvasCount": 16
+      }
+    },
+    {
+      "name": "Reduced Motion emulation remains active with charts present",
+      "passed": true,
+      "detail": {
+        "matches": true,
+        "canvasCount": 16
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or failed network requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-desktop-themes-rtl.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-desktop-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-desktop-interactions.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-narrow-320.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-forced-colors.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-reduced-motion.png"
+  ],
+  "passed": 45,
+  "failed": 0
+}

@@ -1,0 +1,20 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.Reflection
+@using Bluent.UI.Extensions
+
+<div class="editor-row property-editor-root-context-probe">
+    <Bluent.UI.Components.Label Text="@Property.GetDisplayName()" Style="@($"width: {LabelWidth}px;")" />
+    <output class="property-editor-readonly-value" role="status">@RootDisplayName</output>
+</div>
+
+@code {
+    [Parameter] public PropertyInfo Property { get; set; } = null!;
+    [Parameter] public object Object { get; set; } = null!;
+    [Parameter] public int LabelWidth { get; set; } = 120;
+    [Parameter] public EventCallback ValueUpdated { get; set; }
+    [CascadingParameter(Name = "EditorRootObject")] public object? EditorRootObject { get; set; }
+
+    private string RootDisplayName => EditorRootObject is PropertyEditorRootContext root
+        ? root.DisplayName
+        : "No root context supplied";
+}

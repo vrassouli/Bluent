@@ -1,0 +1,23 @@
+{
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "operatingSystem": "Windows 11 Pro build 28000",
+  "screenReader": "Windows Narrator",
+  "captureSource": "Speech Recap UI Automation element SpeechHistoryTextBox",
+  "route": "http://127.0.0.1:54883/components/time-fields",
+  "field": "Required start time",
+  "fieldValue": "",
+  "invalidStateAnnounced": "Invalid",
+  "validationErrorAnnounced": "Choose a start time.",
+  "fullUtterance": "Required start time, edit, Leave empty to see required-field validation. Choose a start time., Invalid,",
+  "ariaDescribedBy": "timefield-required-help timefield-required-error",
+  "ariaDescribedByHelpText": "Leave empty to see required-field validation.",
+  "ariaDescribedByErrorText": "Choose a start time.",
+  "sourceUtteranceArray": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-NATIVE-WINDOWS-HIGH-CONTRAST-2026-11-28\\native-narrator-speech-recap.json",
+  "sourceUtteranceCount": 5,
+  "nativeHighContrastEnabledAndRestoredExactly": true,
+  "nativeHighContrastOriginalFlags": 126,
+  "nativeHighContrastRestoredFlags": 126,
+  "nativeHighContrastScheme": "High Contrast Black",
+  "textAndFieldBorderContrast": 16.29325535858735,
+  "note": "Utterance captured by Windows Narrator Speech Recap after rebuilding and reloading the current TimeField showcase. This verifies spoken required-error association and invalid state; it is not a full manual screen-reader navigation certification."
+}

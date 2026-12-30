@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Elements;
+using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -24,8 +24,11 @@ public partial class CursorLocation : IDisposable
 
     public void Dispose()
     {
+        if (Canvas is null)
+            return;
+
         Canvas.PointerMove -= OnPointerMove;
-        Canvas.PointerMove -= OnPointerMove;
+        Canvas.PointerOut -= OnPointerOut;
     }
 
     private void OnPointerMove(object? sender, PointerEventArgs e)

@@ -1,0 +1,234 @@
+{
+  "issue": 462,
+  "date": "2026-12-08",
+  "host": "Dev01 Windows",
+  "browserVersions": {
+    "Chrome": "158.0.8127.108",
+    "Edge": "158.0.4370.61"
+  },
+  "buttonManagedDropdown": {
+    "scope": "Real CDP pointer and keyboard interaction against Production InteractiveServer and WebAssembly hosts",
+    "matrix": [
+      {
+        "browser": "Chrome",
+        "renderer": "InteractiveServer",
+        "passed": 76,
+        "failed": 0
+      },
+      {
+        "browser": "Chrome",
+        "renderer": "InteractiveWebAssembly",
+        "passed": 76,
+        "failed": 0
+      },
+      {
+        "browser": "Edge",
+        "renderer": "InteractiveServer",
+        "passed": 76,
+        "failed": 0
+      },
+      {
+        "browser": "Edge",
+        "renderer": "InteractiveWebAssembly",
+        "passed": 76,
+        "failed": 0
+      }
+    ],
+    "total": {
+      "passed": 304,
+      "failed": 0
+    }
+  },
+  "menuListConsumers": {
+    "scope": "Menu, Toolbar, TabList Overflow, DockContainer and DrawingCanvas",
+    "matrix": [
+      {
+        "browser": "chrome",
+        "renderer": "SERVER",
+        "passed": 24,
+        "failed": 0,
+        "report": "consumers/server-chrome/menulist-consumers-server-chrome.json"
+      },
+      {
+        "browser": "edge",
+        "renderer": "SERVER",
+        "passed": 24,
+        "failed": 0,
+        "report": "consumers/server-edge/menulist-consumers-server-edge.json"
+      },
+      {
+        "browser": "chrome",
+        "renderer": "WASM",
+        "passed": 24,
+        "failed": 0,
+        "report": "consumers/wasm-chrome/menulist-consumers-wasm-chrome.json"
+      },
+      {
+        "browser": "edge",
+        "renderer": "WASM",
+        "passed": 24,
+        "failed": 0,
+        "report": "consumers/wasm-edge/menulist-consumers-wasm-edge.json"
+      }
+    ],
+    "total": {
+      "passed": 96,
+      "failed": 0
+    }
+  },
+  "nestedSubmenuViewport": {
+    "matrix": [
+      {
+        "browser": "chrome",
+        "renderer": "SERVER",
+        "passed": 15,
+        "failed": 0,
+        "report": "submenu-viewport/server-chrome/menuitem-submenu-viewport.json"
+      },
+      {
+        "browser": "edge",
+        "renderer": "SERVER",
+        "passed": 15,
+        "failed": 0,
+        "report": "submenu-viewport/server-edge/menuitem-submenu-viewport.json"
+      },
+      {
+        "browser": "chrome",
+        "renderer": "WASM",
+        "passed": 15,
+        "failed": 0,
+        "report": "submenu-viewport/wasm-chrome/menuitem-submenu-viewport.json"
+      },
+      {
+        "browser": "edge",
+        "renderer": "WASM",
+        "passed": 15,
+        "failed": 0,
+        "report": "submenu-viewport/wasm-edge/menuitem-submenu-viewport.json"
+      }
+    ],
+    "viewportWidthsCssPx": [
+      320,
+      390,
+      1200
+    ],
+    "directions": [
+      "LTR",
+      "RTL"
+    ],
+    "maximumOverflowLeftCssPx": 0,
+    "maximumOverflowRightCssPx": 0,
+    "total": {
+      "passed": 60,
+      "failed": 0
+    }
+  },
+  "forcedColors": {
+    "nativeWindowsHighContrast": {
+      "browser": "Edge",
+      "renderer": "InteractiveServer",
+      "passed": 40,
+      "failed": 0,
+      "scheme": "High Contrast White",
+      "systemPalette": {
+        "Window": "#FFFAEF",
+        "WindowText": "#3D3D3D",
+        "Highlight": "#903909",
+        "ButtonText": "#202020"
+      },
+      "computedStyles": {
+        "mediaActive": true,
+        "forcedColorAdjust": "auto",
+        "background": "rgb(255, 250, 239)",
+        "color": "rgb(61, 61, 61)",
+        "outline": "rgb(32, 32, 32)"
+      },
+      "runtimeExceptions": 0,
+      "consoleErrors": 0,
+      "restoredState": {
+        "flags": 126,
+        "enabled": false,
+        "scheme": "High Contrast White"
+      },
+      "headlessBrowser": true
+    },
+    "browserEmulated": {
+      "browser": "Chrome",
+      "renderer": "WebAssembly",
+      "passed": 40,
+      "failed": 0
+    }
+  },
+  "dotnet": {
+    "releaseBuildWarnings": 0,
+    "releaseBuildErrors": 0,
+    "fullSolutionTests": {
+      "passed": 498,
+      "failed": 0
+    },
+    "menuRendererTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "menuListRendererTests": {
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "quality": {
+    "popoverBundleTests": {
+      "passed": 30,
+      "failed": 0
+    },
+    "popoverFoundationCompatibility": {
+      "passed": 8,
+      "failed": 0
+    },
+    "docsContractFindings": 0,
+    "skillContractErrors": 0,
+    "markdownLinkFiles": 336,
+    "publicApiInventory": "pass",
+    "gitDiffCheck": "pass"
+  },
+  "remainingGates": [
+    "exact-head hosted CI after push",
+    "independent PR review and accepted merge",
+    "spoken Narrator/NVDA/VoiceOver acceptance"
+  ],
+  "popoverFirstOpenRegression": {
+    "scope": "Shared Popover lifecycle used by MenuList and DropdownSelect; first click must wait for the real detached portal surface before applying visibility and disclosure state.",
+    "matrix": [
+      {
+        "browser": "Chrome",
+        "renderer": "InteractiveServer",
+        "passed": 52,
+        "failed": 0
+      },
+      {
+        "browser": "Chrome",
+        "renderer": "InteractiveWebAssembly",
+        "passed": 52,
+        "failed": 0
+      },
+      {
+        "browser": "Edge",
+        "renderer": "InteractiveServer",
+        "passed": 52,
+        "failed": 0
+      },
+      {
+        "browser": "Edge",
+        "renderer": "InteractiveWebAssembly",
+        "passed": 52,
+        "failed": 0
+      }
+    ],
+    "total": {
+      "passed": 208,
+      "failed": 0
+    },
+    "releaseSolutionTests": 498,
+    "popoverBundleTests": 32,
+    "popoverFoundationCompatibility": 8
+  }
+}

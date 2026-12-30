@@ -1,0 +1,88 @@
+{
+  "issue": 469,
+  "branch": "v3/issue-469-accordion",
+  "scheme": "High Contrast Black",
+  "nativeFlags": 127,
+  "nativeOSContrastEnabled": true,
+  "browser": "Microsoft Edge headed Windows session",
+  "route": "http://127.0.0.1:49637/components/accordions",
+  "mediaMode": "Native Windows Contrast Theme; no CDP forced-colors emulation",
+  "assertions": [
+    {
+      "name": "headed Edge renders the real interactive Accordion showcase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "native Windows Contrast Theme activates forced-colors in Edge without CDP media emulation",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "theme": "light",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+      }
+    },
+    {
+      "name": "selected native Windows scheme is enabled in the host",
+      "pass": true,
+      "detail": {
+        "scheme": "High Contrast Black",
+        "flags": 127
+      }
+    },
+    {
+      "name": "Accordion trigger is present as a semantic native button",
+      "pass": true,
+      "detail": {
+        "id": "f31b6b473-header",
+        "name": "Order summary",
+        "type": "button",
+        "expanded": "false",
+        "level": "3"
+      }
+    },
+    {
+      "name": "focused Accordion button keeps a visible system-colour outline under native Contrast Theme",
+      "pass": true,
+      "detail": {
+        "isTrigger": true,
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(142, 227, 240)",
+        "outlineOffset": "2px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(32, 32, 32, 0)"
+      }
+    },
+    {
+      "name": "keyboard Enter expands Accordion while native Contrast Theme is enabled",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "expanded panel retains reciprocal accessible ID references",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false,
+        "controls": "f31b6b473-panel",
+        "labelled": "f31b6b473-header",
+        "forcedColors": true
+      }
+    },
+    {
+      "name": "native Contrast Theme retains no page-level horizontal overflow at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "overflow": false,
+        "forcedColors": true
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}

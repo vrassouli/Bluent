@@ -1,0 +1,108 @@
+{
+  "browser": "Chrome Headless",
+  "runtime": "Debug WebAssembly",
+  "route": "http://127.0.0.1:5190/components/toolbar-button-items",
+  "checks": [
+    {
+      "name": "320px viewport constrains the document; code sample scrolls within its own container",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "pageContent": 547,
+        "code": 0,
+        "codeContainer": 300
+      }
+    },
+    {
+      "name": "showcase hydrates; every legacy control uses both class hooks; Persian RTL is present",
+      "pass": true,
+      "details": {
+        "buttons": 27,
+        "styled": 27,
+        "rtl": true,
+        "blazor": true,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "split mode retains legacy styling class and unique trigger ID",
+      "pass": true,
+      "details": {
+        "idCount": 1,
+        "buttons": [
+          {
+            "id": "",
+            "className": "bui-toolbar-button toolbar-button primary ",
+            "disabled": false
+          },
+          {
+            "id": "toolbar-button-item-publish-trigger",
+            "className": "bui-toolbar-button toolbar-button primary  dropdown-button",
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "keyboard focus displays the Light-theme two-pixel focus ring",
+      "pass": true,
+      "details": {
+        "target": "Save",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(18, 103, 180)"
+      }
+    },
+    {
+      "name": "Dark theme keeps the keyboard focus ring",
+      "pass": true,
+      "details": {
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(103, 144, 207)"
+      }
+    },
+    {
+      "name": "browser-emulated Forced Colors uses a visible system focus indicator",
+      "pass": true,
+      "details": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 230, 255, 0.8)",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "name": "Reduced Motion suppresses component transitions",
+      "pass": true,
+      "details": {
+        "active": true,
+        "transitionDuration": "0s",
+        "transitionProperty": "none"
+      }
+    },
+    {
+      "name": "disabled split action and its trigger are both natively disabled",
+      "pass": true,
+      "details": [
+        {
+          "disabled": true,
+          "className": "bui-toolbar-button toolbar-button subtle "
+        },
+        {
+          "disabled": true,
+          "className": "bui-toolbar-button toolbar-button subtle  dropdown-button"
+        }
+      ]
+    }
+  ],
+  "signals": [],
+  "passed": 8,
+  "total": 8
+}

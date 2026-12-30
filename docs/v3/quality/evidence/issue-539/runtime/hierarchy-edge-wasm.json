@@ -1,0 +1,484 @@
+{
+  "issue": 539,
+  "mode": "wasm",
+  "url": "http://127.0.0.1:54262/components/hierarchy-item-browsers",
+  "browser": "Edge",
+  "startedAt": "2026-12-18T19:47:18.197Z",
+  "assertions": [
+    {
+      "name": "browser component root and labelled tree exist",
+      "passed": true,
+      "details": {
+        "role": "tree",
+        "label": "Folder locations",
+        "direction": "ltr",
+        "treeitems": 2
+      }
+    },
+    {
+      "name": "current-path region exposes its localized name",
+      "passed": true,
+      "details": {
+        "role": "region",
+        "label": "Files and folders",
+        "direction": "ltr",
+        "items": [
+          "Engineering",
+          "",
+          "",
+          "Operations",
+          "",
+          "",
+          "Shared runbook",
+          "",
+          ""
+        ],
+        "text": "Engineering\nOperations\nShared runbook"
+      }
+    },
+    {
+      "name": "path selector has a localized accessible name",
+      "passed": true,
+      "details": {
+        "value": "0",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace"
+        ]
+      }
+    },
+    {
+      "name": "root path starts at root",
+      "passed": true,
+      "details": {
+        "value": "0",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace"
+        ]
+      }
+    },
+    {
+      "name": "initial tree has both workspace folders",
+      "passed": true,
+      "details": {
+        "role": "tree",
+        "label": "Folder locations",
+        "direction": "ltr",
+        "treeitems": 2
+      }
+    },
+    {
+      "name": "initial list has root folder entries",
+      "passed": true,
+      "details": {
+        "items": [
+          "Engineering",
+          "",
+          "",
+          "Operations",
+          "",
+          "",
+          "Shared runbook",
+          "",
+          ""
+        ],
+        "text": "Engineering\nOperations\nShared runbook"
+      }
+    },
+    {
+      "name": "tree click updates parent path",
+      "passed": true,
+      "details": {
+        "root": true,
+        "tree": {
+          "role": "tree",
+          "label": "Folder locations",
+          "direction": "ltr",
+          "treeitems": 4
+        },
+        "region": {
+          "role": "region",
+          "label": "Files and folders",
+          "direction": "ltr",
+          "items": [
+            "Experience",
+            "",
+            "",
+            "Platform",
+            "",
+            "",
+            "Architecture overview",
+            "",
+            ""
+          ],
+          "text": "Experience\nPlatform\nArchitecture overview"
+        },
+        "path": {
+          "value": "1",
+          "ariaLabel": "Current folder path",
+          "options": [
+            "Workspace",
+            "Engineering"
+          ]
+        },
+        "labels": [
+          "Back",
+          "Forward",
+          "Up one level",
+          "Current folder path",
+          "Folder locations",
+          "Files and folders",
+          "Rename item",
+          "Delete item",
+          "Rename item",
+          "Delete item",
+          "Rename item",
+          "Delete item",
+          "File name",
+          "Use this name"
+        ],
+        "scrollWidth": 1280,
+        "innerWidth": 1280
+      }
+    },
+    {
+      "name": "tree selection navigates the current path to Engineering",
+      "passed": true,
+      "details": {
+        "value": "1",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace",
+          "Engineering"
+        ]
+      }
+    },
+    {
+      "name": "current list updates to Platform and Experience",
+      "passed": true,
+      "details": [
+        "Experience",
+        "",
+        "",
+        "Platform",
+        "",
+        "",
+        "Architecture overview",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "click target is visible and enabled: Experience",
+      "passed": true,
+      "details": {
+        "x": 466.5,
+        "y": 470.34375,
+        "w": 107,
+        "h": 36,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "div",
+        "text": "Experience"
+      }
+    },
+    {
+      "name": "keyboard-style activation opens a folder",
+      "passed": true,
+      "details": {
+        "value": "2",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace",
+          "Engineering",
+          "Experience"
+        ]
+      }
+    },
+    {
+      "name": "click target is visible and enabled: Up one level",
+      "passed": true,
+      "details": {
+        "x": 400,
+        "y": 470.34375,
+        "w": 24,
+        "h": 24,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Up one level"
+      }
+    },
+    {
+      "name": "double-click target is visible and enabled: Platform",
+      "passed": true,
+      "details": {
+        "x": 848,
+        "y": 470.34375,
+        "w": 574,
+        "h": 32,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Platform"
+      }
+    },
+    {
+      "name": "double-click folder opens slash-separated path",
+      "passed": true,
+      "details": {
+        "value": "2",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace",
+          "Engineering",
+          "Platform"
+        ]
+      }
+    },
+    {
+      "name": "file rows are rendered with Bluent button semantics",
+      "passed": true,
+      "details": [
+        "API contract.md",
+        "",
+        "",
+        "Deployment checklist.md",
+        "",
+        "",
+        "Service map.pdf",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "optional edit callbacks expose rename and delete actions",
+      "passed": true
+    },
+    {
+      "name": "double-click target is visible and enabled: Deployment checklist.md",
+      "passed": true,
+      "details": {
+        "x": 840.5,
+        "y": 470.34375,
+        "w": 559,
+        "h": 32,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Deployment checklist.md"
+      }
+    },
+    {
+      "name": "double-click file invokes OnSelect",
+      "passed": true
+    },
+    {
+      "name": "click target is visible and enabled: Up one level",
+      "passed": true,
+      "details": {
+        "x": 400,
+        "y": 470.34375,
+        "w": 24,
+        "h": 24,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Up one level"
+      }
+    },
+    {
+      "name": "Up navigates to the parent breadcrumb segment",
+      "passed": true,
+      "details": {
+        "value": "1",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace",
+          "Engineering"
+        ]
+      }
+    },
+    {
+      "name": "click target is visible and enabled: Back",
+      "passed": true,
+      "details": {
+        "x": 352,
+        "y": 470.34375,
+        "w": 24,
+        "h": 24,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Back"
+      }
+    },
+    {
+      "name": "Back restores the previous path",
+      "passed": true,
+      "details": {
+        "value": "2",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace",
+          "Engineering",
+          "Platform"
+        ]
+      }
+    },
+    {
+      "name": "click target is visible and enabled: Forward",
+      "passed": true,
+      "details": {
+        "x": 376,
+        "y": 470.34375,
+        "w": 24,
+        "h": 24,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Forward"
+      }
+    },
+    {
+      "name": "Forward restores the newer path",
+      "passed": true,
+      "details": {
+        "value": "1",
+        "ariaLabel": "Current folder path",
+        "options": [
+          "Workspace",
+          "Engineering"
+        ]
+      }
+    },
+    {
+      "name": "double-click target is visible and enabled: Platform",
+      "passed": true,
+      "details": {
+        "x": 840.5,
+        "y": 470.34375,
+        "w": 559,
+        "h": 32,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Platform"
+      }
+    },
+    {
+      "name": "click target is visible and enabled: API contract.md",
+      "passed": true,
+      "details": {
+        "x": 840.5,
+        "y": 470.34375,
+        "w": 559,
+        "h": 32,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "API contract.md"
+      }
+    },
+    {
+      "name": "single-click row proposes selected file name",
+      "passed": true
+    },
+    {
+      "name": "click target is visible and enabled: Use this name",
+      "passed": true,
+      "details": {
+        "x": 1024.359375,
+        "y": 470.34375,
+        "w": 125.28125,
+        "h": 32,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Use this name"
+      }
+    },
+    {
+      "name": "primary action invokes OnSelect callback",
+      "passed": true
+    },
+    {
+      "name": "click target is visible and enabled: Delete item",
+      "passed": true,
+      "details": {
+        "x": 1177,
+        "y": 470.34375,
+        "w": 24,
+        "h": 24,
+        "disabled": false,
+        "inside": true,
+        "hit": true,
+        "tag": "button",
+        "text": "Delete item"
+      }
+    },
+    {
+      "name": "Delete callback is invoked and row is removed",
+      "passed": true,
+      "details": "Select existing items only\nAdd sample file\nRefresh browser\nWorkspace\nEngineering\nPlatform\nNew folder\nEngineering\nPlatform\nExperience\nOperations\nDeployment checklist.md\nService map.pdf\nFile name\nUse this name\nCancel\n\nDeleted Engineering/Platform/API contract.md.\n\nProvider requests: 40"
+    },
+    {
+      "name": "360px layout avoids page-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "componentWidth": 301,
+        "regionWidth": 299
+      }
+    },
+    {
+      "name": "Persian demo keeps nested browser in RTL context",
+      "passed": true,
+      "details": {
+        "found": true,
+        "dir": "rtl",
+        "regionLabel": "فایل‌ها و پوشه‌ها",
+        "scroll": 325,
+        "width": 325
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedResponses": [],
+  "ignoredResponses": [
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:54262/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "reason": "Optional DevServer hot-reload file."
+    }
+  ],
+  "screenshots": [
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-root.png",
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-engineering.png",
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-platform.png",
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-selected.png",
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-deleted.png",
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-narrow-rtl.png",
+    "D:\\projects\\Bluent-issue-539\\docs\\v3\\quality\\evidence\\issue-539\\runtime\\hierarchy-edge-wasm-dark-reduced-motion.png"
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "finishedAt": "2026-12-18T19:47:29.802Z",
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  }
+}

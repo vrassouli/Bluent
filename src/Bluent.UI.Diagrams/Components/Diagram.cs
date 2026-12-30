@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Elements;
+using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Diagram;
 using Bluent.UI.Diagrams.Tools;
 using Bluent.UI.Diagrams.Tools.Drawings.Diagram;
@@ -88,8 +88,6 @@ public partial class Diagram : DrawingCanvas, IDiagramElementContainer
     protected override void ActivatePanTool()
     {
         var tool = new DiagramDragTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 
@@ -98,8 +96,6 @@ public partial class Diagram : DrawingCanvas, IDiagramElementContainer
     protected override void ActivateDeleteTool()
     {
         var tool = new DiagramDeleteElementsTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 

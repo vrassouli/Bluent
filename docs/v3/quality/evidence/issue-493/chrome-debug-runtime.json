@@ -1,0 +1,36 @@
+{
+  "issue": 493,
+  "branch": "v3/issue-493-toolbarbuttons",
+  "date": "2026-12-15",
+  "browser": "Chrome",
+  "mode": "Debug InteractiveWebAssembly",
+  "viewport": [
+    { "width": 1280, "height": 900, "theme": "light", "direction": "ltr" },
+    { "width": 1280, "height": 900, "theme": "dark", "direction": "rtl" },
+    { "width": 390, "height": 844, "theme": "dark", "direction": "rtl" }
+  ],
+  "route": "/components/toolbar-buttons",
+  "httpStatus": 200,
+  "assertions": {
+    "initialSaveUndoRedoDisabled": true,
+    "addEditEnablesSaveAndUndo": true,
+    "undoRestoresPreviousDocumentTitle": true,
+    "redoRestoresEditedDocumentTitle": true,
+    "saveInvokesHostCallbackAndCommitsSavePoint": true,
+    "undoAfterSaveMarksDocumentDirty": true,
+    "redoBackToSavePointClearsDirtyState": true,
+    "documentSwitchPreservesIndependentCommandManagers": true,
+    "oldDocumentEventsDoNotAffectActiveDocument": true,
+    "activeDocumentBodyRefreshesOnCommandManagerEvents": true,
+    "iconOnlyButtonsUsePersianTooltipAccessibleNames": true,
+    "toolbarArrowRightThenSpaceExecutesRedo": true,
+    "darkThemeAndGlobalRtlToggle": true,
+    "mobileViewportNoToolbarOverflow": true
+  },
+  "limits": [
+    "This is a local Chrome Debug runtime, not a production-published Server/WebAssembly cross-browser matrix.",
+    "No Edge run is included.",
+    "No native Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver session was performed.",
+    "Browser screenshot MCP images were inspected but are not persisted by the browser capture service."
+  ]
+}

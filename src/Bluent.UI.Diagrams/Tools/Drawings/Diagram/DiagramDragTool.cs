@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Diagram;
+using Bluent.UI.Diagrams.Commands.Diagram;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Diagram;
 using Bluent.UI.Diagrams.Extensions;
@@ -26,9 +26,9 @@ internal class DiagramDragTool : DiagramSinglePointerToolBase
         if (Canvas.Tool is not null)
             return;
 
-        if (Canvas.SelectedElements.Any())
+        if (Canvas.AllowDrag && Canvas.SelectedElements.Any())
             Drag(e);
-        else
+        else if (Canvas.AllowPan)
             Pan(e);
     }
 
@@ -48,6 +48,17 @@ internal class DiagramDragTool : DiagramSinglePointerToolBase
             }
         }
 
+        _panStart = null;
+        _dragStart = null;
+        _dragDelta = null;
+    }
+
+    protected override void OnTargetPointerCancelled()
+    {
+        foreach (var element in Canvas.SelectedElements.OfType<IDiagramNode>())
+            element.CancelDrag();
+
+        Canvas.CancelPan();
         _panStart = null;
         _dragStart = null;
         _dragDelta = null;

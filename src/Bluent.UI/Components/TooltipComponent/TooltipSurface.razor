@@ -1,14 +1,14 @@
-﻿@using Bluent.UI.Components.PopoverComponent
+@using Bluent.UI.Components.PopoverComponent
 @using Bluent.UI.Services
 @using Bluent.UI.Services.Abstractions
 @using Humanizer
 @inherits PopoverSurface
 
-<div id="@Context.Config.SurfaceId" class="bui-popover-surface @(Context.Config.Appearance.ToString().Kebaberize()) @(Context.Config.Settings.Placement.ToString().Kebaberize())">
+<div id="@Context.Config.SurfaceId" class="bui-popover-surface bui-tooltip @(Context.Config.Appearance.ToString().Kebaberize()) @(Context.Config.Settings.Placement.ToString().Kebaberize())" role="tooltip">
     @Context.Content
     @if (Context.Config.DisplayArrow)
     {
-        <div class="arrow"></div>
+        <div class="arrow" aria-hidden="true"></div>
     }
 </div>
 @code {

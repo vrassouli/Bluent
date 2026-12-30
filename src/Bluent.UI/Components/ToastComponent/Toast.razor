@@ -1,14 +1,19 @@
 ﻿@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-<div @attributes=AdditionalAttributes 
-     id="@Id" 
-     class="@GetComponentClass()" 
+<div @attributes=AdditionalAttributes
+     id="@Id"
+     class="@GetComponentClass()"
      style="@Style"
+     role="@GetAnnouncementRole()"
+     aria-live="@GetAnnouncementLive()"
+     aria-atomic="@GetAnnouncementAtomic()"
      @onanimationend="AnimationEndedHandler"
      @onpointerenter="PointerEnterHandle"
-     @onpointerleave="PointerLeaveHandler">
-    <div class="content">
+     @onpointerleave="PointerLeaveHandler"
+     @onfocusin="FocusEnterHandle"
+     @onfocusout="FocusLeaveHandler">
+    <div class="content" @onanimationend:stopPropagation="true">
         <CascadingValue Value="this" IsFixed>
             @ChildContent
         </CascadingValue>

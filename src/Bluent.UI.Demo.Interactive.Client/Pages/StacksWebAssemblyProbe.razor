@@ -1,0 +1,53 @@
+@page "/compatibility/stacks-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+
+<PageTitle>Stack WebAssembly probe</PageTitle>
+
+<div class="p-5">
+    <h1>Stack WebAssembly probe</h1>
+    <p>Interactive WebAssembly smoke coverage for the Stack public contract.</p>
+    <label for="stack-wasm-orientation">Orientation</label>
+    <select id="stack-wasm-orientation" data-testid="stack-wasm-orientation" class="form-select mb-3" @bind="_orientation">
+        <option value="Horizontal">Horizontal</option>
+        <option value="Vertical">Vertical</option>
+    </select>
+    <label class="form-check-label d-block mb-3">
+        <input type="checkbox" data-testid="stack-wasm-wrap" class="form-check-input me-2" @bind="_wrap" />Wrap
+    </label>
+    <label class="form-check-label d-block mb-3">
+        <input type="checkbox" data-testid="stack-wasm-reverse" class="form-check-input me-2" @bind="_reverse" />Reverse
+    </label>
+    <Stack Orientation="_orientation"
+           HorizontalAlignment="StackAlignment.Center"
+           VerticalAlignment="StackAlignment.Center"
+           HorizontalGap="var(--spacingHorizontalM)"
+           VerticalGap="var(--spacingVerticalM)"
+           Wrap="_wrap"
+           Reverse="_reverse"
+           Tooltip="WebAssembly Stack layout"
+           Class="border rounded-3 p-3"
+           data-testid="stack-wasm-root">
+        <div class="stack-probe-item">First</div>
+        <div class="stack-probe-item">Second</div>
+        <div class="stack-probe-item">Third</div>
+    </Stack>
+    <Containers />
+    <span data-testid="stack-wasm-ready" role="status" class="visually-hidden">WebAssembly ready</span>
+</div>
+
+<style>
+    .stack-probe-item {
+        min-width: 5rem;
+        padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+        border-radius: var(--borderRadiusMedium);
+        background: var(--colorBrandBackground2);
+        color: var(--colorNeutralForeground1);
+    }
+</style>
+
+@code {
+    private Orientation _orientation = Orientation.Horizontal;
+    private bool _wrap = true;
+    private bool _reverse;
+}

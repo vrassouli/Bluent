@@ -1,0 +1,24 @@
+@page "/compatibility/dialogs-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+
+@* #459: run the exact shared Dialog showcase in a production-published InteractiveServer circuit. *@
+<Containers />
+<Dialogs />
+<span id="dialog-server-ready" data-testid="dialog-server-ready" data-ready="@(_interactiveReady ? "true" : "false")" role="status" class="visually-hidden">InteractiveServer ready</span>
+
+@code {
+    private bool _interactiveReady;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

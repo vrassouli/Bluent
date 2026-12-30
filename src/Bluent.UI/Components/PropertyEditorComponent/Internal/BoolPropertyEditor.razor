@@ -1,27 +1,18 @@
 ﻿@using System.Reflection
 
-<Bluent.UI.Components.Checkbox TValue="bool?"
-                               Value="Value"
-                               ValueExpression="() => Value"
-                               ValueChanged="OnValueChanged" 
-                               id="@Property.Name"
-                               Class="flex-fill"/>
-<PropertyDescription Property="Property" />
+<Bluent.UI.Components.Checkbox TValue="bool?" Value="@Value" ValueExpression="@(() => Value)" ValueChanged="@OnValueChanged" id="@Editor.GetInputId(Property)" Class="flex-fill" />
+<PropertyDescription Property="@Property" />
 
 @code {
     [Parameter] public PropertyInfo Property { get; set; } = null!;
     [Parameter] public object Object { get; set; } = null!;
     [Parameter] public EventCallback ValueUpdated { get; set; }
-    [CascadingParameter] public PropertyEditor Editor { get; set; } = default!;
-
-    private bool? Value => Property.GetValue(Object) as bool?;
+    [CascadingParameter] public Bluent.UI.Components.PropertyEditor Editor { get; set; } = default!;
+    private bool? Value => Property.GetValue(Object) is bool value ? value : null;
 
     private async Task OnValueChanged(bool? newValue)
     {
-        var convertedValue = Convert.ChangeType(newValue, Property.PropertyType);
-        //Property.SetValue(Object, convertedValue);
-        Editor.SetPropertyValue(Object, convertedValue, Property);
-
+        Editor.SetPropertyValue(Object, newValue, Property);
         await ValueUpdated.InvokeAsync();
     }
 }

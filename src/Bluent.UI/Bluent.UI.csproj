@@ -46,21 +46,26 @@
 
     <ItemGroup>
         <PackageReference Include="BuildBundlerMinifier2022" Version="2.9.11" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.7" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
         <PackageReference Include="Humanizer.Core" Version="3.0.10" />
-        <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.7" />
-        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.7" />
+        <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.16" />
     </ItemGroup>
     <Target Name="BundleMinify" BeforeTargets="BeforeBuild">
         <Exec Command="dotnet tool restore" />
         <Exec Command="dotnet bundle" />
     </Target>
-    <Target Name="PreBuild" BeforeTargets="PreBuildEvent" Condition="'$(Configuration)' == 'Debug'">
+    <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.js" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.js.map" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.global.js" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.global.js.map" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
     </Target>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="RegexSampleGeneratorTest" />
+        <InternalsVisibleTo Include="Bluent.UI.Utilities" />
+    </ItemGroup>
 
     <ItemGroup>
         <SupportedPlatform Include="browser" />

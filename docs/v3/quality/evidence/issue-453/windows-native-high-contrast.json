@@ -1,0 +1,131 @@
+{
+  "issue": 453,
+  "capturedAt": "2026-12-05T13:35:58.491Z",
+  "os": "Windows 11 Pro build 28000",
+  "browser": "Chrome headed",
+  "renderMode": "Production InteractiveServer",
+  "route": "/compatibility/action-cards-server",
+  "nativeHighContrast": true,
+  "checksPassed": 8,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "name": "headed Chrome receives native Windows forced-colors state",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "scheme": {
+          "background": "rgb(32, 32, 32)",
+          "text": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "highlight": "rgb(142, 227, 240)"
+        },
+        "card": {
+          "background": "rgb(32, 32, 32)",
+          "text": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "shadow": "none",
+          "afterBorder": "rgb(255, 255, 255)"
+        },
+        "disclosure": {
+          "found": true,
+          "background": "rgb(32, 32, 32)",
+          "text": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "name": "ActionCard root resolves Canvas / CanvasText and removes elevation",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "scheme": {
+          "background": "rgb(32, 32, 32)",
+          "text": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "highlight": "rgb(142, 227, 240)"
+        },
+        "card": {
+          "background": "rgb(32, 32, 32)",
+          "text": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "shadow": "none",
+          "afterBorder": "rgb(255, 255, 255)"
+        },
+        "disclosure": {
+          "found": true,
+          "background": "rgb(32, 32, 32)",
+          "text": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "name": "ActionCard disclosure resolves native ButtonFace / ButtonText palette",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "background": "rgb(32, 32, 32)",
+        "text": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "native forced-colors focus-visible indicators are visible with system Highlight on action and disclosure controls",
+      "pass": true,
+      "detail": [
+        {
+          "label": "primary action",
+          "found": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "outlineColor": "rgb(142, 227, 240)"
+        },
+        {
+          "label": "disclosure",
+          "found": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineOffset": "0px",
+          "outlineColor": "rgb(142, 227, 240)"
+        }
+      ]
+    },
+    {
+      "name": "native browser accessibility tree exposes named group and disclosure control",
+      "pass": true,
+      "detail": {
+        "groups": 1,
+        "disclosures": 1
+      }
+    },
+    {
+      "name": "native Windows contrast at 320px has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304
+      }
+    },
+    {
+      "name": "native Windows contrast at 320px RTL has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "viewport": 320,
+        "document": 320,
+        "body": 311
+      }
+    },
+    {
+      "name": "native browser session has no runtime, console or network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "evidenceBoundary": "Native Windows Contrast Themes verified for this environment and route. This report does not claim spoken Narrator/NVDA acceptance, numeric contrast certification, VoiceOver, or WCAG conformance."
+}

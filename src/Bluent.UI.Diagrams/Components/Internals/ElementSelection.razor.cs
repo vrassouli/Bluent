@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Basic;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Abstractions;
 using Bluent.UI.Diagrams.Extensions;
@@ -32,6 +32,7 @@ public partial class ElementSelection : IDisposable
         {
             _point = point;
             _pointerId = e.PointerId;
+            _startPoint = Canvas.ScreenToDiagram(e.ToClientPoint());
         }
     }
 
@@ -50,6 +51,11 @@ public partial class ElementSelection : IDisposable
 
     public void Dispose()
     {
+        Cancel();
+
+        if (Canvas is null)
+            return;
+
         Canvas.PointerMove -= OnPointerMove;
         Canvas.PointerUp -= OnPointerUp;
         Canvas.PointerLeave -= OnPointerLeave;
@@ -98,6 +104,9 @@ public partial class ElementSelection : IDisposable
 
     private void Cancel()
     {
+        if (_point is not null && Element is IHasUpdatablePoints updatable)
+            updatable.UpdatePoint(_point, _point.Point);
+
         Reset();
     }
 

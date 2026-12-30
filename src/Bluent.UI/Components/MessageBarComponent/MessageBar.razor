@@ -1,14 +1,14 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
 @if (_dismissed)
     return;
 
 <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <div class="icon">
+    <div class="icon" aria-hidden="true">
         <Icon Value="@GetIcon()" Variant="IconVariant.Filled" />
     </div>
-    <div class="body">
+    <div class="body" role="@GetLiveRegionRole()" aria-atomic="true">
         @ChildContent
     </div>
     @if (Dismissable)
@@ -17,7 +17,9 @@
             <Button Appearance="ButtonAppearance.Transparent"
                     Size="ButtonSize.Small"
                     Icon="@FluentIcons.Dismiss"
-                    OnClick="HandleDismiss" />
+                    OnClick="HandleDismiss"
+                    aria-label="@GetDismissButtonAccessibleName()"
+                    title="@GetDismissButtonAccessibleName()" />
         </div>
     }
     @if (Actions != null)

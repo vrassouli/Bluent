@@ -1,4 +1,4 @@
-# Bluent Quality and Validation Policy
+﻿# Bluent Quality and Validation Policy
 
 This file defines the evidence required before an agent or contributor may claim that Bluent work is complete or validated.
 
@@ -53,7 +53,10 @@ For package-affecting work, also run Release packing for affected packable proje
 - Update `llms.txt` when canonical documentation is added, moved, or removed.
 - Update component inventory when public component coverage changes.
 
-## Issue #406 consumer-skill validation
+## Issue #406 consumer-skill validation (completed workstream; reuse only when revisiting it)
+
+Issue #406 is closed and PR #407 is merged. The checks below preserve its acceptance contract for future changes to the consumer Skill; they are not the active #418 task gate.
+
 
 The consumer skill has additional acceptance evidence beyond ordinary documentation changes:
 
@@ -115,3 +118,16 @@ A sprint may be marked complete only when:
 - required validation has run;
 - known limitations and remaining risks are explicit;
 - project tracking and public issue/PR status agree.
+
+
+## Issue #421 dedicated Demo route/API gate (2026-12-21)
+
+The `v3-quality-gates.yml` evidence job also validates the issue-specific component route/API ledger with `scripts/quality/audit_v3_component_demos.py --check` and its negative-control tests. Run locally:
+
+```bash
+python3 scripts/quality/audit_v3_component_demos.py --check
+python -m unittest discover -s scripts/quality -p 'test_v3_component_demos.py' -v
+dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
+```
+
+This route/API gate is not component-family acceptance, browser runtime, visual design approval, GitHub Pages refresh acceptance or native AT certification. Keep the 18-pilot/66-family Component Lab metrics independent from the 106 public candidate census.

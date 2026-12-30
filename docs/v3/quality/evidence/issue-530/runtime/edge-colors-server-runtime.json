@@ -1,0 +1,604 @@
+{
+  "issue": 530,
+  "mode": "Production InteractiveServer",
+  "browser": "Edge (headless CDP)",
+  "base": "http://127.0.0.1:52492",
+  "route": "/compatibility/colors-server",
+  "checks": [
+    {
+      "label": "production InteractiveServer creates SignalR WebSocket",
+      "passed": true,
+      "detail": {
+        "created": true,
+        "handshake": 101,
+        "clientFrames": 12,
+        "clientFrameSamples": [
+          {
+            "opcode": 1,
+            "mask": true,
+            "payload": "{\"protocol\":\"blazorpack\",\"version\":1}\u001e"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "ApEG"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "7QmVAYChMKxTdGFydENpcmN1aXSUt2h0dHA6Ly8xMjcuMC4wLjE6NTI0OTIv2TJodHRwOi8vMTI3LjAuMC4xOjUyNDkyL2NvbXBhdGliaWxpdHkvY29sb3JzLXNlcnZlcqJbXdoEiENmREo4Q3lkZzQrdURXSlBo"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "rxCVAYDAtFVwZGF0ZVJvb3RDb21wb25lbnRzktoDh3siYmF0Y2hJZCI6MSwib3BlcmF0aW9ucyI6W3sidHlwZSI6ImFkZCIsInNzckNvbXBvbmVudElkIjoxLCJtYXJrZXIiOnsidHlwZSI6InNlcnZlciIsInBy"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSAsA="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSA8A="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "OZUBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwPDu1szLHRydWUseyJfX2pzT2JqZWN0SWQiOjF9XQ=="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "OZUBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwTDu1s0LHRydWUseyJfX2pzT2JqZWN0SWQiOjJ9XQ=="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "K5UBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwXDrVs1LHRydWUsbnVsbF0="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "5AKVAYDAt0JlZ2luSW52b2tlRG90TmV0RnJvbUpTlaExwLJEaXNwYXRjaEV2ZW50QXN5bmMB2gEtW3siZXZlbnRIYW5kbGVySWQiOjEsImV2ZW50TmFtZSI6ImNsaWNrIiwiZXZlbnRGaWVsZEluZm8iOm51bGx9"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSBMA="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "K5UBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwbDrVs2LHRydWUsbnVsbF0="
+          }
+        ],
+        "serverFrames": 13,
+        "serverFrameSamples": [
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "e30e"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "ZZYBgMCwSlMuQmVnaW5JbnZva2VKU5YC2SlCbGF6b3IuX2ludGVybmFsLmF0dGFjaFdlYlJlbmRlcmVySW50ZXJvcL5bMSx7Il9fZG90TmV0T2JqZWN0IjoxfSx7fSx7fV0DAAGQ"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "4wGVA4ChMAPZ20NmREo4Q3lkZzQtdURXSlBocWxTamRQYW1JLTlrWk80Qy1hRlhMdXFzNHNINF9IbzFOVTROYjlzNE5yZDRLc2U2NTkwRm5CallzTEpnQ0ptcy1pTDAwMHJkX1dMWEpsSFExSngtWUFacUtnYXA0"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "HJYBgMCySlMuQXR0YWNoQ29tcG9uZW50kgChMZA="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "lzKWAYDArkpTLlJlbmRlckJhdGNokgLFGP4AAAAAAQAAAAEAAAAAAAAAAAAAAP////8BAAAAAgAAAAEAAAAAAAAAcAAAAP////8BAAAAAQAAAHQAAAD/////AgAAAAEAAAABAAAAAAAAAH0AAAD/////AwAAAA8A"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "IpYBgMC6SlMuRW5kVXBkYXRlUm9vdENvbXBvbmVudHORAZA="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "7AGWAYDArkpTLlJlbmRlckJhdGNokgPE1AAAAAADAAAABgAAAAAAAAAAAAAA/////wMAAAALAAAAAAAAAP////8HAAAAAAAAAAAAAAD/////AQAAAAAAAAACAAAAAAAAAAMAAAAAAAAACQAAAAAAAAAKAAAAAAAA"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "V5YBgMCwSlMuQmVnaW5JbnZva2VKU5YDpmltcG9ydNkzWyIuL19jb250ZW50L0JsdWVudC5VSS5DaGFydHMvYmx1ZW50LnVpLmNoYXJ0cy5qcyJdAQABkA=="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "TpYBgMCwSlMuQmVnaW5JbnZva2VKU5YErkNoYXJ0SnMuY3JlYXRl2SJbeyJfX2RvdE5ldE9iamVjdCI6Mn0sImYxYTA0ODhmYyJdAQEBkA=="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "pweWAYDAsEpTLkJlZ2luSW52b2tlSlOWBaRpbml02gOEW3siZGF0YSI6eyJsYWJlbHMiOlsiSmFuIiwiRmViIiwiTWFyIiwiQXByIiwiTWF5IiwiSnVuIl0sImRhdGFzZXRzIjpbeyJkYXRhIjpbOC4yLDkuNSw3"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "ng+WAYDArkpTLlJlbmRlckJhdGNokgTFB4UAAAAATAAAAAYAAAAAAAAAAAAAAP////8GAAAABQAAAAAAAAD/////BgAAAAIAAAAAAAAA/////wYAAAAAAAAAAAAAAP////8GAAAAAgAAAAAAAAD/////BQAAAAAA"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "H5YBgMCySlMuRW5kSW52b2tlRG90TmV0k6Exw6J7fZA="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "oAeWAYDAsEpTLkJlZ2luSW52b2tlSlOWBqZ1cGRhdGXaA3tbeyJkYXRhIjp7ImxhYmVscyI6WyJKYW4iLCJGZWIiLCJNYXIiLCJBcHIiLCJNYXkiLCJKdW4iXSwiZGF0YXNldHMiOlt7ImRhdGEiOls5LDEwLDEx"
+          }
+        ],
+        "framesBeforeClick": {
+          "client": 9,
+          "server": 10
+        }
+      }
+    },
+    {
+      "label": "SignalR handshake status is 101",
+      "passed": true,
+      "detail": {
+        "created": true,
+        "handshake": 101,
+        "clientFrames": 12,
+        "clientFrameSamples": [
+          {
+            "opcode": 1,
+            "mask": true,
+            "payload": "{\"protocol\":\"blazorpack\",\"version\":1}\u001e"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "ApEG"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "7QmVAYChMKxTdGFydENpcmN1aXSUt2h0dHA6Ly8xMjcuMC4wLjE6NTI0OTIv2TJodHRwOi8vMTI3LjAuMC4xOjUyNDkyL2NvbXBhdGliaWxpdHkvY29sb3JzLXNlcnZlcqJbXdoEiENmREo4Q3lkZzQrdURXSlBo"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "rxCVAYDAtFVwZGF0ZVJvb3RDb21wb25lbnRzktoDh3siYmF0Y2hJZCI6MSwib3BlcmF0aW9ucyI6W3sidHlwZSI6ImFkZCIsInNzckNvbXBvbmVudElkIjoxLCJtYXJrZXIiOnsidHlwZSI6InNlcnZlciIsInBy"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSAsA="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSA8A="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "OZUBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwPDu1szLHRydWUseyJfX2pzT2JqZWN0SWQiOjF9XQ=="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "OZUBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwTDu1s0LHRydWUseyJfX2pzT2JqZWN0SWQiOjJ9XQ=="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "K5UBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwXDrVs1LHRydWUsbnVsbF0="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "5AKVAYDAt0JlZ2luSW52b2tlRG90TmV0RnJvbUpTlaExwLJEaXNwYXRjaEV2ZW50QXN5bmMB2gEtW3siZXZlbnRIYW5kbGVySWQiOjEsImV2ZW50TmFtZSI6ImNsaWNrIiwiZXZlbnRGaWVsZEluZm8iOm51bGx9"
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSBMA="
+          },
+          {
+            "opcode": 2,
+            "mask": true,
+            "payload": "K5UBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwbDrVs2LHRydWUsbnVsbF0="
+          }
+        ],
+        "serverFrames": 13,
+        "serverFrameSamples": [
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "e30e"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "ZZYBgMCwSlMuQmVnaW5JbnZva2VKU5YC2SlCbGF6b3IuX2ludGVybmFsLmF0dGFjaFdlYlJlbmRlcmVySW50ZXJvcL5bMSx7Il9fZG90TmV0T2JqZWN0IjoxfSx7fSx7fV0DAAGQ"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "4wGVA4ChMAPZ20NmREo4Q3lkZzQtdURXSlBocWxTamRQYW1JLTlrWk80Qy1hRlhMdXFzNHNINF9IbzFOVTROYjlzNE5yZDRLc2U2NTkwRm5CallzTEpnQ0ptcy1pTDAwMHJkX1dMWEpsSFExSngtWUFacUtnYXA0"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "HJYBgMCySlMuQXR0YWNoQ29tcG9uZW50kgChMZA="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "lzKWAYDArkpTLlJlbmRlckJhdGNokgLFGP4AAAAAAQAAAAEAAAAAAAAAAAAAAP////8BAAAAAgAAAAEAAAAAAAAAcAAAAP////8BAAAAAQAAAHQAAAD/////AgAAAAEAAAABAAAAAAAAAH0AAAD/////AwAAAA8A"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "IpYBgMC6SlMuRW5kVXBkYXRlUm9vdENvbXBvbmVudHORAZA="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "7AGWAYDArkpTLlJlbmRlckJhdGNokgPE1AAAAAADAAAABgAAAAAAAAAAAAAA/////wMAAAALAAAAAAAAAP////8HAAAAAAAAAAAAAAD/////AQAAAAAAAAACAAAAAAAAAAMAAAAAAAAACQAAAAAAAAAKAAAAAAAA"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "V5YBgMCwSlMuQmVnaW5JbnZva2VKU5YDpmltcG9ydNkzWyIuL19jb250ZW50L0JsdWVudC5VSS5DaGFydHMvYmx1ZW50LnVpLmNoYXJ0cy5qcyJdAQABkA=="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "TpYBgMCwSlMuQmVnaW5JbnZva2VKU5YErkNoYXJ0SnMuY3JlYXRl2SJbeyJfX2RvdE5ldE9iamVjdCI6Mn0sImYxYTA0ODhmYyJdAQEBkA=="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "pweWAYDAsEpTLkJlZ2luSW52b2tlSlOWBaRpbml02gOEW3siZGF0YSI6eyJsYWJlbHMiOlsiSmFuIiwiRmViIiwiTWFyIiwiQXByIiwiTWF5IiwiSnVuIl0sImRhdGFzZXRzIjpbeyJkYXRhIjpbOC4yLDkuNSw3"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "ng+WAYDArkpTLlJlbmRlckJhdGNokgTFB4UAAAAATAAAAAYAAAAAAAAAAAAAAP////8GAAAABQAAAAAAAAD/////BgAAAAIAAAAAAAAA/////wYAAAAAAAAAAAAAAP////8GAAAAAgAAAAAAAAD/////BQAAAAAA"
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "H5YBgMCySlMuRW5kSW52b2tlRG90TmV0k6Exw6J7fZA="
+          },
+          {
+            "opcode": 2,
+            "mask": false,
+            "payload": "oAeWAYDAsEpTLkJlZ2luSW52b2tlSlOWBqZ1cGRhdGXaA3tbeyJkYXRhIjp7ImxhYmVscyI6WyJKYW4iLCJGZWIiLCJNYXIiLCJBcHIiLCJNYXkiLCJKdW4iXSwiZGF0YXNldHMiOlt7ImRhdGEiOls5LDEwLDEx"
+          }
+        ],
+        "framesBeforeClick": {
+          "client": 9,
+          "server": 10
+        }
+      }
+    },
+    {
+      "label": "canvas is named, keyboard accessible and focusable",
+      "passed": true,
+      "detail": {
+        "found": true,
+        "width": 1064,
+        "height": 532,
+        "role": "img",
+        "label": "InteractiveServer automatic Fluent Colors chart showing actual, forecast and target values.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "colors": [
+          {
+            "name": "--colorBrandForeground1",
+            "rgb": [
+              18,
+              103,
+              180
+            ],
+            "pixels": 3050
+          },
+          {
+            "name": "--colorPaletteGreenBorder2",
+            "rgb": [
+              16,
+              124,
+              16
+            ],
+            "pixels": 1236
+          },
+          {
+            "name": "--colorPaletteDarkOrangeBorder2",
+            "rgb": [
+              218,
+              59,
+              1
+            ],
+            "pixels": 902
+          }
+        ],
+        "rows": 6,
+        "revision": "0",
+        "text": "Server data · revision 0"
+      }
+    },
+    {
+      "label": "companion table contains six rows",
+      "passed": true,
+      "detail": {
+        "rows": 6
+      }
+    },
+    {
+      "label": "all three Fluent series colors are visibly drawn on canvas",
+      "passed": true,
+      "detail": [
+        {
+          "name": "--colorBrandForeground1",
+          "rgb": [
+            18,
+            103,
+            180
+          ],
+          "pixels": 3050
+        },
+        {
+          "name": "--colorPaletteGreenBorder2",
+          "rgb": [
+            16,
+            124,
+            16
+          ],
+          "pixels": 1236
+        },
+        {
+          "name": "--colorPaletteDarkOrangeBorder2",
+          "rgb": [
+            218,
+            59,
+            1
+          ],
+          "pixels": 902
+        }
+      ]
+    },
+    {
+      "label": "server data-update Button is available",
+      "passed": true,
+      "detail": {
+        "x": 177.875,
+        "y": 783.5,
+        "disabled": false,
+        "tag": "BUTTON",
+        "handlerAttributes": [
+          "type",
+          "data-colors-server-update",
+          "id",
+          "class"
+        ]
+      }
+    },
+    {
+      "label": "server interaction updates state and preserves Fluent palette",
+      "passed": true,
+      "detail": {
+        "found": true,
+        "width": 1064,
+        "height": 532,
+        "role": "img",
+        "label": "InteractiveServer automatic Fluent Colors chart showing actual, forecast and target values.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "colors": [
+          {
+            "name": "--colorBrandForeground1",
+            "rgb": [
+              18,
+              103,
+              180
+            ],
+            "pixels": 4946
+          },
+          {
+            "name": "--colorPaletteGreenBorder2",
+            "rgb": [
+              16,
+              124,
+              16
+            ],
+            "pixels": 816
+          },
+          {
+            "name": "--colorPaletteDarkOrangeBorder2",
+            "rgb": [
+              218,
+              59,
+              1
+            ],
+            "pixels": 1969
+          }
+        ],
+        "rows": 6,
+        "revision": "1",
+        "text": "Server data · revision 1"
+      }
+    },
+    {
+      "label": "data table remains complete after update",
+      "passed": true,
+      "detail": {
+        "rows": 6
+      }
+    },
+    {
+      "label": "no console, exception or HTTP errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "signalR": {
+    "created": true,
+    "handshake": 101,
+    "clientFrames": 12,
+    "clientFrameSamples": [
+      {
+        "opcode": 1,
+        "mask": true,
+        "payload": "{\"protocol\":\"blazorpack\",\"version\":1}\u001e"
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "ApEG"
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "7QmVAYChMKxTdGFydENpcmN1aXSUt2h0dHA6Ly8xMjcuMC4wLjE6NTI0OTIv2TJodHRwOi8vMTI3LjAuMC4xOjUyNDkyL2NvbXBhdGliaWxpdHkvY29sb3JzLXNlcnZlcqJbXdoEiENmREo4Q3lkZzQrdURXSlBo"
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "rxCVAYDAtFVwZGF0ZVJvb3RDb21wb25lbnRzktoDh3siYmF0Y2hJZCI6MSwib3BlcmF0aW9ucyI6W3sidHlwZSI6ImFkZCIsInNzckNvbXBvbmVudElkIjoxLCJtYXJrZXIiOnsidHlwZSI6InNlcnZlciIsInBy"
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSAsA="
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSA8A="
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "OZUBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwPDu1szLHRydWUseyJfX2pzT2JqZWN0SWQiOjF9XQ=="
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "OZUBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwTDu1s0LHRydWUseyJfX2pzT2JqZWN0SWQiOjJ9XQ=="
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "K5UBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwXDrVs1LHRydWUsbnVsbF0="
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "5AKVAYDAt0JlZ2luSW52b2tlRG90TmV0RnJvbUpTlaExwLJEaXNwYXRjaEV2ZW50QXN5bmMB2gEtW3siZXZlbnRIYW5kbGVySWQiOjEsImV2ZW50TmFtZSI6ImNsaWNrIiwiZXZlbnRGaWVsZEluZm8iOm51bGx9"
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "GZUBgMCxT25SZW5kZXJDb21wbGV0ZWSSBMA="
+      },
+      {
+        "opcode": 2,
+        "mask": true,
+        "payload": "K5UBgMC1RW5kSW52b2tlSlNGcm9tRG90TmV0kwbDrVs2LHRydWUsbnVsbF0="
+      }
+    ],
+    "serverFrames": 13,
+    "serverFrameSamples": [
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "e30e"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "ZZYBgMCwSlMuQmVnaW5JbnZva2VKU5YC2SlCbGF6b3IuX2ludGVybmFsLmF0dGFjaFdlYlJlbmRlcmVySW50ZXJvcL5bMSx7Il9fZG90TmV0T2JqZWN0IjoxfSx7fSx7fV0DAAGQ"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "4wGVA4ChMAPZ20NmREo4Q3lkZzQtdURXSlBocWxTamRQYW1JLTlrWk80Qy1hRlhMdXFzNHNINF9IbzFOVTROYjlzNE5yZDRLc2U2NTkwRm5CallzTEpnQ0ptcy1pTDAwMHJkX1dMWEpsSFExSngtWUFacUtnYXA0"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "HJYBgMCySlMuQXR0YWNoQ29tcG9uZW50kgChMZA="
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "lzKWAYDArkpTLlJlbmRlckJhdGNokgLFGP4AAAAAAQAAAAEAAAAAAAAAAAAAAP////8BAAAAAgAAAAEAAAAAAAAAcAAAAP////8BAAAAAQAAAHQAAAD/////AgAAAAEAAAABAAAAAAAAAH0AAAD/////AwAAAA8A"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "IpYBgMC6SlMuRW5kVXBkYXRlUm9vdENvbXBvbmVudHORAZA="
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "7AGWAYDArkpTLlJlbmRlckJhdGNokgPE1AAAAAADAAAABgAAAAAAAAAAAAAA/////wMAAAALAAAAAAAAAP////8HAAAAAAAAAAAAAAD/////AQAAAAAAAAACAAAAAAAAAAMAAAAAAAAACQAAAAAAAAAKAAAAAAAA"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "V5YBgMCwSlMuQmVnaW5JbnZva2VKU5YDpmltcG9ydNkzWyIuL19jb250ZW50L0JsdWVudC5VSS5DaGFydHMvYmx1ZW50LnVpLmNoYXJ0cy5qcyJdAQABkA=="
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "TpYBgMCwSlMuQmVnaW5JbnZva2VKU5YErkNoYXJ0SnMuY3JlYXRl2SJbeyJfX2RvdE5ldE9iamVjdCI6Mn0sImYxYTA0ODhmYyJdAQEBkA=="
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "pweWAYDAsEpTLkJlZ2luSW52b2tlSlOWBaRpbml02gOEW3siZGF0YSI6eyJsYWJlbHMiOlsiSmFuIiwiRmViIiwiTWFyIiwiQXByIiwiTWF5IiwiSnVuIl0sImRhdGFzZXRzIjpbeyJkYXRhIjpbOC4yLDkuNSw3"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "ng+WAYDArkpTLlJlbmRlckJhdGNokgTFB4UAAAAATAAAAAYAAAAAAAAAAAAAAP////8GAAAABQAAAAAAAAD/////BgAAAAIAAAAAAAAA/////wYAAAAAAAAAAAAAAP////8GAAAAAgAAAAAAAAD/////BQAAAAAA"
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "H5YBgMCySlMuRW5kSW52b2tlRG90TmV0k6Exw6J7fZA="
+      },
+      {
+        "opcode": 2,
+        "mask": false,
+        "payload": "oAeWAYDAsEpTLkJlZ2luSW52b2tlSlOWBqZ1cGRhdGXaA3tbeyJkYXRhIjp7ImxhYmVscyI6WyJKYW4iLCJGZWIiLCJNYXIiLCJBcHIiLCJNYXkiLCJKdW4iXSwiZGF0YXNldHMiOlt7ImRhdGEiOls5LDEwLDEx"
+      }
+    ],
+    "framesBeforeClick": {
+      "client": 9,
+      "server": 10
+    }
+  },
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-server-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-530\\runtime\\edge-server-updated.png"
+  ],
+  "cleanup": {
+    "supported": true,
+    "output": "killed=4 remaining=0"
+  },
+  "finishedAt": "2026-12-17T22:45:33.766Z",
+  "passed": 9,
+  "failed": 0
+}

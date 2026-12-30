@@ -5,10 +5,17 @@ namespace Bluent.UI.Services.Abstractions;
 public class DockAreaUpdateEventArgs : EventArgs
 {
     public string DockName { get; }
+    public DockMode? DockMode { get; }
 
     public DockAreaUpdateEventArgs(string dockName)
+        : this(dockName, null)
+    {
+    }
+
+    public DockAreaUpdateEventArgs(string dockName, DockMode? dockMode)
     {
         DockName = dockName;
+        DockMode = dockMode;
     }
 }
 

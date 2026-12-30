@@ -10,8 +10,8 @@
 
 namespace Bluent.UI.Components.DateFieldComponent.Resources {
     using System;
-    
-    
+
+
     /// <summary>
     ///   A strongly-typed resource class, for looking up localized strings, etc.
     /// </summary>
@@ -23,15 +23,15 @@ namespace Bluent.UI.Components.DateFieldComponent.Resources {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class DateField {
-        
+
         private static global::System.Resources.ResourceManager resourceMan;
-        
+
         private static global::System.Globalization.CultureInfo resourceCulture;
-        
+
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
         internal DateField() {
         }
-        
+
         /// <summary>
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
@@ -45,7 +45,7 @@ namespace Bluent.UI.Components.DateFieldComponent.Resources {
                 return resourceMan;
             }
         }
-        
+
         /// <summary>
         ///   Overrides the current thread's CurrentUICulture property for all
         ///   resource lookups using this strongly typed resource class.
@@ -59,7 +59,16 @@ namespace Bluent.UI.Components.DateFieldComponent.Resources {
                 resourceCulture = value;
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a date.
+        /// </summary>
+        internal static string ChooseDate {
+            get {
+                return ResourceManager.GetString("ChooseDate", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
@@ -68,7 +77,25 @@ namespace Bluent.UI.Components.DateFieldComponent.Resources {
                 return ResourceManager.GetString("date", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to The {0} field must be on or before {1}..
+        /// </summary>
+        internal static string MaximumErrorMessage {
+            get {
+                return ResourceManager.GetString("MaximumErrorMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The {0} field must be on or after {1}..
+        /// </summary>
+        internal static string MinimumErrorMessage {
+            get {
+                return ResourceManager.GetString("MinimumErrorMessage", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The {0} field must be a {1}..
         /// </summary>
@@ -77,7 +104,7 @@ namespace Bluent.UI.Components.DateFieldComponent.Resources {
                 return ResourceManager.GetString("ParsingErrorMessage", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
@@ -86,7 +113,7 @@ namespace Bluent.UI.Components.DateFieldComponent.Resources {
                 return ResourceManager.GetString("year", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>

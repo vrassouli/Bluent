@@ -1,0 +1,92 @@
+{
+  "version": "3.0.0-beta.1",
+  "repository_commit": "0cbf29cd93539b470f1cda5d55f543cb04a22729",
+  "packages": [
+    {
+      "file": "Bluent.UI.3.0.0-beta.1.nupkg",
+      "id": "Bluent.UI",
+      "version": "3.0.0-beta.1",
+      "internal_dependencies": {
+        "Bluent.UI.Core": [
+          "3.0.0-beta.1"
+        ]
+      },
+      "readme_image_sources": [
+        "https://img.shields.io/nuget/v/Bluent.UI.svg",
+        "https://img.shields.io/nuget/dt/Bluent.UI.svg",
+        "https://img.shields.io/badge/live-demo-visit-2563eb",
+        "https://img.shields.io/badge/.NET-10-512bd4",
+        "https://raw.githubusercontent.com/vrassouli/Bluent/56812a0f324a47df51c50e5030cbe696ea3a3e92/docs/demo/screenshots/landing-light-ltr.jpg"
+      ],
+      "static_web_asset_count": 41
+    },
+    {
+      "file": "Bluent.UI.Charts.3.0.0-beta.1.nupkg",
+      "id": "Bluent.UI.Charts",
+      "version": "3.0.0-beta.1",
+      "internal_dependencies": {
+        "Bluent.UI.Core": [
+          "3.0.0-beta.1"
+        ]
+      },
+      "readme_image_sources": [
+        "https://img.shields.io/nuget/v/Bluent.UI.svg",
+        "https://img.shields.io/nuget/dt/Bluent.UI.svg",
+        "https://img.shields.io/badge/live-demo-visit-2563eb",
+        "https://img.shields.io/badge/.NET-10-512bd4",
+        "https://raw.githubusercontent.com/vrassouli/Bluent/56812a0f324a47df51c50e5030cbe696ea3a3e92/docs/demo/screenshots/landing-light-ltr.jpg"
+      ],
+      "static_web_asset_count": 1
+    },
+    {
+      "file": "Bluent.UI.Core.3.0.0-beta.1.nupkg",
+      "id": "Bluent.UI.Core",
+      "version": "3.0.0-beta.1",
+      "internal_dependencies": {},
+      "readme_image_sources": [
+        "https://img.shields.io/nuget/v/Bluent.UI.svg",
+        "https://img.shields.io/nuget/dt/Bluent.UI.svg",
+        "https://img.shields.io/badge/live-demo-visit-2563eb",
+        "https://img.shields.io/badge/.NET-10-512bd4",
+        "https://raw.githubusercontent.com/vrassouli/Bluent/56812a0f324a47df51c50e5030cbe696ea3a3e92/docs/demo/screenshots/landing-light-ltr.jpg"
+      ],
+      "static_web_asset_count": 0
+    },
+    {
+      "file": "Bluent.UI.Diagrams.3.0.0-beta.1.nupkg",
+      "id": "Bluent.UI.Diagrams",
+      "version": "3.0.0-beta.1",
+      "internal_dependencies": {
+        "Bluent.UI.Core": [
+          "3.0.0-beta.1"
+        ]
+      },
+      "readme_image_sources": [
+        "https://img.shields.io/nuget/v/Bluent.UI.svg",
+        "https://img.shields.io/nuget/dt/Bluent.UI.svg",
+        "https://img.shields.io/badge/live-demo-visit-2563eb",
+        "https://img.shields.io/badge/.NET-10-512bd4",
+        "https://raw.githubusercontent.com/vrassouli/Bluent/56812a0f324a47df51c50e5030cbe696ea3a3e92/docs/demo/screenshots/landing-light-ltr.jpg"
+      ],
+      "static_web_asset_count": 2
+    },
+    {
+      "file": "Bluent.UI.Utilities.3.0.0-beta.1.nupkg",
+      "id": "Bluent.UI.Utilities",
+      "version": "3.0.0-beta.1",
+      "internal_dependencies": {
+        "Bluent.UI": [
+          "3.0.0-beta.1"
+        ]
+      },
+      "readme_image_sources": [
+        "https://img.shields.io/nuget/v/Bluent.UI.svg",
+        "https://img.shields.io/nuget/dt/Bluent.UI.svg",
+        "https://img.shields.io/badge/live-demo-visit-2563eb",
+        "https://img.shields.io/badge/.NET-10-512bd4",
+        "https://raw.githubusercontent.com/vrassouli/Bluent/56812a0f324a47df51c50e5030cbe696ea3a3e92/docs/demo/screenshots/landing-light-ltr.jpg"
+      ],
+      "static_web_asset_count": 1
+    }
+  ]
+}

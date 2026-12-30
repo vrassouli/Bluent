@@ -1,0 +1,39 @@
+@page "/compatibility/wizards-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+
+<PageTitle>Wizard WebAssembly probe</PageTitle>
+<div class="p-5">
+    <h1>Wizard WebAssembly probe</h1>
+    <p>Interactive WebAssembly runtime coverage for the Wizard component contract.</p>
+    <label class="d-block mb-3">
+        <input type="checkbox" @bind="_navigateOnStepClick" /> Allow navigation from step titles
+    </label>
+    <Wizard @bind-CurrentStep="_currentStep" NavigateOnStepClick="@_navigateOnStepClick" CanCancel="true" AllowNext="@CanContinue" OnNext="BeforeNextAsync" OnPrevious="AfterPreviousAsync" OnDone="FinishAsync" OnCancel="CancelAsync">
+        <WizardStep Title="Account"><h3>Account</h3><p>Owner details</p></WizardStep>
+        <WizardStep Title="Workspace" DeferredLoading="true"><h3>Workspace</h3><label for="wizard-workspace">Workspace name</label><input id="wizard-workspace" @bind="_workspaceName" @bind:event="oninput" /></WizardStep>
+        <WizardStep Title="Members"><h3>Members</h3><p>Invite team members.</p></WizardStep>
+        <WizardStep Title="Review"><h3>Review</h3><p>Confirm and finish.</p></WizardStep>
+    </Wizard>
+    <p role="status" aria-live="polite">@_status</p>
+    <Wizard Orientation="@Orientation.Vertical">
+        <WizardStep Title="Configure"><p>Configure.</p></WizardStep>
+        <WizardStep Title="Verify"><p>Verify.</p></WizardStep>
+        <WizardStep Title="Complete"><p>Complete.</p></WizardStep>
+    </Wizard>
+    <span id="wizard-wasm-ready" data-testid="wizard-wasm-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+</div>
+
+@code {
+    private int _currentStep;
+    private bool _navigateOnStepClick;
+    private string _workspaceName = string.Empty;
+    private string _status = "Ready.";
+    private bool _ready;
+    private bool CanContinue => _currentStep != 1 || !string.IsNullOrWhiteSpace(_workspaceName);
+    protected override Task OnAfterRenderAsync(bool firstRender) { if (firstRender) { _ready = true; StateHasChanged(); } return Task.CompletedTask; }
+    private Task BeforeNextAsync() { _status = "OnNext completed."; return Task.CompletedTask; }
+    private Task AfterPreviousAsync() { _status = "OnPrevious completed."; return Task.CompletedTask; }
+    private Task FinishAsync() { _status = "OnDone completed."; return Task.CompletedTask; }
+    private Task CancelAsync() { _status = "OnCancel completed."; return Task.CompletedTask; }
+}

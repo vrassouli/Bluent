@@ -1,13 +1,17 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 
 <div class="header">
-    <h2 class="title">@Title</h2>
+    <div class="heading">
+        <h2 class="title">@Title</h2>
+    </div>
     @if (ShowDismissButton)
     {
         <Button Appearance="ButtonAppearance.Transparent"
                 Icon="@FluentIcons.Dismiss"
                 Size="ButtonSize.Large"
                 Class="fs-4"
+                aria-label="@GetDismissButtonAccessibleName()"
+                title="@GetDismissButtonAccessibleName()"
                 OnClick="CloseHandler" />
     }
 </div>
@@ -21,3 +25,9 @@
         @ChildContent
     }
 </div>
+@if (FooterContent is not null)
+{
+    <footer class="footer">
+        @FooterContent
+    </footer>
+}

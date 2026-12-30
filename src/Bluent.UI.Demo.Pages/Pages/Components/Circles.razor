@@ -1,0 +1,36 @@
+@page "/components/circles"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Diagrams.Components
+
+<PageTitle>Circle | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Circle" Purpose="An SVG circle primitive composed inside the required DrawingCanvas cascading host. Geometry and visual attributes update the same live primitive." Package="Bluent.UI.Diagrams" Namespace="Bluent.UI.Diagrams.Components" ApiSummary="Cx, Cy and R are required. Fill, Stroke and nullable StrokeWidth are optional. DrawingCanvas is a required cascading parameter and must wrap Circle." SourcePath="Circles.razor" Notes="Circle is a geometric primitive with a required DrawingCanvas cascading parent; the Demo keeps the same host alive while numeric and color controls update its parameters." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <section class="p-4 p-md-6 rounded-4 shadow-2 mt-5">
+        <h2 class="h5">Live geometry and presentation</h2>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4"><label for="circle-cx" class="form-label">Center X</label><input id="circle-cx" class="form-control" type="number" step="any" @bind="_cx" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-4"><label for="circle-cy" class="form-label">Center Y</label><input id="circle-cy" class="form-control" type="number" step="any" @bind="_cy" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-4"><label for="circle-r" class="form-label">Radius</label><input id="circle-r" class="form-control" type="number" min="1" step="any" @bind="_radius" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-4"><label for="circle-fill" class="form-label">Fill</label><input id="circle-fill" class="form-control form-control-color" type="color" @bind="_fill" /></div>
+            <div class="col-6 col-md-4"><label for="circle-stroke" class="form-label">Stroke</label><input id="circle-stroke" class="form-control form-control-color" type="color" @bind="_stroke" /></div>
+            <div class="col-6 col-md-4"><label for="circle-width" class="form-label">Stroke width</label><input id="circle-width" class="form-control" type="number" min="0" step="0.5" @bind="_strokeWidth" @bind:event="oninput" /></div>
+        </div>
+        <DrawingCanvas Class="component-shape-canvas" Style="height: 300px;" Selection="Bluent.Core.SelectionMode.Single" aria-label="Circle primitive preview">
+            <Circle Cx="@_cx" Cy="@_cy" R="@_radius" Fill="@_fill" Stroke="@_stroke" StrokeWidth="@_strokeWidth" />
+        </DrawingCanvas>
+        <p class="small text-muted mt-3 mb-0" role="status" aria-live="polite">Circle center (@_cx, @_cy), radius @_radius. Geometry uses the DrawingCanvas coordinate space.</p>
+    </section>
+    <section class="p-4 rounded-4 shadow-2 mt-4" dir="rtl" lang="fa">
+        <h2 class="h5">ترکیب راست‌به‌چپ</h2>
+        <DrawingCanvas Style="height: 180px;" aria-label="نمونه دایره در میزبان راست‌به‌چپ"><Circle Cx="90" Cy="80" R="46" Fill="#EAF2FB" Stroke="#1267B4" StrokeWidth="3" /></DrawingCanvas>
+        <p class="small mb-0">میزبان، مختصات و context را به primitive منتقل می‌کند؛ جهت متن پیرامون به خودی خود دستگاه مختصات SVG را وارونه نمی‌کند.</p>
+    </section>
+</div></div>
+@code {
+    private double _cx = 100;
+    private double _cy = 100;
+    private double _radius = 54;
+    private double _strokeWidth = 3;
+    private string _fill = "#EAF2FB";
+    private string _stroke = "#1267B4";
+}

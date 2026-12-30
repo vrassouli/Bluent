@@ -14,7 +14,11 @@ internal class ToastService : IToastService
     {
         var context = new ToastContext(content, config ?? new());
 
-        ShowToast?.Invoke(this, new ShowToastEventArgs(context));
+        var handlers = ShowToast;
+        if (handlers is null)
+            context.ResultTCS.TrySetResult(null);
+        else
+            handlers.Invoke(this, new ShowToastEventArgs(context));
 
         return context.ResultTCS.Task;
     }

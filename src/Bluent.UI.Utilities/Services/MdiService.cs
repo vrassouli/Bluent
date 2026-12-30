@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Utilities.Services;
 
-internal class MdiService : IMdiService
+internal class MdiService : IMdiService, IMdiServiceEvents
 {
     public event EventHandler<OpenDocumentEventArgs>? OnOpen;
     public event EventHandler<CloseDocumentEventArgs>? OnClose;

@@ -2,7 +2,13 @@
 @inherits BluentUiComponentBase
 
 <CascadingValue Value="this" IsFixed>
-    <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@GetComponentStyle()">
-        @ChildContent
-    </div>
+    <nav @attributes="GetNavigationAttributes()"
+         id="@Id"
+         class="@GetComponentClass()"
+         style="@GetComponentStyle()"
+         @onfocusout="HandleFocusOutAsync">
+        <ul class="items">
+            @ChildContent
+        </ul>
+    </nav>
 </CascadingValue>

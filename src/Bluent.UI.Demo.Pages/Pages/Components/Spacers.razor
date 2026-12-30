@@ -1,0 +1,88 @@
+@page "/components/spacers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>Spacer</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 m-auto" style="max-width: 64rem;">
+        <header class="mb-6">
+            <h1>Spacer</h1>
+            <p>Spacer is a non-interactive flex item that consumes the remaining space on its parent Stack's main axis. Use it to separate neighboring content or push an action to the end of a row.</p>
+        </header>
+
+        <section class="mb-6">
+            <h2>Push an action to the end</h2>
+            <p>The spacer grows between the title and the actions. The parent Stack owns direction, gap, alignment and available space.</p>
+            <Stack Orientation="Orientation.Horizontal" VerticalAlignment="StackAlignment.Center" Class="border rounded-3 p-3 gap-2" Style="width: 100%;">
+                <strong>Project settings</strong>
+                <Spacer data-testid="spacer-toolbar" />
+                <Button Text="Cancel" Appearance="ButtonAppearance.Subtle" />
+                <Button Text="Save" Appearance="ButtonAppearance.Primary" />
+            </Stack>
+        </section>
+
+        <section class="mb-6">
+            <h2>Distribute content vertically</h2>
+            <p>Spacer follows the parent's main axis. In a vertical Stack it grows vertically; no orientation parameter is needed.</p>
+            <Stack Orientation="Orientation.Vertical" Class="border rounded-3 p-3 gap-2" Style="height: 16rem; width: min(100%, 24rem);">
+                <div class="p-3 rounded-2">Header</div>
+                <Spacer data-testid="spacer-vertical" />
+                <div class="p-3 rounded-2">Footer</div>
+            </Stack>
+        </section>
+
+        <section class="mb-6">
+            <h2>Multiple flexible regions</h2>
+            <p>Each Spacer participates in normal flex distribution. With two flexible items and no competing constraints, the available free space is shared evenly.</p>
+            <Stack Orientation="Orientation.Horizontal" VerticalAlignment="StackAlignment.Center" Class="border rounded-3 p-3 gap-2" Style="width: 100%;">
+                <span>Start</span>
+                <Spacer data-testid="spacer-multiple-first" />
+                <span>Middle</span>
+                <Spacer data-testid="spacer-multiple-second" />
+                <span>End</span>
+            </Stack>
+        </section>
+
+        <section class="mb-6">
+            <h2>Inherited attributes</h2>
+            <p>Spacer has no component-specific parameters. Common component attributes and unmatched HTML attributes are forwarded to its root element.</p>
+            <Stack Orientation="Orientation.Horizontal" VerticalAlignment="StackAlignment.Center" Class="border rounded-3 p-3 gap-2" Style="width: 100%;">
+                <span>Custom class and style</span>
+                <Spacer Id="spacer-custom" Class="border-top" Style="min-width: 1rem;" data-testid="spacer-custom" aria-hidden="true" />
+                <span>End item</span>
+            </Stack>
+            <p class="mt-2">The example uses <code>Id</code>, <code>Class</code>, <code>Style</code>, and a forwarded data attribute. The <code>aria-hidden</code> attribute is explicit here because the spacer is purely presentational.</p>
+        </section>
+
+        <section class="mb-6">
+            <h2>RTL parent layout</h2>
+            <p>The parent Stack and document direction determine visual ordering. Spacer remains a flex item and requires no RTL-specific behavior.</p>
+            <div dir="rtl">
+                <Stack Orientation="Orientation.Horizontal" VerticalAlignment="StackAlignment.Center" Class="border rounded-3 p-3 gap-2" Style="width: 100%;">
+                    <span>عنوان</span>
+                    <Spacer data-testid="spacer-rtl" />
+                    <Button Text="ذخیره" Appearance="ButtonAppearance.Primary" />
+                </Stack>
+            </div>
+        </section>
+
+        <section class="mb-6">
+            <h2>Behavior and limits</h2>
+            <ul>
+                <li>Spacer renders one empty <code>div</code> with the <code>flex-fill</code> utility class.</li>
+                <li>It consumes free space only when its parent establishes a flex layout and has available space.</li>
+                <li>It has no text, ChildContent, component-specific parameters, events, JavaScript, or focus behavior.</li>
+                <li>Use <code>Stack</code> to define the flex direction; Spacer follows the parent's main axis.</li>
+                <li>Spacer does not create a fixed gap, divider, separator, or accessible landmark.</li>
+                <li>It has no loading, error, disabled, selected, or keyboard interaction states.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>API summary</h2>
+            <p>Package: <code>Bluent.UI</code> · Namespace: <code>Bluent.UI.Components</code></p>
+            <p>Public component-specific parameters: none. Inherited common attributes remain available. See the <a href="https://github.com/vrassouli/Bluent/blob/Dev/docs/components/spacer.md">2.x component reference</a> for released-package behavior.</p>
+        </section>
+    </div>
+</div>

@@ -1,11 +1,19 @@
 ﻿@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-@if (!DeferredLoading || Wizard.IsCurrent(this))
-{
-    <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-        <div class="content">
+<section @attributes="AdditionalAttributes"
+         @ref="_panelElement"
+         id="@Id"
+         class="@GetComponentClass()"
+         style="@Style"
+         role="group"
+         aria-labelledby="@Wizard.GetStepHeaderId(Wizard.GetStepIndex(this))"
+         tabindex="-1"
+         hidden="@(!IsCurrent)">
+    <div class="content">
+        @if (!DeferredLoading || IsCurrent)
+        {
             @ChildContent
-        </div>
+        }
     </div>
-}
+</section>

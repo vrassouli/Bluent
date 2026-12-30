@@ -1,0 +1,150 @@
+@page "/compatibility/hierarchy-tree-browsers-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Utilities
+@using Bluent.UI.Icons
+
+
+<section style="max-width: 52rem; padding: 1.5rem">
+    <h1>Hierarchy Browser · Server</h1>
+    <p>Production-published server-rendered acceptance fixture for the v3 hierarchy browser.</p>
+
+    <HierarchyTreeBrowser @ref="_browser"
+                          GetHierarchyItems="ReadHierarchyItemsAsync"
+                          RootItemIcon="@FluentIcons.Folder"
+                          RootItemExpandedIcon="@FluentIcons.FolderOpen"
+                          ItemIcon="@FluentIcons.Document"
+                          ItemOptions="RenderMetadata"
+                          OnPathSelected="OnPathSelected"
+                          OnItemSelected="OnItemSelected"
+                          OnItemDeselected="OnItemDeselected"
+                          aria-label="Server hierarchy browser"
+                          data-testid="server-hierarchy-tree" />
+
+    <div class="mt-3 d-flex gap-2">
+        <button id="server-add-document" type="button" @onclick="AddDocumentAsync">Add document</button>
+        <button id="server-refresh" type="button" @onclick="RefreshAsync">Refresh hierarchy</button>
+    </div>
+
+    <output id="server-last-action" aria-live="polite">@_lastAction</output>
+    <output id="server-provider-reads">@_providerReads</output>
+    <div id="server-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></div>
+</section>
+
+@code {
+    private HierarchyTreeBrowser? _browser;
+    private bool _interactiveReady;
+    private int _providerReads;
+    private string _lastAction = "Ready";
+
+    private readonly List<HierarchyItem> _rootItems =
+    [
+        new HierarchyRootItem("Engineering", "Product engineering"),
+        new HierarchyRootItem("Operations", "Service operations"),
+        new HierarchyItem("Shared runbook", "Document · shared")
+    ];
+
+    private readonly Dictionary<string, List<HierarchyItem>> _children = new(StringComparer.Ordinal)
+    {
+        ["Engineering"] =
+        [
+            new HierarchyRootItem("Platform", "Runtime and infrastructure"),
+            new HierarchyRootItem("Experience", "Product interface"),
+            new HierarchyItem("Architecture overview", "Document · current")
+        ],
+        ["Engineering/Platform"] =
+        [
+            new HierarchyItem("API gateway", "Service · production"),
+            new HierarchyItem("Identity service", "Service · production")
+        ],
+        ["Engineering/Experience"] =
+        [
+            new HierarchyItem("Design system", "Library · active"),
+            new HierarchyItem("Accessibility review", "Document · draft")
+        ],
+        ["Operations"] =
+        [
+            new HierarchyRootItem("Monitoring", "Metrics and alerts"),
+            new HierarchyRootItem("Incident response", "On-call procedures")
+        ],
+        ["Operations/Monitoring"] =
+        [
+            new HierarchyItem("Service health dashboard", "Dashboard · live"),
+            new HierarchyItem("Alert catalogue", "Document · 24 rules")
+        ],
+        ["Operations/Incident response"] =
+        [
+            new HierarchyItem("On-call handbook", "Document · approved"),
+            new HierarchyItem("Escalation matrix", "Document · reviewed")
+        ]
+    };
+
+    private async ValueTask<List<HierarchyItem>> ReadHierarchyItemsAsync(string? path)
+    {
+        _providerReads++;
+        await Task.Delay(35);
+
+        if (string.IsNullOrEmpty(path))
+            return _rootItems.ToList();
+
+        return _children.TryGetValue(path, out var children) ? children.ToList() : [];
+    }
+
+    private RenderFragment<HierarchyItem> RenderMetadata => item => builder =>
+    {
+        if (item.Data is not string metadata || string.IsNullOrWhiteSpace(metadata))
+            return;
+
+        builder.OpenElement(0, "span");
+        builder.AddAttribute(1, "class", "text-muted small ms-2");
+        builder.AddAttribute(2, "style", "display:inline-block; min-width:0; max-width:8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;");
+        builder.AddContent(3, metadata);
+        builder.CloseElement();
+    };
+
+    private Task OnPathSelected(HierarchyPathSelection selection)
+    {
+        _lastAction = $"Opened {selection.Path}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnItemSelected(HierarchyItemSelection selection)
+    {
+        _lastAction = $"Selected {selection.FullPath}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnItemDeselected()
+    {
+        _lastAction = "Selection cleared";
+        return Task.CompletedTask;
+    }
+
+    private async Task AddDocumentAsync()
+    {
+        var platformItems = _children["Engineering/Platform"];
+        if (platformItems.All(item => item.Name != "Architecture decision record"))
+            platformItems.Add(new HierarchyItem("Architecture decision record", "Document · added at runtime"));
+
+        _lastAction = "Added Engineering/Platform/Architecture decision record; refresh to load it.";
+    }
+
+    private async Task RefreshAsync()
+    {
+        if (_browser is not null)
+            await Task.Run(() => _browser.RefreshAsync());
+
+        _lastAction = "Hierarchy refreshed from a worker thread";
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

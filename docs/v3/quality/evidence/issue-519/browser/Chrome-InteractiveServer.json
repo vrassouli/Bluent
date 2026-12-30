@@ -1,0 +1,723 @@
+{
+  "issue": 519,
+  "browser": "Chrome",
+  "renderMode": "InteractiveServer",
+  "base": "http://127.0.0.1:5276",
+  "route": "/compatibility/radios-server",
+  "generatedAt": "2026-12-16T07:52:30.051Z",
+  "passed": 32,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "RadioGroup showcase loads in Chrome/InteractiveServer",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5276/compatibility/radios-server"
+      }
+    },
+    {
+      "name": "each visible group uses native fieldset and programmatically associated legend",
+      "pass": true,
+      "detail": [
+        {
+          "id": "radio-delivery-window",
+          "tag": "FIELDSET",
+          "legend": "Delivery window",
+          "ariaLabel": null
+        },
+        {
+          "id": "radio-contact-window",
+          "tag": "FIELDSET",
+          "legend": "Preferred contact time",
+          "ariaLabel": null
+        },
+        {
+          "id": "radio-priority",
+          "tag": "FIELDSET",
+          "legend": "Priority",
+          "ariaLabel": null
+        },
+        {
+          "id": "radio-delivery-speed",
+          "tag": "FIELDSET",
+          "legend": "Delivery speed",
+          "ariaLabel": null
+        },
+        {
+          "id": "radio-quiet-hours",
+          "tag": "FIELDSET",
+          "legend": null,
+          "ariaLabel": "Quiet hours preference"
+        },
+        {
+          "id": "radio-alert-frequency",
+          "tag": "FIELDSET",
+          "legend": "Alert frequency",
+          "ariaLabel": null
+        },
+        {
+          "id": "radio-delivery-language",
+          "tag": "FIELDSET",
+          "legend": "زبان اعلان",
+          "ariaLabel": null
+        },
+        {
+          "id": "radio-form-delivery",
+          "tag": "FIELDSET",
+          "legend": "Choose a delivery window",
+          "ariaLabel": null
+        }
+      ]
+    },
+    {
+      "name": "radios share a name within each group but have distinct names between groups",
+      "pass": true,
+      "detail": {
+        "firstName": "_deliveryWindow",
+        "secondName": "_contactWindow",
+        "first": [
+          {
+            "name": "_deliveryWindow",
+            "value": "Morning",
+            "checked": true,
+            "disabled": false,
+            "id": "f2238b079",
+            "tabIndex": 0
+          },
+          {
+            "name": "_deliveryWindow",
+            "value": "Afternoon",
+            "checked": false,
+            "disabled": false,
+            "id": "f3bc66c30",
+            "tabIndex": 0
+          },
+          {
+            "name": "_deliveryWindow",
+            "value": "Evening",
+            "checked": false,
+            "disabled": false,
+            "id": "f54567a80",
+            "tabIndex": 0
+          }
+        ],
+        "second": [
+          {
+            "name": "_contactWindow",
+            "value": "Morning",
+            "checked": false,
+            "disabled": false,
+            "id": "f73742a23",
+            "tabIndex": 0
+          },
+          {
+            "name": "_contactWindow",
+            "value": "Afternoon",
+            "checked": false,
+            "disabled": false,
+            "id": "f7f2749a",
+            "tabIndex": 0
+          },
+          {
+            "name": "_contactWindow",
+            "value": "Evening",
+            "checked": true,
+            "disabled": false,
+            "id": "f46d0c254",
+            "tabIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "native radio values and initial checked states reflect Blazor model",
+      "pass": true,
+      "detail": {
+        "first": [
+          {
+            "name": "_deliveryWindow",
+            "value": "Morning",
+            "checked": true,
+            "disabled": false,
+            "id": "f2238b079",
+            "tabIndex": 0
+          },
+          {
+            "name": "_deliveryWindow",
+            "value": "Afternoon",
+            "checked": false,
+            "disabled": false,
+            "id": "f3bc66c30",
+            "tabIndex": 0
+          },
+          {
+            "name": "_deliveryWindow",
+            "value": "Evening",
+            "checked": false,
+            "disabled": false,
+            "id": "f54567a80",
+            "tabIndex": 0
+          }
+        ],
+        "second": [
+          {
+            "name": "_contactWindow",
+            "value": "Morning",
+            "checked": false,
+            "disabled": false,
+            "id": "f73742a23",
+            "tabIndex": 0
+          },
+          {
+            "name": "_contactWindow",
+            "value": "Afternoon",
+            "checked": false,
+            "disabled": false,
+            "id": "f7f2749a",
+            "tabIndex": 0
+          },
+          {
+            "name": "_contactWindow",
+            "value": "Evening",
+            "checked": true,
+            "disabled": false,
+            "id": "f46d0c254",
+            "tabIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "unlabelled visual variant has an explicit accessible group name",
+      "pass": true,
+      "detail": {
+        "tag": "FIELDSET",
+        "aria": "Quiet hours preference",
+        "legend": null
+      }
+    },
+    {
+      "name": "RTL group inherits right-to-left direction",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "legend": "زبان اعلان"
+      }
+    },
+    {
+      "name": "disabled option is a native disabled radio between enabled options",
+      "pass": true,
+      "detail": [
+        {
+          "name": "_deliverySpeed",
+          "value": "Standard",
+          "checked": true,
+          "disabled": false,
+          "id": "f62d566a0",
+          "tabIndex": 0
+        },
+        {
+          "name": "_deliverySpeed",
+          "value": "Express",
+          "checked": false,
+          "disabled": true,
+          "id": "f20d45970",
+          "tabIndex": 0
+        },
+        {
+          "name": "_deliverySpeed",
+          "value": "Overnight",
+          "checked": false,
+          "disabled": false,
+          "id": "f40bb44cd",
+          "tabIndex": 0
+        }
+      ]
+    },
+    {
+      "name": "browser accessibility tree exposes a named native group and named radio option",
+      "pass": true,
+      "detail": {
+        "groupAx": {
+          "role": "group",
+          "name": "Delivery window"
+        },
+        "radioAx": {
+          "role": "radio",
+          "name": "Morning",
+          "checked": "true"
+        }
+      }
+    },
+    {
+      "name": "Tab enters the first radio group at its selected option",
+      "pass": true,
+      "detail": {
+        "value": "Morning",
+        "group": "radio-delivery-window",
+        "checked": true,
+        "focusVisible": true
+      }
+    },
+    {
+      "name": "keyboard focus has a visible ring and a 24px native hit target",
+      "pass": true,
+      "detail": {
+        "focusFirst": {
+          "value": "Morning",
+          "group": "radio-delivery-window",
+          "checked": true,
+          "focusVisible": true
+        },
+        "focusRing": {
+          "width": 24,
+          "height": 24,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      }
+    },
+    {
+      "name": "ArrowRight updates native selection and Blazor binding inside the current group",
+      "pass": true,
+      "detail": {
+        "delivery": [
+          "Afternoon"
+        ],
+        "contact": [
+          "Evening"
+        ]
+      }
+    },
+    {
+      "name": "ArrowRight wraps within the current group",
+      "pass": true,
+      "detail": [
+        "Morning"
+      ]
+    },
+    {
+      "name": "one Tab leaves the first group and enters the second at its selected option",
+      "pass": true,
+      "detail": {
+        "value": "Evening",
+        "group": "radio-contact-window",
+        "checked": true
+      }
+    },
+    {
+      "name": "Arrow navigation in the second group cannot change the first group",
+      "pass": true,
+      "detail": {
+        "delivery": [
+          "Morning"
+        ],
+        "contact": [
+          "Morning"
+        ]
+      }
+    },
+    {
+      "name": "Tab enters an unselected group at its first enabled option without selecting it",
+      "pass": true,
+      "detail": {
+        "group": "radio-alert-frequency",
+        "value": "Immediately",
+        "checked": false
+      }
+    },
+    {
+      "name": "Space selects the focused option when the group had no selection",
+      "pass": true,
+      "detail": {
+        "checked": [
+          "Immediately"
+        ],
+        "status": "Frequency: Immediately"
+      }
+    },
+    {
+      "name": "ArrowRight skips a disabled option inside the current group",
+      "pass": true,
+      "detail": {
+        "checked": [
+          "Overnight"
+        ],
+        "active": "Overnight"
+      }
+    },
+    {
+      "name": "disabled option ignores pointer activation",
+      "pass": true,
+      "detail": {
+        "selected": [
+          "Available"
+        ],
+        "disabled": true
+      }
+    },
+    {
+      "name": "EditContext validation marks native radio options invalid",
+      "pass": true,
+      "detail": {
+        "message": true,
+        "invalid": [
+          "true",
+          "true"
+        ],
+        "selected": []
+      }
+    },
+    {
+      "name": "valid form submission preserves the selected value in native FormData",
+      "pass": true,
+      "detail": {
+        "status": "Saved: Morning",
+        "name": "_formModel.Delivery",
+        "value": "Morning",
+        "formValue": "Morning",
+        "invalid": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "hit-tested pointer activation updates the Blazor bound value",
+      "pass": true,
+      "detail": {
+        "checked": [
+          "Afternoon"
+        ],
+        "status": "Delivery: Afternoon"
+      }
+    },
+    {
+      "name": "#519 renders a child option with inherited wrapper class/style and safe native attributes",
+      "pass": true,
+      "detail": {
+        "tag": "FIELDSET",
+        "legend": "Notification channel",
+        "email": {
+          "type": "radio",
+          "name": "_radioOptionSurface",
+          "value": "Email",
+          "id": "f655a5ed8",
+          "title": "Email notification option",
+          "data": "email",
+          "describedBy": null,
+          "labelIds": [
+            "f655a5ed8",
+            "f655a5ed8"
+          ],
+          "wrapperClass": "bui-radio-box radio-option-demo-highlight",
+          "wrapperStyle": "min-inline-size: 12rem"
+        },
+        "archived": {
+          "checked": true,
+          "disabled": true
+        },
+        "longLabel": "In-app notifications with a longer description that wraps inside narrow layouts"
+      }
+    },
+    {
+      "name": "#519 hover styling applies to the whole option wrapper",
+      "pass": true,
+      "detail": {
+        "before": "rgb(97, 97, 97)",
+        "hovered": {
+          "matches": true,
+          "border": "rgb(87, 87, 87)"
+        },
+        "wrapper": "<div class=\"bui-radio-box radio-option-demo-highlight\" style=\"min-inline-size: 12rem\"><input title=\"Email notification option\" data-radio-kind=\"email\" type=\"radio\" name=\"_radioOptionSurface\" value=\"Email\" id=\"f655a5ed8\"><!--!-->\n    <label "
+      }
+    },
+    {
+      "name": "#519 pressed styling applies to the whole option wrapper",
+      "pass": true,
+      "detail": {
+        "hovered": {
+          "matches": true,
+          "border": "rgb(87, 87, 87)"
+        },
+        "pressed": {
+          "active": true,
+          "border": "rgb(77, 77, 77)"
+        }
+      }
+    },
+    {
+      "name": "native associated label activation updates the Radio value in Chrome",
+      "pass": true,
+      "detail": {
+        "checked": true,
+        "status": "Selected channel: Email. Tooltip is attached to the native option input; the group remains responsible for naming and selection."
+      }
+    },
+    {
+      "name": "#519 inherited Tooltip opens on keyboard focus and links its native input",
+      "pass": true,
+      "detail": {
+        "role": "tooltip",
+        "text": "Receive notifications in the application",
+        "visible": true,
+        "describedBy": "f63e097cb_surface"
+      }
+    },
+    {
+      "name": "#519 inherited Tooltip dismisses after option focus leaves",
+      "pass": true,
+      "detail": {
+        "inAppId": "f63e097cb"
+      }
+    },
+    {
+      "name": "RTL options retain native label association and responsive hit target",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "inputWidth": 24,
+        "inputHeight": 24,
+        "labelWidth": 16,
+        "indicatorWidth": 16
+      }
+    },
+    {
+      "name": "forced-colors browser emulation activates system-color radio indicators",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "adjust": "none",
+        "border": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "dark theme mode remains computed for the RadioGroup",
+      "pass": true,
+      "detail": {
+        "light": {
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(97, 97, 97)",
+          "legendColor": "rgb(36, 36, 36)"
+        },
+        "dark": {
+          "theme": "dark",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(173, 173, 173)",
+          "legendColor": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "name": "320px viewport reflows groups and retains 24px targets without overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "document": 320,
+        "body": 304,
+        "groups": [
+          {
+            "id": "radio-delivery-window",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-contact-window",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-priority",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-delivery-speed",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-alert-frequency",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-quiet-hours",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-delivery-language",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          },
+          {
+            "id": "radio-form-delivery",
+            "x": 38.796875,
+            "right": 281.203125,
+            "width": 242.40625
+          }
+        ],
+        "targets": [
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          },
+          {
+            "w": 24,
+            "h": 24
+          }
+        ],
+        "offenders": [
+          {
+            "tag": "BUTTON",
+            "id": "radio-qa-tab-anchor",
+            "cls": "",
+            "text": "QA focus anchor",
+            "left": -10000,
+            "right": -9885,
+            "width": 115,
+            "scrollWidth": 111,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "radio-qa-empty-anchor",
+            "cls": "",
+            "text": "",
+            "left": -10000,
+            "right": -9984,
+            "width": 16,
+            "scrollWidth": 12,
+            "overflowX": "visible",
+            "whiteSpace": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no browser exceptions, console errors or application HTTP failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeSignals": [
+    {
+      "type": "blazor-request",
+      "url": "http://127.0.0.1:5276/_blazor/initializers"
+    },
+    {
+      "type": "blazor-request",
+      "url": "http://127.0.0.1:5276/_blazor/negotiate?negotiateVersion=1"
+    },
+    {
+      "type": "ws-created",
+      "url": "ws://127.0.0.1:5276/_blazor?id=FYW_qaKj8GkxSLcO43oI4w"
+    },
+    {
+      "type": "ws-handshake",
+      "status": 101
+    }
+  ],
+  "profilePrefix": "bluent-v3-519-ssr-tipfinal-"
+}

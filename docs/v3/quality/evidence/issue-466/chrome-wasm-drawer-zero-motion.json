@@ -1,0 +1,38 @@
+{
+  "browser": "Google Chrome headless via CDP",
+  "renderer": "Blazor WebAssembly",
+  "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+  "before": {
+    "dialog": true,
+    "focus": "drawer-nav-stay-open",
+    "animation": "fade-in, slide-in-right",
+    "duration": "0.25s"
+  },
+  "afterStyle": {
+    "animation": "fade-in, slide-in-right",
+    "duration": "0.25s"
+  },
+  "closeButton": {
+    "found": true,
+    "label": "Close navigation menu",
+    "html": "<button type=\"button\" aria-label=\"Close navigation menu\" title=\"Close navigation menu\" id=\"f28836238\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f21acd905\" class="
+  },
+  "transitionStarted": true,
+  "afterHiding": {
+    "animation": "none"
+  },
+  "final": {
+    "dialog": false,
+    "drawer": false,
+    "focus": "nav-drawer-launcher",
+    "activeTag": "BUTTON",
+    "activeHtml": "<button type=\"button\" id=\"nav-drawer-launcher\" class=\"bui-button primary \"><div class=\"text \" dir=\"auto\"><div>Open navigation drawer</div></div></button>",
+    "hasFocus": false,
+    "launcher": "<button type=\"button\" id=\"nav-drawer-launcher\" class=\"bui-button primary \"><div class=\"text \" dir=\"auto\"><div>Open navigation drawer</div></div></button>",
+    "launcherConnected": true,
+    "launcherDisabled": false,
+    "inertAncestor": false,
+    "hiddenAncestor": false
+  },
+  "automaticFallbackPass": true
+}

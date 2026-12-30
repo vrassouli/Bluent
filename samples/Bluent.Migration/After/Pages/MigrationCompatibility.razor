@@ -1,0 +1,16 @@
+@page "/migration-compatibility"
+
+<PageTitle>3.x consumer API</PageTitle>
+
+<section class="page-heading"><div><p class="eyebrow">MIGRATION SNAPSHOT · AFTER</p><h1>Migrated v3 usage</h1><p class="muted">This page compiles against the pinned v3 NuGet packages.</p></div></section>
+<section class="panel">
+    <h2>Switch</h2>
+    <p>Use the dedicated SwitchLabelPosition enum. The label is stable in both states; model on/off text separately where essential.</p>
+    <Switch @bind-Value="_enabled" Label="Live updates" LabelPosition="SwitchLabelPosition.Before" />
+</section>
+<section class="panel">
+    <h2>Avatar</h2>
+    <p>Use the corrected spelling. InitialsSeperator remains as an obsolete compatibility alias.</p>
+    <Avatar Initials="VR" InitialsSeparator="." />
+</section>
+@code { private bool _enabled = true; }

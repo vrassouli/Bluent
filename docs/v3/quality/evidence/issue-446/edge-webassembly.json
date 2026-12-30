@@ -1,0 +1,323 @@
+{
+  "issue": 446,
+  "capturedAt": "2026-12-01T13:50:24.321Z",
+  "browser": "Edge",
+  "mode": "WebAssembly",
+  "route": "/components/avatars",
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "page renders shared Avatar component gallery",
+      "pass": true,
+      "detail": 33
+    },
+    {
+      "name": "named static Avatar has image semantics and derived initials",
+      "pass": true,
+      "detail": {
+        "tag": "DIV",
+        "role": "img",
+        "label": "Vahid Rassouli",
+        "text": "VR"
+      }
+    },
+    {
+      "name": "explicit initials render",
+      "pass": true,
+      "detail": "VR"
+    },
+    {
+      "name": "typed icon stays decorative and root carries its name",
+      "pass": true,
+      "detail": {
+        "label": "Group directory",
+        "hidden": "true"
+      }
+    },
+    {
+      "name": "empty avatar is decorative",
+      "pass": true,
+      "detail": {
+        "hidden": "true",
+        "role": null
+      }
+    },
+    {
+      "name": "Tooltip-bearing static avatar is keyboard reachable",
+      "pass": true,
+      "detail": {
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "interactive avatar is a named native button",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "type": "button",
+        "label": "Vahid Rassouli"
+      }
+    },
+    {
+      "name": "Persian initials resolve RTL via dir=auto",
+      "pass": true,
+      "detail": {
+        "dir": "auto",
+        "computed": "rtl"
+      }
+    },
+    {
+      "name": "real image error invokes Blazor fallback state",
+      "pass": true,
+      "detail": "<div data-testid=\"avatar-image-fallback\" id=\"f7128b382\" class=\"bui-avatar \" role=\"img\" aria-label=\"Vahid Rassouli\"><span class=\"initials\" dir=\"auto\">VR</span></div>"
+    },
+    {
+      "name": "all 14 legacy size values have matching CSS dimensions",
+      "pass": true,
+      "detail": [
+        {
+          "size": 16,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "size": 20,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "size": 24,
+          "w": 24,
+          "h": 24
+        },
+        {
+          "size": 28,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "size": 32,
+          "w": 32,
+          "h": 32
+        },
+        {
+          "size": 36,
+          "w": 36,
+          "h": 36
+        },
+        {
+          "size": 40,
+          "w": 40,
+          "h": 40
+        },
+        {
+          "size": 48,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "size": 56,
+          "w": 56,
+          "h": 56
+        },
+        {
+          "size": 64,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "size": 72,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "size": 96,
+          "w": 96,
+          "h": 96
+        },
+        {
+          "size": 120,
+          "w": 120,
+          "h": 120
+        },
+        {
+          "size": 128,
+          "w": 128,
+          "h": 128
+        }
+      ]
+    },
+    {
+      "name": "keyboard modality exposes visible focus styling on the native Avatar button",
+      "pass": true,
+      "detail": {
+        "focus": {
+          "active": true,
+          "focusVisible": true,
+          "tag": "BUTTON"
+        },
+        "focusStyle": {
+          "active": true,
+          "focusVisible": true,
+          "style": "solid",
+          "width": "2px",
+          "color": "rgb(18, 103, 180)",
+          "shadow": "none"
+        }
+      }
+    },
+    {
+      "name": "Avatar Popover trigger opens the actual surface",
+      "pass": true,
+      "detail": {
+        "popoverPointer": true,
+        "popoverOpen": true,
+        "detail": "<div class=\"p-3\" data-testid=\"avatar-popover-surface\">Profile actions</div>"
+      }
+    },
+    {
+      "name": "real hit-tested pointer click invokes OnClick once",
+      "pass": true,
+      "detail": {
+        "pointerReady": true,
+        "pointer": true
+      }
+    },
+    {
+      "name": "native Enter key invokes OnClick once",
+      "pass": true,
+      "detail": {
+        "count": "2",
+        "events": [
+          {
+            "type": "click",
+            "trusted": true,
+            "detail": 1,
+            "active": true
+          },
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "native Space key invokes OnClick once",
+      "pass": true,
+      "detail": {
+        "count": "3",
+        "events": [
+          {
+            "type": "click",
+            "trusted": true,
+            "detail": 1,
+            "active": true
+          },
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "keydown",
+            "key": " ",
+            "code": "Space",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "keyup",
+            "key": " ",
+            "code": "Space",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "detail": 0,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Avatar showcase reflows without horizontal overflow at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      }
+    },
+    {
+      "name": "forced-colors activates a system border boundary",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "border": "solid"
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes the named native Avatar button",
+      "pass": true,
+      "detail": {
+        "role": "button",
+        "name": "Vahid Rassouli"
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes the named static Avatar image",
+      "pass": true,
+      "detail": {
+        "role": "image",
+        "name": "Vahid Rassouli"
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or HTTP failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

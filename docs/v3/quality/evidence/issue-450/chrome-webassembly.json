@@ -1,0 +1,255 @@
+{
+  "issue": 450,
+  "capturedAt": "2026-12-03T19:21:23.321Z",
+  "browser": "Chrome",
+  "mode": "WebAssembly",
+  "route": "/components/skeletons",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "default playground is Rectangle / Wave",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "wave"
+        ],
+        "animation": "skeleton-wave",
+        "shape": "rectangle",
+        "ariaHidden": "true",
+        "role": null,
+        "tabIndex": null,
+        "ariaLive": null,
+        "ariaBusy": null,
+        "hostBusy": "true",
+        "childAriaHidden": "true",
+        "childRole": null,
+        "childTabIndex": null,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "placeholder root is decorative and non-focusable",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "wave"
+        ],
+        "animation": "skeleton-wave",
+        "shape": "rectangle",
+        "ariaHidden": "true",
+        "role": null,
+        "tabIndex": null,
+        "ariaLive": null,
+        "ariaBusy": null,
+        "hostBusy": "true",
+        "childAriaHidden": "true",
+        "childRole": null,
+        "childTabIndex": null,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "loading semantics belong to the host region",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "wave"
+        ],
+        "animation": "skeleton-wave",
+        "shape": "rectangle",
+        "ariaHidden": "true",
+        "role": null,
+        "tabIndex": null,
+        "ariaLive": null,
+        "ariaBusy": null,
+        "hostBusy": "true",
+        "childAriaHidden": "true",
+        "childRole": null,
+        "childTabIndex": null,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "CSS sizing is applied by the consumer",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "wave"
+        ],
+        "animation": "skeleton-wave",
+        "shape": "rectangle",
+        "ariaHidden": "true",
+        "role": null,
+        "tabIndex": null,
+        "ariaLive": null,
+        "ariaBusy": null,
+        "hostBusy": "true",
+        "childAriaHidden": "true",
+        "childRole": null,
+        "childTabIndex": null,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "Rectangle × Wave updates through Blazor",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "wave"
+        ],
+        "animationName": "skeleton-wave",
+        "shapeClass": false,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "Rectangle × Pulse updates through Blazor",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "pulse"
+        ],
+        "animationName": "skeleton-pulse",
+        "shapeClass": false,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "Rectangle × None updates through Blazor",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "none"
+        ],
+        "animationName": "none",
+        "shapeClass": false,
+        "width": "384px",
+        "height": "20px"
+      }
+    },
+    {
+      "name": "Circle × Wave updates through Blazor",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "circle",
+          "wave"
+        ],
+        "animationName": "skeleton-wave",
+        "shapeClass": true,
+        "width": "64px",
+        "height": "64px"
+      }
+    },
+    {
+      "name": "Circle × Pulse updates through Blazor",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "circle",
+          "pulse"
+        ],
+        "animationName": "skeleton-pulse",
+        "shapeClass": true,
+        "width": "64px",
+        "height": "64px"
+      }
+    },
+    {
+      "name": "Circle × None updates through Blazor",
+      "pass": true,
+      "detail": {
+        "classes": [
+          "bui-skeleton",
+          "circle",
+          "none"
+        ],
+        "animationName": "none",
+        "shapeClass": true,
+        "width": "64px",
+        "height": "64px"
+      }
+    },
+    {
+      "name": "reduced motion disables Wave",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "animation": "none",
+        "background": "none"
+      }
+    },
+    {
+      "name": "reduced motion disables Pulse",
+      "pass": true,
+      "detail": {
+        "animation": "none",
+        "background": "none"
+      }
+    },
+    {
+      "name": "forced-colors shows a system boundary and removes shimmer",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "outlineWidth": "1px",
+        "outlineStyle": "solid",
+        "animation": "none",
+        "background": "none"
+      }
+    },
+    {
+      "name": "320px layout has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "skeletonCount": 26,
+        "busy": "true"
+      }
+    },
+    {
+      "name": "RTL 320px layout remains within viewport",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "width": 320,
+        "scrollWidth": 320,
+        "clientWidth": 320
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or HTTP failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "viewportChecks": [
+    "1440x1200",
+    "320x900",
+    "320x900 RTL"
+  ],
+  "mediaEmulation": [
+    "prefers-reduced-motion: reduce",
+    "forced-colors: active"
+  ],
+  "evidenceBoundary": "Browser-emulated forced-colors and media queries only; not native OS Contrast Themes or spoken assistive-technology acceptance."
+}

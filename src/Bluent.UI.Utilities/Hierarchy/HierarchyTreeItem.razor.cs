@@ -7,6 +7,8 @@ public partial class HierarchyTreeItem : ComponentBase, IDisposable
     private bool _expanded;
     private List<HierarchyItem>? _items;
     private readonly List<HierarchyTreeItem> _subItems = new();
+    private int _loadVersion;
+    private bool _disposed;
 
     [Parameter, EditorRequired] public HierarchyItem Item { get; set; }
     [Parameter] public RenderFragment<HierarchyItem>? Options { get; set; }
@@ -42,6 +44,12 @@ public partial class HierarchyTreeItem : ComponentBase, IDisposable
 
     public void Dispose()
     {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        _loadVersion++;
+
         if (ParentItem != null)
             ParentItem.RemoveItem(this);
         else
@@ -53,15 +61,32 @@ public partial class HierarchyTreeItem : ComponentBase, IDisposable
     
     private async Task OnExpandChanged(bool expanded)
     {
+        if (_disposed)
+            return;
+
         _expanded = expanded;
 
         if (expanded)
             await LoadItemsAsync();
+        else
+            _loadVersion++;
     }
 
-    private async Task LoadItemsAsync()
+    private async Task<bool> LoadItemsAsync()
     {
-        _items = await TreeBrowser.GetHierarchyItems(Path);
+        if (_disposed)
+            return false;
+
+        var loadVersion = ++_loadVersion;
+        var items = await TreeBrowser.GetHierarchyItems(Path);
+
+        // Expansion and refresh can overlap. Only the latest live request may replace
+        // this node's children; a response arriving after disposal is ignored.
+        if (_disposed || loadVersion != _loadVersion)
+            return false;
+
+        _items = items;
+        return true;
     }
 
     private Task HandleClick()
@@ -71,19 +96,33 @@ public partial class HierarchyTreeItem : ComponentBase, IDisposable
 
     internal async Task RefreshAsync()
     {
-        if (!_expanded)
+        if (_disposed || !_expanded || !await LoadItemsAsync())
             return;
-        
-        await LoadItemsAsync();
-        
-        foreach (var subItem in _subItems)
+
+        // A refresh may replace descendants while earlier child refreshes are awaiting
+        // their providers. Work over the current snapshot and stop after disposal.
+        foreach (var subItem in _subItems.ToArray())
+        {
+            if (_disposed)
+                return;
+
             await subItem.RefreshAsync();
-        
-        StateHasChanged();
+        }
+
+        await InvokeAsync(() =>
+        {
+            if (!_disposed)
+                StateHasChanged();
+        });
     }
 
     internal void SetStateHasChanged()
     {
-        InvokeAsync(StateHasChanged);
+        if (!_disposed)
+            _ = InvokeAsync(() =>
+            {
+                if (!_disposed)
+                    StateHasChanged();
+            });
     }
 }

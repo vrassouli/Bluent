@@ -1,0 +1,634 @@
+{
+  "issue": 662,
+  "browser": "Chrome",
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.112",
+    "revision": "@320e043c27115e490236803d38a3bac84239eff5",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "base": "http://127.0.0.1:54400",
+  "route": "/compatibility/dock-panels-server",
+  "rendererEvidence": "production-published SSR DOM; this local run did not reach the InteractiveServer ready marker",
+  "interactiveReadyMarker": "false",
+  "styleInjection": {
+    "bytes": 379936,
+    "rules": 2148,
+    "nativeLinks": [
+      {
+        "href": "http://127.0.0.1:54400/Bluent.UI.Demo.SSR.oesicf6psi.styles.css",
+        "disabled": false,
+        "loaded": true,
+        "ruleCount": 0
+      },
+      {
+        "href": "http://127.0.0.1:54400/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+        "disabled": false,
+        "loaded": true,
+        "ruleCount": 0
+      },
+      {
+        "href": "http://127.0.0.1:54400/_content/Bluent.UI/bluent.ui.components.min.css",
+        "disabled": false,
+        "loaded": true,
+        "ruleCount": 0
+      },
+      {
+        "href": "http://127.0.0.1:54400/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+        "disabled": false,
+        "loaded": true,
+        "ruleCount": 0
+      }
+    ]
+  },
+  "titleContrast": {
+    "light": {
+      "theme": "light",
+      "direction": "ltr",
+      "count": 5,
+      "clientWidth": 1088,
+      "scrollWidth": 1088,
+      "panels": [
+        {
+          "index": 0,
+          "title": "Explorer",
+          "foreground": "rgb(36, 36, 36)",
+          "background": "rgb(250, 250, 250)",
+          "ratio": 14.87,
+          "direction": "ltr",
+          "width": 160
+        },
+        {
+          "index": 1,
+          "title": "Properties",
+          "foreground": "rgb(36, 36, 36)",
+          "background": "rgb(250, 250, 250)",
+          "ratio": 14.87,
+          "direction": "ltr",
+          "width": 235
+        },
+        {
+          "index": 2,
+          "title": "Output",
+          "foreground": "rgb(36, 36, 36)",
+          "background": "rgb(250, 250, 250)",
+          "ratio": 14.87,
+          "direction": "ltr",
+          "width": 463
+        },
+        {
+          "index": 3,
+          "title": "Variables",
+          "foreground": "rgb(36, 36, 36)",
+          "background": "rgb(250, 250, 250)",
+          "ratio": 14.87,
+          "direction": "ltr",
+          "width": 946
+        },
+        {
+          "index": 4,
+          "title": "Command history",
+          "foreground": "rgb(36, 36, 36)",
+          "background": "rgb(250, 250, 250)",
+          "ratio": 14.87,
+          "direction": "ltr",
+          "width": 866
+        }
+      ]
+    },
+    "darkRtl": {
+      "theme": "dark",
+      "direction": "rtl",
+      "count": 5,
+      "clientWidth": 1088,
+      "scrollWidth": 1088,
+      "panels": [
+        {
+          "index": 0,
+          "title": "Explorer",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 160
+        },
+        {
+          "index": 1,
+          "title": "Properties",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 231
+        },
+        {
+          "index": 2,
+          "title": "Output",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 467
+        },
+        {
+          "index": 3,
+          "title": "Variables",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 946
+        },
+        {
+          "index": 4,
+          "title": "Command history",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 868
+        }
+      ]
+    },
+    "narrow390": {
+      "theme": "dark",
+      "direction": "rtl",
+      "count": 5,
+      "clientWidth": 343,
+      "scrollWidth": 343,
+      "panels": [
+        {
+          "index": 0,
+          "title": "Explorer",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 289
+        },
+        {
+          "index": 1,
+          "title": "Properties",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 289
+        },
+        {
+          "index": 2,
+          "title": "Output",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 313
+        },
+        {
+          "index": 3,
+          "title": "Variables",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 309
+        },
+        {
+          "index": 4,
+          "title": "Command history",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 231
+        }
+      ]
+    },
+    "narrow320": {
+      "theme": "dark",
+      "direction": "rtl",
+      "count": 5,
+      "clientWidth": 278,
+      "scrollWidth": 278,
+      "panels": [
+        {
+          "index": 0,
+          "title": "Explorer",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 224
+        },
+        {
+          "index": 1,
+          "title": "Properties",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 224
+        },
+        {
+          "index": 2,
+          "title": "Output",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 248
+        },
+        {
+          "index": 3,
+          "title": "Variables",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 244
+        },
+        {
+          "index": 4,
+          "title": "Command history",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(31, 31, 31)",
+          "ratio": 16.48,
+          "direction": "rtl",
+          "width": 166
+        }
+      ]
+    },
+    "focus": {
+      "found": true,
+      "focused": true,
+      "titleColor": "rgb(255, 255, 255)",
+      "actionName": "More actions"
+    }
+  },
+  "checks": [
+    {
+      "name": "Browser parses the generated Bluent theme and component CSS bundles",
+      "passed": true,
+      "detail": {
+        "bytes": 379936,
+        "rules": 2148,
+        "nativeLinks": [
+          {
+            "href": "http://127.0.0.1:54400/Bluent.UI.Demo.SSR.oesicf6psi.styles.css",
+            "disabled": false,
+            "loaded": true,
+            "ruleCount": 0
+          },
+          {
+            "href": "http://127.0.0.1:54400/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+            "disabled": false,
+            "loaded": true,
+            "ruleCount": 0
+          },
+          {
+            "href": "http://127.0.0.1:54400/_content/Bluent.UI/bluent.ui.components.min.css",
+            "disabled": false,
+            "loaded": true,
+            "ruleCount": 0
+          },
+          {
+            "href": "http://127.0.0.1:54400/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+            "disabled": false,
+            "loaded": true,
+            "ruleCount": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Production SSR markup exposes four visible DockContainer titles",
+      "passed": true,
+      "detail": {
+        "theme": "light",
+        "direction": "ltr",
+        "count": 5,
+        "clientWidth": 1088,
+        "scrollWidth": 1088,
+        "panels": [
+          {
+            "index": 0,
+            "title": "Explorer",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 160
+          },
+          {
+            "index": 1,
+            "title": "Properties",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 235
+          },
+          {
+            "index": 2,
+            "title": "Output",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 463
+          },
+          {
+            "index": 3,
+            "title": "Variables",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 946
+          },
+          {
+            "index": 4,
+            "title": "Command history",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 866
+          }
+        ]
+      }
+    },
+    {
+      "name": "Light theme title foreground meets WCAG AA against the actual header surface",
+      "passed": true,
+      "detail": {
+        "theme": "light",
+        "direction": "ltr",
+        "count": 5,
+        "clientWidth": 1088,
+        "scrollWidth": 1088,
+        "panels": [
+          {
+            "index": 0,
+            "title": "Explorer",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 160
+          },
+          {
+            "index": 1,
+            "title": "Properties",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 235
+          },
+          {
+            "index": 2,
+            "title": "Output",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 463
+          },
+          {
+            "index": 3,
+            "title": "Variables",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 946
+          },
+          {
+            "index": 4,
+            "title": "Command history",
+            "foreground": "rgb(36, 36, 36)",
+            "background": "rgb(250, 250, 250)",
+            "ratio": 14.87,
+            "direction": "ltr",
+            "width": 866
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dark RTL theme applies white semantic foreground to all visible independent and nested titles",
+      "passed": true,
+      "detail": {
+        "theme": "dark",
+        "direction": "rtl",
+        "count": 5,
+        "clientWidth": 1088,
+        "scrollWidth": 1088,
+        "panels": [
+          {
+            "index": 0,
+            "title": "Explorer",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 160
+          },
+          {
+            "index": 1,
+            "title": "Properties",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 231
+          },
+          {
+            "index": 2,
+            "title": "Output",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 467
+          },
+          {
+            "index": 3,
+            "title": "Variables",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 946
+          },
+          {
+            "index": 4,
+            "title": "Command history",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 868
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dark RTL title contrast remains correct at 390px",
+      "passed": true,
+      "detail": {
+        "theme": "dark",
+        "direction": "rtl",
+        "count": 5,
+        "clientWidth": 343,
+        "scrollWidth": 343,
+        "panels": [
+          {
+            "index": 0,
+            "title": "Explorer",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 289
+          },
+          {
+            "index": 1,
+            "title": "Properties",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 289
+          },
+          {
+            "index": 2,
+            "title": "Output",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 313
+          },
+          {
+            "index": 3,
+            "title": "Variables",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 309
+          },
+          {
+            "index": 4,
+            "title": "Command history",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 231
+          }
+        ]
+      }
+    },
+    {
+      "name": "390px showcase shell has no local horizontal overflow",
+      "passed": true,
+      "detail": {
+        "clientWidth": 343,
+        "scrollWidth": 343
+      }
+    },
+    {
+      "name": "Dark RTL title contrast remains correct at 320px",
+      "passed": true,
+      "detail": {
+        "theme": "dark",
+        "direction": "rtl",
+        "count": 5,
+        "clientWidth": 278,
+        "scrollWidth": 278,
+        "panels": [
+          {
+            "index": 0,
+            "title": "Explorer",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 224
+          },
+          {
+            "index": 1,
+            "title": "Properties",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 224
+          },
+          {
+            "index": 2,
+            "title": "Output",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 248
+          },
+          {
+            "index": 3,
+            "title": "Variables",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 244
+          },
+          {
+            "index": 4,
+            "title": "Command history",
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(31, 31, 31)",
+            "ratio": 16.48,
+            "direction": "rtl",
+            "width": 166
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px showcase shell has no local horizontal overflow",
+      "passed": true,
+      "detail": {
+        "clientWidth": 278,
+        "scrollWidth": 278
+      }
+    },
+    {
+      "name": "More actions remains keyboard-focusable without changing title contrast",
+      "passed": true,
+      "detail": {
+        "found": true,
+        "focused": true,
+        "titleColor": "rgb(255, 255, 255)",
+        "actionName": "More actions"
+      }
+    }
+  ],
+  "passed": 9,
+  "failed": [],
+  "runtimeErrors": [],
+  "httpFailures": [],
+  "limitations": [
+    "The local InteractiveServer marker remained false; assertions cover the real production SSR DOM and computed CSS, not live SignalR interactions.",
+    "Browser-emulated viewport is not a native device test.",
+    "No native Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver output was captured."
+  ],
+  "cleanup": {
+    "remaining": 0,
+    "method": "direct-child"
+  }
+}

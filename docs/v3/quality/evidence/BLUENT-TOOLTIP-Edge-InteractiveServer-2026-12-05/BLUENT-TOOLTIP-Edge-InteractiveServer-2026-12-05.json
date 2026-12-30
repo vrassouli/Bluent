@@ -1,0 +1,352 @@
+{
+  "issue": 456,
+  "component": "Tooltip",
+  "browser": "Edge",
+  "renderMode": "InteractiveServer",
+  "url": "http://127.0.0.1:63500/compatibility/tooltips-server",
+  "generatedAt": "2026-12-05T16:27:47.210Z",
+  "classification": "Real browser CDP test. Reduced-motion and forced-colors are Chromium emulation, not native OS or spoken assistive technology certification.",
+  "passed": 19,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Showcase contains all 12 unique placement values and three appearances",
+      "passed": true,
+      "details": {
+        "buttons": 30,
+        "placements": [
+          "Top",
+          "TopStart",
+          "TopEnd",
+          "Right",
+          "RightStart",
+          "RightEnd",
+          "Bottom",
+          "BottomStart",
+          "BottomEnd",
+          "Left",
+          "LeftStart",
+          "LeftEnd",
+          "TopStart",
+          "TopEnd",
+          "BottomStart",
+          "BottomEnd",
+          "Left",
+          "Right"
+        ],
+        "appearances": [
+          "Default",
+          "Brand",
+          "Inverted"
+        ]
+      }
+    },
+    {
+      "name": "Text tooltip renders role=tooltip and links its trigger with aria-describedby",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default bottom show",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f61fb9ce2_surface",
+        "rect": {
+          "x": 302.171875,
+          "y": 282.34375,
+          "width": 230.875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Tooltip applies dedicated class and constrained CSS width",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default bottom show",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f61fb9ce2_surface",
+        "rect": {
+          "x": 302.171875,
+          "y": 282.34375,
+          "width": 230.875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Existing aria-describedby references are preserved while Tooltip is visible",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default bottom show",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f61fb9ce2_surface",
+        "rect": {
+          "x": 302.171875,
+          "y": 282.34375,
+          "width": 230.875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Pointer can move from trigger into tooltip surface without dismissal",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default bottom show",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f61fb9ce2_surface",
+        "rect": {
+          "x": 302.171875,
+          "y": 282.34375,
+          "width": 230.875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Tooltip hide removes only its own aria-describedby reference",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": "demo-description-a demo-description-b"
+      }
+    },
+    {
+      "name": "Keyboard focus opens the Tooltip surface",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default bottom show",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f61fb9ce2_surface",
+        "rect": {
+          "x": 302.171875,
+          "y": 282.34375,
+          "width": 230.875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Escape hides Tooltip without stealing trigger focus",
+      "passed": true,
+      "details": {
+        "info": {
+          "trigger": true,
+          "surface": false,
+          "describedBy": "demo-description-a demo-description-b"
+        },
+        "focusState": {
+          "active": "f61fb9ce2",
+          "trigger": "f61fb9ce2"
+        }
+      }
+    },
+    {
+      "name": "Brand appearance uses shared Brand class",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip brand bottom show",
+        "text": "Tooltip appearance: Brand.",
+        "describedBy": "f650f5e8d_surface",
+        "rect": {
+          "x": 438.84375,
+          "y": 445.1875,
+          "width": 163.296875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Inverted appearance uses shared Inverted class",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip inverted bottom show",
+        "text": "Tooltip appearance: Inverted.",
+        "describedBy": "f62b862ca_surface",
+        "rect": {
+          "x": 536.1875,
+          "y": 445.1875,
+          "width": 176.625,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Dynamic Tooltip shows initial text",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default top show",
+        "text": "Initial tooltip text.",
+        "describedBy": "f1dc55399_surface",
+        "rect": {
+          "x": 374.59375,
+          "y": 508.71875,
+          "width": 115.421875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Live parameter changes refresh content, appearance and placement",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip brand bottom-end show",
+        "text": "Updated tooltip content after the trigger was mounted.",
+        "describedBy": "f1dc55399_surface",
+        "rect": {
+          "x": 256.140625,
+          "y": 586.71875,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Updated Tooltip shows its decorative arrow",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip brand bottom-end show",
+        "text": "Updated tooltip content after the trigger was mounted.",
+        "describedBy": "f1dc55399_surface",
+        "rect": {
+          "x": 256.140625,
+          "y": 586.71875,
+          "width": 240,
+          "height": 50
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Long Tooltip is constrained within a narrow viewport",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default top show",
+        "text": "This is a longer help message to demonstrate line wrapping and the constrained tooltip width on narrow viewports.",
+        "describedBy": "f553732db_surface",
+        "rect": {
+          "x": 5,
+          "y": 235.140625,
+          "width": 240,
+          "height": 82
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "RTL showcase section inherits RTL direction",
+      "passed": true,
+      "details": {
+        "dir": "rtl",
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "Reduced-motion preference suppresses Tooltip transition",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default bottom show",
+        "text": "Save changes to the current document.",
+        "describedBy": "demo-description-a demo-description-b f61fb9ce2_surface",
+        "rect": {
+          "x": 302.171875,
+          "y": 282.34375,
+          "width": 230.875,
+          "height": 34
+        },
+        "maxWidth": "240px",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Forced-colors emulation exposes system color border",
+      "passed": true,
+      "details": {
+        "active": true,
+        "bg": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "No unhandled browser runtime errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network requests",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

@@ -1,34 +1,131 @@
 @page "/components/tags"
 @namespace Bluent.UI.Demo.Pages.Components
-@using Bluent.UI.Services.Abstractions
+@using Bluent.UI.Components
+@using Bluent.UI.Icons
+
 <PageTitle>Tags</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Tags</h1>
+    <div class="w-100 m-auto" style="max-width: 64rem;">
+        <header class="mb-6">
+            <h1>Tags</h1>
+            <p>Use a Tag to represent a compact value, filter, or classification. A Tag is informational by default; adding an action changes its native semantics.</p>
+        </header>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Tag Title="Tag 1" />
+        <section class="mb-6">
+            <h2>Informational tags</h2>
+            <p>Static tags do not create a keyboard focus stop unless a Tooltip is supplied.</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <Tag Title="Open" data-testid="tag-static" />
+                <Tag Title="In review" Icon="@FluentIcons.Clock" />
+                <Tag Title="Assigned to me" Icon="@FluentIcons.CursorClick" />
+                <Tag Title="Persian: فعال" />
+            </div>
         </section>
 
-        <h3>Icon</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Tag Title="Tag 1" Icon="@FluentIcons.CursorClick" />
+        <section class="mb-6">
+            <h2>Tooltip</h2>
+            <p>A static tag with a tooltip becomes reachable by keyboard so the inherited tooltip can be opened on focus.</p>
+            <Tag Title="Keyboard-focusable tooltip" Tooltip="This information is available on hover and keyboard focus." data-testid="tag-tooltip-static" />
         </section>
 
-        <h3>Dismissable</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Tag Title="Tag 1" Dismissable OnDismiss="@(() => _ = Toast.ShowAsync("Dismiss clicked!"))" />
+        <section class="mb-6">
+            <h2>Dismissible tag</h2>
+            <p>The full tag is one native button. Its accessible name includes the tag title; the caller owns removing the value from its collection.</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <Tag Title="Status: Open" Dismissable OnDismiss="HandleDismiss" data-testid="tag-dismiss-status" />
+                <Tag Title="Owner: Operations" Icon="@FluentIcons.People" Dismissable OnDismiss="HandleDismiss" Tooltip="Remove the selected owner value." data-testid="tag-dismiss-tooltip" />
+            </div>
+            <p class="mt-2">Dismiss callbacks received: @_dismissCount</p>
         </section>
 
-        <h3>Intractive</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Tag Title="Tag 1" Icon="@FluentIcons.CursorClick" Dismissable OnDismiss="@(() => _ = Toast.ShowAsync("Dismiss clicked!"))" OnClick="@(() => _ = Toast.ShowAsync("Tag clicked!"))" />
+        <section class="mb-6">
+            <h2>Primary action</h2>
+            <p>When OnClick is supplied without Dismissable, the whole tag is a native button.</p>
+            <Tag Title="Open details" Icon="@FluentIcons.Open" OnClick="HandlePrimaryAction" data-testid="tag-primary" />
+            <p class="mt-2">Primary actions received: @_primaryActionCount</p>
+        </section>
+
+        <section class="mb-6">
+            <h2>InteractionTag</h2>
+            <p>When both OnClick and Dismissable are supplied, the primary and dismiss actions are separate sibling buttons. Each action has its own accessible name and keyboard focus stop.</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <Tag Title="Assigned to me" Icon="@FluentIcons.Person" OnClick="HandlePrimaryAction" Dismissable OnDismiss="HandleDismiss" Tooltip="Open or remove the assigned filter." data-testid="tag-interaction" />
+                <Tag Title="Review required" OnClick="HandlePrimaryAction" Dismissable OnDismiss="HandleDismiss" DismissButtonAriaLabel="Remove review filter" data-testid="tag-interaction-override" />
+            </div>
+            <p class="mt-2">Primary actions: @_primaryActionCount · Dismiss callbacks: @_dismissCount</p>
+        </section>
+
+        <section class="mb-6">
+            <h2>Disabled</h2>
+            <p>Native disabled attributes prevent both action types from being activated.</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <Tag Title="Locked filter" Dismissable OnDismiss="HandleDismiss" AdditionalAttributes="@_disabledDismissAttributes" />
+                <Tag Title="Unavailable action" OnClick="HandlePrimaryAction" AdditionalAttributes="@_disabledPrimaryAttributes" />
+                <Tag Title="Locked interaction" OnClick="HandlePrimaryAction" Dismissable OnDismiss="HandleDismiss" AdditionalAttributes="@_disabledInteractionAttributes" />
+            </div>
+        </section>
+
+        <section class="mb-6">
+            <h2>Long content and narrow layout</h2>
+            <p>Text wraps within the available inline size instead of forcing horizontal overflow.</p>
+            <div style="max-width: 12rem; width: 100%;">
+                <Tag Title="This is a longer tag label that should wrap when the available width is constrained" data-testid="tag-long" />
+                <Tag Title="VeryLongUnbrokenTagIdentifierForResponsiveWrapping" Dismissable OnDismiss="HandleDismiss" data-testid="tag-long-dismiss" />
+            </div>
+        </section>
+
+        <section class="mb-6" dir="rtl">
+            <h2>RTL and Persian</h2>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <Tag Title="وضعیت: فعال" Dismissable OnDismiss="HandleDismiss" data-testid="tag-rtl-dismiss" />
+                <Tag Title="فیلترِ نیازمند بررسی" Icon="@FluentIcons.Filter" OnClick="HandlePrimaryAction" Dismissable OnDismiss="HandleDismiss" data-testid="tag-rtl-interaction" />
+            </div>
+        </section>
+
+        <section class="mb-6">
+            <h2>Accessible-name override</h2>
+            <p>Override the localized default only when the action needs a more specific contextual name.</p>
+            <Tag Title="Financial period" Dismissable OnDismiss="HandleDismiss" DismissButtonAriaLabel="Remove financial period filter" data-testid="tag-dismiss-override" />
+        </section>
+
+        <section class="mt-8">
+            <h2>API and behavior notes</h2>
+            <ul>
+                <li><code>Title</code> is the visible label; <code>Icon</code> is optional and decorative.</li>
+                <li><code>Dismissable</code> makes the tag a single dismiss action when <code>OnClick</code> is not supplied.</li>
+                <li><code>OnClick</code> creates a primary action; combined with <code>Dismissable</code>, the tag becomes a two-button InteractionTag.</li>
+                <li><code>OnDismiss</code> is a notification callback. The component does not remove itself or mutate a parent collection.</li>
+                <li><code>DismissButtonAriaLabel</code> overrides the default localized dismiss name.</li>
+                <li>The component has one 32px density and no selected, toggle, color, or appearance API.</li>
+            </ul>
         </section>
     </div>
 </div>
 
 @code {
-    [Inject] private IToastService Toast { get; set; } = default!;
+    private int _primaryActionCount;
+    private int _dismissCount;
+
+    private readonly Dictionary<string, object> _disabledDismissAttributes = new()
+    {
+        ["disabled"] = true,
+        ["data-testid"] = "tag-disabled-dismiss"
+    };
+
+    private readonly Dictionary<string, object> _disabledPrimaryAttributes = new()
+    {
+        ["disabled"] = true,
+        ["data-testid"] = "tag-disabled-primary"
+    };
+
+    private readonly Dictionary<string, object> _disabledInteractionAttributes = new()
+    {
+        ["disabled"] = true,
+        ["data-testid"] = "tag-disabled-interaction"
+    };
+
+    private void HandlePrimaryAction() => _primaryActionCount++;
+
+    private void HandleDismiss() => _dismissCount++;
 }

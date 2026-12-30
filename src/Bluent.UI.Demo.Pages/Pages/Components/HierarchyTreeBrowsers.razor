@@ -1,0 +1,179 @@
+@page "/components/hierarchy-tree-browsers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Utilities
+
+<PageTitle>Hierarchy Tree Browsers — Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="Hierarchy Tree Browser"
+                        Purpose="Browse application-owned hierarchical data through a path-based provider, with selection callbacks and the shared accessible Tree interaction model."
+                        Package="Bluent.UI.Utilities"
+                        Namespace="Bluent.UI.Utilities"
+                        ApiSummary="GetHierarchyItems, RootOnly, RootItemIcon, RootItemExpandedIcon, ItemIcon, ItemOptions, OnPathSelected, OnItemSelected, OnItemDeselected, and RefreshAsync."
+                        SourcePath="HierarchyTreeBrowsers.razor"
+                        Notes="The browser owns tree composition and transient selection. Your application owns the hierarchy, persistence, async provider errors, and data refresh timing. Supply aria-label or aria-labelledby through unmatched attributes." />
+
+        <h3>Path-backed hierarchy · selection and dynamic refresh</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
+                <label class="d-flex gap-2 align-items-center">
+                    <input type="checkbox" @bind="_rootOnly" />
+                    Show root containers only
+                </label>
+                <Button Text="Add sample document" Appearance="ButtonAppearance.Outline" OnClick="AddDocumentAsync" />
+                <Button Text="Refresh expanded branches" Appearance="ButtonAppearance.Primary" OnClick="RefreshAsync" />
+            </div>
+
+            <HierarchyTreeBrowser @ref="_browser"
+                                  GetHierarchyItems="ReadHierarchyItemsAsync"
+                                  RootOnly="_rootOnly"
+                                  RootItemIcon="@FluentIcons.Folder"
+                                  RootItemExpandedIcon="@FluentIcons.FolderOpen"
+                                  ItemIcon="@FluentIcons.Document"
+                                  ItemOptions="RenderMetadata"
+                                  OnPathSelected="OnPathSelected"
+                                  OnItemSelected="OnItemSelected"
+                                  OnItemDeselected="OnItemDeselected"
+                                  aria-label="Engineering workspace hierarchy"
+                                  data-testid="hierarchy-tree-browser"
+                                  Style="min-height: 360px; max-height: 520px; overflow: auto;" />
+
+            <div class="mt-4 p-3 rounded-3 bg-2">
+                <p class="mb-1" aria-live="polite">@_lastAction</p>
+                <small class="text-muted">Provider requests: @_providerReads</small>
+            </div>
+        </section>
+
+        <h3>What this example demonstrates</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <ul class="mb-0">
+                <li>Null path requests the root collection; expanded containers request their slash-separated path.</li>
+                <li><code>HierarchyRootItem</code> represents a navigable branch; <code>HierarchyItem</code> represents a selectable leaf.</li>
+                <li>Path selection and leaf selection use separate typed callbacks.</li>
+                <li><code>ItemOptions</code> adds non-interactive metadata only. The shared Tree owns focus, keyboard navigation and ARIA semantics.</li>
+                <li>External data changes become visible after <code>RefreshAsync()</code>.</li>
+            </ul>
+        </section>
+
+        <h3>Consumer responsibilities and boundaries</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <p>The provider and application own persistence, validation, authorization, error presentation and stable sibling names. This component does not add search, checkbox selection, drag-and-drop, loading/error slots, async cancellation, or accessible virtualization.</p>
+            <p class="mb-0">The tree root needs an accessible name. This page supplies <code>aria-label</code> as an unmatched attribute; the browser forwards it to the shared Tree root while keeping Tree-owned semantic attributes protected.</p>
+        </section>
+    </div>
+</div>
+
+@code {
+    private HierarchyTreeBrowser? _browser;
+    private bool _rootOnly;
+    private int _providerReads;
+    private string _lastAction = "Select a folder to open its path, or select a document.";
+
+    private readonly List<HierarchyItem> _rootItems =
+    [
+        new HierarchyRootItem("Engineering", "Product engineering"),
+        new HierarchyRootItem("Operations", "Service operations"),
+        new HierarchyItem("Shared runbook", "Available to all teams")
+    ];
+
+    private readonly Dictionary<string, List<HierarchyItem>> _children = new(StringComparer.Ordinal)
+    {
+        ["Engineering"] =
+        [
+            new HierarchyRootItem("Platform", "Runtime and infrastructure"),
+            new HierarchyRootItem("Experience", "Product interface"),
+            new HierarchyItem("Architecture overview", "Document · updated this week")
+        ],
+        ["Engineering/Platform"] =
+        [
+            new HierarchyItem("API gateway", "Service · production"),
+            new HierarchyItem("Identity service", "Service · production"),
+            new HierarchyItem("Deployment checklist", "Document · approved")
+        ],
+        ["Engineering/Experience"] =
+        [
+            new HierarchyItem("Design system", "Library · active"),
+            new HierarchyItem("Accessibility review", "Document · draft")
+        ],
+        ["Operations"] =
+        [
+            new HierarchyRootItem("Monitoring", "Metrics and alerts"),
+            new HierarchyRootItem("Incident response", "On-call procedures")
+        ],
+        ["Operations/Monitoring"] =
+        [
+            new HierarchyItem("Service health dashboard", "Dashboard · live"),
+            new HierarchyItem("Alert catalogue", "Document · 24 rules")
+        ],
+        ["Operations/Incident response"] =
+        [
+            new HierarchyItem("On-call handbook", "Document · approved"),
+            new HierarchyItem("Escalation matrix", "Document · reviewed")
+        ]
+    };
+
+    private async ValueTask<List<HierarchyItem>> ReadHierarchyItemsAsync(string? path)
+    {
+        _providerReads++;
+        await Task.Delay(60);
+
+        if (string.IsNullOrEmpty(path))
+            return _rootItems.OrderBy(item => item is not HierarchyRootItem).ThenBy(item => item.Name).ToList();
+
+        return _children.TryGetValue(path, out var children)
+            ? children.ToList()
+            : [];
+    }
+
+    private RenderFragment<HierarchyItem> RenderMetadata => item => builder =>
+    {
+        if (item.Data is not string metadata || string.IsNullOrWhiteSpace(metadata))
+            return;
+
+        builder.OpenElement(0, "span");
+        builder.AddAttribute(1, "class", "text-muted small ms-2");
+        builder.AddAttribute(2, "style", "display:inline-block; min-width:0; max-width:8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;");
+        builder.AddContent(3, metadata);
+        builder.CloseElement();
+    };
+
+    private Task OnPathSelected(HierarchyPathSelection selection)
+    {
+        _lastAction = $"Opened path: {selection.Path}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnItemSelected(HierarchyItemSelection selection)
+    {
+        _lastAction = $"Selected: {selection.FullPath}";
+        return Task.CompletedTask;
+    }
+
+    private Task OnItemDeselected()
+    {
+        _lastAction = "Selection cleared.";
+        return Task.CompletedTask;
+    }
+
+    private async Task AddDocumentAsync()
+    {
+        if (!_children.TryGetValue("Engineering/Platform", out var platformItems))
+            return;
+
+        if (platformItems.All(item => item.Name != "Architecture decision record"))
+            platformItems.Add(new HierarchyItem("Architecture decision record", "Document · added at runtime"));
+
+        _lastAction = "Added a document to Engineering/Platform. Refresh the expanded branch to load it.";
+        if (_browser is not null)
+            await _browser.RefreshAsync();
+    }
+
+    private async Task RefreshAsync()
+    {
+        if (_browser is not null)
+            await _browser.RefreshAsync();
+
+        _lastAction = "Reloaded the root and all currently expanded branches.";
+    }
+}

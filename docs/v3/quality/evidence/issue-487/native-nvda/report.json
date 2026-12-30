@@ -1,0 +1,292 @@
+{
+  "issue": 487,
+  "browser": "Microsoft Edge headed Windows",
+  "renderMode": "Production-published InteractiveServer",
+  "nvdaVersion": "2026.3.2",
+  "nvdaProcessId": 57300,
+  "route": "http://127.0.0.1:56722/compatibility/gauge-server",
+  "before": {
+    "name": "Server CPU utilization",
+    "role": "meter",
+    "min": "0",
+    "max": "100",
+    "value": "42",
+    "text": "42 percent",
+    "svgHidden": "true"
+  },
+  "after": {
+    "value": "52",
+    "text": "52 percent",
+    "body": "52",
+    "svgHidden": "true"
+  },
+  "uiAutomation": {
+    "browserProcessId": 27072,
+    "browserWindow": "127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft​ Edge",
+    "nvdaProcessId": 57300,
+    "nvdaVersion": "2026.3.2",
+    "speechViewerWindow": "NVDA Speech Viewer",
+    "meter": {
+      "Name": "Server CPU utilization",
+      "ControlType": "ControlType.ProgressBar",
+      "LocalizedControlType": "meter",
+      "IsKeyboardFocusable": false,
+      "ClassName": " ",
+      "AutomationId": "gauge-server-meter"
+    },
+    "nativeKeyboardFocusable": false,
+    "initialSpeech": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'App bar', 'tool bar', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Address and search bar', 'edit', 'collapsed', 'has auto complete', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'Gauge InteractiveServer compatibility probe', 'heading', 'level 1']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']",
+    "initialViewerText": "MateMCP Companion\rpane\rabout:blank - Microsoft Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected about:blank\rLoading complete\r127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft​ Edge  window\rmain landmark    Gauge InteractiveServer compatibility probe  heading    level 1\rheading    level 1  Gauge InteractiveServer compatibility probe\rServer CPU utilization  progress bar    42 percent\rbutton    Increment server value\r42\r42\r42\r42\r42\r42\r42\r42\r",
+    "initialAnnouncedName": true,
+    "initialAnnouncedValue": true,
+    "initialAnnouncedMeterRole": false,
+    "incrementButtonPresent": true,
+    "incrementButtonFocus": {
+      "Name": "Increment server value",
+      "ControlType": "ControlType.Button"
+    },
+    "updatedSpeech": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'App bar', 'tool bar', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Address and search bar', 'edit', 'collapsed', 'has auto complete', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'Gauge InteractiveServer compatibility probe', 'heading', 'level 1']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), 'Increment server value', 'button']\r\nSpeaking [LangChangeCommand ('en_US'), '52 ']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '52 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']",
+    "updatedViewerText": "MateMCP Companion\rpane\rabout:blank - Microsoft Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected about:blank\rLoading complete\r127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft​ Edge  window\rmain landmark    Gauge InteractiveServer compatibility probe  heading    level 1\rheading    level 1  Gauge InteractiveServer compatibility probe\rServer CPU utilization  progress bar    42 percent\rbutton    Increment server value\r42\r42\r42\r42\r42\r42\r42\r42\rIncrement server value  button  \r52 \rheading    level 1  Gauge InteractiveServer compatibility probe\rServer CPU utilization  progress bar    52 percent\rbutton    Increment server value\r52\r52\r52\r52\r52\r52\r52\r52\r",
+    "inventory": [
+      {
+        "Name": "127.0.0.1:56722/compatibility/gauge-server - Microsoft Edge",
+        "Type": "ControlType.Pane",
+        "LocalizedType": "region",
+        "Focusable": false,
+        "Class": "BrowserRootView"
+      },
+      {
+        "Name": "Minimize",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeWindowsCaptionButton"
+      },
+      {
+        "Name": "Restore",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeWindowsCaptionButton"
+      },
+      {
+        "Name": "Close",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeWindowsCaptionButton"
+      },
+      {
+        "Name": "App bar",
+        "Type": "ControlType.ToolBar",
+        "LocalizedType": "tool bar",
+        "Focusable": false,
+        "Class": "EdgeToolbarView"
+      },
+      {
+        "Name": "Back",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "BackForwardButton"
+      },
+      {
+        "Name": "Refresh",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "ReloadButton"
+      },
+      {
+        "Name": "View site information",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "LocationIconView"
+      },
+      {
+        "Name": "Address and search bar",
+        "Type": "ControlType.Edit",
+        "LocalizedType": "edit",
+        "Focusable": true,
+        "Class": "OmniboxViewViews"
+      },
+      {
+        "Name": "Add this page to favorites (Ctrl+D)",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "StarView"
+      },
+      {
+        "Name": "Favorites",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "HubToggleToolbarButton"
+      },
+      {
+        "Name": "Sign in, Personal Profile",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeAvatarToolbarButton"
+      },
+      {
+        "Name": "Settings and more (Alt+F)",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "BrowserAppMenuButton"
+      },
+      {
+        "Name": "Chat",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeCopilotToolbarLabelButton"
+      },
+      {
+        "Name": "For quick access, place your favorites here on the favorites bar.",
+        "Type": "ControlType.Text",
+        "LocalizedType": "text",
+        "Focusable": false,
+        "Class": "Label"
+      },
+      {
+        "Name": "Manage favorites now",
+        "Type": "ControlType.Hyperlink",
+        "LocalizedType": "link",
+        "Focusable": true,
+        "Class": "Link"
+      },
+      {
+        "Name": "Gauge InteractiveServer compatibility probe",
+        "Type": "ControlType.Text",
+        "LocalizedType": "heading",
+        "Focusable": false,
+        "Class": ""
+      },
+      {
+        "Name": "Server CPU utilization",
+        "Type": "ControlType.ProgressBar",
+        "LocalizedType": "meter",
+        "Focusable": false,
+        "Class": " "
+      },
+      {
+        "Name": "Increment server value",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "bui-button "
+      },
+      {
+        "Name": "42",
+        "Type": "ControlType.Text",
+        "LocalizedType": "text",
+        "Focusable": false,
+        "Class": ""
+      },
+      {
+        "Name": "Tab bar",
+        "Type": "ControlType.Tab",
+        "LocalizedType": "tab",
+        "Focusable": false,
+        "Class": "EdgeTabStripRegionView"
+      },
+      {
+        "Name": "Search tabs",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeTabActionsMenuButton"
+      },
+      {
+        "Name": "127.0.0.1:56722/compatibility/gauge-server",
+        "Type": "ControlType.TabItem",
+        "LocalizedType": "tab item",
+        "Focusable": true,
+        "Class": "EdgeTab"
+      },
+      {
+        "Name": "Close tab",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeTabCloseButton"
+      },
+      {
+        "Name": "New Tab",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeNewTabButton"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "production InteractiveServer exposes named Gauge meter before NVDA",
+      "passed": true,
+      "detail": {
+        "name": "Server CPU utilization",
+        "role": "meter",
+        "min": "0",
+        "max": "100",
+        "value": "42",
+        "text": "42 percent",
+        "svgHidden": "true"
+      }
+    },
+    {
+      "name": "actual NVDA Speech Viewer and debug speech channel produced utterances",
+      "passed": true,
+      "detail": {
+        "pid": 57300,
+        "version": "2026.3.2",
+        "viewerLength": 1680
+      }
+    },
+    {
+      "name": "browser accessibility tree exposes Gauge as named non-focusable meter",
+      "passed": true,
+      "detail": {
+        "Name": "Server CPU utilization",
+        "ControlType": "ControlType.ProgressBar",
+        "LocalizedControlType": "meter",
+        "IsKeyboardFocusable": false,
+        "ClassName": " ",
+        "AutomationId": "gauge-server-meter"
+      }
+    },
+    {
+      "name": "NVDA Browse Mode speaks Gauge accessible name and current value",
+      "passed": true,
+      "detail": {
+        "name": true,
+        "value": true,
+        "role": false,
+        "transcript": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'App bar', 'tool bar', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Address and search bar', 'edit', 'collapsed', 'has auto complete', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'Gauge InteractiveServer compatibility probe', 'heading', 'level 1']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']"
+      }
+    },
+    {
+      "name": "native Enter on Increment button updates live Gauge and ARIA to 52",
+      "passed": true,
+      "detail": {
+        "value": "52",
+        "text": "52 percent",
+        "body": "52",
+        "svgHidden": "true"
+      }
+    },
+    {
+      "name": "NVDA speaks updated Gauge value after rereading page",
+      "passed": true,
+      "detail": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'App bar', 'tool bar', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Address and search bar', 'edit', 'collapsed', 'has auto complete', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'Gauge InteractiveServer compatibility probe', 'heading', 'level 1']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), 'Increment server value', 'button']\r\nSpeaking [LangChangeCommand ('en_US'), '52 ']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '52 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']"
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "createdAt": "2026-12-15T13:09:01.773Z"
+}

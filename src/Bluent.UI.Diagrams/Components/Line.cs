@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Elements.Basic;
+using Bluent.UI.Diagrams.Elements.Basic;
 using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Diagrams.Components;
@@ -17,7 +17,27 @@ public class Line : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        Canvas.RemoveElement(_element);
+        if (Canvas is not null && _element is not null)
+            Canvas.RemoveElement(_element);
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_element is not null)
+            UpdateElement();
+
+        base.OnParametersSet();
+    }
+
+    private void UpdateElement()
+    {
+        _element.X1 = X1;
+        _element.Y1 = Y1;
+        _element.X2 = X2;
+        _element.Y2 = Y2;
+        _element.Fill = Fill;
+        _element.Stroke = Stroke;
+        _element.StrokeWidth = StrokeWidth;
     }
 
     protected override void OnInitialized()
@@ -32,6 +52,7 @@ public class Line : ComponentBase, IDisposable
             StrokeWidth = StrokeWidth,
         };
         Canvas.AddElement(_element);
+        UpdateElement();
 
         base.OnInitialized();
     }

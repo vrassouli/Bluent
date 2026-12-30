@@ -1,0 +1,41 @@
+@page "/compatibility/trees-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+
+<Containers />
+<section style="max-width: 40rem; padding: 1rem">
+    <Tree aria-label="Server keyboard tree" data-testid="server-tree">
+        <TreeItem Title="Workspace" Expanded>
+            <TreeItem Title="Bluent" Expanded>
+                <TreeItem Title="Components">
+                    @if (_showTreeFile)
+            {
+                <TreeItem Title="Tree" />
+            }
+                    <TreeItem Title="Button" />
+                    <TreeItem Title="NavList" />
+                </TreeItem>
+                <TreeItem Title="Documentation">
+                    <TreeItem Title="Tree contract" />
+                </TreeItem>
+            </TreeItem>
+            <TreeItem Title="PuyaStudio">
+                <TreeItem Title="Studio" />
+            </TreeItem>
+        </TreeItem>
+    </Tree>
+</section>
+<button id="remove-active-tree-node" type="button" @onclick="RemoveTreeFile">Remove Tree node</button>
+<div id="tree-server-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></div>
+
+@code {
+    private bool _interactiveReady;
+    private bool _showTreeFile = true;
+
+    private void RemoveTreeFile() => _showTreeFile = false;
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) { _interactiveReady = true; StateHasChanged(); }
+        return Task.CompletedTask;
+    }
+}

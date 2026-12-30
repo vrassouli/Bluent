@@ -1,0 +1,255 @@
+{
+  "browser": "Google Chrome headed via CDP",
+  "renderer": "Blazor WebAssembly",
+  "dismissal": "Escape",
+  "beforeOpen": {
+    "href": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+    "launcher": true,
+    "base": "http://127.0.0.1:5010/Bluent/"
+  },
+  "beforeClose": {
+    "href": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+    "launcher": true,
+    "initialFocus": "drawer-nav-stay-open",
+    "animationDuration": "0.25s",
+    "closeHref": "http://127.0.0.1:5010/Bluent/components/nav-lists#drawer-nav-auto-close"
+  },
+  "hideStarted": true,
+  "final": {
+    "href": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+    "title": "Nav Lists — Bluent",
+    "launcher": true,
+    "activeId": "nav-drawer-launcher",
+    "activeTag": "BUTTON",
+    "dialog": false,
+    "events": [
+      {
+        "cancelled": "slide-in-right",
+        "target": "bui-drawer end hiding "
+      },
+      {
+        "cancelled": "fade-in",
+        "target": "bui-drawer end hiding "
+      },
+      {
+        "name": "scale-in-center",
+        "target": "tab-item vertical selected"
+      },
+      {
+        "name": "fade-in",
+        "target": "bui-overlay "
+      },
+      {
+        "name": "fade-out",
+        "target": "bui-drawer end hiding "
+      }
+    ],
+    "bodyText": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nINPUTS AND FORMS\nFields\nText fields\nMasked fiel",
+    "navlistPage": true
+  },
+  "protocolEvents": [
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "4CBD83E43AE31ACBF4972B3AF0BBA20E",
+        "name": "commit",
+        "timestamp": 87831.891888
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "4CBD83E43AE31ACBF4972B3AF0BBA20E",
+        "name": "DOMContentLoaded",
+        "timestamp": 87831.891919
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "4CBD83E43AE31ACBF4972B3AF0BBA20E",
+        "name": "load",
+        "timestamp": 87831.892352
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "4CBD83E43AE31ACBF4972B3AF0BBA20E",
+        "name": "networkAlmostIdle",
+        "timestamp": 87831.892288
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "4CBD83E43AE31ACBF4972B3AF0BBA20E",
+        "name": "networkIdle",
+        "timestamp": 87831.892288
+      }
+    },
+    {
+      "method": "Page.frameStartedNavigating",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "navigationType": "differentDocument"
+      }
+    },
+    {
+      "method": "Page.frameStartedLoading",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826"
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "init",
+        "timestamp": 87831.981451
+      }
+    },
+    {
+      "method": "Page.frameNavigated",
+      "params": {
+        "frame": {
+          "id": "ACE5BDB1ADAEBA4820F99638372B7826",
+          "loaderId": "1325D55E1A569055D4081C6281D964B2",
+          "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+          "domainAndRegistry": "",
+          "securityOrigin": "http://127.0.0.1:5010",
+          "securityOriginDetails": {
+            "isLocalhost": true
+          },
+          "mimeType": "text/html",
+          "adFrameStatus": {
+            "adFrameType": "none"
+          },
+          "secureContextType": "SecureLocalhost",
+          "crossOriginIsolatedContextType": "NotIsolated",
+          "gatedAPIFeatures": []
+        },
+        "type": "Navigation"
+      }
+    },
+    {
+      "method": "Page.domContentEventFired",
+      "params": {
+        "timestamp": 87832.038481
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "DOMContentLoaded",
+        "timestamp": 87832.038481
+      }
+    },
+    {
+      "method": "Page.loadEventFired",
+      "params": {
+        "timestamp": 87832.038547
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "load",
+        "timestamp": 87832.038547
+      }
+    },
+    {
+      "method": "Page.frameStoppedLoading",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826"
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "firstMeaningfulPaintCandidate",
+        "timestamp": 87832.041261
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "firstContentfulPaint",
+        "timestamp": 87832.041261
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "firstPaint",
+        "timestamp": 87832.041261
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "firstMeaningfulPaintCandidate",
+        "timestamp": 87832.589146
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "networkAlmostIdle",
+        "timestamp": 87832.184413
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "firstMeaningfulPaint",
+        "timestamp": 87832.589146
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "ACE5BDB1ADAEBA4820F99638372B7826",
+        "loaderId": "1325D55E1A569055D4081C6281D964B2",
+        "name": "networkIdle",
+        "timestamp": 87832.63055
+      }
+    }
+  ],
+  "documentNavigationsBeforeClose": 1,
+  "documentNavigationsAfterClose": 1,
+  "passed": true,
+  "acceptance": {
+    "dismissal": "Escape",
+    "drawerDialogRemoved": true,
+    "fadeOutAnimationEndObserved": true,
+    "launcherRemainsConnected": true,
+    "focusRestoredToLauncher": true,
+    "sameDocumentPathPreserved": true,
+    "passed": true
+  }
+}

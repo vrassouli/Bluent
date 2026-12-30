@@ -1,0 +1,9 @@
+/*
+ * ContextMenu replaces the browser context menu inside its target. Disable the
+ * WebKit touch callout only while a primary-touch long-press is being tracked;
+ * do not disable touch scrolling or text selection globally.
+ */
+.bui-context-menu-pending,
+.bui-context-menu-pending * {
+    -webkit-touch-callout: none;
+}

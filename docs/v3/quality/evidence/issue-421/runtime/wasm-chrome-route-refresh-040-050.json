@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 1,
+  "issue": 421,
+  "branch": "v3/issue-421-component-lab-coverage-completion",
+  "commit": "9d58675ffca734af7e8c8f4abde2eca814964472",
+  "origin": "http://127.0.0.1:5189",
+  "browser": "Chrome/159.0.8154.112",
+  "renderMode": "Debug WebAssembly local Demo host",
+  "renderModeFilter": "wasm",
+  "eligibleRouteCount": 100,
+  "excludedRoutes": [
+    {
+      "route": "/components/mdi-tab-lists",
+      "names": [
+        "MdiTabList"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabLists.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabList"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tab-toolbar-items",
+      "names": [
+        "MdiTabToolbarItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabToolbarItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabToolbarItem"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tabs",
+      "names": [
+        "MdiTab"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabs.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTab"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/media-queries",
+      "names": [
+        "MediaQuery"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/MediaQueries.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MediaQuery"
+      },
+      "renderMode": "InteractiveServer"
+    }
+  ],
+  "websocketHandshakes": [],
+  "startedAt": "2026-12-21T17:44:25.230Z",
+  "durationMs": 8831,
+  "candidateRows": 106,
+  "distinctRoutesInInventory": 104,
+  "offset": 40,
+  "limit": 10,
+  "refreshChecked": true,
+  "routes": [
+    {
+      "route": "/components/drawer-contents",
+      "names": [
+        "DrawerContent"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/DrawerContents.razor",
+      "marker": {
+        "kind": "text",
+        "value": "DrawerContent"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/drawer-contents",
+        "title": "DrawerContent | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "DrawerContent"
+        ],
+        "markerFound": true,
+        "expected": "DrawerContent",
+        "kind": "text",
+        "bodyLength": 2261,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/drawer-contents",
+        "title": "DrawerContent | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "DrawerContent"
+        ],
+        "markerFound": true,
+        "expected": "DrawerContent",
+        "kind": "text",
+        "bodyLength": 2261,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/drawers",
+      "names": [
+        "Drawer"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Drawers.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Drawers"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/drawers",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Drawers"
+        ],
+        "markerFound": true,
+        "expected": "Drawers",
+        "kind": "text",
+        "bodyLength": 2353,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/drawers",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Drawers"
+        ],
+        "markerFound": true,
+        "expected": "Drawers",
+        "kind": "text",
+        "bodyLength": 2353,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/drawing-canvases",
+      "names": [
+        "DrawingCanvas"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/DrawingCanvases.razor",
+      "marker": {
+        "kind": "aria",
+        "value": "Pointer tool"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/drawing-canvases",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [],
+        "markerFound": true,
+        "expected": "Pointer tool",
+        "kind": "aria",
+        "bodyLength": 1118,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/drawing-canvases",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [],
+        "markerFound": true,
+        "expected": "Pointer tool",
+        "kind": "aria",
+        "bodyLength": 1118,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/dropdown-lists",
+      "names": [
+        "DropdownList"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/DropdownLists.razor",
+      "marker": {
+        "kind": "text",
+        "value": "DropdownList"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/dropdown-lists",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownList"
+        ],
+        "markerFound": true,
+        "expected": "DropdownList",
+        "kind": "text",
+        "bodyLength": 3169,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/dropdown-lists",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownList"
+        ],
+        "markerFound": true,
+        "expected": "DropdownList",
+        "kind": "text",
+        "bodyLength": 3169,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/dropdown-selects",
+      "names": [
+        "DropdownSelect"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/DropdownSelects.razor",
+      "marker": {
+        "kind": "text",
+        "value": "DropdownSelect"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/dropdown-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownSelect"
+        ],
+        "markerFound": true,
+        "expected": "DropdownSelect",
+        "kind": "text",
+        "bodyLength": 2105,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/dropdown-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownSelect"
+        ],
+        "markerFound": true,
+        "expected": "DropdownSelect",
+        "kind": "text",
+        "bodyLength": 2105,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/file-selects",
+      "names": [
+        "FileSelect"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/FileSelects.razor",
+      "marker": {
+        "kind": "text",
+        "value": "FileSelect"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/file-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "FileSelect"
+        ],
+        "markerFound": true,
+        "expected": "FileSelect",
+        "kind": "text",
+        "bodyLength": 2734,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/file-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "FileSelect"
+        ],
+        "markerFound": true,
+        "expected": "FileSelect",
+        "kind": "text",
+        "bodyLength": 2734,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/gauges",
+      "names": [
+        "Gauge"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Gauges.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Gauge"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/gauges",
+        "title": "Gauge | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Gauge"
+        ],
+        "markerFound": true,
+        "expected": "Gauge",
+        "kind": "text",
+        "bodyLength": 2863,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/gauges",
+        "title": "Gauge | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Gauge"
+        ],
+        "markerFound": true,
+        "expected": "Gauge",
+        "kind": "text",
+        "bodyLength": 2863,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/hierarchy-item-browsers",
+      "names": [
+        "HierarchyItemBrowser"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyItemBrowsers.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Hierarchy Item Browser"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-item-browsers",
+        "title": "Hierarchy Item Browser — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Item Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Item Browser",
+        "kind": "text",
+        "bodyLength": 2729,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-item-browsers",
+        "title": "Hierarchy Item Browser — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Item Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Item Browser",
+        "kind": "text",
+        "bodyLength": 2729,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/hierarchy-tree-browsers",
+      "names": [
+        "HierarchyTreeBrowser"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Hierarchy Tree Browser"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-tree-browsers",
+        "title": "Hierarchy Tree Browsers — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Tree Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Tree Browser",
+        "kind": "text",
+        "bodyLength": 2928,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-tree-browsers",
+        "title": "Hierarchy Tree Browsers — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Tree Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Tree Browser",
+        "kind": "text",
+        "bodyLength": 2928,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/icons",
+      "names": [
+        "Icon"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Icons.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Icons"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/icons",
+        "title": "Icons",
+        "ready": "complete",
+        "h1s": [
+          "Icons"
+        ],
+        "markerFound": true,
+        "expected": "Icons",
+        "kind": "text",
+        "bodyLength": 2435,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/icons",
+        "title": "Icons",
+        "ready": "complete",
+        "h1s": [
+          "Icons"
+        ],
+        "markerFound": true,
+        "expected": "Icons",
+        "kind": "text",
+        "bodyLength": 2435,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Demo host SPA entry responds",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "Component Directory renders on the selected Demo host",
+      "pass": true,
+      "detail": {
+        "title": "Component directory | Bluent",
+        "heading": "Component directory",
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. The API summary shows compiled direct parameter and EventCallback counts; per-parameter coverage remains visible in the Issue #421 route ledger.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Exception candidates require a documented technical reason and separate acceptance; none are sil",
+        "ready": "complete"
+      }
+    },
+    {
+      "name": "direct /components/drawer-contents",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/drawer-contents",
+        "title": "DrawerContent | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "DrawerContent"
+        ],
+        "markerFound": true,
+        "expected": "DrawerContent",
+        "kind": "text",
+        "bodyLength": 2261,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/drawer-contents",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/drawer-contents",
+        "title": "DrawerContent | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "DrawerContent"
+        ],
+        "markerFound": true,
+        "expected": "DrawerContent",
+        "kind": "text",
+        "bodyLength": 2261,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/drawers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/drawers",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Drawers"
+        ],
+        "markerFound": true,
+        "expected": "Drawers",
+        "kind": "text",
+        "bodyLength": 2353,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/drawers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/drawers",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Drawers"
+        ],
+        "markerFound": true,
+        "expected": "Drawers",
+        "kind": "text",
+        "bodyLength": 2353,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/drawing-canvases",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/drawing-canvases",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [],
+        "markerFound": true,
+        "expected": "Pointer tool",
+        "kind": "aria",
+        "bodyLength": 1118,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/drawing-canvases",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/drawing-canvases",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [],
+        "markerFound": true,
+        "expected": "Pointer tool",
+        "kind": "aria",
+        "bodyLength": 1118,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/dropdown-lists",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/dropdown-lists",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownList"
+        ],
+        "markerFound": true,
+        "expected": "DropdownList",
+        "kind": "text",
+        "bodyLength": 3169,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/dropdown-lists",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/dropdown-lists",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownList"
+        ],
+        "markerFound": true,
+        "expected": "DropdownList",
+        "kind": "text",
+        "bodyLength": 3169,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/dropdown-selects",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/dropdown-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownSelect"
+        ],
+        "markerFound": true,
+        "expected": "DropdownSelect",
+        "kind": "text",
+        "bodyLength": 2105,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/dropdown-selects",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/dropdown-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "DropdownSelect"
+        ],
+        "markerFound": true,
+        "expected": "DropdownSelect",
+        "kind": "text",
+        "bodyLength": 2105,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/file-selects",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/file-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "FileSelect"
+        ],
+        "markerFound": true,
+        "expected": "FileSelect",
+        "kind": "text",
+        "bodyLength": 2734,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/file-selects",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/file-selects",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "FileSelect"
+        ],
+        "markerFound": true,
+        "expected": "FileSelect",
+        "kind": "text",
+        "bodyLength": 2734,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/gauges",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/gauges",
+        "title": "Gauge | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Gauge"
+        ],
+        "markerFound": true,
+        "expected": "Gauge",
+        "kind": "text",
+        "bodyLength": 2863,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/gauges",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/gauges",
+        "title": "Gauge | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Gauge"
+        ],
+        "markerFound": true,
+        "expected": "Gauge",
+        "kind": "text",
+        "bodyLength": 2863,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/hierarchy-item-browsers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-item-browsers",
+        "title": "Hierarchy Item Browser — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Item Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Item Browser",
+        "kind": "text",
+        "bodyLength": 2729,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/hierarchy-item-browsers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-item-browsers",
+        "title": "Hierarchy Item Browser — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Item Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Item Browser",
+        "kind": "text",
+        "bodyLength": 2729,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/hierarchy-tree-browsers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-tree-browsers",
+        "title": "Hierarchy Tree Browsers — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Tree Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Tree Browser",
+        "kind": "text",
+        "bodyLength": 2928,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/hierarchy-tree-browsers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/hierarchy-tree-browsers",
+        "title": "Hierarchy Tree Browsers — Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Hierarchy Tree Browser"
+        ],
+        "markerFound": true,
+        "expected": "Hierarchy Tree Browser",
+        "kind": "text",
+        "bodyLength": 2928,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/icons",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/icons",
+        "title": "Icons",
+        "ready": "complete",
+        "h1s": [
+          "Icons"
+        ],
+        "markerFound": true,
+        "expected": "Icons",
+        "kind": "text",
+        "bodyLength": 2435,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/icons",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/icons",
+        "title": "Icons",
+        "ready": "complete",
+        "h1s": [
+          "Icons"
+        ],
+        "markerFound": true,
+        "expected": "Icons",
+        "kind": "text",
+        "bodyLength": 2435,
+        "errorVisible": false
+      }
+    }
+  ],
+  "signals": [],
+  "expectedSignals": [],
+  "summary": {
+    "routesPassed": 10,
+    "routesFailed": 0,
+    "directPassed": 10,
+    "refreshPassed": 10,
+    "checkPassed": 22,
+    "checkCount": 22
+  }
+}

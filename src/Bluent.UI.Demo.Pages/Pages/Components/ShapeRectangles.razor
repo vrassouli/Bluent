@@ -1,0 +1,31 @@
+@page "/components/shape-rectangles"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Diagrams.Components
+
+<PageTitle>Rect | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Rect" Purpose="An SVG rectangle primitive. Edit position, dimensions, corner radii and presentation while the required DrawingCanvas host remains stable." Package="Bluent.UI.Diagrams" Namespace="Bluent.UI.Diagrams.Components" ApiSummary="Width and Height are required. X, Y, Rx, Ry, Fill, Stroke and nullable StrokeWidth are optional. DrawingCanvas is a required cascading parameter." SourcePath="ShapeRectangles.razor" Notes="Rect is an SVG geometry primitive. The Demo updates coordinates and presentation while retaining the required DrawingCanvas host." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <section class="p-4 p-md-6 rounded-4 shadow-2 mt-5">
+        <h2 class="h5">Live rectangle properties</h2>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-x">X</label><input id="rect-x" class="form-control" type="number" step="any" @bind="_x" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-y">Y</label><input id="rect-y" class="form-control" type="number" step="any" @bind="_y" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-width">Width</label><input id="rect-width" class="form-control" type="number" min="1" step="any" @bind="_width" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-height">Height</label><input id="rect-height" class="form-control" type="number" min="1" step="any" @bind="_height" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-rx">Corner X</label><input id="rect-rx" class="form-control" type="number" min="0" step="any" @bind="_rx" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-ry">Corner Y</label><input id="rect-ry" class="form-control" type="number" min="0" step="any" @bind="_ry" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-fill">Fill</label><input id="rect-fill" class="form-control form-control-color" type="color" @bind="_fill" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="rect-stroke">Stroke</label><input id="rect-stroke" class="form-control form-control-color" type="color" @bind="_stroke" /></div>
+        </div>
+        <DrawingCanvas Class="component-shape-canvas" Style="height: 300px;" Selection="Bluent.Core.SelectionMode.Single" aria-label="Rectangle primitive preview">
+            <Rect X="@_x" Y="@_y" Width="@_width" Height="@_height" Rx="@_rx" Ry="@_ry" Fill="@_fill" Stroke="@_stroke" StrokeWidth="3" />
+        </DrawingCanvas>
+        <p class="small text-muted mt-3 mb-0" role="status" aria-live="polite">Rectangle origin (@_x, @_y), size @_width × @_height, corner radii @_rx / @_ry.</p>
+    </section>
+    <p class="small text-muted mt-4">Dimensions are forwarded to SVG. The component does not introduce a new validation policy; consumers should enforce finite positive dimensions where their domain requires them.</p>
+</div></div>
+@code {
+    private double _x = 45, _y = 38, _width = 210, _height = 150, _rx = 14, _ry = 14;
+    private string _fill = "#E8F4F3";
+    private string _stroke = "#18599B";
+}

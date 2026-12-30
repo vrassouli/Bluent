@@ -1,0 +1,177 @@
+{
+  "issue": 458,
+  "browser": "Chrome headless",
+  "renderMode": "Blazor WebAssembly Debug",
+  "route": "/components/overlays",
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "Blazor WebAssembly Overlay showcase loaded",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:59466/components/overlays"
+      }
+    },
+    {
+      "name": "fixed scrim fills 1440x1000 viewport",
+      "pass": true,
+      "detail": {
+        "position": "fixed",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "animationDuration": "0s",
+        "animationDelay": "0s",
+        "background": "rgba(0, 0, 0, 0.4)",
+        "token": "rgba(0,0,0,.4)"
+      }
+    },
+    {
+      "name": "reduced motion sets animation duration and delay to zero",
+      "pass": true,
+      "detail": {
+        "position": "fixed",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "animationDuration": "0s",
+        "animationDelay": "0s",
+        "background": "rgba(0, 0, 0, 0.4)",
+        "token": "rgba(0,0,0,.4)"
+      }
+    },
+    {
+      "name": "Light theme computes the 40% black overlay token",
+      "pass": true,
+      "detail": {
+        "position": "fixed",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "animationDuration": "0s",
+        "animationDelay": "0s",
+        "background": "rgba(0, 0, 0, 0.4)",
+        "token": "rgba(0,0,0,.4)"
+      }
+    },
+    {
+      "name": "nested ChildContent click does not bubble into dismissal",
+      "pass": true
+    },
+    {
+      "name": "nested button closes via explicit callback",
+      "pass": true
+    },
+    {
+      "name": "standard motion keeps fade-in",
+      "pass": true,
+      "detail": {
+        "name": "fade-in",
+        "duration": "0.25s"
+      }
+    },
+    {
+      "name": "Dark theme computes the 50% black overlay token",
+      "pass": true,
+      "detail": {
+        "originalTheme": "light",
+        "background": "rgba(0, 0, 0, 0.5)",
+        "token": "rgba(0,0,0,.5)"
+      }
+    },
+    {
+      "name": "restoring original theme restores Light token",
+      "pass": true
+    },
+    {
+      "name": "scrim covers 320px viewport without document overflow",
+      "pass": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 760,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "scrim covers 768px viewport without document overflow",
+      "pass": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 900,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "scrim covers 1440px viewport without document overflow",
+      "pass": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "name": "RTL does not change scrim geometry",
+      "pass": true,
+      "detail": {
+        "dir": "rtl",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "name": "uncovered scrim click invokes root OnClick",
+      "pass": true
+    },
+    {
+      "name": "Drawer container renders its own Overlay and Drawer surface",
+      "pass": true
+    },
+    {
+      "name": "DrawerContainer backdrop callback closes its modal Drawer",
+      "pass": true
+    },
+    {
+      "name": "Dialog container renders its own Overlay and Dialog surface",
+      "pass": true
+    },
+    {
+      "name": "named Dialog exposes role, accessible name/description, aria-modal and programmatic focus",
+      "pass": true,
+      "detail": {
+        "role": "dialog",
+        "name": "Overlay demonstration dialog",
+        "description": "This modal dialog owns the sibling Overlay. Press Escape to close it.",
+        "modal": "true",
+        "tabIndex": "-1"
+      }
+    },
+    {
+      "name": "named modal Dialog closes on Escape",
+      "pass": true
+    },
+    {
+      "name": "Dialog restores focus to its explicit launcher",
+      "pass": true,
+      "detail": "overlay-dialog-launcher"
+    },
+    {
+      "name": "no uncaught Chromium runtime exceptions",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

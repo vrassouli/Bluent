@@ -1,0 +1,375 @@
+{
+  "issue": 459,
+  "browser": "Chrome",
+  "browserProduct": "Chrome/158.0.8127.108",
+  "browserProtocolVersion": "1.3",
+  "renderMode": "InteractiveServer (production published)",
+  "runtime": "v26.14.0",
+  "sourceCommit": "92c9f15f90684453737dc3e46ace4e46f1944273",
+  "testedAt": "2026-12-06T20:29:49.382Z",
+  "url": "http://127.0.0.1:5189/compatibility/dialogs-server",
+  "passed": 31,
+  "total": 31,
+  "checks": [
+    {
+      "name": "structured dialog launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "legacy default remains unnamed and without implicit modal ARIA",
+      "pass": true,
+      "detail": {
+        "role": null,
+        "label": null,
+        "modal": null,
+        "overlays": 1
+      }
+    },
+    {
+      "name": "modal Dialog has one separate Overlay sibling",
+      "pass": true,
+      "detail": {
+        "role": null,
+        "label": null,
+        "modal": null,
+        "overlays": 1
+      }
+    },
+    {
+      "name": "390x480 clamps Dialog and scrolls only its body",
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "vh": 480,
+        "scrollWidth": 390,
+        "d": {
+          "x": 16,
+          "y": 16,
+          "right": 374,
+          "bottom": 464,
+          "width": 358,
+          "height": 448,
+          "maxHeight": "448px",
+          "overflow": "hidden",
+          "display": "block"
+        },
+        "c": {
+          "top": 17,
+          "bottom": 465,
+          "height": 448,
+          "client": 448,
+          "scroll": 448,
+          "maxHeight": "448px",
+          "heightStyle": "448px",
+          "minHeight": "0px",
+          "overflow": "hidden",
+          "display": "flex"
+        },
+        "h": {
+          "bottom": 77
+        },
+        "b": {
+          "top": 83,
+          "bottom": 399,
+          "client": 316,
+          "scroll": 3124,
+          "overflow": "auto",
+          "minHeight": "32px",
+          "flex": "1 1 auto"
+        },
+        "a": {
+          "top": 413,
+          "bottom": 445
+        }
+      }
+    },
+    {
+      "name": "nested content animation does not dismiss the parent Dialog",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Small size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Small Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 300,
+        "actual": 300,
+        "layoutViewport": 1280
+      }
+    },
+    {
+      "name": "Medium size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Medium Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 600,
+        "actual": 600,
+        "layoutViewport": 1280
+      }
+    },
+    {
+      "name": "Large size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Large Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 900,
+        "actual": 900,
+        "layoutViewport": 1280
+      }
+    },
+    {
+      "name": "Full width size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Full width Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 1248,
+        "actual": 1248,
+        "layoutViewport": 1280
+      }
+    },
+    {
+      "name": "named modal launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "named Dialog exposes role, accessible name, description and aria-modal",
+      "pass": true,
+      "detail": {
+        "role": "dialog",
+        "name": "Review details",
+        "description": "Review the information, then continue or close this dialog.",
+        "modal": "true",
+        "focus": "dialog-initial-focus-field",
+        "inside": true
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes a named dialog",
+      "pass": true,
+      "detail": {
+        "role": "dialog",
+        "name": "Review details"
+      }
+    },
+    {
+      "name": "initial focus targets the requested input",
+      "pass": true,
+      "detail": {
+        "role": "dialog",
+        "name": "Review details",
+        "description": "Review the information, then continue or close this dialog.",
+        "modal": "true",
+        "focus": "dialog-initial-focus-field",
+        "inside": true
+      }
+    },
+    {
+      "name": "Tab remains inside the active modal",
+      "pass": true,
+      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f392206e0\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f2a328c4f\" class=\"bui-icon icon-ic_fluent_dismis"
+    },
+    {
+      "name": "Shift+Tab remains inside the active modal",
+      "pass": true,
+      "detail": "<input id=\"dialog-initial-focus-field\" class=\"form-control\" value=\"Quarterly review\">"
+    },
+    {
+      "name": "Escape closes active modal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "final close restores focus to explicit launcher",
+      "pass": true,
+      "detail": "dialog-accessible-launcher"
+    },
+    {
+      "name": "modal configuration checkbox exists",
+      "pass": true,
+      "detail": [
+        {
+          "checked": true,
+          "label": "Modal dialog"
+        },
+        {
+          "checked": true,
+          "label": "Show close button"
+        }
+      ]
+    },
+    {
+      "name": "non-modal Dialog has no Overlay and no modal ARIA",
+      "pass": true,
+      "detail": {
+        "overlay": 0,
+        "role": null,
+        "ariaModal": null
+      }
+    },
+    {
+      "name": "Dialog honors reduced motion",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "duration": "0.001s",
+        "delay": "0s"
+      }
+    },
+    {
+      "name": "RTL direction reaches the portal Dialog and action row",
+      "pass": true,
+      "detail": {
+        "documentDirection": "rtl",
+        "dialogDirection": "rtl",
+        "actionsDirection": "rtl",
+        "dialog": {
+          "left": 407.4761657714844,
+          "right": 872.5238037109375
+        },
+        "actions": {
+          "left": 426.8531494140625,
+          "right": 853.1468505859375
+        },
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    {
+      "name": "RTL Dialog and actions remain inside the layout viewport",
+      "pass": true,
+      "detail": {
+        "documentDirection": "rtl",
+        "dialogDirection": "rtl",
+        "actionsDirection": "rtl",
+        "dialog": {
+          "left": 407.4761657714844,
+          "right": 872.5238037109375
+        },
+        "actions": {
+          "left": 426.8531494140625,
+          "right": 853.1468505859375
+        },
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    {
+      "name": "Light theme token is applied to the Dialog surface",
+      "pass": true,
+      "detail": {
+        "token": "#fff",
+        "surface": "rgb(255, 255, 255)",
+        "foreground": "rgb(36, 36, 36)"
+      }
+    },
+    {
+      "name": "Dark theme token changes and is applied to the Dialog surface",
+      "pass": true,
+      "detail": {
+        "token": "#292929",
+        "surface": "rgb(41, 41, 41)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "Forced Colors exposes system surface, text and a visible edge",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "background": "rgb(0, 0, 0)",
+        "foreground": "rgb(255, 255, 255)",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderWidth": "1px",
+        "shadow": "none",
+        "visible": true
+      }
+    },
+    {
+      "name": "Forced Colors Dialog text contrast is at least 4.5:1",
+      "pass": true,
+      "detail": {
+        "contrast": 21,
+        "background": "rgb(0, 0, 0)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "no uncaught browser runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "layout": {
+    "vw": 390,
+    "vh": 480,
+    "scrollWidth": 390,
+    "d": {
+      "x": 16,
+      "y": 16,
+      "right": 374,
+      "bottom": 464,
+      "width": 358,
+      "height": 448,
+      "maxHeight": "448px",
+      "overflow": "hidden",
+      "display": "block"
+    },
+    "c": {
+      "top": 17,
+      "bottom": 465,
+      "height": 448,
+      "client": 448,
+      "scroll": 448,
+      "maxHeight": "448px",
+      "heightStyle": "448px",
+      "minHeight": "0px",
+      "overflow": "hidden",
+      "display": "flex"
+    },
+    "h": {
+      "bottom": 77
+    },
+    "b": {
+      "top": 83,
+      "bottom": 399,
+      "client": 316,
+      "scroll": 3124,
+      "overflow": "auto",
+      "minHeight": "32px",
+      "flex": "1 1 auto"
+    },
+    "a": {
+      "top": 413,
+      "bottom": 445
+    }
+  },
+  "screenshots": [
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-390x480-long-content.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-named-desktop.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-reduced-motion.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-rtl.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-light.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-dark.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-forced-colors.png"
+  ],
+  "runtimeErrors": []
+}

@@ -11,10 +11,11 @@ using Bluent.UI.Diagrams.Tools.Utilities;
 
 namespace Bluent.UI.Demo.Pages.Components;
 
-public partial class DrawingCanvases
+public partial class DrawingCanvases : IDisposable
 {
     private bool _canUndo;
     private bool _canRedo;
+    private string _fitStatus = "Draw one or more shapes, then fit them to the viewport.";
 
     private string _fillColor = "#e66465";
     private string _strokeColor = "#f6b73c";
@@ -97,6 +98,16 @@ public partial class DrawingCanvases
         _commandManager.Redo();
     }
 
+    private async Task FitToViewport()
+    {
+        if (_canvas is null)
+            return;
+
+        _fitStatus = await _canvas.FitToViewportAsync(32)
+            ? "The drawing is fitted to the available viewport."
+            : "There is nothing measurable to fit yet. Draw a shape first.";
+    }
+
     private void SetStrokeWidth(int width) => StrokeWidth = width;
 
     private void DeselectTool() => Tool = null;
@@ -123,6 +134,12 @@ public partial class DrawingCanvases
     {
         if (_tool is InkToShapeTool inkToShapeTool)
             inkToShapeTool.OnShapeDetected += OnShapeDetected;
+    }
+
+    public void Dispose()
+    {
+        _commandManager.CommandExecuted -= OnCommandExecuted;
+        UnbindToolEvents();
     }
 
     private void OnShapeDetected(object? sender, ShapeDetectionResult e)

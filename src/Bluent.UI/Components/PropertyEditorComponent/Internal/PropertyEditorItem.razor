@@ -1,62 +1,62 @@
 ﻿@using Bluent.UI.Extensions
-@using Humanizer
-@if (HasTypeRegistry(PropertyType))
+
+@if (HasRegisteredTypes)
 {
-    <RegisteredPropertyTypeEditor Object="Object" 
-                                  Property="Property" 
-                                  LabelWidth="LabelWidth"
-                                  ValueUpdated="ValueUpdated"/>
+    <RegisteredPropertyTypeEditor Object="@Object" Property="@Property" LabelWidth="@LabelWidth" InputId="@InputId" IsReadOnly="@IsReadOnly" ValueUpdated="@ValueUpdated" />
 }
-else if (EditorProvider.GetEditorComponentType(Property) != null)
+else if (CustomEditorType is { } customEditorType)
 {
-    <DynamicComponent Type="@EditorProvider.GetEditorComponentType(Property)"
-                      Parameters="GetDynamicEditorParameters()"/>
+    <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly">
+        <DynamicComponent Type="@customEditorType" Parameters="@GetDynamicEditorParameters()" />
+    </CascadingValue>
+}
+else if (IsEnumerable)
+{
+    <EnumerableEditor Object="@Object" Property="@Property" IsReadOnly="@IsReadOnly" ValueUpdated="@ValueUpdated" />
 }
 else if (IsComplexType)
 {
-    if (IsEnumerable)
-    {
-        <EnumerableEditor Object="Object"
-                          Property="Property"
-                          ValueUpdated="ValueUpdated"/>
-    }
-    else
-    {
-        <ComplexTypeEditor Object="Object" 
-                           Property="Property" 
-                           ValueUpdated="ValueUpdated"/>
-    }
+    <ComplexTypeEditor Object="@Object" Property="@Property" IsReadOnly="@IsReadOnly" ValueUpdated="@ValueUpdated" />
+}
+else if (IsReadOnly)
+{
+    <div class="editor-row">
+        <Bluent.UI.Components.Label Text="@(Property.GetDisplayName())" Style="@($"width: {LabelWidth}px;")" />
+        <output class="property-editor-readonly-value">@DisplayValue</output>
+    </div>
+}
+else if (PropertyType == typeof(string) || PropertyType == typeof(char) || PropertyType == typeof(DateTime) || PropertyType == typeof(DateOnly) || PropertyType == typeof(TimeOnly) || PropertyType == typeof(Guid) || PropertyType == typeof(TimeSpan) || PropertyType == typeof(Uri))
+{
+    <div class="editor-row">
+        <Bluent.UI.Components.Label Text="@(Property.GetDisplayName())" Style="@($"width: {LabelWidth}px;")" for="@InputId" />
+        <TextPropertyEditor Property="@Property" Object="@Object" InputId="@InputId" ValueUpdated="@ValueUpdated" />
+    </div>
+}
+else if (IsNumeric)
+{
+    <div class="editor-row">
+        <Bluent.UI.Components.Label Text="@(Property.GetDisplayName())" Style="@($"width: {LabelWidth}px;")" for="@InputId" />
+        <DynamicComponent Type="@NumericEditorType" Parameters="@NumericEditorParameters" />
+    </div>
+}
+else if (PropertyType == typeof(bool))
+{
+    <div class="editor-row">
+        <Bluent.UI.Components.Label Text="@(Property.GetDisplayName())" Style="@($"width: {LabelWidth}px;")" for="@InputId" />
+        <BoolPropertyEditor Property="@Property" Object="@Object" ValueUpdated="@ValueUpdated" />
+    </div>
+}
+else if (PropertyType.IsEnum)
+{
+    <div class="editor-row">
+        <Bluent.UI.Components.Label Text="@(Property.GetDisplayName())" Style="@($"width: {LabelWidth}px;")" for="@InputId" />
+        <EnumPropertyEditor Property="@Property" Object="@Object" ValueUpdated="@ValueUpdated" />
+    </div>
 }
 else
 {
     <div class="editor-row">
-        <Bluent.UI.Components.Label Text="@Property.GetDisplayName().Humanize(LetterCasing.Sentence)" 
-                                    Style="@($"width: {LabelWidth}px;")"
-                                    for="@Property.Name"/>
-
-        @if (!IsEditable())
-        {
-            <div>@Property.GetValue(Object)?.ToString()</div>
-        }
-        else if (PropertyType.GetUnderlyingType() == typeof(string))
-        {
-            <TextPropertyEditor Property="Property" Object="Object" ValueUpdated="ValueUpdated"/>
-        }
-        else if (PropertyType.GetUnderlyingType() == typeof(int))
-        {
-            <NumericPropertyEditor TValue="int" Property="Property" Object="Object" ValueUpdated="ValueUpdated"/>
-        }
-        else if (PropertyType.GetUnderlyingType() == typeof(double))
-        {
-            <NumericPropertyEditor TValue="double" Property="Property" Object="Object" ValueUpdated="ValueUpdated"/>
-        }
-        else if (PropertyType.GetUnderlyingType() == typeof(bool))
-        {
-            <BoolPropertyEditor Property="Property" Object="Object" ValueUpdated="ValueUpdated"/>
-        }
-        else if (PropertyType.IsEnum)
-        {
-            <EnumPropertyEditor Property="Property" Object="Object" ValueUpdated="ValueUpdated"/>
-        }
+        <Bluent.UI.Components.Label Text="@(Property.GetDisplayName())" Style="@($"width: {LabelWidth}px;")" />
+        <output class="property-editor-readonly-value">@DisplayValue</output>
     </div>
 }

@@ -1,8 +1,24 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits ComponentBase
+@inject ContainersHostRegistry HostRegistry
+@implements IDisposable
 
 <Bluent.UI.Components.DrawerComponent.DrawerContainer />
 <Bluent.UI.Components.DialogComponent.DialogContainer />
 <Bluent.UI.Components.PopoverComponent.PopoverContainer />
 <Bluent.UI.Components.TooltipComponent.TooltipContainer />
 <Bluent.UI.Components.ToastComponent.ToastContainer />
+
+@code {
+    private IDisposable? _hostLease;
+
+    protected override void OnInitialized()
+    {
+        _hostLease = HostRegistry.Acquire();
+    }
+
+    void IDisposable.Dispose()
+    {
+        Interlocked.Exchange(ref _hostLease, null)?.Dispose();
+    }
+}

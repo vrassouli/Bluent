@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Diagram;
+using Bluent.UI.Diagrams.Commands.Diagram;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Diagram;
 using Bluent.UI.Diagrams.Extensions;
@@ -146,7 +146,12 @@ public class DrawDiagramConnectorTool : DiagramSinglePointerToolBase
 
     protected override void OnTargetPointerUnavailable()
     {
-        Reset();
+        Cancel();
+    }
+
+    protected override void OnTargetPointerCancelled()
+    {
+        Cancel();
     }
 
     private void Cancel()

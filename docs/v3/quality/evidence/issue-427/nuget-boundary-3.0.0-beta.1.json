@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "classification": "Read-only local v3 package boundary; NOT a stable release, NuGet upload, or final API approval",
+  "nupkg": "Bluent.UI.3.0.0-beta.1.nupkg",
+  "legacyThemeCount": 10,
+  "legacyBundlesPresent": true,
+  "optInDialogDependencyPresent": true,
+  "optInDangerCssPresent": true,
+  "optInDangerCssSourceIdentical": true,
+  "demoOnlyCssOrUnexpectedV3Assets": [],
+  "unapprovedFontAssets": [],
+  "allowedLegacyIconFontsPresent": [
+    "staticwebassets/fonts/icons/FluentSystemIcons-Resizable.ttf",
+    "staticwebassets/fonts/icons/FluentSystemIcons-Resizable.woff",
+    "staticwebassets/fonts/icons/FluentSystemIcons-Resizable.woff2"
+  ],
+  "zipMemberCount": 54,
+  "errors": []
+}

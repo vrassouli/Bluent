@@ -1,4 +1,4 @@
-# Bluent
+﻿# Bluent
 
 > Bluent is a Blazor-native UI toolkit for building modern, component-rich business applications with forms, navigation, feedback, overlays, data presentation, charts, diagrams, and desktop-style interaction patterns.
 
@@ -36,7 +36,7 @@ Bluent is open source under Apache License 2.0. The current repository targets .
 
 ## Components — Bluent.UI
 
-All 57 currently tracked `Bluent.UI` component families have source-verified canonical references. Use the [coverage inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/inventory.md) for validation status and runtime caveats.
+All 58 currently tracked `Bluent.UI` component families have source-verified canonical references. Use the [coverage inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/inventory.md) for validation status and runtime caveats.
 
 - [Accordion](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/accordion.md)
 - [ActionCard](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/action-card.md)
@@ -56,6 +56,7 @@ All 57 currently tracked `Bluent.UI` component families have source-verified can
 - [DateField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/date-field.md)
 - [Dialog](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dialog.md)
 - [DockPanel](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dock-panel.md)
+- [DockBar v3 implementation record (#545; unreleased)](https://github.com/vrassouli/Bluent/blob/v3/issue-545-dockbar/docs/v3/components/dock-bar.md): source-backed API, accessibility ownership, service lifecycle, design/API contract, migration and evidence. Existing 2.x DockPanel guidance remains authoritative for released consumers.
 - [Drawer](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/drawer.md)
 - [DropdownList](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dropdown-list.md)
 - [DropdownSelect](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dropdown-select.md)
@@ -69,6 +70,7 @@ All 57 currently tracked `Bluent.UI` component families have source-verified can
 - [Menu and MenuList](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/menu.md)
 - [MessageBar](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/message-bar.md)
 - [NavList](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/nav-list.md)
+- [Checkbox v3 implementation record](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/checkbox.md): in-progress task-branch implementation for #434; not a released v3 or 2.x consumer API.
 - [NumericField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/numeric-field.md)
 - [OtpField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/otp-field.md)
 - [Overflow](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/overflow.md)
@@ -77,6 +79,7 @@ All 57 currently tracked `Bluent.UI` component families have source-verified can
 - [ProgressBar](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/progress-bar.md)
 - [PropertyEditor](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/property-editor.md)
 - [RadioGroup](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/radio-group.md)
+- [Radio v3 experimental reference, issue #519](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/radio.md)
 - [RangeSlider](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/range-slider.md)
 - [SelectField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/select-field.md)
 - [Skeleton](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/skeleton.md)
@@ -118,7 +121,41 @@ All tracked optional-package retrieval families are source verified. Closely rel
 - [MdiTab](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/mdi-tabs.md): MDI documents, tabs, service, and lifecycle
 - [ToolbarButtons](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/toolbar-buttons.md): save/undo/redo helpers backed by `CommandManager`
 
-The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/inventory.md) currently contains 65 source-verified consumer retrieval families in total: 57 main UI, 2 Charts, 2 Diagrams, and 4 Utilities.
+The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/inventory.md) currently contains 66 source-verified consumer retrieval families in total: 58 main UI, 2 Charts, 2 Diagrams, and 4 Utilities.
+
+## Bluent v3 isolated design work (not released)
+
+- [ToolbarButtons v3 (#493, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-buttons.md): source-compatible Save/Undo/Redo helpers, CommandManager reset/save-point state tracking, renderer-safe subscriptions, tooltip-based icon-only naming, and a dedicated editor showcase. Unreleased; legacy 2.x reference remains authoritative.
+- [RedoToolbarButton v3 (#542, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/redo-toolbar-button.md): thin Redo command adapter over the active CommandManager; preserves the three existing parameters and relies on Toolbar / ToolbarButton for keyboard, native disabled, naming and RTL ownership. Unreleased; legacy 2.x docs remain authoritative.
+- [UndoToolbarButton v3 (#543, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/undo-toolbar-button.md): thin Undo command adapter over the active CommandManager; preserves three existing parameters, observes save-point and reset state, and relies on Toolbar / ToolbarButton for keyboard, native disabled, naming and RTL ownership. Showcase: /components/undo-toolbar-buttons. Unreleased; legacy 2.x docs remain authoritative.
+- [ToolbarDivider v3 (#529, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-divider.md): empty direct API; primary semantic separator; Overflow adapts to decorative MenuDivider; inherited attribute forwarding. Unreleased; existing 2.x reference remains authoritative.
+- [ToolbarButtonItem v3 (#528, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-button-item.md): retained standalone compatibility component, distinct from the modern ToolbarButton/Toolbar/Overflow API; documents three render paths, MenuLabel accessible-name fallback, split-trigger ID ownership and native disabled propagation. Showcase: /components/toolbar-button-items. Unreleased; 2.x docs remain authoritative.
+
+
+- [AppBusyIndicator v3 (#490, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/app-busy-indicator.md): non-blocking top-edge composition over the existing indeterminate ProgressBar; preserves Style/SetBusy/SetIdeal, adds AriaLabel and a default-interface IsBusy snapshot, reference-counted concurrency and renderer-dispatched updates. Three Penpot page-98 boards remain DRAFT; focused source tests pass 8/8; production-published Safari InteractiveServer and WebAssembly smoke scenarios pass at a 336px minimum viewport (320px is not reachable in that WebDriver setup). A dedicated four-cell Chrome/Edge × InteractiveServer/WebAssembly workflow is pending on the next PR head; native assistive technology remains unverified. The 2.x AppBusyIndicator reference remains authoritative for released consumers.
+
+- [Wizard v3 implementation record (#479, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/wizard.md): preserves the existing Wizard/WizardStep parameter surface; adds semantic ordered progress, named stable panels, optional native title navigation, awaited step callbacks, dynamic index reconciliation, English/fa-IR progress labels and a documented Orientation layout migration. Unreleased; the existing 2.x reference remains authoritative.
+- [DataList v3 implementation record (#475)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/data-list.md): isolated, unreleased v3 record; preserves the current public DataList API while documenting provider cancellation, listbox/static-list semantics and virtualized keyboard navigation. The 2.x reference remains authoritative for released packages.
+- Dialog #459: docs/v3/components/dialog.md, docs/v3/design/DIALOG-DESIGN-AND-API-CONTRACT.md, docs/v3/design/DIALOG-API-ASSET-INVENTORY.md; in progress and unreleased. The existing 2.x Dialog reference remains authoritative; #418 keyboard/focus/ARIA is experimental opt-in.
+- [Spinner v3 implementation record (#448, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-448-spinner/docs/v3/components/spinner.md): indeterminate visual indicator, named status semantics with a decorative unlabelled ring, four label positions, eight sizes, and reduced-motion/forced-colors fallbacks. Not released; the current 2.x reference remains authoritative for released consumers.
+- [DateField v3 implementation record (#438, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-438-datefield/docs/v3/components/date-field.md): branch-local DateTime/DateOnly API, Chrome/Edge × WebAssembly/InteractiveServer matrix (68/68, including Chromium accessibility-tree checks), and responsive/popover QA (27/27) with seven fixture screenshots, including browser-emulated forced colors and reduced motion; direct Penpot comparison found the main calendar anatomy aligned and fixed the left/right navigation arrows, while independent product-context visual, spoken screen-reader, migration and exact-head review gates remain open; not released guidance.
+
+- [Penpot v3 working library and issue #419 traceability](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/BLUENT-V3-PENPOT.md): real Penpot file/page/board IDs, draft token modes, first editable component and upstream library publication caveat; not approved v3 product guidance.
+- [Machine-readable Penpot design inventory](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/penpot-workspace.manifest.json): offline metadata, not a substitute for live design access.
+- [Draft Penpot v3 Foundations extensions](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/FOUNDATION-EXTENSIONS.md): editable typography/rhythm, density, motion/elevation, Persian RTL/forced-colors concepts, and source-verified 10-brand × 2-mode palette specimens. Research, not approved design or API.
+- [Button v2 source API migration baseline checker](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/scripts/quality/check_v3_button_api_baseline.py): verifies current ButtonAppearance/Size/Shape enum members, 20 existing parameter names and six Razor render-route source markers before a v3 rewrite; static source-presence evidence only.
+- [Bluent v3 Penpot alignment quality audit](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/ALIGNMENT-QUALITY-AUDIT.md): live source-component center/frame fixes, reproducible Penpot geometry script, screenshots inspected and 1085 checks / 0 errors across 28 authored boards (revision 167); *not* runtime or optical font proof.
+- [Bluent v3 actual Button Fluent-reference/native visual comparison](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/BUTTON-PARITY-REVIEW.md): 10 imported/native source-linked pairs with 10 mismatched labels/icons; parity remains unapproved.
+- [Bluent v3 Penpot Button resize constraints verification](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/BUTTON-RESIZE-REVIEW.md): six source variants and 18 normal/wide/compact linked resize cases; 145 geometry checks, not browser behavior.
+- [Bluent v3 controlled same-content Fluent Button fidelity and Persian RTL study](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/BUTTON-CONTROLLED-FIDELITY-AND-RTL.md): 10 imported/native exact label, geometry, source Path comparisons (233 checks / 0 errors, source Segoe UI vs local Inter unresolved), and 6 Persian LTR/RTL visual variants (98 checks / 0 errors), not runtime-complete components.
+- [Bluent v3 Penpot imported Fluent fidelity and known limitations](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/PENPOT-IMPORT-FIDELITY.md): linked import viability, typography/fidelity gaps and connected upstream switchVariant plugin discrepancy; no lossless Figma claim.
+- [Bluent v3 Penpot→Razor/CSS design handoff contract](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/DESIGN-TO-RAZOR-HANDOFF.md): explicit source/native/Blazor ownership, token proposal, component acceptance and validation boundaries.
+- [Bluent v3 2.x migration impact ledger](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/MIGRATION-IMPACT-LEDGER.md): twelve nonbreaking/breaking-risk categories, no stable API change.
+- [Bluent v3 native Button design and API feature map](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/NATIVE-BUTTON-VARIANTS.md): 25 state/appearance + 6 size/layout linked local design variants and eight Bluent-specific extension sketches; design research only.
+- [Bluent v3 native Penpot form-control variants](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/NATIVE-CONTROL-VARIANTS.md): three verified locally editable VariantContainer families (10 TextField, 12 Checkbox, 12 Switch) and 34 linked native previews, including Persian RTL; draft only.
+- [Bluent v3 form-control source/design gates](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/FORM-CONTROL-DESIGN-GATES.md): C#/Razor/SCSS inspection of TextField, Checkbox nullable mixed state and Switch semantic/RTL gaps; proposed FC1–FC6 gates, not approved or runtime-validated.
+- [Bluent v3 editable native component drafts](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/LOCAL-COMPONENT-DRAFTS.md): four local reusable Penpot components with draft token bindings (Button, TextField, Checkbox, Switch); unapproved, non-functional design proposals.
+- [Bluent v3 linked Fluent component reference matrices](https://github.com/vrassouli/Bluent/blob/v3/issue-419-penpot-library/docs/v3/design/COMPONENT-REFERENCE-MATRICES.md): live Penpot component-instance IDs and API crosswalk for Button, Input, Checkbox, Dialog, Medium DataGrid cells and Switch; reference-only, not an implementation or approved interaction parity.
 
 ## Cross-cutting guidance
 
@@ -143,3 +180,116 @@ The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/com
 - [Repository](https://github.com/vrassouli/Bluent)
 - [Consumer skill tracking issue](https://github.com/vrassouli/Bluent/issues/406)
 - [Product/API gap backlog](https://github.com/vrassouli/Bluent/issues/411)
+
+- [Product/API gap backlog](https://github.com/vrassouli/Bluent/issues/411)
+
+## Bluent v3 research (separate from released 2.x)
+
+- [v3 Penpot Fluent 2 import reference audit](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/design/penpot-fluent-import-audit.md): source-verified 51-page imported reference, 124 components, 153 token sets, and complete Button 150-variant matrix; reference is read-only, not the Bluent v3 authored library.
+- [v3 design-first workflow](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/PENPOT-WORKFLOW.md): Penpot is preferred; Figma is an authorized fallback for all v3 tasks when the correct Penpot file is unavailable. Actual design nodes and code parity are required for Review/Done.
+- [v3 working Figma architecture board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=2-2): draft CSS/foundation research for #417, based on the Microsoft Fluent 2 community reference (not yet an approved styling ADR).
+- [v3 contrast, utility and published SSR baseline](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/accessibility-and-utility-baseline.md): static contrast across 80 pairs/10 brands, generated utility use baseline, forced-colors focus and Release/Production SSR static assets smoke. Not a WCAG or deployed-site proof.
+- [v3 browser CSS and scoped Dialog evidence](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/css-runtime-probes.md): real Chrome cascade/inheritance checks and actual nested-theme DialogContainer/reduced-motion/forced-color findings for #417.
+- [v3 theme/token contract crosswalk](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/theme-contract-crosswalk.md): compiled light/dark values, branded CSS bundle and local NuGet pack evidence, proposed architecture and actual [Figma decision matrix](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=14-3).
+- [v3 branch and release isolation](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/BRANCHING.md): v3 task branches and PRs target `bluent-v3`, never the stable `Dev` branch.
+- [v3 accepted CSS styling architecture ADR-0001](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/ADR-0001-styling-boundaries.md): D1–D5 token compatibility, theme-portals, CSS cascade/layering, Bootstrap/Sass build retention, accessibility; explicit maintainer approval 2026-10-11; integrated only into bluent-v3.
+- [v3 CSS/static asset migration risk ledger](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/css-migration-impact-ledger.md): thirteen consumer compatibility and rollback gates, not a released migration implementation.
+- [v3 Chrome browser real Bluent consumer CSS compatibility probe](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/scripts/quality/probe_v3_consumer_css_overrides.py): actual compiled theme/components CSS and unlayered/layered/important/variable override behavior; seven browser checks; representative only.
+- [v3 Release-published SSR/Production static asset smoke](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/scripts/quality/probe_v3_ssr_publish.ps1): local published DLL is launched from output directory, then HTML/CSS/JS HTTP200, MIME and nonempty bodies are checked; clean temp teardown.
+- [v3 CSS architecture audit and initial experiment](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/css-architecture-audit.md): source-only inventory and browser evidence for issue #417; the ADR was accepted and merged to bluent-v3; experiment-only CSS remains not a public product API.
+
+## Unreleased Bluent v3 development
+
+- [Toast v3 component record (#470, In Progress; unreleased)](https://github.com/vrassouli/Bluent/blob/v3/issue-470-toast/docs/v3/components/toast.md): source-backed three-overload service API and unchanged public component/configuration surface, intent-aware live-region semantics via existing `AdditionalAttributes`, pointer/focus timer pause, renderer-safe lifecycle, four-item placement cap, responsive/RTL/reduced-motion/forced-colors styling; focused renderer tests 13/13. Figma design boards remain DRAFT and Chrome/WebAssembly runtime checks cover desktop/mobile, all six placements in LTR/RTL, Light/Dark, intent announcements, keyboard dismissal, four-item stack cap and focus-pause. InteractiveServer/Edge and native contrast/spoken AT remain unverified.
+- [Toast v3 Fluent design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-470-toast/docs/v3/design/TOAST-DESIGN-AND-API-CONTRACT.md)
+- [Toast v3 public API and asset inventory](https://github.com/vrassouli/Bluent/blob/v3/issue-470-toast/docs/v3/design/TOAST-API-ASSET-INVENTORY.md)
+- [Toast v3 task Skill](https://github.com/vrassouli/Bluent/blob/v3/issue-470-toast/.agents/skills/bluent-v3-toast/SKILL.md)
+
+The following pages describe an isolated, unreleased integration line. They are not consumer API documentation for the current stable 2.x NuGet packages.
+
+- [Bluent v3 canonical index](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/README.md)
+- [TabList v3 implementation record (#465, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-465-tablist/docs/v3/components/tab-list.md): panel tab semantics, manual keyboard activation, separate native Href anchors, overflow selection/focus behavior and source/build/browser evidence. Penpot remains an engineering proposal, not accepted design; this is not released consumer guidance.
+- [TabList v3 design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-465-tablist/docs/v3/design/TABLIST-DESIGN-AND-API-CONTRACT.md)
+- [RangeSlider v3 component record (#443)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/range-slider.md)
+- [RangeSlider design/API contract](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RANGESLIDER-DESIGN-AND-API-CONTRACT.md)
+- [RangeSlider implementation Skill](https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-rangeslider/SKILL.md)
+
+RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValue>; the existing 2.x reference remains authoritative for released consumers.
+- [Badge v3 component record (#445; task branch only)](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/docs/v3/components/badge.md)
+- [Badge v3 design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/docs/v3/design/BADGE-DESIGN-AND-API-CONTRACT.md)
+- [Badge v3 task Skill](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/.agents/skills/bluent-v3-badge/SKILL.md)
+- [ActionCard v3 implementation record (#453, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-453-actioncard/docs/v3/components/action-card.md): native button/link and independent disclosure composition, EventCallback<bool> next-state behavior, deferred panel retention, Chrome/Edge × WebAssembly/Production InteractiveServer local matrix (64/64), and 20 integrity-checked browser screenshots; editable Penpot boards are AI-reviewed proposals and native Windows/AT, human design sign-off and exact-head hosted CI remain separate gates. Not released; the existing 2.x ActionCard reference remains authoritative for released consumers.
+
+
+## DropdownSelect v3 implementation record (#463; in progress, unreleased)
+
+- Canonical v3 component contract: docs/v3/components/dropdown-select.md
+- Fluent/API boundary: docs/v3/design/DROPDOWNSELECT-DESIGN-AND-API-CONTRACT.md
+- Complete public API/callback/type/localization/static asset inventory: docs/v3/design/DROPDOWNSELECT-API-ASSET-INVENTORY.md
+- Migration impact: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M49
+- Focused renderer regressions: tests/RegexSampleGeneratorTest/DropdownSelectRenderSemanticsTests.cs (7/7)
+- Showcase: /components/dropdown-selects, src/Bluent.UI.Demo.Pages/Pages/Components/DropdownSelects.razor
+- Browser evidence: Chrome/Edge × WebAssembly/production-published InteractiveServer 108/108; 27/27 in each cell. Covers listbox semantics, keyboard/virtualization, multi-select Enter/Space, Escape/focus, outside-click, TopStart/BottomStart, RTL, 320px page-overflow, WASM Light/Dark switch, browser-emulated forced-colors and reduced-motion. Reports/screenshots: docs/v3/quality/evidence/issue-463/.
+- Release build: 0 warnings/errors; full tests 494/494. Docs/Skill/link quality guards pass.
+- Design source: Bluent v3 Design System, Penpot Page 80; editable DRAFT boards for anatomy/API, state/placement and accessibility/keyboard/RTL. Human design sign-off remains pending.
+- Task Skill: .agents/skills/bluent-v3-dropdownselect/SKILL.md
+- Native Windows Contrast Themes, spoken screen-reader validation, exact-head hosted CI and full 12-placement visual reflow remain pending. Work is isolated to v3/issue-463-dropdownselect; no stable 2.x change or release. Existing 2.x reference remains authoritative for released consumers.
+## Popover v3 implementation record (#457; in progress, unreleased)
+
+- Canonical v3 component contract and example: docs/v3/components/popover.md
+- Fluent/design, anatomy, interaction, states, theme, responsive and RTL contract: docs/v3/design/POPOVER-DESIGN-AND-API-CONTRACT.md
+- Public API, service commands, event/callback, public/internal CLR type and package asset inventory: docs/v3/design/POPOVER-API-ASSET-INVENTORY.md
+- Retained real-browser matrix, 4 JSON reports, 16 PNG captures and evidence verifier: docs/v3/quality/evidence/issue-457/README.md
+- Design source: canonical Penpot file Bluent v3 Design System, Page 76 (`cbe18687-07f7-8067-8009-0d38c79abe1d`), four editable DRAFT boards; parity review is pending.
+- Local browser evidence: Chrome/Edge WASM showroom 108/108 each (all 12 placements); Chrome/Edge production InteractiveServer compatibility fixture 83/83 each; 382/382 total. Native Windows Contrast Themes, spoken AT, human-approved pixel parity and exact-head hosted CI are separate pending gates.
+- Task Skill: .agents/skills/bluent-v3-popover/SKILL.md
+- Existing released 2.x documentation remains authoritative until a v3 release.
+
+
+## MenuDivider v3 implementation (#526; in progress, unreleased)
+
+- Canonical reference: docs/v3/components/menu-divider.md
+- Design/API contract: docs/v3/design/MENUDIVIDER-DESIGN-AND-API-CONTRACT.md
+- Migration: M96 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md
+- Evidence: docs/v3/quality/evidence/issue-526/README.md
+- Skill: .agents/skills/bluent-v3-menudivider/SKILL.md
+- Branch: v3/issue-526-menudivider → bluent-v3. Owned Penpot page 118. MenuDivider is decorative and aria-hidden; MenuItemGroup owns named grouping and MenuList owns navigation. Existing 2.x reference remains authoritative for released consumers.
+## MenuList v3 implementation (#462; in progress, unreleased)
+- Canonical component reference: docs/v3/components/menu-list.md
+- Design/API and ownership: docs/v3/design/MENULIST-DESIGN-AND-API-CONTRACT.md and docs/v3/design/MENU-FAMILY-INTEGRATION-CONTRACT.md
+- Migration impact: docs/v3/design/MIGRATION-IMPACT-LEDGER.md (M48)
+- Local runtime evidence/limits: docs/v3/quality/evidence/issue-462/README.md
+- Task Skill: .agents/skills/bluent-v3-menulist/SKILL.md
+- Task branch: v3/issue-462-menulist → bluent-v3. The existing 2.x Menu/MenuList reference remains authoritative for released consumers.
+
+
+## Bluent v3 TileLayout (#481; unreleased development)
+
+- Canonical v3 reference: https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/tile-layout.md
+- Design/API contract: https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/TILELAYOUT-DESIGN-AND-API-CONTRACT.md
+- API/asset inventory: https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/TILELAYOUT-API-ASSET-INVENTORY.md
+- Task Skill: https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-tilelayout/SKILL.md
+- Demo route: /components/tile-layouts
+- TileLayout is CSS-only content layout; do not assume data virtualization, grid semantics, or keyboard-grid behavior. The existing 2.x reference remains authoritative for released consumers.
+
+## Bluent v3 development references (unreleased)
+- [Radio v3 child option reference (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/radio.md)
+- [Radio v3 design and API contract (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RADIO-DESIGN-AND-API-CONTRACT.md)
+- [Radio v3 API and asset inventory (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RADIO-API-ASSET-INVENTORY.md)
+- [Radio v3 issue evidence (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/evidence/issue-519/README.md)
+- Radio v3 task Skill: .agents/skills/bluent-v3-radio/SKILL.md
+- [PropertyEditor v3 component reference](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/property-editor.md)
+- [PropertyEditor Fluent design and API contract](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md)
+- [PropertyEditor API and asset inventory](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/PROPERTYEDITOR-API-ASSET-INVENTORY.md)
+- [PropertyEditor issue evidence and verification limits](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/evidence/issue-483/README.md)
+- PropertyEditor task Skill: `.agents/skills/bluent-v3-propertyeditor/SKILL.md`
+
+- **Line (#537, in progress; unreleased):** [canonical Line reference](https://github.com/vrassouli/Bluent/blob/v3/issue-537-line/docs/v3/components/line.md), [design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-537-line/docs/v3/design/LINE-DESIGN-AND-API-CONTRACT.md), [source/API/asset inventory](https://github.com/vrassouli/Bluent/blob/v3/issue-537-line/docs/v3/design/LINE-API-ASSET-INVENTORY.md), [issue evidence](https://github.com/vrassouli/Bluent/blob/v3/issue-537-line/docs/v3/quality/evidence/issue-537/README.md), [AI review](https://github.com/vrassouli/Bluent/blob/v3/issue-537-line/docs/v3/quality/reviews/issue-537.md), and [task Skill](https://github.com/vrassouli/Bluent/blob/v3/issue-537-line/.agents/skills/bluent-v3-line/SKILL.md). The seven source-backed parameters remain unchanged. Finite-segment hit-testing uses a 12 CSS px scale-aware target plus half the SVG stroke and rejects non-finite/overflowing arithmetic; focused tests pass 23/23, the full Release suite 1,057/1,057 and the four-cell Edge/Chrome × WebAssembly/InteractiveServer browser matrix 68/68. Penpot page 131 has three editable Engineering Design Draft boards. Native OS Contrast Themes, spoken screen-reader acceptance, screenshot pixel-diff and human designer sign-off are not claimed; exact-head hosted CI follows PR creation.
+These are unreleased development references on the `bluent-v3` integration line; the legacy 2.x component reference above remains authoritative for released consumers.
+
+
+## Bluent v3 component Demo coverage — Issue #421 (unreleased, acceptance in progress)
+- https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/COMPONENT-DEMO-INFORMATION-ARCHITECTURE.md
+- https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/COMPONENT-DEMO-COVERAGE.md
+- https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/COMPONENT-DEMO-ROUTE-LEDGER.json
+- https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/evidence/issue-421/README.md

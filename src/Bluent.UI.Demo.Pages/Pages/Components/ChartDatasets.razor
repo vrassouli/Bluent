@@ -1,0 +1,42 @@
+@page "/components/chart-datasets"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>Dataset | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Dataset<T>" Purpose="A typed series registered with its cascading Chart. The dataset snapshots key/value pairs, converts keys according to the current culture and updates its owning Chart when data or visual configuration changes." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Data (required), ChartType, Label, BorderColor, BackgroundColor, BorderWidth, BorderRadius, BorderSkipped, Smooth and FillTarget. Chart is the required cascading parent." SourcePath="ChartDatasets.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Dataset is not rendered independently. Chart owns the canvas, lifecycle, accessible name and keyboard interaction. The consumer owns data operations and provides a semantic table or summary alternative." />
+    <h2 class="h4 mt-5">Live typed dataset configuration</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4"><label for="dataset-type" class="form-label">Chart type</label><select id="dataset-type" class="form-select" @bind="_type"><option value="Bar">Bar</option><option value="Line">Line</option></select></div>
+            <div class="col-12 col-md-4"><label for="dataset-label" class="form-label">Label</label><input id="dataset-label" class="form-control" @bind="_label" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-2"><label for="dataset-border" class="form-label">Border width</label><input id="dataset-border" type="number" min="0" max="10" class="form-control" @bind="_borderWidth" /></div>
+            <div class="col-6 col-md-2"><label for="dataset-radius" class="form-label">Radius</label><input id="dataset-radius" type="number" min="0" max="30" class="form-control" @bind="_borderRadius" /></div>
+        </div>
+        <Chart role="img" aria-label="Dataset sample showing the same monthly series with the selected chart type">
+            <Title Text="Monthly work orders" />
+            <Legend Position="Position.Bottom" />
+            <Tooltip Enabled="true" />
+            <XScale Text="Month" />
+            <YScale Text="Work orders" />
+            <Dataset Data="@_data" ChartType="@ChartTypeValue" Label="@_label" BorderColor="#1267B4" BackgroundColor="rgba(18,103,180,.25)" BorderWidth="@_borderWidth" BorderRadius="@_borderRadius" BorderSkipped="false" Smooth="@_smooth" FillTarget="@_fillTarget" />
+        </Chart>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <label class="form-check"><input class="form-check-input" type="checkbox" @bind="_smooth" /> Smooth line</label>
+            <label class="form-check"><input class="form-check-input" type="checkbox" @bind="_fill" /> Fill to origin</label>
+        </div>
+        <p class="small mt-3 mb-0">The selected series type is @_type; data points: @_data.Count. BorderSkipped is set false in this example.</p>
+    </section>
+</div></div>
+@code {
+    private readonly Dictionary<string,double> _data = new() { ["Jan"] = 8, ["Feb"] = 12, ["Mar"] = 10, ["Apr"] = 16, ["May"] = 14, ["Jun"] = 19 };
+    private string _type = "Bar";
+    private string _label = "Work orders";
+    private int _borderWidth = 2;
+    private int _borderRadius = 4;
+    private bool _smooth;
+    private bool _fill;
+    private ChartType ChartTypeValue => _type == "Line" ? ChartType.Line : ChartType.Bar;
+    private FillTarget? _fillTarget => _fill ? FillTarget.Start : null;
+}

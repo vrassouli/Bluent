@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Basic;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Elements.Basic;
 using Bluent.UI.Diagrams.Extensions;
 using Bluent.UI.Diagrams.Tools.Utilities;
@@ -28,6 +28,14 @@ public class InkToShapeTool : SinglePointerToolBase
     protected override void OnTargetPointerMove(PointerEventArgs e)
     {
         _element?.AddPoint(Canvas.ScreenToDiagram(e.ToOffsetPoint(), 1));
+    }
+
+    protected override void OnTargetPointerCancelled()
+    {
+        if (_element is not null)
+            Canvas.RemoveElement(_element);
+
+        _element = null;
     }
 
     protected override void OnTargetPointerUnavailable()

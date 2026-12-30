@@ -1,0 +1,537 @@
+{
+  "issue": 468,
+  "capturedAt": "2026-12-10T20:56:59.061Z",
+  "browser": "Edge",
+  "mode": "Server",
+  "route": "/compatibility/lists-server",
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "real List showcase is hydrated",
+      "pass": true,
+      "detail": {
+        "title": "Lists",
+        "lists": 10,
+        "listboxes": [
+          {
+            "tag": "DIV",
+            "label": "Workspace sections",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Choose categories",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Books without icons",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Mixed icon items",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Recent documents",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          }
+        ],
+        "nativeLists": [
+          {
+            "tag": "UL",
+            "label": "Available categories",
+            "role": "list",
+            "children": 5,
+            "options": 0,
+            "links": 0,
+            "buttons": 1,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "External and internal destinations",
+            "role": "list",
+            "children": 7,
+            "options": 0,
+            "links": 7,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category one navigation",
+            "role": "list",
+            "children": 4,
+            "options": 0,
+            "links": 4,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category two navigation",
+            "role": "list",
+            "children": 3,
+            "options": 0,
+            "links": 3,
+            "buttons": 0,
+            "tabStops": 0
+          }
+        ],
+        "selectionLabels": [
+          "Workspace sections",
+          "Choose categories",
+          "Books without icons",
+          "Mixed icon items",
+          "Recent documents"
+        ],
+        "activeRoute": null,
+        "pageWidth": 1425,
+        "viewport": 1425
+      }
+    },
+    {
+      "name": "direct selectable examples use named listboxes",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "DIV",
+          "label": "Workspace sections",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Choose categories",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Books without icons",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Mixed icon items",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Recent documents",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        }
+      ]
+    },
+    {
+      "name": "each selection example exposes exactly one roving Tab stop",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "DIV",
+          "label": "Workspace sections",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Choose categories",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Books without icons",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Mixed icon items",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Recent documents",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        }
+      ]
+    },
+    {
+      "name": "navigation and None examples use native ul/li semantics",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "UL",
+          "label": "Available categories",
+          "role": "list",
+          "children": 5,
+          "options": 0,
+          "links": 0,
+          "buttons": 1,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "External and internal destinations",
+          "role": "list",
+          "children": 7,
+          "options": 0,
+          "links": 7,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category one navigation",
+          "role": "list",
+          "children": 4,
+          "options": 0,
+          "links": 4,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category two navigation",
+          "role": "list",
+          "children": 3,
+          "options": 0,
+          "links": 3,
+          "buttons": 0,
+          "tabStops": 0
+        }
+      ]
+    },
+    {
+      "name": "navigation examples retain native anchors and current route",
+      "pass": true,
+      "detail": {
+        "activeRoute": null,
+        "nativeLists": [
+          {
+            "tag": "UL",
+            "label": "Available categories",
+            "role": "list",
+            "children": 5,
+            "options": 0,
+            "links": 0,
+            "buttons": 1,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "External and internal destinations",
+            "role": "list",
+            "children": 7,
+            "options": 0,
+            "links": 7,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category one navigation",
+            "role": "list",
+            "children": 4,
+            "options": 0,
+            "links": 4,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category two navigation",
+            "role": "list",
+            "children": 3,
+            "options": 0,
+            "links": 3,
+            "buttons": 0,
+            "tabStops": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "None mode exposes the action as a native button",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "UL",
+          "label": "Available categories",
+          "role": "list",
+          "children": 5,
+          "options": 0,
+          "links": 0,
+          "buttons": 1,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "External and internal destinations",
+          "role": "list",
+          "children": 7,
+          "options": 0,
+          "links": 7,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category one navigation",
+          "role": "list",
+          "children": 4,
+          "options": 0,
+          "links": 4,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category two navigation",
+          "role": "list",
+          "children": 3,
+          "options": 0,
+          "links": 3,
+          "buttons": 0,
+          "tabStops": 0
+        }
+      ]
+    },
+    {
+      "name": "single-select list starts with one active option",
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "activeText": "Recent",
+        "activeIndex": 1
+      }
+    },
+    {
+      "name": "single ArrowDown moves focus, the roving Tab stop and selection",
+      "pass": true,
+      "detail": {
+        "activeIndex": 2,
+        "activeTabIndex": 0,
+        "tabStops": 1,
+        "selected": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ],
+        "text": "Shared"
+      }
+    },
+    {
+      "name": "multiple-selection list declares multi-select semantics",
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "activeIndex": 2,
+        "selected": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "multiple ArrowUp moves the active option without changing selection",
+      "pass": true,
+      "detail": {
+        "activeIndex": 1,
+        "tabStops": 1,
+        "selected": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "multiple Space toggles the focused option without nested interactive controls",
+      "pass": true,
+      "detail": {
+        "activeIndex": 1,
+        "selected": [
+          "false",
+          "true",
+          "true",
+          "false"
+        ],
+        "checkMarkers": 2,
+        "nestedInputs": 0
+      }
+    },
+    {
+      "name": "None-mode action button invokes its Blazor callback",
+      "pass": true,
+      "detail": {
+        "before": "0",
+        "after": "1"
+      }
+    },
+    {
+      "name": "navigation items remain native anchors with current-route semantics",
+      "pass": true,
+      "detail": {
+        "rootTag": "UL",
+        "anchors": 7,
+        "current": 0,
+        "targetBlank": 4,
+        "hasListboxOption": false
+      }
+    },
+    {
+      "name": "320px and 390px pages do not introduce horizontal page overflow",
+      "pass": true,
+      "detail": [
+        {
+          "width": 320,
+          "viewport": 305,
+          "documentWidth": 305,
+          "navWidth": 211,
+          "listScrollWidth": 211
+        },
+        {
+          "width": 390,
+          "viewport": 375,
+          "documentWidth": 375,
+          "navWidth": 276,
+          "listScrollWidth": 276
+        }
+      ]
+    },
+    {
+      "name": "List inherits RTL direction without changing semantic markup",
+      "pass": true,
+      "detail": {
+        "old": "ltr",
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "theme tokens remain defined when the host theme changes",
+      "pass": true,
+      "detail": {
+        "before": {
+          "attribute": "light",
+          "background": "#fff",
+          "focus": "#000"
+        },
+        "after": {
+          "background": "#292929",
+          "focus": "#fff"
+        }
+      }
+    },
+    {
+      "name": "forced-colors browser emulation is active for List review",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "listCount": 10
+      }
+    },
+    {
+      "name": "reduced-motion browser emulation is active and List transition is disabled",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes listbox, option and list structures",
+      "pass": true,
+      "detail": {
+        "listboxes": 5,
+        "options": 20,
+        "listsOrNavigation": 3
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or failed network requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-14T19:14:13.309Z",
+  "branch": "v3/issue-488-diagram",
+  "runtime": "VHD-PC4 Debug Bluent.UI.Demo, Chrome CDP, 768x780 CSS px, http://127.0.0.1:6243/components/diagrams",
+  "localization": "Neutral English resource resolved by IStringLocalizer<DiagramResources> at runtime; matching fa-IR satellite was verified independently by the ResourceManager regression test across all 16 keys.",
+  "sequence": [
+    "Focus Pointer tool",
+    "Tab -> Drawing surface",
+    "Tab -> Rectangle element group",
+    "Enter -> select element"
+  ],
+  "drawingSurface": {
+    "label": "Drawing surface",
+    "role": "group"
+  },
+  "focusedElement": {
+    "label": "Rectangle node, x 81.3, y 89.66, width 90, height 70",
+    "role": "group",
+    "tabindex": "0",
+    "focusVisible": true
+  },
+  "selectedElement": {
+    "label": "Rectangle node, x 81.3, y 89.66, width 90, height 70, selected",
+    "shortcuts": "Enter Escape ArrowUp ArrowDown ArrowLeft ArrowRight Delete",
+    "focused": true
+  },
+  "renderedToolbar": {
+    "pointerPressed": "true",
+    "rectanglePressed": "false",
+    "undoDisabled": false
+  }
+}

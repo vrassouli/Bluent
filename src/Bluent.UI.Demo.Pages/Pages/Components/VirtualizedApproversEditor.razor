@@ -1,0 +1,258 @@
+@implements IAsyncDisposable
+@using System.Collections
+@using System.Reflection
+@using Bluent.Core
+@using Bluent.UI.Extensions
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@namespace Bluent.UI.Demo.Pages.Components
+
+<div class="property-editor-virtualized-approvers">
+    <div class="property-editor-collection-header">
+        <Bluent.UI.Components.Label Text="@Property.GetDisplayName()" Class="flex-fill" />
+        <span class="small text-secondary">@(Collection?.Count ?? 0) records</span>
+        <Button Text="Add" Icon="@FluentIcons.Add" Size="ButtonSize.Small" disabled="@IsReadOnly" OnClick="AddApprover" />
+        <Button Text="Refresh" Icon="@FluentIcons.ArrowClockwise" Size="ButtonSize.Small" OnClick="RefreshAsync" />
+        <Button Text="Simulate error" Size="ButtonSize.Small" OnClick="SimulateErrorAsync" />
+    </div>
+
+    @if (Collection is null)
+    {
+        <div class="property-editor-empty" role="status">No collection has been assigned.</div>
+        <Button Text="Create collection" Icon="@FluentIcons.Add" disabled="@IsReadOnly" OnClick="CreateCollection" />
+    }
+    else if (_errorMessage is not null)
+    {
+        <div class="property-editor-empty" role="alert">@_errorMessage</div>
+        <Button Text="Retry loading" Icon="@FluentIcons.ArrowClockwise" OnClick="RetryAsync" />
+    }
+    else
+    {
+        <div class="property-editor-virtualized-list" role="list" aria-label="@Property.GetDisplayName()">
+            <Virtualize @key="_refreshVersion" TItem="PropertyEditorApprover" ItemsProvider="LoadApprovers" ItemSize="64">
+                <ItemContent Context="approver">
+                <div class="property-editor-virtualized-approver" role="listitem" @key="approver">
+                    <div class="property-editor-virtualized-approver-summary">
+                        <span class="property-editor-virtualized-approver-name" title="@approver.Name">@approver.Name</span>
+                        <span class="property-editor-virtualized-approver-role" title="@approver.Role">@approver.Role</span>
+                    </div>
+                    <div class="property-editor-virtualized-approver-actions">
+                        <Button Text="Edit" Size="ButtonSize.Small" aria-label="@($"Edit {approver.Name}")" OnClick="@(() => SelectApprover(approver))" />
+                        <Button Icon="@FluentIcons.ArrowUp" Size="ButtonSize.Small" aria-label="@($"Move {approver.Name} up")" disabled="@(IsReadOnly || IndexOf(approver) <= 0)" OnClick="@(() => MoveApprover(approver, -1))" />
+                        <Button Icon="@FluentIcons.ArrowDown" Size="ButtonSize.Small" aria-label="@($"Move {approver.Name} down")" disabled="@(IsReadOnly || IndexOf(approver) < 0 || IndexOf(approver) >= Collection.Count - 1)" OnClick="@(() => MoveApprover(approver, 1))" />
+                        <Button Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" aria-label="@($"Remove {approver.Name}")" disabled="@IsReadOnly" OnClick="@(() => RemoveApprover(approver))" />
+                    </div>
+                </div>
+                </ItemContent>
+                <Placeholder>
+                    <div class="property-editor-virtualized-placeholder" role="status">Loading approver records…</div>
+                </Placeholder>
+                <EmptyContent>
+                    <div class="property-editor-empty" role="status">No approvers are available.</div>
+                </EmptyContent>
+            </Virtualize>
+        </div>
+    }
+
+    @if (_selectedApprover is not null && Collection?.Contains(_selectedApprover) == true)
+    {
+        <div class="property-editor-virtualized-detail">
+            <h4 class="h6">Selected approver · @_selectedApprover.Name</h4>
+            <PropertyEditor Object="@_selectedApprover" Categorize="false" CommandManager="@Editor.CommandManager" PropertyUpdated="@ValueUpdated" />
+        </div>
+    }
+
+    <p class="small text-secondary mb-0">The summary list uses fixed 64px rows for Blazor Virtualize. Full property forms open separately because nested object editors have variable heights and must not be forced into a fixed-size virtualized row.</p>
+</div>
+
+@code {
+    [Parameter] public PropertyInfo Property { get; set; } = null!;
+    [Parameter] public object Object { get; set; } = null!;
+    [Parameter] public int LabelWidth { get; set; } = 120;
+    [Parameter] public EventCallback ValueUpdated { get; set; }
+    [CascadingParameter] public Bluent.UI.Components.PropertyEditor Editor { get; set; } = default!;
+    [CascadingParameter(Name = "PropertyEditorReadOnly")] public bool IsReadOnly { get; set; }
+
+    private readonly CancellationTokenSource _disposeCancellation = new();
+    private int _refreshVersion;
+    private CommandManager? _subscribedCommandManager;
+    private object? _lastObject;
+    private bool _simulateError;
+    private bool _disposed;
+    private string? _errorMessage;
+    private PropertyEditorApprover? _selectedApprover;
+
+    private List<PropertyEditorApprover>? Collection => Property.GetValue(Object) as List<PropertyEditorApprover>;
+
+    protected override void OnParametersSet()
+    {
+        if (!ReferenceEquals(_lastObject, Object))
+        {
+            _lastObject = Object;
+            _selectedApprover = null;
+            _errorMessage = null;
+            _ = InvokeAsync(RefreshItemsAsync);
+        }
+
+        var commandManager = Editor?.CommandManager;
+        if (!ReferenceEquals(_subscribedCommandManager, commandManager))
+        {
+            if (_subscribedCommandManager is not null)
+                _subscribedCommandManager.CommandExecuted -= OnCommandExecuted;
+            _subscribedCommandManager = commandManager;
+            if (_subscribedCommandManager is not null)
+                _subscribedCommandManager.CommandExecuted += OnCommandExecuted;
+        }
+    }
+
+    private int IndexOf(PropertyEditorApprover item) => Collection?.IndexOf(item) ?? -1;
+
+    private async ValueTask<ItemsProviderResult<PropertyEditorApprover>> LoadApprovers(ItemsProviderRequest request)
+    {
+        if (_disposed)
+            return new ItemsProviderResult<PropertyEditorApprover>(Array.Empty<PropertyEditorApprover>(), 0);
+
+        using var linkedCancellation = CancellationTokenSource.CreateLinkedTokenSource(request.CancellationToken, _disposeCancellation.Token);
+        try
+        {
+            // A short local delay makes the asynchronous loading and cancellation path observable in the demo.
+            await Task.Delay(60, linkedCancellation.Token);
+            if (_simulateError)
+                throw new InvalidOperationException("The demo data provider is temporarily unavailable.");
+
+            var items = Collection ?? [];
+            var page = items.Skip(request.StartIndex).Take(request.Count).ToArray();
+            _errorMessage = null;
+            return new ItemsProviderResult<PropertyEditorApprover>(page, items.Count);
+        }
+        catch (OperationCanceledException) when (linkedCancellation.IsCancellationRequested)
+        {
+            // RefreshDataAsync intentionally cancels an earlier viewport request. Returning an empty
+            // stale result lets Virtualize discard it without surfacing an unhandled renderer exception.
+            return new ItemsProviderResult<PropertyEditorApprover>(Array.Empty<PropertyEditorApprover>(), _disposed ? 0 : Collection?.Count ?? 0);
+        }
+        catch (InvalidOperationException)
+        {
+            _errorMessage = "Approver data could not be loaded. Retry the request to continue.";
+            if (!_disposeCancellation.IsCancellationRequested)
+                _ = InvokeAsync(StateHasChanged);
+            return new ItemsProviderResult<PropertyEditorApprover>(Array.Empty<PropertyEditorApprover>(), 0);
+        }
+    }
+
+    private async Task RefreshAsync()
+    {
+        _simulateError = false;
+        _errorMessage = null;
+        await RefreshItemsAsync();
+    }
+
+    private async Task SimulateErrorAsync()
+    {
+        _simulateError = true;
+        _errorMessage = null;
+        await RefreshItemsAsync();
+    }
+
+    private async Task RetryAsync()
+    {
+        _simulateError = false;
+        _errorMessage = null;
+        await RefreshItemsAsync();
+    }
+
+    private async Task RefreshItemsAsync()
+    {
+        if (_disposed)
+            return;
+
+        // Recreate the Virtualize instance for a changed collection snapshot. Its previous
+        // ItemsProvider request is canceled/disposed, while the new instance measures and
+        // renders the current snapshot instead of retaining stale spacer/item ranges.
+        _refreshVersion++;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task CreateCollection()
+    {
+        if (IsReadOnly || Collection is not null)
+            return;
+
+        Editor.SetPropertyValue(Object, new List<PropertyEditorApprover>(), Property);
+        await ValueUpdated.InvokeAsync();
+    }
+
+    private async Task AddApprover()
+    {
+        if (IsReadOnly)
+            return;
+
+        var collection = Collection;
+        if (collection is null)
+        {
+            collection = new List<PropertyEditorApprover>();
+            Editor.SetPropertyValue(Object, collection, Property);
+        }
+
+        var item = new PropertyEditorApprover
+        {
+            Name = $"Reviewer {collection.Count + 1:000}",
+            Role = "Reviewer",
+            Active = true,
+            Email = $"reviewer{collection.Count + 1:000}@example.test"
+        };
+        Editor.AddToCollection(collection, item);
+        _selectedApprover = item;
+        await ValueUpdated.InvokeAsync();
+    }
+
+    private void SelectApprover(PropertyEditorApprover item) => _selectedApprover = item;
+
+    private async Task RemoveApprover(PropertyEditorApprover item)
+    {
+        var collection = Collection;
+        if (IsReadOnly || collection is null)
+            return;
+
+        Editor.RemoveFromCollection(collection, item);
+        if (ReferenceEquals(_selectedApprover, item))
+            _selectedApprover = null;
+        await ValueUpdated.InvokeAsync();
+    }
+
+    private async Task MoveApprover(PropertyEditorApprover item, int offset)
+    {
+        var collection = Collection;
+        if (IsReadOnly || collection is null)
+            return;
+
+        var index = collection.IndexOf(item);
+        var target = index + offset;
+        if (index < 0 || target < 0 || target >= collection.Count)
+            return;
+
+        Editor.ReorderCollection(collection, item, target);
+        await ValueUpdated.InvokeAsync();
+    }
+
+    private void OnCommandExecuted(object? sender, EventArgs args)
+    {
+        if (!_disposed)
+            _ = InvokeAsync(RefreshItemsAsync);
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        if (_disposed)
+            return ValueTask.CompletedTask;
+
+        _disposed = true;
+        _disposeCancellation.Cancel();
+        if (_subscribedCommandManager is not null)
+        {
+            _subscribedCommandManager.CommandExecuted -= OnCommandExecuted;
+            _subscribedCommandManager = null;
+        }
+        _disposeCancellation.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

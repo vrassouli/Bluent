@@ -1,14 +1,26 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bluent.UI.Components;
 
-public partial class TreeItem 
+public partial class TreeItem
 {
-    private List<TreeItem> _items = new();
-    private bool _mouseEntered;
+    private readonly List<TreeItem> _items = new();
+
     private bool _dragOver;
     private bool _dragOverAfter;
+    private bool _expandedState;
+    private bool _lastExpandedParameter;
+    private bool _hasExpandedParameter;
+    private bool? _checkedState;
+    private bool? _lastCheckedParameter;
+    private bool _hasCheckedParameter;
     private bool _dndStarted;
+    private bool _disposed;
+    private ElementReference _elementReference;
+    private Tree? _registeredTree;
+    private TreeItem? _registeredParentItem;
+    private DndContext? _registeredDndContext;
 
     [Parameter] public string Title { get; set; } = default!;
     [Parameter] public IconDefinition? Icon { get; set; }
@@ -19,7 +31,7 @@ public partial class TreeItem
     [Parameter] public bool? IsChecked { get; set; } = false;
     [Parameter] public EventCallback<bool?> IsCheckedChanged { get; set; } = default!;
     [Parameter] public EventCallback OnClick { get; set; } = default!;
-    [Parameter] public object? Data { get; set; } = default!;
+    [Parameter] public object? Data { get; set; }
     [Parameter] public string? Href { get; set; }
     [Parameter] public string? Target { get; set; }
     [Parameter] public Func<object> DragData { get; set; }
@@ -27,220 +39,266 @@ public partial class TreeItem
     [Parameter] public RenderFragment? ItemTemplate { get; set; }
     [Parameter] public bool Expandable { get; set; }
     [CascadingParameter] public Tree Tree { get; set; } = default!;
-    [CascadingParameter] public DndContext? DndContext { get; set; } = default!;
-    [CascadingParameter] public TreeItem? ParentItem { get; set; } = default!;
-    public IReadOnlyList<TreeItem> Items => _items;
+    [CascadingParameter] public DndContext? DndContext { get; set; }
+    [CascadingParameter] public TreeItem? ParentItem { get; set; }
 
-    private bool IsDragging =>DndContext?.Data == DragData.Invoke();
-    internal bool HasSubItems => _items.Any() || Expandable;
+    public IReadOnlyList<TreeItem> Items => _items;
+    internal bool HasSubItems => _items.Count > 0 || Expandable;
+    internal bool IsExpanded => _expandedState;
+    internal bool IsDisposed => _disposed;
+    internal ElementReference ElementReference => _elementReference;
+    private bool IsDragging => Equals(DndContext?.Data, DragData.Invoke());
+    private bool DraggedOver => _dragOver;
+    private bool IsDraggable =>
+        (Tree.Draggable && Tree.CanDrag(DragData.Invoke())) ||
+        (Tree.Orderable && Tree.CanReorder(DragData.Invoke()));
+
     private bool CanDrop
     {
         get
         {
-            if (DndContext?.Data != null)
-            {
-                if (!Tree.CanDrag(DndContext.Data))
-                    return false;
+            var sourceData = DndContext?.Data;
+            if (sourceData is null || Equals(sourceData, DragData.Invoke()))
+                return false;
 
-                if (Tree.CanDrop != null && !Tree.CanDrop(DndContext.Data, DragData.Invoke()))
-                    return false;
+            var sourceItem = Tree.FindItemByDragData(sourceData);
+            // A node cannot be dropped onto itself or into its own descendants.
+            if (sourceItem is not null &&
+                (ReferenceEquals(sourceItem, this) || sourceItem.Contains(this)))
+                return false;
 
-                return true;
-            }
+            if (!Tree.CanDrag(sourceData))
+                return false;
 
-            return false;
+            return Tree.CanDrop is null || Tree.CanDrop(sourceData, DragData.Invoke());
         }
     }
-    private bool IsSibling => ParentItem != null && 
-                                  ParentItem.Items.Any(i => i.DragData.Invoke() == DndContext?.Data);
-    private bool IsDraggable => (Tree.Draggable && Tree.CanDrag(DragData.Invoke())) ||
-                                (Tree.Orderable && Tree.CanReorder(DragData.Invoke()));
-    private bool DraggedOver => _dragOver;
+
+    private bool IsSibling =>
+        Tree.GetSiblingItems(this).Any(item => Equals(item.DragData.Invoke(), DndContext?.Data));
 
     public TreeItem()
     {
         DragData = () => Data ?? this;
     }
-    
-    private bool Contains(TreeItem subItem)
+
+    internal bool Contains(TreeItem subItem)
     {
-        if (Items.Contains(subItem))
+        if (_items.Contains(subItem))
             return true;
 
-        foreach (var item in Items)
-        {
-            if (item.Contains(subItem))
-                return true;
-        }
-
-        return false;
-    }
-
-    protected override void OnInitialized()
-    {
-        if (Tree is null)
-            throw new InvalidOperationException($"'{nameof(TreeItem)}' component should be nested inside a '{nameof(Components.Tree)}' or '{nameof(TreeItem)}' component.");
-
-        if (ParentItem != null)
-            ParentItem.Add(this);
-        else
-            Tree.Add(this);
-
-        DndContext?.Started += OnDndStarted;
-        DndContext?.Ended += OnDndEnded;
-
-        base.OnInitialized();
+        return _items.Any(item => item.Contains(subItem));
     }
 
     protected override async Task OnParametersSetAsync()
     {
+        if (!_hasExpandedParameter || Expanded != _lastExpandedParameter)
+            _expandedState = Expanded;
+        _lastExpandedParameter = Expanded;
+        _hasExpandedParameter = true;
+
+        if (!_hasCheckedParameter || IsChecked != _lastCheckedParameter)
+            _checkedState = IsChecked;
+        _lastCheckedParameter = IsChecked;
+        _hasCheckedParameter = true;
+
         await base.OnParametersSetAsync();
+        UpdateRegistrations();
     }
 
-    protected override void OnAfterRender(bool firstRender)
+    private void UpdateRegistrations()
     {
-        if (firstRender)
-            StateHasChanged();
+        if (!ReferenceEquals(_registeredTree, Tree) ||
+            !ReferenceEquals(_registeredParentItem, ParentItem))
+        {
+            if (_registeredParentItem is not null)
+                _registeredParentItem.Remove(this);
+            else
+                _registeredTree?.Remove(this);
 
-        base.OnAfterRender(firstRender);
+            _registeredTree = Tree;
+            _registeredParentItem = ParentItem;
+
+            if (_registeredParentItem is not null)
+                _registeredParentItem.Add(this);
+            else
+                _registeredTree?.Add(this);
+        }
+
+        if (!ReferenceEquals(_registeredDndContext, DndContext))
+        {
+            if (_registeredDndContext is not null)
+            {
+                _registeredDndContext.Started -= OnDndStarted;
+                _registeredDndContext.Ended -= OnDndEnded;
+            }
+
+            _registeredDndContext = DndContext;
+            if (_registeredDndContext is not null)
+            {
+                _registeredDndContext.Started += OnDndStarted;
+                _registeredDndContext.Ended += OnDndEnded;
+            }
+        }
     }
 
     public override ValueTask DisposeAsync()
     {
-        if (ParentItem != null)
-            ParentItem.Remove(this);
-        else
-            Tree.Remove(this);
+        if (_disposed)
+            return base.DisposeAsync();
 
-        DndContext?.Started -= OnDndStarted;
-        DndContext?.Ended -= OnDndEnded;
+        _disposed = true;
+
+        if (_registeredParentItem is not null)
+            _registeredParentItem.Remove(this);
+        else
+            _registeredTree?.Remove(this);
+
+        if (_registeredDndContext is not null)
+        {
+            _registeredDndContext.Started -= OnDndStarted;
+            _registeredDndContext.Ended -= OnDndEnded;
+        }
+
         return base.DisposeAsync();
     }
 
     public override IEnumerable<string> GetClasses()
     {
         yield return "item";
-
-        if (Expanded)
+        if (IsExpanded)
             yield return "expanded";
     }
 
-    private void Add(TreeItem item)
+    internal void Add(TreeItem item)
     {
+        if (_items.Contains(item))
+            return;
+
         _items.Add(item);
-        StateHasChanged();
+        Tree?.NotifyTreeStructureChanged();
     }
 
-    private void Remove(TreeItem item)
+    internal void Remove(TreeItem item)
     {
-        _items.Remove(item);
-        StateHasChanged();
+        if (!_items.Remove(item))
+            return;
+
+        if (!_disposed)
+            Tree?.OnItemRemoved(this, item);
     }
 
-    private void OnDragStarted()
-    {
-        DndContext?.SetData(DragData.Invoke());
-    }
+    private void HandleFocus() => Tree.SetActiveItem(this);
 
-    private void OnDragEnded()
-    {
-        DndContext?.Clear();
-    }
+    internal async Task FocusAsync() => await _elementReference.FocusAsync(preventScroll: true);
+
+    private string? GetAriaExpanded() => HasSubItems ? IsExpanded.ToString().ToLowerInvariant() : null;
+
+    private IEnumerable<KeyValuePair<string, object>> GetItemAttributes() =>
+        AdditionalAttributes?.Where(attribute => !IsTreeOwnedAttribute(attribute.Key))
+        ?? Enumerable.Empty<KeyValuePair<string, object>>();
+
+    private static bool IsTreeOwnedAttribute(string name) =>
+        name.Equals("id", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("class", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("style", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("role", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("tabindex", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("aria-expanded", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("aria-level", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("aria-posinset", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("aria-setsize", StringComparison.OrdinalIgnoreCase) ||
+        name.Equals("aria-checked", StringComparison.OrdinalIgnoreCase);
+
+    private void OnDragStarted() => DndContext?.SetData(DragData.Invoke());
+
+    private void OnDragEnded() => DndContext?.Clear();
 
     private async Task OnDropAsync()
     {
-        if (DndContext?.Data != null && DndContext.Data != DragData.Invoke())
-        {
-            DndContext.SeDropTarget(DragData.Invoke());
+        if (!CanDrop || DndContext is null)
+            return;
 
-            await Tree.OnItemDroppedAsync();
-
-            _dragOver = false;
-        }
-    }
-
-    private void OnDragEnter()
-    {
-        _dragOver = true;
-    }
-
-    private void OnDragLeave()
-    {
+        DndContext.SeDropTarget(DragData.Invoke());
+        await Tree.OnItemDroppedAsync();
         _dragOver = false;
     }
 
-    private void OnDragEnterAfter()
-    {
-        _dragOverAfter = true;
-    }
-
-    private void OnDragLeaveAfter()
-    {
-        _dragOverAfter = false;
-    }
+    private void OnDragEnter() => _dragOver = CanDrop;
+    private void OnDragLeave() => _dragOver = false;
+    private void OnDragEnterAfter() => _dragOverAfter = IsSibling && !IsDragging;
+    private void OnDragLeaveAfter() => _dragOverAfter = false;
 
     private async Task OnDropAfterAsync()
     {
-        if (DndContext?.Data != null && DndContext.Data != DragData.Invoke())
-        {
-            DndContext.SeDropTarget(DragData.Invoke());
+        if (!Tree.Orderable || !IsSibling || DndContext?.Data is null ||
+            Equals(DndContext.Data, DragData.Invoke()))
+            return;
 
-            await Tree.OnInsertAfterAsync();
+        var sourceData = DndContext.Data;
+        if (!Tree.CanReorder(sourceData) || !Tree.CanReorder(DragData.Invoke()))
+            return;
 
-            _dragOver = false;
-        }
+        DndContext.SeDropTarget(DragData.Invoke());
+        await Tree.OnInsertAfterAsync();
+        _dragOver = false;
+        _dragOverAfter = false;
     }
 
     private void OnDndStarted(object? sender, EventArgs e)
     {
+        if (_disposed)
+            return;
+
         _dndStarted = true;
-        StateHasChanged();
+        _ = InvokeAsync(StateHasChanged);
     }
 
     private void OnDndEnded(object? sender, EventArgs e)
     {
+        if (_disposed)
+            return;
+
         _dndStarted = false;
-        StateHasChanged();
+        _ = InvokeAsync(StateHasChanged);
     }
-    
+
     private string GetLayoutClasses()
     {
         var classes = new List<string>();
-
         if (DraggedOver)
             classes.Add("drop-target");
-
         if (IsDragging)
             classes.Add("dragging");
-
         return string.Join(' ', classes);
     }
 
     private async Task ItemClickHandler()
     {
+        Tree.SetActiveItem(this);
+
         if (Tree.ToggleSubItemsOnClick)
             await ExpanderClickHandler();
 
-        if (Tree.ToggleCheckStateOnClick)
-            await CheckboxCheckedHandler(IsChecked != true);
+        if (Tree.ToggleCheckStateOnClick && Tree.CheckboxMode != TreeCheckboxMode.None)
+            await CheckboxCheckedHandler(GetCheckState() != true);
 
-        Tree.OnItemClick(this);
+        await Tree.OnItemClickAsync(this);
     }
 
-    private async Task ExpanderClickHandler()
+    private Task ExpanderClickHandler() => SetExpandedAsync(!IsExpanded);
+
+    internal async Task SetExpandedAsync(bool expanded)
     {
-        if (HasSubItems)
-        {
-            Expanded = !Expanded;
-            await ExpandedChanged.InvokeAsync(Expanded);
-        }
+        if (!HasSubItems || IsExpanded == expanded)
+            return;
+
+        _expandedState = expanded;
+        await ExpandedChanged.InvokeAsync(expanded);
+        await Tree.OnItemExpandedAsync(this, expanded);
     }
 
-    private void MouseEnterHandler() => _mouseEntered = true;
-
-    private void MouseLeaveHandler() => _mouseEntered = false;
-
-    private async Task CheckboxCheckedHandler(bool? value)
+    internal async Task CheckboxCheckedHandler(bool? value)
     {
         await SetCheckState(value);
 
@@ -248,57 +306,60 @@ public partial class TreeItem
         if (mode == TreeCheckboxMode.Independent)
             return;
 
-        if (mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeDown)
-        {
-            if (value != null)
-                await CascadeDownCheckState(value.Value);
-        }
+        if ((mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeDown) && value.HasValue)
+            await CascadeDownCheckState(value.Value);
 
         if (mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeUp)
-            ParentItem?.CascadeUpCheckState();
+        {
+            if (ParentItem is not null)
+                await ParentItem.CascadeUpCheckState();
+        }
+
+        Tree.NotifyTreeStructureChanged();
     }
 
     private async Task CascadeUpCheckState()
     {
-        var currentState = IsChecked;
+        var currentState = _checkedState;
 
-        if (_items.All(i => i.IsChecked == true) && currentState != true)
+        if (_items.All(item => item.GetCheckState() == true) && currentState != true)
             await SetCheckState(true);
-        else if (_items.All(i => i.IsChecked == false) && currentState != false)
+        else if (_items.All(item => item.GetCheckState() == false) && currentState != false)
             await SetCheckState(false);
         else if (currentState != null)
             await SetCheckState(null);
 
-        ParentItem?.CascadeUpCheckState();
+        if (ParentItem is not null)
+            await ParentItem.CascadeUpCheckState();
     }
 
-    private bool? GetCheckState()
+    internal bool? GetCheckState()
     {
-        if (IsChecked == true)
+        if (_checkedState == true)
             return true;
 
         var mode = Tree.CheckboxMode;
         if (mode == TreeCheckboxMode.Independent)
-            return IsChecked;
+            return _checkedState;
 
-        if (_items.Any() && (mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeUp))
+        if (_items.Count > 0 && (mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeUp))
         {
-            var allChecked = _items.All(i => i.GetCheckState() == true);
+            var allChecked = _items.All(item => item.GetCheckState() == true);
             if (allChecked)
                 return true;
 
-            var allUnchecked = _items.All(i => i.GetCheckState() == false);
+            var allUnchecked = _items.All(item => item.GetCheckState() == false);
             if (allUnchecked)
                 return false;
 
             return null;
         }
-        if (ParentItem != null && (mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeDown))
-        {
-            if (ParentItem.IsChecked == true)
-                return true;
 
-            if (ParentItem.IsChecked == false)
+        if (ParentItem is not null && (mode == TreeCheckboxMode.Cascade || mode == TreeCheckboxMode.CascadeDown))
+        {
+            if (ParentItem._checkedState == true)
+                return true;
+            if (ParentItem._checkedState == false)
                 return false;
         }
 
@@ -316,11 +377,12 @@ public partial class TreeItem
 
     private async Task SetCheckState(bool? value)
     {
-        if (!DisableCheckBox && IsChecked != value)
-        {
-            IsChecked = value;
-            await IsCheckedChanged.InvokeAsync(IsChecked);
-            StateHasChanged();
-        }
+        if (DisableCheckBox || _checkedState == value)
+            return;
+
+        _checkedState = value;
+        await IsCheckedChanged.InvokeAsync(value);
+        await InvokeAsync(StateHasChanged);
+        Tree.NotifyTreeStructureChanged();
     }
 }

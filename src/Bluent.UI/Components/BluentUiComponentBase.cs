@@ -1,4 +1,4 @@
-﻿using Bluent.Core;
+using Bluent.Core;
 using Bluent.UI.Services.Abstractions;
 using Microsoft.AspNetCore.Components;
 
@@ -14,49 +14,81 @@ public abstract class BluentUiComponentBase : BluentComponentBase, IAsyncDisposa
 
     [Inject] private ITooltipService TooltipService { get; set; } = default!;
 
+    private TooltipRegistration? _registeredTooltip;
+
+    private readonly record struct TooltipRegistration(
+        string? Text,
+        RenderFragment? Content,
+        Placement Placement,
+        PopoverAppearance Appearance,
+        bool DisplayArrow);
+
     protected bool IsDisabled => AdditionalAttributes?.ContainsKey("disabled") == true &&
                                  AdditionalAttributes["disabled"] is true;
 
     protected override void OnAfterRender(bool firstRender)
     {
-        if (firstRender)
-            RegisterTooltip();
-
+        SynchronizeTooltipRegistration();
         base.OnAfterRender(firstRender);
     }
 
     public virtual ValueTask DisposeAsync()
     {
-        RemoveTooltip();
+        if (_registeredTooltip is not null)
+        {
+            _registeredTooltip = null;
+            TooltipService.Destroy(Id);
+        }
+
         return ValueTask.CompletedTask;
     }
 
-    private void RegisterTooltip()
+    private void SynchronizeTooltipRegistration()
     {
-        if (TooltipContent == null && string.IsNullOrEmpty(Tooltip))
+        var current = TooltipContent is null && string.IsNullOrEmpty(Tooltip)
+            ? (TooltipRegistration?)null
+            : new TooltipRegistration(
+                Tooltip,
+                TooltipContent,
+                TooltipPlacement,
+                TooltipAppearance,
+                DisplayTooltipArrow);
+
+        if (current == _registeredTooltip)
             return;
 
-        var setting = new PopoverSettings(Id, TooltipPlacement, 6, 5) { 
+        if (_registeredTooltip is not null)
+            TooltipService.Destroy(Id);
+
+        _registeredTooltip = current;
+        if (current is not { } registration)
+            return;
+
+        var setting = new PopoverSettings(Id, registration.Placement, 6, 5)
+        {
             TriggerEvents = ["mouseenter", "focus"],
             HideEvents = ["mouseleave", "blur"],
+            IsTooltip = true
         };
-        TooltipService.SetTrigger(GetTooltipFragment(), new PopoverConfiguration(setting, DisplayTooltipArrow, TooltipAppearance, false));
+
+        TooltipService.SetTrigger(
+            GetTooltipFragment(registration.Text, registration.Content),
+            new PopoverConfiguration(
+                setting,
+                registration.DisplayArrow,
+                registration.Appearance,
+                false));
     }
 
-    private void RemoveTooltip()
+    private static RenderFragment GetTooltipFragment(string? tooltip, RenderFragment? tooltipContent)
     {
-        if (TooltipContent != null || !string.IsNullOrEmpty(Tooltip))
-            TooltipService.Destroy(Id);
-    }
+        if (tooltipContent is not null)
+            return tooltipContent;
 
-    private RenderFragment GetTooltipFragment()
-    {
-        if (TooltipContent != null)
-            return TooltipContent;
-
-        return builder => {
+        return builder =>
+        {
             builder.OpenElement(0, "span");
-            builder.AddContent(1, Tooltip);
+            builder.AddContent(1, tooltip);
             builder.CloseElement();
         };
     }

@@ -1,0 +1,30 @@
+@page "/components/radio-options"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>Radio | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="Radio" Purpose="A single option that participates in the mutually exclusive value contract of its cascading RadioGroup. The parent owns name, accessible group label, value binding and validation." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Value (required) and Label. RadioGroup<TValue> is the required cascading parent; do not instantiate Radio outside a group or set the cascade manually." SourcePath="RadioOptions.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Value type must match the parent RadioGroup<TValue>. Disabled is forwarded as a native unmatched input attribute. Label is the visible option label; the group owns the overall accessible name." />
+    <h2 class="h4 mt-5">Value and label variations</h2>
+    <section class="p-4 rounded-4 shadow-2"><RadioGroup TValue="string" id="radio-option-shipping" Label="Shipping method" @bind-Value="_shipping">
+        <Radio Value="@_standard" Label="Standard delivery" />
+        <Radio Value="@_express" Label="Express delivery" />
+        <Radio Value="@_pickup" Label="Pick up from office" />
+    </RadioGroup><p class="small mt-3 mb-0" role="status" aria-live="polite">Selected shipping method: @_shipping</p></section>
+    <h2 class="h4 mt-5">Orientation and disabled option</h2>
+    <section class="p-4 rounded-4 shadow-2"><RadioGroup TValue="string" Label="Priority" Orientation="Orientation.Vertical" ItemsLabelPosition="LabelPosition.Before" @bind-Value="_priority">
+        <Radio Value="@_high" Label="High" />
+        <Radio Value="@_normal" Label="Normal" />
+        <Radio Value="@_low" Label="Low" disabled />
+    </RadioGroup><p class="small mt-3 mb-0">Priority: @_priority</p></section>
+    <section class="p-4 rounded-4 shadow-2 mt-4" dir="rtl" lang="fa"><RadioGroup TValue="string" Label="زبان اعلان" Orientation="Orientation.Vertical" @bind-Value="_language">
+        <Radio Value="@_persian" Label="فارسی" />
+        <Radio Value="@_english" Label="English" />
+    </RadioGroup><p class="small mt-3 mb-0">زبان انتخاب‌شده: @_language</p></section>
+</div></div>
+@code {
+    private readonly string _standard = "Standard", _express = "Express", _pickup = "Pickup";
+    private readonly string _high = "High", _normal = "Normal", _low = "Low";
+    private readonly string _persian = "fa", _english = "en";
+    private string _shipping = "Standard", _priority = "Normal", _language = "fa";
+}

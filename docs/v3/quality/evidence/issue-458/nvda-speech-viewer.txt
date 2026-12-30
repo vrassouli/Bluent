@@ -1,0 +1,110 @@
+Bluent.UI.Demo - Personal - Microsoft​ Edge  window
+Bluent.UI.Demo  document
+button    Toggle demo navigation
+The standalone overlay is open. Click outside the panel to close it.
+Open standalone overlay  button
+Open modal message box  button
+Ok  button
+button
+The standalone overlay is closed.
+Bluent.UI.Demo  document
+list  with 6 items  timing.
+Open modal message box  button
+Bluent.UI.Demo - Microsoft Edge  region
+App bar  navigation landmark
+Address and search bar  search landmark  expanded  Search or enter web address  Ctrl+  L  http://127.0.0.1:5332/components/overlays
+http://127.0.0.1:5332/components/overlays  1 of 2
+
+collapsed
+Loading page
+Loading complete
+region
+Bluent.UI.Demo
+Loading
+
+Open modal message box  button
+Overlay demonstration dialog
+This modal dialog owns the sibling Overlay.
+Press Escape to close it.
+
+The DialogContainer owns this modal surface and its sibling Overlay layer.
+
+
+link    Bluent
+Refreshing page
+Loading page
+Bluent.UI.Demo
+
+DevTools  document
+alert  DevTools is docked to right
+DevTools is docked to right
+20 messages in console
+Console  property page  console  grouping  tool bar    clickable  Show Console sidebar  button    clickable  Clear console - Ctrl + L  button    clickable  Expand all  button    JavaScript context: top  button  collapsed    clickable  Create live expression  button    Filter  combo box  collapsed  multi line  editable  opens list    Filter  Log level: Default levels  menu button  collapsed  subMenu    Some problems no longer generate console messages, but are surfaced in the Issues tab Click to go to the Issues tab  button    clickable  Console settings  toggle button  not pressed    20 messages in console  out of tool bar  clickable  Fetch event handler is recognized as no-op. No-op fetch handler may bring overhead during navigation. Consider removing the handler if possible.  grouping    Warning  Fetch event handler is recognized as no-op. No-op fetch handler may bring overhead during navigation. Consider removing the handler if possible.  out of grouping  Failed to load resource: the server responded with a status of 404 (Not Found)  grouping    Error  :5332/_framework/dot…oad-settings.json:1  link    http://127.0.0.1:5332/_framework/dotnet-browser-tools/hot-reload-settings.json     Request unavailable in the Network panel. Try reloading the inspected page.  button    Failed to load resource: the server responded with a status of 404 (Not Found)  button    Ask Copilot: explain this error   Failed to load resource: the server responded with a status of 404 (Not Found)  out of grouping  Failed to load resource: the server responded with a status of 404 (Not Found)  grouping    Error  :5332/_framework/Blu…es.ruom8tc9ya.pdb:1  link    http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb     Request unavailable in the Network panel. Try reloading the inspected page.  button    Failed to load resource: the server responded with a status of 404 (Not Found)  button    Ask Copilot: explain this error   Failed to load resource: the server responded with a status of 404 (Not Found)  out of grouping  Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.  grouping    Error  overlays:1  link    http://127.0.0.1:5332/components/overlays  Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.  button    Ask Copilot: explain this error   Failed to find a valid digest in the 'integrity' attribute for resource '  http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb  link    ' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.  out of grouping  Fetch API cannot load http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb. SRI's integrity checks failed.  grouping    Error  overlays:1  link    http://127.0.0.1:5332/components/overlays  Fetch API cannot load http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb. SRI's integrity checks failed.  button    Ask Copilot: explain this error   Fetch API cannot load   http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb  link    . SRI's integrity checks failed.  out of grouping  Error in mono_download_assets: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  grouping  clickable    2  clickable  blazor.webassembly.js:1  button    http://127.0.0.1:5332/_framework/blazor.webassembly.js:1  Error in mono_download_assets: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Error in mono_download_assets: Error: download '  http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb  link    ' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  out of grouping  Failed to load resource: the server responded with a status of 404 (Not Found)  grouping    Error  :5332/_framework/Blu…s.pwkvevwglr.wasm:1  link    http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm     Request unavailable in the Network panel. Try reloading the inspected page.  button    Failed to load resource: the server responded with a status of 404 (Not Found)  button    Ask Copilot: explain this error   Failed to load resource: the server responded with a status of 404 (Not Found)  out of grouping  Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.  grouping    Error  overlays:1  link    http://127.0.0.1:5332/components/overlays  Failed to find a valid digest in the 'integrity' attribute for resource 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.  button    Ask Copilot: explain this error   Failed to find a valid digest in the 'integrity' attribute for resource '  http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm  link    ' with computed SHA-256 integrity '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='. The resource has been blocked.  out of grouping  Fetch API cannot load http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm. SRI's integrity checks failed.  grouping    Error  overlays:1  link    http://127.0.0.1:5332/components/overlays  Fetch API cannot load http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm. SRI's integrity checks failed.  button    Ask Copilot: explain this error   Fetch API cannot load   http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm  link    . SRI's integrity checks failed.  out of grouping  Error in mono_download_assets: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' for Bluent.UI.Demo.Pages.pwkvevwglr.wasm failed 0 TypeError: Failed to fetch  grouping    Error  clickable  blazor.webassembly.js:1  button    http://127.0.0.1:5332/_framework/blazor.webassembly.js:1  Error in mono_download_assets: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' for Bluent.UI.Demo.Pages.pwkvevwglr.wasm failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Error in mono_download_assets: Error: download '  http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm  link    ' for Bluent.UI.Demo.Pages.pwkvevwglr.wasm failed 0 TypeError: Failed to fetch  out of grouping  Uncaught (in promise) TypeError: Failed to fetch  grouping    Error  dotnet.js:4  button    http://127.0.0.1:5332/_framework/dotnet.js:4  Uncaught (in promise) TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) TypeError: Failed to fetch. SRI's integrity checks failed.
+    at Object.k [as fetch_like] (  dotnet.js:4:4631  link    http://127.0.0.1:5332/_framework/dotnet.js:4:4631  )
+    at   dotnet.js:4:14068  link    http://127.0.0.1:5332/_framework/dotnet.js:4:14068
+    at fe (  dotnet.js:4:14084  link    http://127.0.0.1:5332/_framework/dotnet.js:4:14084  )
+    at   dotnet.js:4:12428  link    http://127.0.0.1:5332/_framework/dotnet.js:4:12428
+    at ae (  dotnet.js:4:12900  link    http://127.0.0.1:5332/_framework/dotnet.js:4:12900  )
+    at se (  dotnet.js:4:10818  link    http://127.0.0.1:5332/_framework/dotnet.js:4:10818  )
+    at o (  dotnet.js:4:6867  link    http://127.0.0.1:5332/_framework/dotnet.js:4:6867  )
+    at oe (  dotnet.js:4:6893  link    http://127.0.0.1:5332/_framework/dotnet.js:4:6893  )
+    at   dotnet.js:4:31886  link    http://127.0.0.1:5332/_framework/dotnet.js:4:31886  out of grouping  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  grouping  clickable    5  dotnet.js:4  button    http://127.0.0.1:5332/_framework/dotnet.js:4  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  out of grouping  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  grouping    Error  overlays:1  button    Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  out of grouping  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  grouping    Error  exports-binding.ts:133  button    https://raw.githubusercontent.com/dotnet/dotnet/95017c711e6afc1085133d440e42b4bd78155701/src/runtime/src/mono/browser/runtime/exports-binding.ts:133  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  out of grouping  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  grouping    Error  overlays:1  button    Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  out of grouping  Uncaught (in promise) Error: Failed to start platform. Reason: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  grouping    Error  blazor.webassembly.js:1  button    http://127.0.0.1:5332/_framework/blazor.webassembly.js:1  Uncaught (in promise) Error: Failed to start platform. Reason: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) Error: Failed to start platform. Reason: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch
+    at qt (  blazor.webassembly.js:1:58759  link    http://127.0.0.1:5332/_framework/blazor.webassembly.js:1:58759  )  out of grouping  Uncaught (in promise) TypeError: Failed to fetch  grouping    Error  dotnet.js:4  button    http://127.0.0.1:5332/_framework/dotnet.js:4  Uncaught (in promise) TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) TypeError: Failed to fetch. SRI's integrity checks failed.
+    at Object.k [as fetch_like] (  dotnet.js:4:4631  link    http://127.0.0.1:5332/_framework/dotnet.js:4:4631  )
+    at   dotnet.js:4:14068  link    http://127.0.0.1:5332/_framework/dotnet.js:4:14068
+    at fe (  dotnet.js:4:14084  link    http://127.0.0.1:5332/_framework/dotnet.js:4:14084  )
+    at   dotnet.js:4:12428  link    http://127.0.0.1:5332/_framework/dotnet.js:4:12428
+    at ae (  dotnet.js:4:12900  link    http://127.0.0.1:5332/_framework/dotnet.js:4:12900  )
+    at se (  dotnet.js:4:10818  link    http://127.0.0.1:5332/_framework/dotnet.js:4:10818  )
+    at o (  dotnet.js:4:6867  link    http://127.0.0.1:5332/_framework/dotnet.js:4:6867  )
+    at oe (  dotnet.js:4:6917  link    http://127.0.0.1:5332/_framework/dotnet.js:4:6917  )
+    at   dotnet.js:4:31886  link    http://127.0.0.1:5332/_framework/dotnet.js:4:31886  out of grouping  Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' for Bluent.UI.Demo.Pages.pwkvevwglr.wasm failed 0 TypeError: Failed to fetch  grouping    Error  overlays:1  button    Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' for Bluent.UI.Demo.Pages.pwkvevwglr.wasm failed 0 TypeError: Failed to fetch  button    Ask Copilot: explain this error   Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.pwkvevwglr.wasm' for Bluent.UI.Demo.Pages.pwkvevwglr.wasm failed 0 TypeError: Failed to fetch  out of grouping  Fetch event handler is recognized as no-op. No-op fetch handler may bring overhead during navigation. Consider removing the handler if possible.  grouping    Warning  Fetch event handler is recognized as no-op. No-op fetch handler may bring overhead during navigation. Consider removing the handler if possible.  out of grouping  [NEW] Explain Console errors by using Copilot in Edge: click  to explain an error   Learn more about explaining console errors  link    https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/experimental-features/copilot-explain#the-explain-this-error-feature  Don’t show again  button    Console prompt  edit  has auto complete  multi line
+
+DevTools
+out of edit
+https://raw.githubusercontent.com/dotnet/dotnet/95017c711e6afc1085133d440e42b4bd78155701/src/runtime/src/mono/browser/runtime/exports-binding.ts:133
+exports-binding.ts:133
+5
+2
+console  grouping
+Console prompt  edit  has auto complete  multi line  blank
+Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch
+Uncaught (in promise) Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch
+Error in mono_download_assets: Error: download 'http://127.0.0.1:5332/_framework/Bluent.UI.Demo.Pages.ruom8tc9ya.pdb' for Bluent.UI.Demo.Pages.ruom8tc9ya.pdb failed 0 TypeError: Failed to fetch
+Bluent.UI.Demo - Personal - Microsoft​ Edge  window
+Loading complete
+region
+Bluent.UI.Demo
+Loading
+
+Bluent.UI.Demo - Microsoft Edge  region
+App bar  navigation landmark
+Address and search bar  search landmark  expanded  Search or enter web address  Ctrl+  L  http://127.0.0.1:5333/Bluent/components/overlays
+http://127.0.0.1:5333/Bluent/components/overlays  1 of 2
+
+collapsed
+Loading page
+Loading complete
+region
+Bluent.UI.Demo
+Loading
+
+Open modal message box  button
+Overlay demonstration dialog
+This modal dialog owns the sibling Overlay.
+Press Escape to close it.
+
+The DialogContainer owns this modal surface and its sibling Overlay layer.
+
+
+link    Bluent
+Open modal message box  button
+Overlay demonstration dialog
+This modal dialog owns the sibling Overlay.
+Press Escape to close it.
+
+The DialogContainer owns this modal surface and its sibling Overlay layer.
+
+
+Network Network 2
+Internet access

@@ -1,0 +1,35 @@
+{
+  "mode": "hc-white",
+  "capturedAt": "2026-12-24T20:54:29.802Z",
+  "browser": "Microsoft Edge (headed, native Windows OS settings)",
+  "renderMode": "Published WebAssembly (Bluent.OrderDesk 3.0.0-issue424)",
+  "home": {
+    "forcedColors": true,
+    "prefersContrastMore": true,
+    "prefersReducedMotion": false,
+    "prefersColorSchemeDark": false,
+    "bodyBg": "rgb(255, 250, 239)",
+    "bodyColor": "rgb(61, 61, 61)",
+    "buttonColor": "rgb(32, 32, 32)",
+    "buttonBorderColor": "rgb(32, 32, 32)",
+    "buttonTransitionDuration": "0.1s",
+    "overflowX": -15
+  },
+  "orders": {
+    "hasGrid": true,
+    "headerBorderBottom": "rgb(61, 61, 61)",
+    "headerColor": "rgb(61, 61, 61)",
+    "bodyColor": null,
+    "overflowX": -15
+  },
+  "migrationCompatibility": {
+    "switchRole": "switch",
+    "ariaCheckedBefore": null,
+    "ariaCheckedAfter": null,
+    "toggled": false,
+    "switchBorderColor": "rgb(32, 32, 32)",
+    "switchTransitionDuration": "0s"
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

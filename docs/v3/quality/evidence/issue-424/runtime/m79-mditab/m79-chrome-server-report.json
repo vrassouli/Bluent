@@ -1,0 +1,257 @@
+{
+  "issue": 492,
+  "sourceCommit": "7f81e0d10611861dde1d29f0370ad9c2a58128b6",
+  "browser": "Chrome headless via DevTools Protocol",
+  "mode": "Release-published ASP.NET Core InteractiveServer; ASPNETCORE_ENVIRONMENT=Production",
+  "route": "/compatibility/mdi-server",
+  "viewports": [
+    "1440x1000",
+    "320x900"
+  ],
+  "checks": [
+    {
+      "name": "Production-published InteractiveServer renders MDI acceptance route and readiness marker",
+      "pass": true,
+      "detail": {
+        "route": "/compatibility/mdi-server",
+        "environment": "Production"
+      }
+    },
+    {
+      "name": "Fixed-ID document opens and is selected through an interactive Blazor event",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening same fixed ID selects existing tab, no duplicate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Two same-type documents get distinct stable tab elements",
+      "pass": true,
+      "detail": [
+        "f3490c3c2",
+        "f1d24e46e"
+      ]
+    },
+    {
+      "name": "Four separate documents remain concurrently open",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Dynamic parameter update propagates to open document",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Manager replacement preserves document instance state",
+      "pass": true,
+      "detail": {
+        "countBefore": "4",
+        "countAfterSwap": "4"
+      }
+    },
+    {
+      "name": "Document command still works after manager replacement",
+      "pass": true,
+      "detail": {
+        "countAfterSwap": "4",
+        "countAfterCommand": "5"
+      }
+    },
+    {
+      "name": "320px viewport keeps tab items in More without document horizontal scroll",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "documentWidth": 320,
+        "clientWidth": 320,
+        "host": {
+          "width": 265,
+          "scrollWidth": 265
+        },
+        "overflow": {
+          "width": 265,
+          "scrollWidth": 265
+        },
+        "items": {
+          "width": 233,
+          "scrollWidth": 233,
+          "count": 4,
+          "children": [
+            {
+              "class": "tab-item-container",
+              "width": 151.84375,
+              "display": "flex",
+              "text": "Document 1",
+              "html": "<div class=\"tab-item-container\"><button type=\"button\" id=\"f3490c3c2\" class=\"tab-item \" rol"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Document 1",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f1d24e46e\" class=\"ta"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Document 2",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f404dd147\" class=\"ta"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Parameterized document · revision 1*",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f223f1599\" class=\"ta"
+            }
+          ]
+        },
+        "trigger": {
+          "display": "flex",
+          "visible": true,
+          "label": "More tabs"
+        },
+        "overflowing": [
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Document 1",
+            "display": "none"
+          },
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Document 2",
+            "display": "none"
+          },
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Parameterized document · revision 1*",
+            "display": "none"
+          }
+        ],
+        "tabs": [
+          {
+            "id": "f3490c3c2",
+            "text": "Document 1",
+            "rect": 125.84375,
+            "display": "flex"
+          },
+          {
+            "id": "f1d24e46e",
+            "text": "Document 1",
+            "rect": 0,
+            "display": "flex"
+          },
+          {
+            "id": "f404dd147",
+            "text": "Document 2",
+            "rect": 0,
+            "display": "flex"
+          },
+          {
+            "id": "f223f1599",
+            "text": "Parameterized document · revision 1*",
+            "rect": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
+      "name": "More tabs trigger is keyboard focusable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "More tabs menu exposes overflowed document tabs",
+      "pass": true,
+      "detail": {
+        "items": [
+          "Document 1",
+          "Document 1",
+          "Document 2",
+          "Parameterized document · revision 1*"
+        ],
+        "expanded": "true",
+        "menuText": "Document 1\nDocument 2\nParameterized document · revision 1*",
+        "triggerDiagnostic": {
+          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"fc1e4dae\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"fc1e4dae_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f31d71540\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f276a3331\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "rect": {
+            "x": 253,
+            "y": 548.75,
+            "width": 32,
+            "height": 32
+          },
+          "centerHit": "<div class=\"sidebar d-flex flex-column expanded\" b-fm1rtw8mda=\"\"><nav class=\"demo-nav expanded\" aria-label=\"Demo navigation\" b-5tuj029xly=\"\"><div class=\"primary-links\" b-5tuj029xly=\"\"><div id=\"f51ea241f\" class=\"bui-tab-list vertical subtle small \"><div class=\"header\"><div id=\"f51ea241f_overflow\" class=\"bui-overflow vertical\"><div class=\"overflow-items\"><a href=\"http://127.0.0.1:59637/\" id=\"f7d6e2896\" class=\"tab-item vertical \"><i aria-hidden=\"true\" id=\"f5992fc45\" class=\"bui-icon icon-ic_fluent_h",
+          "centerHitIsTrigger": false,
+          "disabled": false,
+          "expanded": "false",
+          "haspopup": "menu",
+          "controls": "fc1e4dae_surface",
+          "surface": "<div id=\"fc1e4dae_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"fc1e4dae\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f6a932fb7\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f1b641e90\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f337e43d0\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5449f906\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_regular icon\"></i><div class=\"title\">Document 1</div></div><!--!--><!--!--><!--!--><div id=\"f200efd2\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f508fdfb\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f72062960\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_regular icon\"></i><div class=\"title\">Document 1</div></div><!--!--><!--!--><!--!--><div id=\"f59efb0d9\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f38fcdb26\" class=\"bui-icon icon-ic_fluent_vehicle_car_profile_20_filled ac",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      }
+    },
+    {
+      "name": "Escape dismisses More tabs menu and restores focus",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Closing active tab restores DOM focus to newly selected tab",
+      "pass": true,
+      "detail": {
+        "closeState": {
+          "label": "Close Parameterized document · revision 1*",
+          "focusedBefore": true
+        },
+        "focusState": {
+          "selectedId": "f223f1599",
+          "focusedId": "f223f1599",
+          "selectedText": "Waiting...*",
+          "activeRole": "tab",
+          "restored": true
+        }
+      }
+    },
+    {
+      "name": "30-cycle production open/close soak returns to stable tab and DOM counts",
+      "pass": true,
+      "detail": {
+        "cycles": 30,
+        "warmupCycles": 3,
+        "baseline": {
+          "tabs": 3,
+          "nodes": 668,
+          "heap": 2328503
+        },
+        "after": {
+          "tabs": 3,
+          "nodes": 669,
+          "heap": 2545935
+        },
+        "durationMs": {
+          "min": 1024,
+          "median": 1034,
+          "p95": 1043,
+          "max": 1045
+        }
+      }
+    },
+    {
+      "name": "No uncaught JS, console, or HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "passed": 15,
+  "failed": 0,
+  "capturedAt": "2026-12-15T09:10:19.113Z"
+}

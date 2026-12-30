@@ -1,0 +1,42 @@
+@page "/components/nav-items"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Microsoft.AspNetCore.Components.Routing
+@using Bluent.UI.Components
+
+<PageTitle>NavItem | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="NavItem" Purpose="A link or expandable navigation group inside a named NavList. Each item owns its text/icon and route or expanded state while NavList owns landmark and nested keyboard behavior." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Text (required), Icon (required), Href, Match, ChildContent, Options, Expanded, ExpandedChanged and AutoCloseDrawer. Drawer, NavList and parent NavItem are supplied as cascading context." SourcePath="NavItems.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Links remain native anchors; groups use the internal disclosure control. Options renders beside the primary item, never inside its link/button. AutoCloseDrawer controls whether navigation requests close an enclosing Drawer." />
+    <h2 class="h4 mt-5">Nested links and controlled disclosure</h2>
+    <section class="p-4 rounded-4 shadow-2"><NavList aria-label="Project navigation sample">
+        <NavItem Text="Overview" Icon="@FluentIcons.Home" Href="/components/nav-items" Match="NavLinkMatch.All" />
+        <NavItem Text="Components" Icon="@FluentIcons.Apps" Expanded="@_expanded" ExpandedChanged="OnExpandedChanged">
+            <ChildContent>
+                <NavItem Text="Buttons" Icon="@FluentIcons.Button" Href="/components/buttons" />
+                <NavItem Text="Lists" Icon="@FluentIcons.List" Href="/components/lists" />
+                <NavItem Text="Navigation items" Icon="@FluentIcons.Navigation" Href="/components/nav-items" />
+            </ChildContent>
+        </NavItem>
+        <NavItem Text="Settings" Icon="@FluentIcons.Settings" Href="/components" AutoCloseDrawer="false" />
+        <NavItem Text="Disabled destination" Icon="@FluentIcons.LockClosed" Href="/components/nav-items" disabled />
+    </NavList><p class="small mt-3 mb-0" role="status" aria-live="polite">Components group expanded: @_expanded</p></section>
+    <h2 class="h4 mt-5">Item Options slot</h2>
+    <section class="p-4 rounded-4 shadow-2"><NavList aria-label="Project items">
+        <NavItem Text="Projects" Icon="@FluentIcons.Folder" Expanded="true">
+            <Options><button type="button" class="btn btn-sm" aria-label="Create project" @onclick="CreateProject"><Icon Value="@FluentIcons.Add" aria-hidden="true" /></button></Options>
+            <ChildContent>
+                <NavItem Text="Website refresh" Icon="@FluentIcons.Globe" Href="/projects/website-refresh" />
+                <NavItem Text="Design system" Icon="@FluentIcons.Apps" Href="/projects/design-system" />
+            </ChildContent>
+        </NavItem>
+    </NavList><p class="small mt-3 mb-0" role="status" aria-live="polite">@_status</p></section>
+    <section class="p-4 rounded-4 shadow-2 mt-4" dir="rtl" lang="fa"><NavList aria-label="ناوبری پروژه">
+        <NavItem Text="خانه" Icon="@FluentIcons.Home" Href="/components" />
+        <NavItem Text="کامپوننت‌ها" Icon="@FluentIcons.Apps" Expanded="true"><ChildContent><NavItem Text="فهرست‌ها" Icon="@FluentIcons.List" Href="/components/lists" /></ChildContent></NavItem>
+    </NavList></section>
+</div></div>
+@code {
+    private bool _expanded = true;
+    private string _status = "Choose an item option.";
+    private Task OnExpandedChanged(bool value) { _expanded = value; return Task.CompletedTask; }
+    private void CreateProject() => _status = "Create project option invoked.";
+}

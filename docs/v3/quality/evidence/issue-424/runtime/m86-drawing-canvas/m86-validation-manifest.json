@@ -1,0 +1,68 @@
+{
+  "issue": 424,
+  "milestone": "M86 DrawingCanvas (#510)",
+  "capturedAt": "2026-12-23T19:00:50.257842+03:30",
+  "currentTaskHead": "a3f2208c458622a95fcbc4bad583e7fc81a8fae2",
+  "integration": {
+    "issue": 510,
+    "project5Status": "Done",
+    "pr": 679,
+    "finalPrHead": "fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb",
+    "mergeCommit": "a977683bdd739f70815edd193cd18b286afac841",
+    "mergedAt": "2026-12-16T06:37:49Z",
+    "issueClosedAt": "2026-12-16T06:38:17Z",
+    "exactHeadCI": {
+      "success": 51,
+      "skipped": 3,
+      "failed": 0
+    }
+  },
+  "historicalEdgeBrowser": {
+    "report": "edge-wasm.json",
+    "screenshot": "edge-wasm.png",
+    "browser": "Microsoft Edge headless CDP",
+    "renderMode": "Blazor WebAssembly Debug demo host",
+    "capturedAt": "2026-12-16T06:13:57.187Z",
+    "urlPath": "/components/drawing-canvases",
+    "passed": 9,
+    "failed": 0,
+    "runtimeExceptions": 0,
+    "checks": [
+      "Standalone route renders a named, focusable SVG group and external Fit action",
+      "Empty canvas Fit returns its explicit non-measurable status",
+      "Rectangle drawing tool creates a model-backed SVG element",
+      "Fit places drawn geometry inside the desktop SVG viewport",
+      "Tablet 768 remains measurable and auto-fits after ResizeObserver",
+      "Mobile 390 reflows inspector and keeps canvas inside viewport",
+      "Compact 320 reflows controls and has no DrawingCanvas host overflow",
+      "RTL changes page direction without mirroring drawing-space geometry",
+      "Browser emulation can activate forced-colors and reduced-motion media queries"
+    ],
+    "sha256": {
+      "json": "122C904B2D332952BB04AE65978EEE9753FD255FCE915AD0E02DB09047D4DDB1",
+      "png": "E608B6B024FE4EE5EDD89BB2B40C931EFCC7A41A570E08D3A158EE1C7FE8F6C7"
+    }
+  },
+  "currentIssue424Validation": {
+    "focusedTests": "DrawingCanvasConsumerContractTests + DrawingCanvasFitToViewportTests + DiagramRenderSemanticsTests: 23/23",
+    "DiagramsReleaseBuild": "0 warnings / 0 errors",
+    "DemoPagesReleaseBuild": "0 warnings / 0 errors",
+    "fullReleaseBuild": "0 warnings / 0 errors on current task head a3f2208c458622a95fcbc4bad583e7fc81a8fae2",
+    "fullReleaseTests": "1108/1108, 0 failed, 0 skipped on current task head a3f2208c458622a95fcbc4bad583e7fc81a8fae2",
+    "trackedGeneratedAssetsChanged": false
+  },
+  "sourceAttribution": {
+    "postMergeDrawingCanvasCodeBehindIssue": 537,
+    "postMergeDrawingCanvasesShowcaseIssue": 421,
+    "notOwnedByM86": true,
+    "M86AddsPublicClrApi": false,
+    "M86AddsPackageDependency": false
+  },
+  "designAndAccessibilityLimits": [
+    "Light/Dark parity and visible focus-ring appearance are not verified by the retained M86 run and remain unchecked in the design contract.",
+    "Browser forced-colors/reduced-motion and responsive viewport sizes are emulated.",
+    "No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or physical-device touch test.",
+    "No independent human designer sign-off or pixel-diff certification.",
+    "No stable 2.x/NuGet release or production deployment is part of Issue #510."
+  ]
+}

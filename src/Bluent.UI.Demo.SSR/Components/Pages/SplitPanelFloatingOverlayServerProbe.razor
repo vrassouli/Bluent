@@ -1,0 +1,242 @@
+@page "/compatibility/split-panel-floating-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Components
+@using Bluent.UI.Icons
+@using Bluent.UI.Services.Abstractions
+@inject IDockService DockService
+
+<PageTitle>SplitPanel Floating Overlay Probe</PageTitle>
+
+<div class="floating-probe-shell p-4"
+     data-bui-theme="@_theme"
+     data-bui-v3-tokens=""
+     dir="@(_rtl ? "rtl" : "ltr")">
+    <div class="floating-probe-toolbar d-flex flex-wrap align-items-center gap-2 mb-3" role="group" aria-label="Floating probe controls">
+        <Button Text="@($"Theme: {_theme}")" Appearance="ButtonAppearance.Subtle" OnClick="ToggleTheme" />
+        <Button Text="@($"Direction: {(_rtl ? "RTL" : "LTR")}")" Appearance="ButtonAppearance.Subtle" OnClick="ToggleDirection" />
+        <Button Text="@($"Start DockName: {_startDockName}")" Appearance="ButtonAppearance.Subtle" OnClick="ToggleStartDockName" />
+        <Button Text="Float All" Appearance="ButtonAppearance.Subtle" OnClick="FloatAll" />
+        <Button Text="Pin All" Appearance="ButtonAppearance.Subtle" OnClick="PinAll" />
+    </div>
+
+    <CascadingValue Value="ThemeScope">
+        <SplitPanelContainer Class="floating-probe-split"
+                             HeaderMinSize="44"
+                             HeaderMaxSize="44"
+                             HeaderResizeMode="ResizeMode.Fixed"
+                             FooterMinSize="36"
+                             FooterMaxSize="36"
+                             FooterResizeMode="ResizeMode.Fixed"
+                             StartSideMinSize="48"
+                             StartSideMaxSize="48"
+                             StartSideResizeMode="ResizeMode.Fixed"
+                             EndSideMinSize="48"
+                             EndSideMaxSize="48"
+                             EndSideResizeMode="ResizeMode.Fixed"
+                             StartMinSize="180"
+                             StartMaxSize="360"
+                             EndMinSize="180"
+                             EndMaxSize="360"
+                             TopMinSize="96"
+                             TopMaxSize="200"
+                             BottomMinSize="96"
+                             BottomMaxSize="200">
+            <Header>
+                <div class="floating-probe-header d-flex align-items-center justify-content-between px-3 h-100 border-bottom">
+                    <strong>Workspace Header</strong>
+                    <div class="d-flex gap-2">
+                        <DockBar DockName="probe-top" DisplayTitle aria-label="Top panels" />
+                        <DockBar DockName="probe-bottom" DisplayTitle aria-label="Bottom panels" />
+                    </div>
+                </div>
+            </Header>
+            <StartSide>
+                <DockBar DockName="@_startDockName"
+                         Orientation="Orientation.Vertical"
+                         aria-label="Start rail"
+                         Class="floating-probe-rail" />
+            </StartSide>
+            <Start>
+                <DockContainer DockName="@_startDockName"
+                               DefaultSize="220"
+                               DismissOnOutsideInteraction="false"
+                               Class="floating-probe-dock h-100" />
+            </Start>
+            <Top>
+                <DockContainer DockName="probe-top"
+                               DefaultSize="120"
+                               DismissOnOutsideInteraction="false"
+                               Class="floating-probe-dock h-100" />
+            </Top>
+            <Center>
+                <div class="floating-probe-center h-100 d-flex flex-column align-items-center justify-content-center p-4">
+                    <div id="floating-probe-center-clicks" data-clicks="@_centerClicks">Center clicks: @_centerClicks</div>
+                    <Button Text="Center action" Appearance="ButtonAppearance.Primary" OnClick="IncrementCenterClicks" Class="mt-2" />
+                </div>
+            </Center>
+            <End>
+                <DockContainer DockName="probe-end"
+                               DefaultSize="220"
+                               DismissOnOutsideInteraction="false"
+                               Class="floating-probe-dock h-100" />
+            </End>
+            <EndSide>
+                <DockBar DockName="probe-end"
+                         Orientation="Orientation.Vertical"
+                         aria-label="End rail"
+                         Class="floating-probe-rail" />
+            </EndSide>
+            <Bottom>
+                <DockContainer DockName="probe-bottom"
+                               DefaultSize="120"
+                               DismissOnOutsideInteraction="false"
+                               Class="floating-probe-dock h-100" />
+            </Bottom>
+            <Footer>
+                <div class="floating-probe-footer d-flex align-items-center px-3 h-100 border-top small">
+                    Workspace Footer
+                </div>
+            </Footer>
+        </SplitPanelContainer>
+    </CascadingValue>
+
+    <section class="mt-4" aria-label="Auto-dismiss floating probe">
+        <h2 class="h6 mb-2">Transient floating auto-focus &amp; light-dismiss</h2>
+        <CascadingValue Value="ThemeScope">
+            <SplitPanelContainer Class="floating-dismiss-split"
+                                 StartSideMinSize="48"
+                                 StartSideMaxSize="48"
+                                 StartSideResizeMode="ResizeMode.Fixed"
+                                 StartMinSize="180"
+                                 StartMaxSize="360">
+                <StartSide>
+                    <DockBar DockName="dismiss-start"
+                             Orientation="Orientation.Vertical"
+                             aria-label="Dismiss rail"
+                             Class="floating-probe-rail" />
+                </StartSide>
+                <Start>
+                    <DockContainer DockName="dismiss-start"
+                                   DefaultSize="240"
+                                   DockMode="DockMode.Floating"
+                                   Class="floating-probe-dock h-100" />
+                </Start>
+                <Center>
+                    <div class="floating-dismiss-center h-100 d-flex align-items-center justify-content-center gap-2 p-3">
+                        <Button Text="Workspace target" Appearance="ButtonAppearance.Subtle" Class="dismiss-outside-target" />
+                    </div>
+                </Center>
+            </SplitPanelContainer>
+        </CascadingValue>
+    </section>
+</div>
+
+<DockPanel DockName="probe-start" Icon="@FluentIcons.Folder" Title="Explorer">
+    <div class="p-3">Start Explorer panel content</div>
+</DockPanel>
+<DockPanel DockName="probe-start-alt" Icon="@FluentIcons.Search" Title="Alternate">
+    <div class="p-3">Alternate start dock content</div>
+</DockPanel>
+<DockPanel DockName="probe-end" Icon="@FluentIcons.Settings" Title="Inspector">
+    <div class="p-3">End Inspector panel content</div>
+</DockPanel>
+<DockPanel DockName="probe-top" Icon="@FluentIcons.Apps" Title="Ribbon">
+    <div class="p-3">Top Ribbon panel content</div>
+</DockPanel>
+<DockPanel DockName="probe-bottom" Icon="@FluentIcons.Bug" Title="Console">
+    <div class="p-3">Bottom Console panel content</div>
+</DockPanel>
+<DockPanel DockName="dismiss-start" Icon="@FluentIcons.Folder" Title="Transient Explorer">
+    <div class="p-3 d-flex flex-column gap-2">
+        <span>Transient Explorer content</span>
+        <Button Text="Inside action" Appearance="ButtonAppearance.Subtle" Class="dismiss-inside-action" />
+    </div>
+</DockPanel>
+
+<Containers />
+
+<span id="floating-overlay-server-ready"
+      data-ready="@(_interactiveReady ? "true" : "false")"
+      role="status"
+      class="visually-hidden">SplitPanel Floating Overlay probe ready</span>
+
+<style>
+    .floating-probe-split {
+        block-size: 560px;
+        inline-size: 100%;
+        border: 1px solid var(--colorNeutralStroke1);
+        overflow: hidden;
+    }
+
+    .floating-dismiss-split {
+        block-size: 240px;
+        inline-size: 100%;
+        border: 1px solid var(--colorNeutralStroke1);
+        overflow: hidden;
+    }
+
+    .floating-probe-rail {
+        inline-size: 48px;
+        block-size: 100%;
+    }
+
+    .floating-probe-dock,
+    .floating-probe-center,
+    .floating-dismiss-center {
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+
+    @@media (max-width: 700px) {
+        .floating-probe-split {
+            block-size: 460px;
+        }
+    }
+</style>
+
+@code {
+    private bool _interactiveReady;
+    private bool _rtl;
+    private string _theme = "light";
+    private string _startDockName = "probe-start";
+    private int _centerClicks;
+
+    private PortalThemeScope ThemeScope => new(_theme, _rtl ? "rtl" : "ltr", "comfortable", true);
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private void ToggleTheme() => _theme = _theme == "light" ? "dark" : "light";
+    private void ToggleDirection() => _rtl = !_rtl;
+    private void IncrementCenterClicks() => _centerClicks++;
+
+    private void ToggleStartDockName()
+    {
+        _startDockName = _startDockName == "probe-start" ? "probe-start-alt" : "probe-start";
+    }
+
+    private void FloatAll()
+    {
+        DockService.SetDockMode(_startDockName, DockMode.Floating);
+        DockService.SetDockMode("probe-end", DockMode.Floating);
+        DockService.SetDockMode("probe-top", DockMode.Floating);
+        DockService.SetDockMode("probe-bottom", DockMode.Floating);
+    }
+
+    private void PinAll()
+    {
+        DockService.SetDockMode(_startDockName, DockMode.Pinned);
+        DockService.SetDockMode("probe-end", DockMode.Pinned);
+        DockService.SetDockMode("probe-top", DockMode.Pinned);
+        DockService.SetDockMode("probe-bottom", DockMode.Pinned);
+    }
+}

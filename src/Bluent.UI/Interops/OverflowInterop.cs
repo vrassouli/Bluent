@@ -1,4 +1,4 @@
-﻿using Microsoft.JSInterop;
+using Microsoft.JSInterop;
 
 namespace Bluent.UI.Interops;
 
@@ -17,30 +17,54 @@ internal class OverflowInterop : IAsyncDisposable
     {
         try
         {
-            if (_overflowReference != null)
-                await _overflowReference.DisposeAsync();
-
-            if (_module != null)
-                await _module.DisposeAsync();
+            if (_overflowReference is not null)
+            {
+                try
+                {
+                    // Releasing the .NET proxy does not run cleanup on the JS object.
+                    // Disconnect its observers before disposing the reference.
+                    await _overflowReference.InvokeVoidAsync("dispose");
+                }
+                finally
+                {
+                    await _overflowReference.DisposeAsync();
+                }
+            }
         }
-        catch (Exception)
+        catch (JSDisconnectedException)
         {
-            // swallow
+            // Expected when the Blazor circuit disconnects during teardown.
+        }
+        finally
+        {
+            try
+            {
+                if (_module is not null)
+                    await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The module can already be disconnected.
+            }
+            finally
+            {
+                _overflowReference = null;
+                _module = null;
+            }
         }
     }
 
-    public async void Init(string id)
+    public async Task InitAsync(string id)
     {
         var module = await GetModuleAsync();
         await module.InvokeVoidAsync("init", id);
     }
 
-    public async void CheckOverflow()
+    public async Task CheckOverflowAsync()
     {
         var module = await GetModuleAsync();
         await module.InvokeVoidAsync("checkOverflow");
     }
-
 
     private async Task<IJSObjectReference> GetModuleAsync()
     {
@@ -52,5 +76,4 @@ internal class OverflowInterop : IAsyncDisposable
 
         return _overflowReference;
     }
-
 }

@@ -1,0 +1,1165 @@
+{
+  "issue": 447,
+  "capturedAt": "2026-12-01T19:43:20.685Z",
+  "browser": "Chrome",
+  "mode": "WebAssembly",
+  "route": "/components/tags",
+  "passed": 28,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "shared Tag showcase renders expected heading and live specimens",
+      "pass": true,
+      "detail": {
+        "title": "Tags",
+        "heading": "Tags",
+        "tagCount": 18,
+        "staticTag": true,
+        "dismissStatus": true,
+        "primary": true,
+        "interaction": true,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "demo contains source-backed static, dismiss, primary and interaction examples",
+      "pass": true,
+      "detail": {
+        "title": "Tags",
+        "heading": "Tags",
+        "tagCount": 18,
+        "staticTag": true,
+        "dismissStatus": true,
+        "primary": true,
+        "interaction": true,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "static Tag has no implicit nested action",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "dismissible Tag is one named native button",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "primary-action Tag is one native button and preserves caller accessible attributes",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "InteractionTag has two sibling buttons and no nested control",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "caller dismiss name override reaches native dismissal action",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "Tooltip does not add duplicate tab stop to native dismiss button",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "Tooltip on split-action InteractionTag retains a root focus target",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "disabled is native on dismiss, primary and both InteractionTag actions",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "long text fixture is present before responsive measurement",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "Persian Tag isolates its text direction",
+      "pass": true,
+      "detail": {
+        "staticButtons": 0,
+        "dismissRoot": "BUTTON",
+        "dismissName": "Dismiss Status: Open",
+        "primaryRoot": "BUTTON",
+        "primaryType": "button",
+        "primaryCallerName": null,
+        "primaryCallerTitle": null,
+        "interactionButtons": 2,
+        "interactionNested": false,
+        "dismissOverride": "Remove financial period filter",
+        "singleTooltipTag": "BUTTON",
+        "singleTooltipTab": 0,
+        "splitTooltipTab": 0,
+        "disabledDismiss": true,
+        "disabledPrimary": true,
+        "disabledInteraction": [
+          true,
+          true
+        ],
+        "longHeight": 68,
+        "rtlTitle": "auto",
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "static Tag opens Tooltip after real Tab focus or pointer hover",
+      "pass": true,
+      "detail": {
+        "staticTooltipTab": {
+          "index": 58,
+          "total": 72,
+          "previous": "<a href=\"components/drawing-canvases\" id=\"f57b02594\" class=\"tab-item vertical\"><!--!--><i id=\"f51fc94c3\" class=\"bui-icon",
+          "target": "<div data-testid=\"tag-tooltip-static\" tabindex=\"0\" id=\"f21375560\" class=\"bui-tag \"><span class=\"content\"><span class=\"title\" dir=\"auto\">Keyboard-focusable toolt",
+          "focused": true,
+          "active": "<div data-testid=\"tag-tooltip-static\" tabindex=\"0\" id=\"f21375560\" class=\"bui-tag \"><span class=\"content\"><span class=\"title\" dir=\"auto\">Keyboard-focusable toolt"
+        },
+        "staticTooltipAfterTab": true,
+        "staticTooltipHover": null,
+        "listeners": {
+          "id": "f21375560",
+          "tag": "DIV",
+          "tabIndex": 0,
+          "focus": 1,
+          "mouseenter": 1,
+          "mouseleave": 1,
+          "keydown": 1
+        },
+        "surfaces": [
+          {
+            "id": "f68e6c222_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Home\n            Getting started\n            Component Lab (v3)\n            Charts\n            Diagrams",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f424a424e_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Customer profile\n            Operations dashboard\n            Confirmation flow",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f5b9fec60_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Buttons\n        Links\n        Toolbars",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f170a1d51_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Fields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selects",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f4966b04c_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Breadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        Wizards",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f59e6265a_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Dialogs\n        Drawers\n        Message bars\n        Popovers\n        Toasts\n        Tooltips",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f6d3048e_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Data grids\n        Data pagers\n        Lists\n        Cards",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f7063ddb1_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Dock panels\n        Split panels\n        Stacks",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f496cf21b_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Avatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        Spinners",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f6b3ab60f_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Drawing",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f21375560_surface",
+            "classes": "bui-popover-surface default top show",
+            "text": "This information is available on hover and keyboard focus.",
+            "hidden": false,
+            "show": true,
+            "rect": {
+              "x": 245.03125,
+              "y": 315.1875,
+              "w": 377.796875,
+              "h": 38
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "dismiss-only native button opens Tooltip on focus or pointer hover",
+      "pass": true,
+      "detail": {
+        "dismissTooltipFocused": true,
+        "dismissTooltipVisible": true,
+        "dismissTooltipHover": null,
+        "listeners": {
+          "id": "f61d52a6a",
+          "tag": "BUTTON",
+          "tabIndex": 0,
+          "focus": 1,
+          "mouseenter": 1,
+          "mouseleave": 1,
+          "keydown": 1
+        },
+        "surfaces": [
+          {
+            "id": "f68e6c222_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Home\n            Getting started\n            Component Lab (v3)\n            Charts\n            Diagrams",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f424a424e_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Customer profile\n            Operations dashboard\n            Confirmation flow",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f5b9fec60_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Buttons\n        Links\n        Toolbars",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f170a1d51_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Fields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selects",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f4966b04c_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Breadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        Wizards",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f59e6265a_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Dialogs\n        Drawers\n        Message bars\n        Popovers\n        Toasts\n        Tooltips",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f6d3048e_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Data grids\n        Data pagers\n        Lists\n        Cards",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f7063ddb1_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Dock panels\n        Split panels\n        Stacks",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f496cf21b_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Avatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        Spinners",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f6b3ab60f_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Drawing",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f61d52a6a_surface",
+            "classes": "bui-popover-surface default top show",
+            "text": "Remove the selected owner value.",
+            "hidden": false,
+            "show": true,
+            "rect": {
+              "x": 457.984375,
+              "y": 436.03125,
+              "w": 230,
+              "h": 38
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "InteractionTag root opens Tooltip on focus or pointer hover",
+      "pass": true,
+      "detail": {
+        "interactionTooltipFocused": true,
+        "interactionTooltipVisible": true,
+        "interactionTooltipHover": null,
+        "listeners": {
+          "id": "f2a7f2766",
+          "tag": "DIV",
+          "tabIndex": 0,
+          "focus": 1,
+          "mouseenter": 1,
+          "mouseleave": 1,
+          "keydown": 1
+        },
+        "surfaces": [
+          {
+            "id": "f68e6c222_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Home\n            Getting started\n            Component Lab (v3)\n            Charts\n            Diagrams",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f424a424e_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Customer profile\n            Operations dashboard\n            Confirmation flow",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f5b9fec60_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Buttons\n        Links\n        Toolbars",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f170a1d51_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Fields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selects",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f4966b04c_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Breadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        Wizards",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f59e6265a_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Dialogs\n        Drawers\n        Message bars\n        Popovers\n        Toasts\n        Tooltips",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f6d3048e_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Data grids\n        Data pagers\n        Lists\n        Cards",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f7063ddb1_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Dock panels\n        Split panels\n        Stacks",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f496cf21b_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Avatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        Spinners",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f6b3ab60f_surface",
+            "classes": "bui-popover-surface hidden default right-start",
+            "text": "Drawing",
+            "hidden": true,
+            "show": false,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0
+            }
+          },
+          {
+            "id": "f2a7f2766_surface",
+            "classes": "bui-popover-surface default top show",
+            "text": "Open or remove the assigned filter.",
+            "hidden": false,
+            "show": true,
+            "rect": {
+              "x": 309.890625,
+              "y": 509.71875,
+              "w": 235.109375,
+              "h": 38
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "real pointer activation invokes primary callback exactly once",
+      "pass": true,
+      "detail": {
+        "before": {
+          "primary": 0,
+          "dismiss": 0
+        },
+        "afterPrimary": 1,
+        "primaryRect": {
+          "x": 402.5,
+          "y": 569.875,
+          "width": 119,
+          "height": 32,
+          "disabled": false,
+          "viewport": {
+            "width": 1440,
+            "height": 1100
+          },
+          "hit": "<span class=\"title\" dir=\"auto\">Open details</span>",
+          "target": "<button data-testid=\"tag-primary\" id=\"f3ffa9066\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><!--!--><i aria-hidden=\"true\" id=\"f67a0b924\" class=\"bui-icon icon-ic_fluent_open_20_regular icon\"></i><span class=\"tit",
+          "active": "<button data-testid=\"tag-primary\" id=\"f3ffa9066\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><!--!--><i aria-hidden=\"true\" id=\"f67a0b924\" class=\"bui-icon icon-ic_fluent_op"
+        }
+      }
+    },
+    {
+      "name": "InteractionTag primary action is independently clickable",
+      "pass": true,
+      "detail": {
+        "afterPrimary": 1,
+        "afterInteractionPrimary": 2,
+        "interactionPrimaryRect": {
+          "x": 411.453125,
+          "y": 569.71875,
+          "width": 134.90625,
+          "height": 30,
+          "disabled": false,
+          "viewport": {
+            "width": 1440,
+            "height": 1100
+          },
+          "hit": "<span class=\"title\" dir=\"auto\">Assigned to me</span>",
+          "target": "<button class=\"content\" type=\"button\"><!--!--><i aria-hidden=\"true\" id=\"f69a780bc\" class=\"bui-icon icon-ic_fluent_person_20_regular icon\"></i><span class=\"title\" dir=\"auto\">Assigned to me</span></button>",
+          "active": "<button class=\"content\" type=\"button\"><!--!--><i aria-hidden=\"true\" id=\"f69a780bc\" class=\"bui-icon icon-ic_fluent_person_20_regular icon\"></i><span class=\"title\" dir=\"auto\">Assigne"
+        }
+      }
+    },
+    {
+      "name": "real pointer activation invokes dismiss callback exactly once",
+      "pass": true,
+      "detail": {
+        "before": {
+          "primary": 0,
+          "dismiss": 0
+        },
+        "afterDismiss": 1,
+        "dismissRect": {
+          "x": 408.359375,
+          "y": 496.03125,
+          "width": 130.71875,
+          "height": 32,
+          "disabled": false,
+          "viewport": {
+            "width": 1440,
+            "height": 1100
+          },
+          "hit": "<span class=\"title\" dir=\"auto\">Status: Open</span>",
+          "target": "<button data-testid=\"tag-dismiss-status\" aria-label=\"Dismiss Status: Open\" title=\"Dismiss Status: Open\" id=\"f551ad7b8\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Status: Open</spa",
+          "active": "<button data-testid=\"tag-dismiss-status\" aria-label=\"Dismiss Status: Open\" title=\"Dismiss Status: Open\" id=\"f551ad7b8\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span cl"
+        }
+      }
+    },
+    {
+      "name": "InteractionTag dismiss action is independent of primary action",
+      "pass": true,
+      "detail": {
+        "afterDismiss": 1,
+        "afterInteractionDismiss": 2,
+        "interactionDismissRect": {
+          "x": 494.90625,
+          "y": 569.71875,
+          "width": 32,
+          "height": 30,
+          "disabled": false,
+          "viewport": {
+            "width": 1440,
+            "height": 1100
+          },
+          "hit": "<i aria-hidden=\"true\" id=\"f62a25765\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i>",
+          "target": "<button class=\"dismiss\" type=\"button\" aria-label=\"Dismiss Assigned to me\" title=\"Dismiss Assigned to me\"><!--!--><i aria-hidden=\"true\" id=\"f62a25765\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button>",
+          "active": "<button class=\"dismiss\" type=\"button\" aria-label=\"Dismiss Assigned to me\" title=\"Dismiss Assigned to me\"><!--!--><i aria-hidden=\"true\" id=\"f62a25765\" class=\"bui-icon icon-ic_fluent"
+        }
+      }
+    },
+    {
+      "name": "Enter activates primary-only Tag exactly once",
+      "pass": true,
+      "detail": {
+        "keyboardPrimaryBefore": 2,
+        "keyboardPrimaryAfter": 3,
+        "primaryEnter": {
+          "focused": true,
+          "active": "<button data-testid=\"tag-primary\" id=\"f3ffa9066\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><!--!--><i aria-hidden=\"true\" id=\"f67a0b924\" class=\"bui-icon icon-ic_fluent_op",
+          "events": [
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "code": "Enter",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keypress",
+              "key": "Enter",
+              "code": "Enter",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keyup",
+              "key": "Enter",
+              "code": "Enter",
+              "trusted": true,
+              "prevented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Space activates dismiss-only Tag exactly once",
+      "pass": true,
+      "detail": {
+        "keyboardDismissBefore": 2,
+        "keyboardDismissAfter": 3,
+        "dismissSpace": {
+          "focused": true,
+          "active": "<button data-testid=\"tag-dismiss-status\" aria-label=\"Dismiss Status: Open\" title=\"Dismiss Status: Open\" id=\"f551ad7b8\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span cl",
+          "events": [
+            {
+              "type": "keydown",
+              "key": " ",
+              "code": "Space",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keypress",
+              "key": " ",
+              "code": "Space",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keyup",
+              "key": " ",
+              "code": "Space",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "prevented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enter activates InteractionTag primary action exactly once",
+      "pass": true,
+      "detail": {
+        "interactionPrimaryBefore": 3,
+        "interactionPrimaryAfter": 4,
+        "interactionEnter": {
+          "focused": true,
+          "active": "<button class=\"content\" type=\"button\"><!--!--><i aria-hidden=\"true\" id=\"f69a780bc\" class=\"bui-icon icon-ic_fluent_person_20_regular icon\"></i><span class=\"title\" dir=\"auto\">Assigne",
+          "events": [
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "code": "Enter",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keypress",
+              "key": "Enter",
+              "code": "Enter",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keyup",
+              "key": "Enter",
+              "code": "Enter",
+              "trusted": true,
+              "prevented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Space activates InteractionTag dismiss action exactly once",
+      "pass": true,
+      "detail": {
+        "interactionDismissBefore": 3,
+        "interactionDismissAfter": 4,
+        "interactionSpace": {
+          "focused": true,
+          "active": "<button class=\"dismiss\" type=\"button\" aria-label=\"Dismiss Assigned to me\" title=\"Dismiss Assigned to me\"><!--!--><i aria-hidden=\"true\" id=\"f62a25765\" class=\"bui-icon icon-ic_fluent",
+          "events": [
+            {
+              "type": "keydown",
+              "key": " ",
+              "code": "Space",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keypress",
+              "key": " ",
+              "code": "Space",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "keyup",
+              "key": " ",
+              "code": "Space",
+              "trusted": true,
+              "prevented": false
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "prevented": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tag showcase has no horizontal overflow at 320px and long text wraps",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "longHeight": 68,
+        "root": {
+          "x": 10,
+          "y": 1405.40625,
+          "width": 192,
+          "height": 68,
+          "scrollWidth": 190,
+          "clientWidth": 190,
+          "overflowWrap": "anywhere",
+          "whiteSpace": "normal",
+          "display": "inline-flex",
+          "flex": "0 1 auto",
+          "minWidth": "0px",
+          "maxWidth": "100%"
+        },
+        "content": {
+          "x": 11,
+          "y": 1406.40625,
+          "width": 190,
+          "height": 66,
+          "scrollWidth": 190,
+          "clientWidth": 190,
+          "overflowWrap": "anywhere",
+          "whiteSpace": "normal",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "minWidth": "0px",
+          "maxWidth": "100%"
+        },
+        "title": {
+          "x": 19,
+          "y": 1409.40625,
+          "width": 142,
+          "height": 60,
+          "scrollWidth": 142,
+          "clientWidth": 142,
+          "overflowWrap": "anywhere",
+          "whiteSpace": "normal",
+          "display": "block",
+          "flex": "0 1 auto",
+          "minWidth": "0px",
+          "maxWidth": "100%"
+        },
+        "container": {
+          "x": 10,
+          "y": 1317.40625,
+          "width": 192,
+          "height": 156,
+          "scrollWidth": 192,
+          "clientWidth": 192,
+          "overflowWrap": "normal",
+          "whiteSpace": "normal",
+          "display": "block",
+          "flex": "0 1 auto",
+          "minWidth": "0px",
+          "maxWidth": "192px"
+        }
+      }
+    },
+    {
+      "name": "forced-colors media path exposes system-oriented borders/focus",
+      "pass": true,
+      "detail": {
+        "forced": "rgb(255, 255, 255)",
+        "focus": "none"
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes named dismiss action",
+      "pass": true,
+      "detail": {
+        "role": "button",
+        "name": "Dismiss Status: Open"
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes primary and InteractionTag names",
+      "pass": true,
+      "detail": {
+        "primary": "Open details",
+        "interaction": "Assigned to me"
+      }
+    },
+    {
+      "name": "no uncaught browser exceptions, console errors or failed network responses",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": []
+}

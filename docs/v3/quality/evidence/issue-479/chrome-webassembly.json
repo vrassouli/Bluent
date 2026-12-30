@@ -1,0 +1,587 @@
+{
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "mode": "Production InteractiveWebAssembly",
+  "route": "/compatibility/wizards-wasm",
+  "viewports": [
+    "1280x1000",
+    "390x844",
+    "320x760"
+  ],
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Production InteractiveWebAssembly Wizard showcase rendered and hydrated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "WebAssembly completed interactive hydration without a SignalR circuit",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "ordered progress has four steps and exactly one current item",
+      "pass": true,
+      "detail": {
+        "steps": 4,
+        "current": 1,
+        "panels": 4,
+        "hidden": 3,
+        "refs": true,
+        "landmark": "OL"
+      }
+    },
+    {
+      "name": "four stable labelled panels render with three hidden",
+      "pass": true,
+      "detail": {
+        "steps": 4,
+        "current": 1,
+        "panels": 4,
+        "hidden": 3,
+        "refs": true,
+        "landmark": "OL"
+      }
+    },
+    {
+      "name": "browser AX tree exposes a named Progress list, all four step titles and a named current panel; DOM marks one current step",
+      "pass": true,
+      "detail": {
+        "progress": {
+          "nodeId": "155",
+          "parentId": "154",
+          "role": "list",
+          "name": "Progress",
+          "properties": []
+        },
+        "items": [
+          {
+            "nodeId": "130",
+            "parentId": "155",
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "nodeId": "131",
+            "parentId": "155",
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "nodeId": "132",
+            "parentId": "155",
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "nodeId": "133",
+            "parentId": "155",
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "progressText": [
+          "Account",
+          "Workspace",
+          "Members",
+          "Review"
+        ],
+        "activePanel": {
+          "nodeId": "134",
+          "parentId": "176",
+          "role": "group",
+          "name": "Account",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": true
+            },
+            {
+              "name": "labelledby",
+              "value": "nodeList"
+            }
+          ]
+        },
+        "domCurrentCount": 1,
+        "axCurrentProperties": []
+      }
+    },
+    {
+      "name": "Next activates deferred Workspace child content",
+      "pass": true,
+      "detail": {
+        "field": true,
+        "hidden": false,
+        "nextDisabled": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "successful controlled transition focuses active panel",
+      "pass": true,
+      "detail": {
+        "field": true,
+        "hidden": false,
+        "nextDisabled": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "AllowNext blocks progression until consumer data is supplied",
+      "pass": true,
+      "detail": {
+        "field": true,
+        "hidden": false,
+        "nextDisabled": true,
+        "focused": true
+      }
+    },
+    {
+      "name": "parent-owned form value enables Next through AllowNext",
+      "pass": true,
+      "detail": {
+        "enteredValue": {
+          "value": "Operations"
+        },
+        "enabled": true
+      }
+    },
+    {
+      "name": "Next advances to Members after consumer guard clears",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Previous returns to Workspace",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Deferred child remount uses parent-owned value and restores focus",
+      "pass": true,
+      "detail": {
+        "value": "Operations",
+        "focused": true
+      }
+    },
+    {
+      "name": "NavigateOnStepClick exposes native step title buttons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Tab reaches step-title button with visible keyboard focus",
+      "pass": true,
+      "detail": {
+        "isTitle": true,
+        "focusVisible": true,
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "name": "ArrowRight is not captured as tablist navigation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Enter activates native final-step title button",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "title navigation focuses the active panel",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel delegates to consumer without changing workflow step",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "vertical desktop progress rail sits beside panel in LTR",
+      "pass": true,
+      "detail": {
+        "vertical": true,
+        "stepsX": 106,
+        "panelX": 434,
+        "overflow": false
+      }
+    },
+    {
+      "name": "desktop layout has no page overflow",
+      "pass": true,
+      "detail": {
+        "vertical": true,
+        "stepsX": 106,
+        "panelX": 434,
+        "overflow": false
+      }
+    },
+    {
+      "name": "390px viewport has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scroll": 390,
+        "stepsY": 485.84375,
+        "panelY": 579.84375,
+        "direction": "row",
+        "steps": {
+          "x": 33.59375,
+          "width": 322.8125,
+          "scrollWidth": 323,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vertical progress reflows above panel on mobile",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scroll": 390,
+        "stepsY": 485.84375,
+        "panelY": 579.84375,
+        "direction": "row",
+        "steps": {
+          "x": 33.59375,
+          "width": 322.8125,
+          "scrollWidth": 323,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vertical progress becomes a compact horizontal sequence on mobile",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scroll": 390,
+        "stepsY": 485.84375,
+        "panelY": 579.84375,
+        "direction": "row",
+        "steps": {
+          "x": 33.59375,
+          "width": 322.8125,
+          "scrollWidth": 323,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "390px compact vertical progress keeps each title unbroken and fully visible",
+      "pass": true,
+      "detail": {
+        "x": 33.59375,
+        "width": 322.8125,
+        "scrollWidth": 323,
+        "items": [
+          {
+            "label": "Configure",
+            "itemWidth": 104.9375,
+            "actionWidth": 104.9375,
+            "titleWidth": 49.6875,
+            "titleScrollWidth": 50,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          },
+          {
+            "label": "Verify",
+            "itemWidth": 104.9375,
+            "actionWidth": 104.9375,
+            "titleWidth": 28,
+            "titleScrollWidth": 28,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          },
+          {
+            "label": "Complete",
+            "itemWidth": 104.9375,
+            "actionWidth": 104.9375,
+            "titleWidth": 46.328125,
+            "titleScrollWidth": 46,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal page overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scroll": 320,
+        "stepsWidth": 258.40625,
+        "labels": [
+          {
+            "label": "Configure",
+            "width": 49.6875,
+            "scrollWidth": 50,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Verify",
+            "width": 28,
+            "scrollWidth": 28,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Complete",
+            "width": 46.328125,
+            "scrollWidth": 46,
+            "height": 14,
+            "lineHeight": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px compact vertical progress keeps every title on one readable line without clipping",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scroll": 320,
+        "stepsWidth": 258.40625,
+        "labels": [
+          {
+            "label": "Configure",
+            "width": 49.6875,
+            "scrollWidth": 50,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Verify",
+            "width": 28,
+            "scrollWidth": 28,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Complete",
+            "width": 46.328125,
+            "scrollWidth": 46,
+            "height": 14,
+            "lineHeight": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL vertical rail sits at inline-start",
+      "pass": true,
+      "detail": {
+        "dir": "rtl",
+        "stepsRight": 1174,
+        "panelRight": 846,
+        "overflow": false
+      }
+    },
+    {
+      "name": "RTL layout has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "dir": "rtl",
+        "stepsRight": 1174,
+        "panelRight": 846,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Light and Dark themes both resolve semantic foreground tokens",
+      "pass": true,
+      "detail": {
+        "lightToken": "#242424",
+        "darkToken": "#fff"
+      }
+    },
+    {
+      "name": "browser-emulated reduced-motion and forced-colors preferences activate",
+      "pass": true,
+      "detail": {
+        "reduced": true,
+        "forced": true,
+        "animation": "0s"
+      }
+    },
+    {
+      "name": "reduced-motion disables Wizard panel animation",
+      "pass": true,
+      "detail": {
+        "reduced": true,
+        "forced": true,
+        "animation": "0s"
+      }
+    },
+    {
+      "name": "browser runtime emitted no unhandled JavaScript exceptions",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "runtimeSignals": []
+}

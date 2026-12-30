@@ -9,7 +9,6 @@
       "Styles/Themes/styles.css"
     ]
   },
-  
   {
     "outputFileName": "wwwroot/bluent.ui.theme.excel.css",
     "inputFiles": [
@@ -105,5 +104,14 @@
     "inputFiles": [
       "Styles/Components/components.css"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/bluent.ui.components.min.css",
+    "inputFiles": [
+      "Styles/Components/components.css"
+    ],
+    "minify": {
+      "enabled": true
+    }
   }
 ]

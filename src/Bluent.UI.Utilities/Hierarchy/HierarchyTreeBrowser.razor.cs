@@ -35,13 +35,18 @@ public partial class HierarchyTreeBrowser
         _items = await GetHierarchyItems(null);
     }
 
-    public async Task RefreshAsync()
+    public Task RefreshAsync() => InvokeAsync(RefreshCoreAsync);
+
+    private async Task RefreshCoreAsync()
     {
         await LoadRootItemsAsync();
 
-        foreach (var treeItem in _treeItems)
+        // Refresh can trigger child replacement and component disposal. Iterate a stable
+        // snapshot so registration changes during an awaited child load cannot invalidate
+        // the collection enumerator.
+        foreach (var treeItem in _treeItems.ToArray())
             await treeItem.RefreshAsync();
-        
+
         StateHasChanged();
     }
 

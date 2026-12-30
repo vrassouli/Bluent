@@ -1,0 +1,79 @@
+@page "/compatibility/maskedfield-probe"
+@layout Bluent.UI.Demo.Pages.Layout.EmptyLayout
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>MaskedField browser probe</PageTitle>
+<main id="maskedfield-browser-probe" class="p-5">
+    <h1>MaskedField browser probe</h1>
+    <section class="mb-4">
+        <Label Text="Phone number" for="maskedfield-probe-phone" Class="d-block mb-1" />
+        <MaskedField Mask="^09\d{2}-\d{3}-\d{4}$" @bind-Value="_phone" BindValueEvent="oninput"
+                     id="maskedfield-probe-phone" aria-describedby="maskedfield-probe-phone-help" />
+        <p id="maskedfield-probe-phone-help">Enter 11 digits; the fixed prefix and separators are format literals.</p>
+        <output id="maskedfield-probe-phone-value">@_phone</output>
+    </section>
+    <section class="mb-4">
+        <Label Text="TextField shared selection helper regression" for="maskedfield-probe-textfield" Class="d-block mb-1" />
+        <TextField @bind-Value="_textFieldAscii" BindValueEvent="oninput" DigitOnly AsciiDigits id="maskedfield-probe-textfield" />
+        <output id="maskedfield-probe-textfield-value">@_textFieldAscii</output>
+    </section>
+    <section class="mb-4">
+        <Label Text="Delete literal" for="maskedfield-probe-delete" Class="d-block mb-1" />
+        <MaskedField Mask="^09\d{2}-\d{3}-\d{4}$" @bind-Value="_delete" BindValueEvent="oninput"
+                     id="maskedfield-probe-delete" />
+        <output id="maskedfield-probe-delete-value">@_delete</output>
+    </section>
+    <section class="mb-4">
+        <Label Text="Default onchange" for="maskedfield-probe-onchange" Class="d-block mb-1" />
+        <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_onchange" id="maskedfield-probe-onchange" />
+        <output id="maskedfield-probe-onchange-value">@_onchange</output>
+    </section>
+    <section class="mb-4">
+        <Label Text="Required code" for="maskedfield-probe-required" Class="d-block mb-1" />
+        <EditForm Model="_validationModel">
+            <DataAnnotationsValidator />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_validationModel.Code"
+                         BindValueEvent="oninput" id="maskedfield-probe-required"
+                         aria-invalid="false" aria-describedby="maskedfield-probe-required-help maskedfield-probe-required-error" />
+            <p id="maskedfield-probe-required-help">Required code help text.</p>
+            <ValidationMessage For="@(() => _validationModel.Code)" id="maskedfield-probe-required-error" />
+            <button id="maskedfield-probe-submit" type="submit">Submit</button>
+            <output id="maskedfield-probe-validation-status">@_validationStatus</output>
+        </EditForm>
+    </section>
+    <section dir="rtl" lang="fa">
+        <Label Text="کد پیگیری" for="maskedfield-probe-rtl" />
+        <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_rtl" BindValueEvent="oninput"
+                     id="maskedfield-probe-rtl" dir="ltr" />
+        <output id="maskedfield-probe-rtl-value">@_rtl</output>
+    </section>
+    <span id="maskedfield-probe-ready" hidden data-ready="@(_interactiveReady ? "true" : "false")"></span>
+</main>
+
+@code {
+    private string? _phone;
+    private string? _textFieldAscii;
+    private string? _delete;
+    private string? _onchange;
+    private string? _rtl;
+    private string _validationStatus = "Ready";
+    private bool _interactiveReady;
+    private readonly ValidationModel _validationModel = new();
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+
+    private sealed class ValidationModel
+    {
+        [Required(ErrorMessage = "Enter a required code.")]
+        public string? Code { get; set; }
+    }
+}

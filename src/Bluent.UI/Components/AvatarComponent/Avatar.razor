@@ -1,17 +1,28 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style" @onclick="OnClick">
-    @if (!string.IsNullOrEmpty(DisplayInitials))
-    {
-        <span class="initials">@DisplayInitials</span>
-    }
-    @if (Icon.HasValue)
-    {
-        <Icon Value="@Icon" Class="icon"></Icon>
-    }
-    @if (!string.IsNullOrEmpty(ImageSource))
-    {
-        <img @key=ImageSource class="image" src="@ImageSource" onerror='this.style.display = "none"' />
-    }
-</div>
+@if (IsInteractive)
+{
+    <button @attributes="GetRootAttributes()"
+            id="@Id"
+            class="@GetComponentClass()"
+            style="@Style"
+            type="button"
+            aria-label="@GetAccessibleLabel()"
+            @onclick="HandleClick">
+        @AvatarContent
+    </button>
+}
+else
+{
+    <div @attributes="GetRootAttributes()"
+         id="@Id"
+         class="@GetComponentClass()"
+         style="@Style"
+         role="@(HasAccessibleName ? "img" : null)"
+         aria-label="@GetAccessibleLabel()"
+         aria-hidden="@(!HasAccessibleName ? "true" : null)"
+         tabindex="@GetStaticTabIndex()">
+        @AvatarContent
+    </div>
+}

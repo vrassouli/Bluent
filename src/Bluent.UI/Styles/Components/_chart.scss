@@ -1,0 +1,18 @@
+.bui-chart-container {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+
+  > .bui-chart-canvas {
+    max-inline-size: 100%;
+
+    // Chart.js writes pixel width/height to the canvas. Keep its default
+    // aspect ratio when that intrinsic width is temporarily larger than the
+    // containing block. A consumer-supplied height remains authoritative.
+    &:not([data-bui-chart-custom-height="true"]) {
+      block-size: auto !important;
+    }
+  }
+}

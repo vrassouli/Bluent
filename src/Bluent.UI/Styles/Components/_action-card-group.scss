@@ -1,52 +1,24 @@
-﻿.bui-action-card-group {
-    --bui-card-border-radius: var(--borderRadiusMedium);
-    box-shadow: var(--shadow4);
-    border-radius: var(--bui-card-border-radius);
-    position: relative;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--colorNeutralBackground1);
-    color: var(--colorNeutralForeground1);
-    font-family: var(--fontFamilyBase);
-    text-decoration: none;
+.bui-action-card-group {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow4);
+  font-family: var(--fontFamilyBase);
 
-    > .bui-action-card {
-        box-shadow: none;
-        border-radius: 0;
+  > .bui-action-card {
+    border-radius: 0;
+    box-shadow: none;
 
-        > .header {
-            border-radius: 0;
-        }
-
-        &:first-child {
-            border-top-left-radius: var(--bui-card-border-radius);
-            border-top-right-radius: var(--bui-card-border-radius);
-
-            > .header {
-                border-top-left-radius: var(--bui-card-border-radius);
-                border-top-right-radius: var(--bui-card-border-radius);
-            }
-        }
-
-        &:last-child {
-            border-bottom-left-radius: var(--bui-card-border-radius);
-            border-bottom-right-radius: var(--bui-card-border-radius);
-
-            > .header {
-                border-bottom-left-radius: var(--bui-card-border-radius);
-                border-bottom-right-radius: var(--bui-card-border-radius);
-            }
-        }
-
-        &:not(:last-child) {
-            border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-        }
-
-        &.expanded {
-            > .header {
-                border-radius: 0;
-            }
-        }
+    > .header {
+      border-radius: 0;
     }
+
+    &:not(:last-child) {
+      border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    }
+  }
 }

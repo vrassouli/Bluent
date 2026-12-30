@@ -1,0 +1,768 @@
+{
+  "record": "Issue #424 M129 paired OrderDesk consumer parity and interactive verification (Chrome + Edge)",
+  "testedAt": "2026-12-24",
+  "source": {
+    "repo": "vrassouli/Bluent",
+    "branch": "v3/issue-424-migration-path",
+    "head": "59115873c1cdb4242d542bd9fa8c5040b21ad220",
+    "targetFramework": "net10.0",
+    "browsers": [
+      {
+        "key": "chrome",
+        "name": "Google Chrome",
+        "version": "159.0.8154.113"
+      },
+      {
+        "key": "edge",
+        "name": "Microsoft Edge",
+        "version": "159.0.4402.78"
+      }
+    ]
+  },
+  "wasm": {
+    "chrome": {
+      "before": {
+        "baseUrl": "http://127.0.0.1:5231",
+        "routes": {
+          "/": {
+            "loaded": true,
+            "title": "Dashboard · OrderDesk",
+            "h1": "Good morning",
+            "headings": [
+              "Good morning",
+              "Fulfilled revenue",
+              "Order lifecycle"
+            ],
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers": {
+            "loaded": true,
+            "title": "Customers · OrderDesk",
+            "h1": "Customers",
+            "customerLinks": 10,
+            "detailHref": "customers/5",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/{id}": {
+            "loaded": true,
+            "href": "customers/5",
+            "title": "Customer details · OrderDesk",
+            "h1": "Adventure Works",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/new": {
+            "loaded": true,
+            "title": "Add customer · OrderDesk",
+            "h1": "Add customer",
+            "inputCount": 5,
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/orders": {
+            "loaded": true,
+            "drawerOpened": true,
+            "drawerClosedAfterEscape": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/migration-compatibility": {
+            "loaded": true,
+            "title": "2.x consumer API",
+            "h1": "Existing 2.x usage",
+            "switchRole": "checkbox",
+            "initialChecked": true,
+            "avatarText": "V.R",
+            "checkedAfterClick": false,
+            "checkedAfterSpace": true,
+            "pointerToggleWorked": true,
+            "keyboardSpaceToggleWorked": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          }
+        },
+        "computedStyles": {
+          "light": {
+            "bodyBg": "rgb(250, 250, 250)",
+            "bodyColor": "rgb(36, 36, 36)",
+            "bodyFont": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+            "topbarBtnRadius": "4px",
+            "topbarBtnHeight": "32px"
+          },
+          "dark": {
+            "bodyBg": "rgb(31, 31, 31)",
+            "bodyColor": "rgb(255, 255, 255)"
+          },
+          "primaryButton": {
+            "bg": "rgb(18, 103, 180)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "4px",
+            "height": "32px"
+          }
+        },
+        "themeToggle": {
+          "lightBgBefore": "rgb(250, 250, 250)",
+          "darkBg": "rgb(31, 31, 31)",
+          "lightRestoredBg": "rgb(250, 250, 250)",
+          "changedToDark": true,
+          "restoredExactLight": true
+        },
+        "rtlToggle": {
+          "dir": "rtl",
+          "navRightOfMain": true,
+          "overflowX": false
+        },
+        "responsive": {
+          "390x844": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            }
+          },
+          "320x640": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "baseUrl": "http://127.0.0.1:5232",
+        "routes": {
+          "/": {
+            "loaded": true,
+            "title": "Dashboard · OrderDesk",
+            "h1": "Good morning",
+            "headings": [
+              "Good morning",
+              "Fulfilled revenue",
+              "Order lifecycle"
+            ],
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers": {
+            "loaded": true,
+            "title": "Customers · OrderDesk",
+            "h1": "Customers",
+            "customerLinks": 10,
+            "detailHref": "customers/5",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/{id}": {
+            "loaded": true,
+            "href": "customers/5",
+            "title": "Customer details · OrderDesk",
+            "h1": "Adventure Works",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/new": {
+            "loaded": true,
+            "title": "Add customer · OrderDesk",
+            "h1": "Add customer",
+            "inputCount": 5,
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/orders": {
+            "loaded": true,
+            "drawerOpened": true,
+            "drawerClosedAfterEscape": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/migration-compatibility": {
+            "loaded": true,
+            "title": "3.x consumer API",
+            "h1": "Migrated v3 usage",
+            "switchRole": "switch",
+            "initialChecked": true,
+            "avatarText": "V.R",
+            "checkedAfterClick": false,
+            "checkedAfterSpace": true,
+            "pointerToggleWorked": true,
+            "keyboardSpaceToggleWorked": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          }
+        },
+        "computedStyles": {
+          "light": {
+            "bodyBg": "rgb(250, 250, 250)",
+            "bodyColor": "rgb(36, 36, 36)",
+            "bodyFont": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+            "topbarBtnRadius": "4px",
+            "topbarBtnHeight": "32px"
+          },
+          "dark": {
+            "bodyBg": "rgb(31, 31, 31)",
+            "bodyColor": "rgb(255, 255, 255)"
+          },
+          "primaryButton": {
+            "bg": "rgb(18, 103, 180)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "4px",
+            "height": "32px"
+          }
+        },
+        "themeToggle": {
+          "lightBgBefore": "rgb(250, 250, 250)",
+          "darkBg": "rgb(31, 31, 31)",
+          "lightRestoredBg": "rgb(250, 250, 250)",
+          "changedToDark": true,
+          "restoredExactLight": true
+        },
+        "rtlToggle": {
+          "dir": "rtl",
+          "navRightOfMain": true,
+          "overflowX": false
+        },
+        "responsive": {
+          "390x844": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            }
+          },
+          "320x640": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "edge": {
+      "before": {
+        "baseUrl": "http://127.0.0.1:5231",
+        "routes": {
+          "/": {
+            "loaded": true,
+            "title": "Dashboard · OrderDesk",
+            "h1": "Good morning",
+            "headings": [
+              "Good morning",
+              "Fulfilled revenue",
+              "Order lifecycle"
+            ],
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers": {
+            "loaded": true,
+            "title": "Customers · OrderDesk",
+            "h1": "Customers",
+            "customerLinks": 10,
+            "detailHref": "customers/5",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/{id}": {
+            "loaded": true,
+            "href": "customers/5",
+            "title": "Customer details · OrderDesk",
+            "h1": "Adventure Works",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/new": {
+            "loaded": true,
+            "title": "Add customer · OrderDesk",
+            "h1": "Add customer",
+            "inputCount": 5,
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/orders": {
+            "loaded": true,
+            "drawerOpened": true,
+            "drawerClosedAfterEscape": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/migration-compatibility": {
+            "loaded": true,
+            "title": "2.x consumer API",
+            "h1": "Existing 2.x usage",
+            "switchRole": "checkbox",
+            "initialChecked": true,
+            "avatarText": "V.R",
+            "checkedAfterClick": false,
+            "checkedAfterSpace": true,
+            "pointerToggleWorked": true,
+            "keyboardSpaceToggleWorked": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          }
+        },
+        "computedStyles": {
+          "light": {
+            "bodyBg": "rgb(250, 250, 250)",
+            "bodyColor": "rgb(36, 36, 36)",
+            "bodyFont": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+            "topbarBtnRadius": "4px",
+            "topbarBtnHeight": "32px"
+          },
+          "dark": {
+            "bodyBg": "rgb(31, 31, 31)",
+            "bodyColor": "rgb(255, 255, 255)"
+          },
+          "primaryButton": {
+            "bg": "rgb(18, 103, 180)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "4px",
+            "height": "32px"
+          }
+        },
+        "themeToggle": {
+          "lightBgBefore": "rgb(250, 250, 250)",
+          "darkBg": "rgb(31, 31, 31)",
+          "lightRestoredBg": "rgb(250, 250, 250)",
+          "changedToDark": true,
+          "restoredExactLight": true
+        },
+        "rtlToggle": {
+          "dir": "rtl",
+          "navRightOfMain": true,
+          "overflowX": false
+        },
+        "responsive": {
+          "390x844": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            }
+          },
+          "320x640": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "baseUrl": "http://127.0.0.1:5232",
+        "routes": {
+          "/": {
+            "loaded": true,
+            "title": "Dashboard · OrderDesk",
+            "h1": "Good morning",
+            "headings": [
+              "Good morning",
+              "Fulfilled revenue",
+              "Order lifecycle"
+            ],
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers": {
+            "loaded": true,
+            "title": "Customers · OrderDesk",
+            "h1": "Customers",
+            "customerLinks": 10,
+            "detailHref": "customers/5",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/{id}": {
+            "loaded": true,
+            "href": "customers/5",
+            "title": "Customer details · OrderDesk",
+            "h1": "Adventure Works",
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/customers/new": {
+            "loaded": true,
+            "title": "Add customer · OrderDesk",
+            "h1": "Add customer",
+            "inputCount": 5,
+            "overflowX": false,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/orders": {
+            "loaded": true,
+            "drawerOpened": true,
+            "drawerClosedAfterEscape": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          },
+          "/migration-compatibility": {
+            "loaded": true,
+            "title": "3.x consumer API",
+            "h1": "Migrated v3 usage",
+            "switchRole": "switch",
+            "initialChecked": true,
+            "avatarText": "V.R",
+            "checkedAfterClick": false,
+            "checkedAfterSpace": true,
+            "pointerToggleWorked": true,
+            "keyboardSpaceToggleWorked": true,
+            "consoleErrors": [],
+            "pageExceptions": [],
+            "failedRequests": []
+          }
+        },
+        "computedStyles": {
+          "light": {
+            "bodyBg": "rgb(250, 250, 250)",
+            "bodyColor": "rgb(36, 36, 36)",
+            "bodyFont": "\"Segoe UI\", \"Segoe UI Web (West European)\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", sans-serif",
+            "topbarBtnRadius": "4px",
+            "topbarBtnHeight": "32px"
+          },
+          "dark": {
+            "bodyBg": "rgb(31, 31, 31)",
+            "bodyColor": "rgb(255, 255, 255)"
+          },
+          "primaryButton": {
+            "bg": "rgb(18, 103, 180)",
+            "color": "rgb(255, 255, 255)",
+            "radius": "4px",
+            "height": "32px"
+          }
+        },
+        "themeToggle": {
+          "lightBgBefore": "rgb(250, 250, 250)",
+          "darkBg": "rgb(31, 31, 31)",
+          "lightRestoredBg": "rgb(250, 250, 250)",
+          "changedToDark": true,
+          "restoredExactLight": true
+        },
+        "rtlToggle": {
+          "dir": "rtl",
+          "navRightOfMain": true,
+          "overflowX": false
+        },
+        "responsive": {
+          "390x844": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              },
+              "rtl": {
+                "scrollWidth": 390,
+                "innerWidth": 390,
+                "overflowX": false
+              }
+            }
+          },
+          "320x640": {
+            "/": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/customers": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            },
+            "/migration-compatibility": {
+              "ltr": {
+                "scrollWidth": 320,
+                "innerWidth": 320,
+                "overflowX": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "interactiveServer": {
+    "chrome": {
+      "before": {
+        "baseUrl": "http://127.0.0.1:5233",
+        "route": "/migration-compatibility",
+        "loaded": true,
+        "title": "2.x consumer API",
+        "h1": "Existing 2.x usage",
+        "switchRole": "checkbox",
+        "initialChecked": true,
+        "afterClick": false,
+        "afterSpace": true,
+        "pointerToggleWorked": true,
+        "keyboardSpaceToggleWorked": true,
+        "errors": [],
+        "failedRequests": []
+      },
+      "after": {
+        "baseUrl": "http://127.0.0.1:5234",
+        "route": "/migration-compatibility",
+        "loaded": true,
+        "title": "3.x consumer API",
+        "h1": "Migrated v3 usage",
+        "switchRole": "switch",
+        "initialChecked": true,
+        "afterClick": false,
+        "afterSpace": true,
+        "pointerToggleWorked": true,
+        "keyboardSpaceToggleWorked": true,
+        "errors": [],
+        "failedRequests": []
+      }
+    },
+    "edge": {
+      "before": {
+        "baseUrl": "http://127.0.0.1:5233",
+        "route": "/migration-compatibility",
+        "loaded": true,
+        "title": "2.x consumer API",
+        "h1": "Existing 2.x usage",
+        "switchRole": "checkbox",
+        "initialChecked": true,
+        "afterClick": true,
+        "afterSpace": false,
+        "pointerToggleWorked": false,
+        "keyboardSpaceToggleWorked": true,
+        "errors": [],
+        "failedRequests": []
+      },
+      "after": {
+        "baseUrl": "http://127.0.0.1:5234",
+        "route": "/migration-compatibility",
+        "loaded": true,
+        "title": "3.x consumer API",
+        "h1": "Migrated v3 usage",
+        "switchRole": "switch",
+        "initialChecked": true,
+        "afterClick": false,
+        "afterSpace": true,
+        "pointerToggleWorked": true,
+        "keyboardSpaceToggleWorked": true,
+        "errors": [],
+        "failedRequests": []
+      }
+    }
+  },
+  "limitations": [
+    "Local private test package versions 2.0.0-issue424 and 3.0.0-issue424 were used; no package was published.",
+    "InteractiveServer sample host intentionally exposes /migration-compatibility only; full Dashboard/Customers/Orders routes live in the paired WebAssembly consumers.",
+    "OrderDesk /orders DataGrid horizontal scroll with Freezed header remains tracked under open Backlog Bug #746 and is not masked here.",
+    "Native Windows Contrast Themes, reduced-motion OS setting, physical touch devices, spoken screen-reader output, and human design sign-off are not claimed by this headless Chromium/Edge probe."
+  ]
+}

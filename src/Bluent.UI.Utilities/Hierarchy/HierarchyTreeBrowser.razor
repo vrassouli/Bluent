@@ -3,14 +3,16 @@
 @using Bluent.UI.Utilities
 @inherits Bluent.Core.BluentComponentBase
 <CascadingValue Value="this" IsFixed="true">
-    <Tree id="@Id"
+    <Tree @attributes="AdditionalAttributes"
+          id="@Id"
           Class="@GetComponentClass()"
           Style="@Style">
         @if (_items != null)
         {
             foreach (var hierarchyItem in _items.Where(x => !RootOnly || x is HierarchyRootItem))
             {
-                <HierarchyTreeItem Item="hierarchyItem"
+                <HierarchyTreeItem @key="hierarchyItem.Name"
+                                   Item="hierarchyItem"
                                    Options="ItemOptions"/>
             }
         }

@@ -1,0 +1,33 @@
+Bluent DataList #475 — Narrator Speech Recap evidence
+Date: 2026-12-13
+Host: Windows VHD-PC4
+Browser: Microsoft Edge 159.0.4402.55
+Page: http://127.0.0.1:5295/components/data-lists
+Assistive technology: Windows Narrator; Speech Recap opened through Narrator UI.
+Collection-backed Single list and provider-backed Multiple list were focused through Windows UI Automation; the transcript below is read from Narrator Speech Recap's SpeechHistoryTextBox ValuePattern. This is actual Narrator output, not a DOM/AX-tree inference.
+
+Observed Speech Recap excerpt:
+---
+Featured people list, Name 0 Last name 0 Nationality 0 · 12/13/2026, 1 of 8,
+Nationality 0 · 12/13/2026
+blank
+Name 1 Last name 1
+
+All people, multiple selection, selected, supports multiple selection Name 0 Last name 0 Record #0 · Nationality 0 list of 14,
+Name 0 Last name 0 Record #0 · Nationality 0, 1 of 14, non-selected,
+Record #0 · Nationality 0
+blank
+Selected records:, 1
+---
+
+Observed and supported claims:
+- Narrator announces the Single collection list name ("Featured people list"), first option label and position ("1 of 8").
+- Narrator announces the Multiple provider list's accessible name, selected state, and that it supports multiple selection.
+- Narrator announces the provider option's accessible name, position ("1 of 14") and non-selected state.
+- The parent live summary ("Selected records:, 1") is spoken.
+- The provider virtualizes 1,000 records; only the currently materialized 14-row window is announced as the list size by Narrator in this snapshot.
+
+Limits:
+- This excerpt confirms naming, list semantics, option label/position, selected/multiselectable state and live selection summary. It is not an exhaustive spoken keyboard-navigation matrix or a WCAG certification.
+- Narrator speech output is partially verified. NVDA and VoiceOver were not run.
+- The Speech Recap also retained earlier page-load announcements and a transient Edge first-run sync prompt; those unrelated lines are intentionally omitted from this evidence excerpt.

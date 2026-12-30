@@ -1,0 +1,359 @@
+{
+  "issue": 537,
+  "branch": "v3/issue-537-line",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "renderMode": "Blazor WebAssembly Debug",
+  "url": "http://127.0.0.1:52631/components/basic-shapes",
+  "capturedAt": "2026-12-19T20:17:03.310Z",
+  "checks": [
+    {
+      "name": "Basic Shapes renders SVG canvas and named focusable Line host",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "role": "group",
+          "label": "Drawing surface",
+          "tabIndex": 0,
+          "width": 390.1875
+        },
+        "host": {
+          "role": "group",
+          "label": "Line, x 118, y 35, width 55, height 107",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": false,
+          "focused": false,
+          "children": 1
+        },
+        "line": {
+          "x1": 118,
+          "y1": 35,
+          "x2": 173,
+          "y2": 142,
+          "stroke": "#616161",
+          "strokeWidth": "4",
+          "length": 120.30793762207031
+        }
+      }
+    },
+    {
+      "name": "Line host advertises shared Enter/Escape keyboard shortcuts",
+      "passed": true,
+      "detail": "Enter Escape"
+    },
+    {
+      "name": "Pointer within 10px of Line exercises near-segment hit target",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 455.51240628706853,
+          "y": 157.4778519085162
+        },
+        "host": {
+          "role": "group",
+          "label": "Line, x 118, y 35, width 55, height 107, selected",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": true,
+          "focused": false,
+          "children": 2
+        },
+        "pointer": [
+          {
+            "target": "svg",
+            "targetClass": null,
+            "clientX": 455.5124206542969,
+            "clientY": 157.4778594970703,
+            "offsetX": 136.60617065429688,
+            "offsetY": 93.07160949707031,
+            "svgRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            },
+            "targetRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pointer on painted Line selects it",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 464.40625,
+          "y": 152.90625
+        },
+        "host": {
+          "role": "group",
+          "label": "Line, x 118, y 35, width 55, height 107, selected",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": true,
+          "focused": true,
+          "children": 3
+        },
+        "pointer": [
+          {
+            "target": "svg",
+            "targetClass": null,
+            "clientX": 455.5124206542969,
+            "clientY": 157.4778594970703,
+            "offsetX": 136.60617065429688,
+            "offsetY": 93.07160949707031,
+            "svgRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            },
+            "targetRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            }
+          },
+          {
+            "target": "line",
+            "targetClass": null,
+            "clientX": 464.40625,
+            "clientY": 152.90625,
+            "offsetX": 145.5,
+            "offsetY": 88.5,
+            "svgRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            },
+            "targetRect": {
+              "left": 436.90625,
+              "top": 99.40625,
+              "width": 55,
+              "height": 107
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pointer outside the segment target does not select Line",
+      "passed": true,
+      "detail": {
+        "point": {
+          "x": 442.17164071767127,
+          "y": 164.33525477129047
+        },
+        "host": {
+          "role": "group",
+          "label": "Line, x 118, y 35, width 55, height 107",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": false,
+          "focused": false,
+          "children": 1
+        },
+        "pointer": [
+          {
+            "target": "svg",
+            "targetClass": null,
+            "clientX": 455.5124206542969,
+            "clientY": 157.4778594970703,
+            "offsetX": 136.60617065429688,
+            "offsetY": 93.07160949707031,
+            "svgRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            },
+            "targetRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            }
+          },
+          {
+            "target": "line",
+            "targetClass": null,
+            "clientX": 464.40625,
+            "clientY": 152.90625,
+            "offsetX": 145.5,
+            "offsetY": 88.5,
+            "svgRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            },
+            "targetRect": {
+              "left": 436.90625,
+              "top": 99.40625,
+              "width": 55,
+              "height": 107
+            }
+          },
+          {
+            "target": "svg",
+            "targetClass": null,
+            "clientX": 442.171630859375,
+            "clientY": 164.3352508544922,
+            "offsetX": 123.265380859375,
+            "offsetY": 99.92900085449219,
+            "svgRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            },
+            "targetRect": {
+              "left": 318.90625,
+              "top": 64.40625,
+              "width": 390.1875,
+              "height": 340
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Line host is independently focusable",
+      "passed": true,
+      "detail": "Line, x 118, y 35, width 55, height 107"
+    },
+    {
+      "name": "Enter selects focused Line",
+      "passed": true,
+      "detail": {
+        "role": "group",
+        "label": "Line, x 118, y 35, width 55, height 107, selected",
+        "tabIndex": 0,
+        "shortcuts": "Enter Escape",
+        "selected": true,
+        "focused": true,
+        "children": 3
+      }
+    },
+    {
+      "name": "Escape clears focused Line selection",
+      "passed": true,
+      "detail": {
+        "role": "group",
+        "label": "Line, x 118, y 35, width 55, height 107",
+        "tabIndex": 0,
+        "shortcuts": "Enter Escape",
+        "selected": false,
+        "focused": true,
+        "children": 2
+      }
+    },
+    {
+      "name": "Live X1 updates existing SVG Line",
+      "passed": true,
+      "detail": {
+        "actual": 130
+      }
+    },
+    {
+      "name": "Live Stroke updates SVG Line",
+      "passed": true,
+      "detail": {
+        "actual": "#e03c3e"
+      }
+    },
+    {
+      "name": "Live StrokeWidth updates SVG Line",
+      "passed": true,
+      "detail": {
+        "actual": "8"
+      }
+    },
+    {
+      "name": "RTL does not mirror Line coordinates or endpoint order",
+      "passed": true,
+      "detail": {
+        "before": [
+          "130",
+          "35",
+          "173",
+          "142"
+        ],
+        "after": [
+          "130",
+          "35",
+          "173",
+          "142"
+        ]
+      }
+    },
+    {
+      "name": "Desktop canvas remains measurable",
+      "passed": true,
+      "detail": {
+        "width": 1048,
+        "scrollWidth": 1048,
+        "clientWidth": 1048
+      }
+    },
+    {
+      "name": "390px layout has no canvas/document horizontal overflow",
+      "passed": true,
+      "detail": {
+        "canvas": {
+          "width": 309,
+          "scrollWidth": 309,
+          "clientWidth": 309
+        },
+        "doc": {
+          "width": 390,
+          "viewport": 390
+        }
+      }
+    },
+    {
+      "name": "320px layout has no canvas/document horizontal overflow",
+      "passed": true,
+      "detail": {
+        "canvas": {
+          "width": 239,
+          "scrollWidth": 239,
+          "clientWidth": 239
+        },
+        "doc": {
+          "width": 320,
+          "viewport": 320
+        }
+      }
+    },
+    {
+      "name": "Existing dark, RTL and color-control specimens remain available",
+      "passed": true,
+      "detail": {
+        "dark": true,
+        "rtl": true,
+        "fill": true
+      }
+    },
+    {
+      "name": "Browser forced-colors and reduced-motion emulation is active",
+      "passed": true,
+      "detail": {
+        "forced": true,
+        "reduced": true
+      }
+    }
+  ],
+  "passed": 17,
+  "failed": 0,
+  "runtimeExceptions": [],
+  "networkFailures": [],
+  "limits": "Edge WebAssembly only. Forced-colors/reduced-motion are browser emulation, not native Windows Contrast Themes, spoken screen-reader acceptance or physical-device touch certification. Not a production InteractiveServer run or pixel-diff sign-off."
+}

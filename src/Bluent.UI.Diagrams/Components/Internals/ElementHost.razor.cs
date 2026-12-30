@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Elements;
+using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -10,6 +10,7 @@ public partial class ElementHost : ComponentBase, IDisposable
 {
     private IDrawingShape? _element;
     private bool _shouldRender = true;
+    private bool _hasFocus;
 
     [Parameter, EditorRequired] public IDrawingShape Element { get; set; } = default!;
     [CascadingParameter] public DrawingCanvas Canvas { get; set; } = default!;
@@ -17,7 +18,15 @@ public partial class ElementHost : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        Canvas.PointerMove -= OnPointerMove;
+        if (Canvas is not null)
+            Canvas.PointerMove -= OnPointerMove;
+
+        if (_element is not null)
+        {
+            Canvas?.BlurElement(_element);
+            _element.PropertyChanged -= OnElementPropertyChanged;
+            _element = null;
+        }
     }
 
     protected override void OnInitialized()
@@ -65,6 +74,20 @@ public partial class ElementHost : ComponentBase, IDisposable
         }
 
         return base.ShouldRender();
+    }
+
+    private void HandleFocusIn(FocusEventArgs args)
+    {
+        _hasFocus = true;
+        Canvas.FocusElement(Element);
+        StateHasChanged();
+    }
+
+    private void HandleFocusOut(FocusEventArgs args)
+    {
+        _hasFocus = false;
+        Canvas.BlurElement(Element);
+        StateHasChanged();
     }
 
     private void OnElementPropertyChanged(object? sender, PropertyChangedEventArgs e)

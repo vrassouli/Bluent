@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Bluent.UI.Core" Version="2.0.0-issue424" />
+    <PackageReference Include="Bluent.UI" Version="2.0.0-issue424" />
+    <PackageReference Include="Bluent.UI.Charts" Version="2.0.0-issue424" />
+    <PackageReference Include="Bluent.UI.Diagrams" Version="2.0.0-issue424" />
+    <PackageReference Include="Bluent.UI.Utilities" Version="2.0.0-issue424" />
+  </ItemGroup>
+</Project>

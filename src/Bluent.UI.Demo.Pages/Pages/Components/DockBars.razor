@@ -1,0 +1,11 @@
+@page "/components/dock-bars"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<PageTitle>DockBar | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="DockBar" Purpose="A named navigation rail for the DockPanel registrations in one dock area. It reflects the shared IDockService state and delegates selection, action semantics and focus to the dock family." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="DockName (required), DisplayTitle, Orientation and RotateItems. IDockService is injected by the component; DockBar subscribes to panel registration, activation, deactivation and dock-mode events." SourcePath="DockBars.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="The sample reuses the established DockPanel workspace so registration and active-state behavior remain production-real. DockBar is not a TabList and does not add a competing keyboard/focus model." />
+    <h2 class="h4 mt-5">Named dock area and real registered panels</h2>
+    <p>Use the shared DockPanel workspace below to activate, close, pin and float panels. It contains horizontal and vertical DockBars over named areas and updates when panel registrations change.</p>
+    <section class="p-3 rounded-4 shadow-2"><DockPanels /></section>
+    <p class="small text-muted mt-4">This is a dedicated entry point for DockBar. The family workspace is shared rather than copied, so service registration, subscriptions and disposal behavior stay identical to the accepted DockPanel showcase.</p>
+</div></div>

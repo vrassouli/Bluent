@@ -1,0 +1,34 @@
+{
+  "route": "/components/tabs",
+  "browser": "Chrome headless via CDP",
+  "interaction": "Opened the header Choose theme color popover and invoked Apply for each named palette.",
+  "appliedThemes": [
+    "PowerApps",
+    "Teams",
+    "Excel",
+    "Default"
+  ],
+  "sourceTokenMapping": {
+    "selectedIndicator": "--colorCompoundBrandStroke",
+    "selectedAndHoverIcon": "--colorNeutralForeground2BrandSelected"
+  },
+  "verifiedSourceCssValues": {
+    "Default": {
+      "light": "#1267B4",
+      "dark": "#4F82C8"
+    },
+    "Excel": {
+      "light": "#11783F",
+      "dark": "#489360"
+    },
+    "PowerApps": {
+      "light": "#8D4D8B",
+      "dark": "#A36EA0"
+    },
+    "Teams": {
+      "light": "#5659BA",
+      "dark": "#7675D0"
+    }
+  },
+  "limitations": "The UI Apply actions were invoked for all four themes. Hex values were independently verified in the corresponding source theme CSS files. The component consumes semantic tokens; no Tab-level brand parameter or hardcoded brand color is added."
+}

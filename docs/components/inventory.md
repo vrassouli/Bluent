@@ -61,6 +61,7 @@ Namespace: `Bluent.UI.Components`
 | [MaskedField](masked-field.md) | `Bluent.UI` | `src/Bluent.UI/Components/MaskedFieldComponent/` | Source verified | Compiled demo | Build |
 | [MediaQuery](media-query.md) | `Bluent.UI` | `src/Bluent.UI/Components/MediaQueryComponent/` | Source verified | Verify | Runtime still required |
 | [Menu](menu.md) | `Bluent.UI` | `src/Bluent.UI/Components/MenuComponent/` | Source verified | Verify | Runtime/keyboard still required |
+| [ContextMenu](../v3/components/context-menu.md) | `Bluent.UI` | `src/Bluent.UI/Components/ContextMenuComponent/` | Runtime verified | Compiled demo | Chrome/Edge WASM + InteractiveServer: 160/160; shared Popover 434/434; native OS/physical touch not tested |
 | [MenuList](menu.md) | `Bluent.UI` | `src/Bluent.UI/Components/MenuListComponent/` | Source verified | Verify | Runtime/keyboard still required |
 | [MessageBar](message-bar.md) | `Bluent.UI` | `src/Bluent.UI/Components/MessageBarComponent/` | Source verified | Compiled feedback task | Build; runtime dismissal still required |
 | [NavList](nav-list.md) | `Bluent.UI` | `src/Bluent.UI/Components/NavListComponent/` | Source verified | Verify | Runtime/keyboard still required |
@@ -144,13 +145,13 @@ Primary source root: `src/Bluent.UI.Utilities/`
 
 | Package | Retrieval families | Source-verified references | Runtime-verified references |
 | --- | ---: | ---: | ---: |
-| `Bluent.UI` | 57 | 57 | 1 |
+| `Bluent.UI` | 59 | 59 | 2 |
 | `Bluent.UI.Charts` | 2 | 2 | 0 |
 | `Bluent.UI.Diagrams` | 2 | 2 | 0 |
 | `Bluent.UI.Utilities` | 4 | 4 | 0 |
-| **Total** | **65** | **65** | **1** |
+| **Total** | **67** | **67** | **2** |
 
-All 65 currently tracked consumer retrieval families now have source-verified canonical references. Dialog retains its separately recorded runtime verification. Public helper/configuration/service types are intentionally grouped with the component/workflow that consumes them instead of inflating the retrieval index with one row per CLR type.
+All 67 currently tracked consumer retrieval families have source-verified canonical references (including Dialog, whose stronger Runtime verified row implies source verification). Dialog and ContextMenu retain separate task-scoped runtime evidence. Public helper/configuration/service types are intentionally grouped with the component/workflow that consumes them instead of inflating the retrieval index with one row per CLR type.
 
 ## Prioritization
 

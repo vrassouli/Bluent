@@ -1,0 +1,319 @@
+{
+  "issue": 467,
+  "capturedAt": "2026-12-10T06:31:22.845Z",
+  "browser": "Edge",
+  "mode": "WebAssembly",
+  "route": "/components/breadcrumbs",
+  "passed": 18,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "showcase renders all expected breadcrumb landmarks",
+      "pass": true,
+      "detail": {
+        "title": "Breadcrumbs",
+        "navCount": 7,
+        "navs": [
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, item features",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, small",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, medium",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, large",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, long hierarchy",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "مسیر راهنما",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "name": "consumer-provided accessible names reach the nav landmarks",
+      "pass": true,
+      "detail": [
+        "Breadcrumb",
+        "Breadcrumb, item features",
+        "Breadcrumb, small",
+        "Breadcrumb, medium",
+        "Breadcrumb, large",
+        "Breadcrumb, long hierarchy",
+        "مسیر راهنما"
+      ]
+    },
+    {
+      "name": "ordered lists stay single-line and horizontally scrollable",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, item features",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, small",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, medium",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, large",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, long hierarchy",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "مسیر راهنما",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        }
+      ]
+    },
+    {
+      "name": "Small, Medium and Large sizes resolve to 24px, 32px and 40px",
+      "pass": true,
+      "detail": {
+        "small": "24px",
+        "medium": "32px",
+        "large": "40px"
+      }
+    },
+    {
+      "name": "long hierarchy exceeds its constrained inline viewport",
+      "pass": true,
+      "detail": {
+        "clientWidth": 544,
+        "scrollWidth": 817,
+        "scrollLeft": 0
+      }
+    },
+    {
+      "name": "RTL host direction mirrors the separator",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "separatorTransform": "matrix(-1, 0, 0, -1, 0, 0)"
+      }
+    },
+    {
+      "name": "demo covers BreadcrumbItem icons and native target",
+      "pass": true,
+      "detail": {
+        "tag": "NAV",
+        "itemCount": 3,
+        "icons": 2,
+        "target": "_blank"
+      }
+    },
+    {
+      "name": "native Tab can move between breadcrumb links",
+      "pass": true,
+      "detail": {
+        "focused": {
+          "firstFocused": true,
+          "firstTabIndex": 0,
+          "nextExists": true,
+          "nextTabIndex": 0
+        },
+        "keyboard": {
+          "activeIndex": 1,
+          "activeTag": "A",
+          "activeHref": "/business-applications",
+          "focusVisible": true
+        }
+      }
+    },
+    {
+      "name": "keyboard-focused breadcrumb link has a visible 2px focus ring",
+      "pass": true,
+      "detail": {
+        "tag": "A",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineOffset": "2px",
+        "outlineColor": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "name": "leading and trailing focused-link focus rings are not clipped at either scroll edge",
+      "pass": true,
+      "detail": {
+        "linkCount": 5,
+        "leading": {
+          "active": true,
+          "focusVisible": true,
+          "left": 1,
+          "right": 484.8125,
+          "top": 1,
+          "bottom": 1,
+          "scrollLeft": 0,
+          "maxScrollLeft": 273
+        },
+        "trailing": {
+          "active": true,
+          "focusVisible": true,
+          "left": 250.03125,
+          "right": 157.8125,
+          "top": 1,
+          "bottom": 1,
+          "scrollLeft": 273,
+          "maxScrollLeft": 273
+        }
+      }
+    },
+    {
+      "name": "breadcrumb focus and surface tokens respond to light/dark theme switch",
+      "pass": true,
+      "detail": {
+        "light": {
+          "element": "HTML",
+          "attribute": "light",
+          "color": "#000",
+          "background": "#fff"
+        },
+        "dark": {
+          "color": "#fff",
+          "background": "#292929"
+        }
+      }
+    },
+    {
+      "name": "forced-colors emulation preserves the native system focus indicator",
+      "pass": true,
+      "detail": {
+        "tag": "A",
+        "focusVisible": true,
+        "matches": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(26, 235, 255)",
+        "forcedColorAdjust": "auto"
+      }
+    },
+    {
+      "name": "reduced-motion preference disables breadcrumb transitions",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transitionDuration": "0s"
+      }
+    },
+    {
+      "name": "current-page anchor without href and aria-current remains a tracked #511 item gap",
+      "pass": true,
+      "detail": {
+        "itemClass": "item current ",
+        "tag": "A",
+        "href": null,
+        "ariaCurrent": null
+      }
+    },
+    {
+      "name": "320px viewport keeps the long breadcrumb constrained and scrollable",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "navWidth": 261,
+        "listWidth": 261,
+        "listScrollWidth": 817,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    },
+    {
+      "name": "breadcrumb demo does not force page-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "documentWidth": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes consumer-named navigation landmarks",
+      "pass": true,
+      "detail": {
+        "breadcrumb": {
+          "role": "navigation",
+          "name": "Breadcrumb"
+        },
+        "rtl": {
+          "role": "navigation",
+          "name": "مسیر راهنما"
+        }
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or failed network requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

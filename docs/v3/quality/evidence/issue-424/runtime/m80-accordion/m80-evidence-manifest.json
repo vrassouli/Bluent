@@ -1,0 +1,83 @@
+{
+  "issue": 424,
+  "milestone": "M80 AccordionPanel",
+  "capturedAt": "2026-12-23T17:24:55.4737402+03:30",
+  "merge": {
+    "issue": 507,
+    "pr": 672,
+    "finalPrHead": "09d830fed09386af006cf29be405d04c1a2d4549",
+    "mergeCommit": "4fc30dee68be412a0d79e9fa99f9554c497ba079",
+    "mergedAt": "2026-12-15T16:02:54Z",
+    "issueClosedAt": "2026-12-15T16:02:59Z",
+    "projectStatus": "Done"
+  },
+  "currentTaskSourceHead": "b88f254d8caba3f6cafa7e7426d411a2ffc9d66a",
+  "browserMatrix": {
+    "chromeWasm": {
+      "passed": 27,
+      "total": 27,
+      "errors": 0,
+      "report": "m80-wasm-chrome.json"
+    },
+    "edgeWasm": {
+      "passed": 27,
+      "total": 27,
+      "errors": 0,
+      "report": "m80-wasm-edge.json"
+    },
+    "chromeInteractiveServer": {
+      "passed": 29,
+      "total": 29,
+      "errors": 0,
+      "signalR": 101,
+      "report": "m80-server-chrome.json"
+    },
+    "edgeInteractiveServer": {
+      "passed": 29,
+      "total": 29,
+      "errors": 0,
+      "signalR": 101,
+      "report": "m80-server-edge.json"
+    },
+    "total": {
+      "passed": 112,
+      "total": 112,
+      "errors": 0
+    }
+  },
+  "nativeWindowsHighContrast": {
+    "browser": "Microsoft Edge headed",
+    "os": "Windows 11",
+    "scheme": "High Contrast Black",
+    "renderMode": "Production-published InteractiveServer",
+    "sourceHead": "b88f254d8caba3f6cafa7e7426d411a2ffc9d66a",
+    "passed": 30,
+    "total": 30,
+    "errors": 0,
+    "runtimeRequestsFailed": 0,
+    "uncaughtJavaScriptExceptions": 0,
+    "signalRWebSocketStatus": 101,
+    "checks": [
+      "Native forced-colors matchMedia is active",
+      "Disabled disclosure text matches system GrayText (rgb(166, 166, 166))",
+      "Visible 2px solid keyboard focus ring remains in native High Contrast",
+      "Reduced motion, keyboard, focus restore/no-steal, RTL, 320/768px and component interaction checks"
+    ],
+    "originalWindowsState": {
+      "flags": 126,
+      "enabled": false,
+      "scheme": "High Contrast White"
+    },
+    "restoredWindowsState": {
+      "flags": 126,
+      "enabled": false,
+      "scheme": "High Contrast White"
+    },
+    "restoredExactly": true
+  },
+  "limitations": [
+    "Narrator/NVDA/VoiceOver speech output was not tested.",
+    "AI Penpot design review is not independent human designer sign-off or exhaustive pixel-diff certification.",
+    "The native High Contrast probe is one Edge production-InteractiveServer run, not a four-cell native OS matrix."
+  ]
+}

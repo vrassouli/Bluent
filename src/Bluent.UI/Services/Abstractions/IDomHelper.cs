@@ -1,4 +1,4 @@
-﻿
+
 
 using Bluent.Core;
 using Bluent.UI.Interops.Abstractions;
@@ -22,6 +22,8 @@ public interface IDomHelper
     ValueTask<bool> IsPwaInstalledAsync();
     ValueTask<bool> MatchMediaAsync(string mediaQuery);
     ValueTask<DomRect?> GetBoundingClientRectAsync(string selector);
+    Task RegisterSplitPanelSeparatorKeyboardHandlerAsync(ElementReference element);
+    Task UnregisterSplitPanelSeparatorKeyboardHandlerAsync(ElementReference element);
     Task RequestFullscreen(string selector);
     Task RegisterPointerMoveHandler<THandler>(THandler component)
         where THandler : IPointerMoveEventHandler, IBluentComponent;

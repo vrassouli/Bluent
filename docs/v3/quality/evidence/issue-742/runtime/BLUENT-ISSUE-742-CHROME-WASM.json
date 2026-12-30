@@ -1,0 +1,612 @@
+{
+  "issue": 742,
+  "browser": "Chrome",
+  "renderMode": "WebAssembly",
+  "base": "http://127.0.0.1:5146",
+  "capturedAt": "2026-12-22T10:04:08.622Z",
+  "commit": "333241e92186efc03cb3ee2d686c78bec0c6b5f5",
+  "checks": [
+    {
+      "name": "Home route has the stable transition wrapper",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Home → Charts renders 13+ initialized canvases and Gauge",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f6032afaf",
+          "f435ea05",
+          "f7ddd429d",
+          "f6fd64407",
+          "f7193805d",
+          "f3508ff94",
+          "f573890bd",
+          "f53cc90ad",
+          "f35e87874",
+          "f13f82ed2",
+          "f547d3bff",
+          "f17b0a8",
+          "f3ad0cded",
+          "f3cead82",
+          "f5530b7aa",
+          "f997a451"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": true,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Home → Charts retains the same transition wrapper",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Charts does not display the Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Home → Charts: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Home → Charts: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Sliders: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/sliders",
+        "heading": "Slider",
+        "markerCount": 17,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "Sliders: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Sliders: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Sliders navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Sliders navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Trees: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/trees",
+        "heading": "Trees",
+        "markerCount": 15,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "Trees: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Trees: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Trees navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Trees navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "TreeItem: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/tree-items",
+        "heading": "TreeItem",
+        "markerCount": 1,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "TreeItem: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "TreeItem: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "TreeItem navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "TreeItem navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "DockPanel: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/dock-panels",
+        "heading": "DockPanel",
+        "markerCount": 2,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "DockPanel: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "DockPanel: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "DockPanel navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "DockPanel navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "SplitPanel: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/split-panels",
+        "heading": "SplitPanel",
+        "markerCount": 6,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "SplitPanel: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "SplitPanel: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "SplitPanel navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "SplitPanel navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Returning from all affected pages restores the Charts gallery",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f5583d7d",
+          "f66b2d624",
+          "f212a25ec",
+          "f7e126760",
+          "f4d249937",
+          "f6e2eeefc",
+          "f2aae4fb1",
+          "f5b836497",
+          "f56cfe2ae",
+          "f3194a124",
+          "f157f8ac0",
+          "fd97930c",
+          "f122d1285",
+          "f1044ad73",
+          "f7ba7c5c1",
+          "f52869591"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": true,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Returning from all affected pages retains the stable transition wrapper",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Returning from all affected pages has no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Return to Charts after affected pages: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Return to Charts after affected pages: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts → Diagrams cycle 1 navigates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Diagrams retains the stable transition wrapper cycle 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Charts → Diagrams cycle 1: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts → Diagrams cycle 1: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Diagrams → Charts cycle 1 initializes every chart",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f567f1d87",
+          "f265f7a0b",
+          "f4ba5c28a",
+          "f6edb81a1",
+          "f3658319a",
+          "f500f8a03",
+          "f7d36313c",
+          "f110b8f35",
+          "f36512c61",
+          "f783c6d06",
+          "f7f0b65e3",
+          "f5fc19714",
+          "f31800a97",
+          "fc8c2d25",
+          "f6f956896",
+          "f70f8e935"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": true,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Diagrams → Charts cycle 1 retains stable wrapper",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Diagrams → Charts cycle 1 has no fatal Blazor UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Diagrams → Charts cycle 1: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Diagrams → Charts cycle 1: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts → Diagrams cycle 2 navigates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Diagrams retains the stable transition wrapper cycle 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Charts → Diagrams cycle 2: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts → Diagrams cycle 2: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Diagrams → Charts cycle 2 initializes every chart",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f5c58bed0",
+          "f4f163a82",
+          "f7de1e3a7",
+          "f167e07c4",
+          "f83d7c07",
+          "f2f3a9fd",
+          "f59fcbb2a",
+          "f45c61c6a",
+          "f531afb37",
+          "f7af38459",
+          "f5102aced",
+          "f271ae554",
+          "f570f338e",
+          "f750ab677",
+          "f7d532e4b",
+          "f35ccbb13"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": true,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Diagrams → Charts cycle 2 retains stable wrapper",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Diagrams → Charts cycle 2 has no fatal Blazor UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Diagrams → Charts cycle 2: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Diagrams → Charts cycle 2: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts → Diagrams cycle 3 navigates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Diagrams retains the stable transition wrapper cycle 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Charts → Diagrams cycle 3: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts → Diagrams cycle 3: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Diagrams → Charts cycle 3 initializes every chart",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f69c09fb3",
+          "f644d4db4",
+          "f4d28d08e",
+          "f3e068f9b",
+          "f6a30f792",
+          "f431d54f8",
+          "f5bbf3db7",
+          "f7cc39a0f",
+          "f28ae41c",
+          "f3a509673",
+          "f7e7d151b",
+          "f79ea68bd",
+          "fd1235a4",
+          "f17615333",
+          "f19b8f015",
+          "f444bc83c"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": true,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Diagrams → Charts cycle 3 retains stable wrapper",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Diagrams → Charts cycle 3 has no fatal Blazor UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Diagrams → Charts cycle 3: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Diagrams → Charts cycle 3: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Direct Charts URL renders the chart gallery",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f47a77826",
+          "f12660b78",
+          "f1cd8e4c4",
+          "f1d2fd1fd",
+          "f44bda2c",
+          "f13db356f",
+          "f7da3e334",
+          "f4c94a4a7",
+          "f3dc2f981",
+          "f6504b18e",
+          "f7916dcbf",
+          "f234cccf",
+          "f27f69255",
+          "f2686d4d5",
+          "f22224075",
+          "fe779660"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": false,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Direct Charts URL has no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Direct Charts URL: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Direct Charts URL: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts browser refresh still renders the chart gallery",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f1c1007f",
+          "f4c896e17",
+          "f29b8df50",
+          "f7ac6c831",
+          "f415eb8d3",
+          "f29424a4e",
+          "f1bd51e11",
+          "f5c43d86b",
+          "f6e29137a",
+          "f6a1dc95d",
+          "f1b0ca345",
+          "f46ec65b0",
+          "f6db93667",
+          "f1092f4a1",
+          "f369ec8f6",
+          "f1af4189b"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": false,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Charts refresh has no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Charts refresh: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Charts refresh: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "networkFailures": [
+    {
+      "kind": "http",
+      "status": 404,
+      "url": "http://127.0.0.1:5146/_framework/dotnet-browser-tools/hot-reload-settings.json"
+    }
+  ],
+  "screenshots": [
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-charts-after-home-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-sliders-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-trees-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-treeitem-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-dockpanel-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-splitpanel-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-charts-after-repeated-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-charts-after-direct-refresh.png"
+  ],
+  "finishedAt": "2026-12-22T10:04:32.255Z",
+  "cleanup": {
+    "profileRemoved": true
+  },
+  "passed": true
+}

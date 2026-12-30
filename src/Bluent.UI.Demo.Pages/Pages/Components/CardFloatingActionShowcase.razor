@@ -1,0 +1,233 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<div class="card-floating-action-page">
+    <header>
+        <h1>CardFloatingAction</h1>
+        <p>
+            CardFloatingAction is a presentational overlay slot for actions owned by the consumer.
+            The parent Card controls placement, surface, size, appearance and root semantics;
+            the native descendant control owns its accessible name, focus and keyboard behavior.
+        </p>
+    </header>
+
+    <section class="card-floating-action-demo-section" id="card-floating-action-anatomy">
+        <h2>Floating action in a composite Card</h2>
+        <p>
+            Use a static/composite Card when the floating content contains an independent button or link.
+            The wrapper stays out of the tab order; only its descendant controls are focusable.
+        </p>
+        <Card Class="w-100"
+              aria-label="Quarterly planning document"
+              data-card-floating-action-card="primary">
+            <CardFloatingAction data-card-floating-action="primary">
+                <Button Icon="@FluentIcons.Pin"
+                        Appearance="ButtonAppearance.Transparent"
+                        OnClick="TogglePin"
+                        aria-label="Pin this card"
+                        aria-pressed="@(_isPinned ? "true" : "false")"
+                        data-card-floating-action-control="pin" />
+            </CardFloatingAction>
+            <CardHeader>
+                <Header>Quarterly planning document</Header>
+                <Description>Product team · Updated today</Description>
+            </CardHeader>
+            <CardPreview>
+                <ChildContent>
+                    <div class="card-floating-action-preview" role="img" aria-label="Document preview illustration">
+                        <span>ROADMAP</span>
+                        <div class="card-floating-action-preview-lines" aria-hidden="true">
+                            <i></i><i></i><i></i>
+                        </div>
+                    </div>
+                </ChildContent>
+            </CardPreview>
+            <CardContent>
+                <p class="mb-0">
+                    Review the roadmap, align owners, and capture the decisions needed for the next release.
+                </p>
+            </CardContent>
+            <CardFooter>
+                <Button Text="Open document" OnClick="RecordOpen" data-card-floating-action-child="open" />
+                <Button Text="Share" OnClick="RecordShare" data-card-floating-action-child="share" />
+            </CardFooter>
+        </Card>
+        <p class="card-floating-action-status" role="status" aria-live="polite" data-card-floating-action-status>
+            @_statusMessage
+        </p>
+    </section>
+
+    <section class="card-floating-action-demo-section">
+        <h2>Parent size and appearance</h2>
+        <p>
+            The floating slot has no Size or Appearance parameter. It follows the parent Card's
+            Small, Medium and Large spacing and all four existing surfaces.
+        </p>
+        <div class="card-floating-action-grid">
+            <Card Size="CardSize.Small" Class="w-100" aria-label="Small card">
+                <CardFloatingAction>
+                    <Button Text="Pin" Icon="@FluentIcons.Pin"
+                            Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin small card" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Small · Filled</Header>
+                    <Description>8px parent spacing</Description>
+                </CardHeader>
+                <CardContent>Compact supporting content.</CardContent>
+            </Card>
+            <Card Class="w-100" aria-label="Medium card">
+                <CardFloatingAction>
+                    <Button Text="Pin" Icon="@FluentIcons.Pin"
+                            Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin medium card" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Medium · Filled</Header>
+                    <Description>12px parent spacing</Description>
+                </CardHeader>
+                <CardContent>Everyday content surface.</CardContent>
+            </Card>
+            <Card Size="CardSize.Large" Class="w-100" aria-label="Large card">
+                <CardFloatingAction>
+                    <Button Text="Pin" Icon="@FluentIcons.Pin"
+                            Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin large card" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Large · Filled</Header>
+                    <Description>16px parent spacing</Description>
+                </CardHeader>
+                <CardContent>Roomier supporting content.</CardContent>
+            </Card>
+            <Card Appearance="CardAppearance.FilledAlternative" Class="w-100" aria-label="Alternative card">
+                <CardFloatingAction>
+                    <Button Icon="@FluentIcons.Pin" Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin filled alternative card" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Filled alternative</Header>
+                    <Description>Parent-owned surface</Description>
+                </CardHeader>
+                <CardContent>The slot remains transparent to the theme.</CardContent>
+            </Card>
+            <Card Appearance="CardAppearance.Outline" Class="w-100" aria-label="Outline card">
+                <CardFloatingAction>
+                    <Button Icon="@FluentIcons.Pin" Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin outline card" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Outline</Header>
+                    <Description>Parent-owned border</Description>
+                </CardHeader>
+                <CardContent>The overlay inherits its host context.</CardContent>
+            </Card>
+            <Card Appearance="CardAppearance.Subtle" Class="w-100" aria-label="Subtle card">
+                <CardFloatingAction>
+                    <Button Icon="@FluentIcons.Pin" Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin subtle card" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Subtle</Header>
+                    <Description>Parent-owned low-emphasis surface</Description>
+                </CardHeader>
+                <CardContent>No independent action surface is added.</CardContent>
+            </Card>
+        </div>
+    </section>
+
+    <section class="card-floating-action-demo-section">
+        <h2>Horizontal placement and disabled descendant</h2>
+        <p>
+            The overlay is positioned relative to the Card root, not the preview slot.
+            A disabled native Button keeps its own disabled semantics.
+        </p>
+        <div class="card-floating-action-grid">
+            <Card Orientation="CardOrientation.Horizontal" Class="w-100" aria-label="Horizontal card">
+                <CardFloatingAction>
+                    <Button Icon="@FluentIcons.Pin" Appearance="ButtonAppearance.Transparent"
+                            OnClick="RecordPin" aria-label="Pin horizontal card" />
+                </CardFloatingAction>
+                <CardPreview>
+                    <ChildContent>
+                        <div class="card-floating-action-horizontal-preview" role="img" aria-label="Application mark">B</div>
+                    </ChildContent>
+                </CardPreview>
+                <CardHeader>
+                    <Header>Horizontal Card</Header>
+                    <Description>64 × 64 preview region</Description>
+                </CardHeader>
+            </Card>
+            <Card Class="w-100" aria-label="Card with unavailable action">
+                <CardFloatingAction>
+                    <Button Icon="@FluentIcons.Pin" Appearance="ButtonAppearance.Transparent"
+                            Disabled="true" aria-label="Pin unavailable card"
+                            data-card-floating-action-disabled="true" />
+                </CardFloatingAction>
+                <CardHeader>
+                    <Header>Unavailable action</Header>
+                    <Description>Disabled state belongs to the Button</Description>
+                </CardHeader>
+                <CardContent>The wrapper does not add aria-disabled to itself.</CardContent>
+            </Card>
+        </div>
+    </section>
+
+    <section class="card-floating-action-demo-section" dir="rtl" lang="fa">
+        <h2>نمونهٔ فارسی و راست‌به‌چپ</h2>
+        <p>
+            جایگاه اکشن با ویژگی‌های منطقی CSS در سمت inline-end قرار می‌گیرد؛
+            ترتیب DOM و ترتیب حرکت صفحه‌کلید تغییر نمی‌کند.
+        </p>
+        <Card Class="w-100" aria-label="کارت درخواست خدمات" data-card-floating-action-card="rtl">
+            <CardFloatingAction>
+                <Button Icon="@FluentIcons.Pin" Appearance="ButtonAppearance.Transparent"
+                        OnClick="RecordPin" aria-label="سنجاق کردن کارت"
+                        data-card-floating-action-rtl-control />
+            </CardFloatingAction>
+            <CardHeader>
+                <Header>درخواست خدمات مهندسی</Header>
+                <Description>دفتر ارومیه · به‌روزرسانی امروز</Description>
+            </CardHeader>
+            <CardContent>
+                اطلاعات این کارت با زبان فارسی و جهت راست‌به‌چپ نمایش داده می‌شود.
+            </CardContent>
+        </Card>
+    </section>
+
+    <section class="card-floating-action-demo-section">
+        <h2>Composition and interaction ownership</h2>
+        <ul>
+            <li>CardFloatingAction renders one plain div wrapper and does not add a role, tab stop, callback or keyboard handler.</li>
+            <li>Give each icon-only descendant Button or Link a meaningful accessible name.</li>
+            <li>Use a static/composite Card for independent child actions. Do not nest controls inside an active whole-card action, selectable Card or Card link.</li>
+            <li>Do not rely on hover to reveal the only action; the default floating action remains available to keyboard and touch users.</li>
+            <li>Card owns the 4px logical top/end placement, z-index context, size, appearance, surface and root semantics.</li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    private bool _isPinned;
+    private int _actionCount;
+    private string _statusMessage = "No floating action has been activated yet.";
+
+    private void TogglePin()
+    {
+        _isPinned = !_isPinned;
+        _actionCount++;
+        _statusMessage = _isPinned
+            ? $"Card pinned. {_actionCount} action(s) activated."
+            : $"Card unpinned. {_actionCount} action(s) activated.";
+    }
+
+    private void RecordOpen() => Record("Open document");
+    private void RecordShare() => Record("Share");
+    private void RecordPin() => Record("Pin");
+
+    private void Record(string action)
+    {
+        _actionCount++;
+        _statusMessage = $"{action} activated. {_actionCount} action(s) activated.";
+    }
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <BluentMigrationVersion Condition="'$(BluentMigrationVersion)' == ''">3.0.0-issue424</BluentMigrationVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Bluent.UI.Core" Version="[$(BluentMigrationVersion)]" />
+    <PackageReference Include="Bluent.UI" Version="[$(BluentMigrationVersion)]" />
+    <PackageReference Include="Bluent.UI.Charts" Version="[$(BluentMigrationVersion)]" />
+    <PackageReference Include="Bluent.UI.Diagrams" Version="[$(BluentMigrationVersion)]" />
+    <PackageReference Include="Bluent.UI.Utilities" Version="[$(BluentMigrationVersion)]" />
+  </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-﻿namespace Bluent.UI.Components;
+namespace Bluent.UI.Components;
 
 public class ToastConfiguration
 {
@@ -7,8 +7,16 @@ public class ToastConfiguration
     {
         Duration = duration;
         Placement = placement;
+        Intend = ToastIntend.None;
+    }
+
+    internal ToastConfiguration(int? duration, ToastPlacement placement, ToastIntend intend)
+        : this(duration, placement)
+    {
+        Intend = intend;
     }
 
     public int? Duration { get; }
     public ToastPlacement Placement { get; }
+    internal ToastIntend Intend { get; }
 }

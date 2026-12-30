@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ResizeHeader" xml:space="preserve"><value>تغییر اندازهٔ سربرگ</value></data>
+  <data name="ResizeFooter" xml:space="preserve"><value>تغییر اندازهٔ پاصفحه</value></data>
+  <data name="ResizeStartSide" xml:space="preserve"><value>تغییر اندازهٔ پنل کناری آغاز</value></data>
+  <data name="ResizeEndSide" xml:space="preserve"><value>تغییر اندازهٔ پنل کناری پایان</value></data>
+  <data name="ResizeTop" xml:space="preserve"><value>تغییر اندازهٔ پنل بالا</value></data>
+  <data name="ResizeBottom" xml:space="preserve"><value>تغییر اندازهٔ پنل پایین</value></data>
+  <data name="ResizeStart" xml:space="preserve"><value>تغییر اندازهٔ پنل آغاز</value></data>
+  <data name="ResizeEnd" xml:space="preserve"><value>تغییر اندازهٔ پنل پایان</value></data>
+  <data name="SizePixels" xml:space="preserve"><value>{0} پیکسل</value></data>
+</root>

@@ -1,0 +1,5199 @@
+{
+  "issue": 462,
+  "scope": "Real MenuList consumers: Menu, Toolbar, TabList Overflow, DockContainer, DrawingCanvas.",
+  "mode": "WASM",
+  "browser": "chrome",
+  "platform": "darwin-arm64",
+  "node": "v26.14.0",
+  "timestamp": "2026-12-07T13:48:55.952Z",
+  "checks": [
+    {
+      "name": "fixture mounts real Menu, Toolbar, TabList Overflow, Dock and Drawing consumers",
+      "pass": true,
+      "observed": {
+        "sections": [
+          "consumer-menu",
+          "consumer-toolbar",
+          "consumer-overflow",
+          "consumer-dock",
+          "consumer-drawing"
+        ],
+        "buttons": [
+          {
+            "text": "File actions",
+            "id": "f70c640b3",
+            "cls": "bui-button ",
+            "aria": null,
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_document_20_filled active-icon",
+              "bui-icon icon-ic_fluent_document_20_regular icon"
+            ]
+          },
+          {
+            "text": "Bottom start",
+            "id": "f46614711",
+            "cls": "bui-button ",
+            "aria": null,
+            "popup": "menu",
+            "icons": []
+          },
+          {
+            "text": "Top end",
+            "id": "f501fca1c",
+            "cls": "bui-button ",
+            "aria": null,
+            "popup": "menu",
+            "icons": []
+          },
+          {
+            "text": "Right start",
+            "id": "f357e02fd",
+            "cls": "bui-button ",
+            "aria": null,
+            "popup": "menu",
+            "icons": []
+          },
+          {
+            "text": "More actions",
+            "id": "f6f63001",
+            "cls": "bui-button ",
+            "aria": null,
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+              "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f5884aad0",
+            "cls": "bui-button icon ",
+            "aria": "Account options",
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_person_circle_20_filled active-icon",
+              "bui-icon icon-ic_fluent_person_circle_20_regular icon"
+            ]
+          },
+          {
+            "text": "گزینه‌های سند",
+            "id": "f7dd6e8a3",
+            "cls": "bui-button ",
+            "aria": null,
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_document_20_filled active-icon",
+              "bui-icon icon-ic_fluent_document_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "",
+            "cls": "numeric-step-up",
+            "aria": "Increase value",
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "",
+            "cls": "numeric-step-down",
+            "aria": "Decrease value",
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "f7be99940",
+            "cls": "bui-toolbar-button icon ",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_arrow_circle_left_20_filled active-icon",
+              "bui-icon icon-ic_fluent_arrow_circle_left_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f2a096d16",
+            "cls": "bui-toolbar-button icon ",
+            "aria": "Open menu",
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_caret_down_20_filled dropdown-active-icon",
+              "bui-icon icon-ic_fluent_caret_down_20_regular dropdown-icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f4e9503c0",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_arrow_circle_right_20_filled active-icon",
+              "bui-icon icon-ic_fluent_arrow_circle_right_20_regular icon"
+            ]
+          },
+          {
+            "text": "Open",
+            "id": "f2e7a3c1a",
+            "cls": "bui-toolbar-button primary",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_folder_open_20_filled active-icon",
+              "bui-icon icon-ic_fluent_folder_open_20_regular icon"
+            ]
+          },
+          {
+            "text": "Save",
+            "id": "f725651a9",
+            "cls": "bui-toolbar-button",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_save_20_filled active-icon",
+              "bui-icon icon-ic_fluent_save_20_regular icon"
+            ]
+          },
+          {
+            "text": "Save All",
+            "id": "f12037d06",
+            "cls": "bui-toolbar-button",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_save_multiple_20_filled active-icon",
+              "bui-icon icon-ic_fluent_save_multiple_20_regular icon"
+            ]
+          },
+          {
+            "text": "Undo",
+            "id": "f2c4072b5",
+            "cls": "bui-toolbar-button overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_arrow_undo_20_filled active-icon",
+              "bui-icon icon-ic_fluent_arrow_undo_20_regular icon"
+            ]
+          },
+          {
+            "text": "Redo",
+            "id": "f122a66e7",
+            "cls": "bui-toolbar-button overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_arrow_redo_20_filled active-icon",
+              "bui-icon icon-ic_fluent_arrow_redo_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f4081cc12",
+            "cls": "bui-toolbar-button icon subtle overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_cut_20_filled active-icon",
+              "bui-icon icon-ic_fluent_cut_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f3e16aca1",
+            "cls": "bui-toolbar-button icon subtle overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_copy_20_filled active-icon",
+              "bui-icon icon-ic_fluent_copy_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f1a6d9ea0",
+            "cls": "bui-toolbar-button icon subtle overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_clipboard_paste_20_filled active-icon",
+              "bui-icon icon-ic_fluent_clipboard_paste_20_regular icon"
+            ]
+          },
+          {
+            "text": "Quick Actions",
+            "id": "f6633e944",
+            "cls": "bui-toolbar-button overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "f58c3b6e1",
+            "cls": "bui-button icon transparent overflow-button align-self-center",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+              "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "",
+            "cls": "numeric-step-up",
+            "aria": "Increase value",
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "",
+            "cls": "numeric-step-down",
+            "aria": "Decrease value",
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "Open",
+            "id": "f12a1dcc4",
+            "cls": "bui-toolbar-button primary",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_folder_open_20_filled active-icon",
+              "bui-icon icon-ic_fluent_folder_open_20_regular icon"
+            ]
+          },
+          {
+            "text": "Save",
+            "id": "f13bf4050",
+            "cls": "bui-toolbar-button",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_save_20_filled active-icon",
+              "bui-icon icon-ic_fluent_save_20_regular icon"
+            ]
+          },
+          {
+            "text": "Save All",
+            "id": "f2968dc03",
+            "cls": "bui-toolbar-button",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_save_multiple_20_filled active-icon",
+              "bui-icon icon-ic_fluent_save_multiple_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f14c6fdd2",
+            "cls": "bui-toolbar-button icon subtle",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_cut_20_filled active-icon",
+              "bui-icon icon-ic_fluent_cut_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f3debc010",
+            "cls": "bui-toolbar-button icon subtle",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_copy_20_filled active-icon",
+              "bui-icon icon-ic_fluent_copy_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f468bb988",
+            "cls": "bui-toolbar-button icon subtle",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_clipboard_paste_20_filled active-icon",
+              "bui-icon icon-ic_fluent_clipboard_paste_20_regular icon"
+            ]
+          },
+          {
+            "text": "Quick Actions",
+            "id": "f6390dde7",
+            "cls": "bui-toolbar-button overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "f5d0b3a8",
+            "cls": "bui-button icon transparent overflow-button align-self-center",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+              "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+            ]
+          },
+          {
+            "text": "Overview",
+            "id": "f3070174d",
+            "cls": "tab-item selected",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "Documents",
+            "id": "f6469ba5a",
+            "cls": "tab-item overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "Activity feed",
+            "id": "f46e7cf32",
+            "cls": "tab-item overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "Notifications",
+            "id": "f47c0a8a7",
+            "cls": "tab-item overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "Settings",
+            "id": "fe25984c",
+            "cls": "tab-item overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "Help center",
+            "id": "f469dc695",
+            "cls": "tab-item overflowing",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "f76195387",
+            "cls": "bui-button icon transparent overflow-button align-self-center",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+              "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+            ]
+          },
+          {
+            "text": "Toggle Dynamic Panels",
+            "id": "fa407a0c",
+            "cls": "bui-button d-block",
+            "aria": null,
+            "popup": null,
+            "icons": []
+          },
+          {
+            "text": "",
+            "id": "f49c80ffd",
+            "cls": "bui-toolbar-button icon toggled",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_cursor_20_filled active-icon",
+              "bui-icon icon-ic_fluent_cursor_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f46148af7",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_circle_hint_cursor_20_filled active-icon",
+              "bui-icon icon-ic_fluent_circle_hint_cursor_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f5194241e",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_arrow_undo_20_filled active-icon",
+              "bui-icon icon-ic_fluent_arrow_undo_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f7767912f",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_arrow_redo_20_filled active-icon",
+              "bui-icon icon-ic_fluent_arrow_redo_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f1f83f83f",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_line_20_filled active-icon",
+              "bui-icon icon-ic_fluent_line_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f327cab05",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_rectangle_landscape_20_filled active-icon",
+              "bui-icon icon-ic_fluent_rectangle_landscape_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f14495c78",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_circle_20_filled active-icon",
+              "bui-icon icon-ic_fluent_circle_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f14fd1922",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_diamond_20_filled active-icon",
+              "bui-icon icon-ic_fluent_diamond_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f152fd5c5",
+            "cls": "bui-toolbar-button icon",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_ink_stroke_20_filled active-icon",
+              "bui-icon icon-ic_fluent_ink_stroke_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f2bd3966a",
+            "cls": "bui-button icon transparent overflow-button align-self-center",
+            "aria": null,
+            "popup": null,
+            "icons": [
+              "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+              "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+            ]
+          },
+          {
+            "text": "",
+            "id": "f6b94da12",
+            "cls": "bui-button icon ",
+            "aria": null,
+            "popup": "menu",
+            "icons": [
+              "bui-icon icon-ic_fluent_line_thickness_20_filled active-icon",
+              "bui-icon icon-ic_fluent_line_thickness_20_regular icon"
+            ]
+          }
+        ],
+        "tabOverflow": {
+          "root": "<div id=\"menulist-consumer-overflow_overflow\" class=\"bui-overflow horizontal\" style=\"width: 176px !important; min-width: 176px !important; max-width: 176px !important; flex: 0 0 176px !important;\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f3070174d\" class=\"tab-item selected\"><span>Overview</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f6469ba5a\" class=\"tab-item overflowing\"><span>Documents</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f46e7cf32\" class=\"tab-item overflowing\"><span>Activity feed</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f47c0a8a7\" class=\"tab-item overflowing\"><span>Notifications</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"fe25984c\" class=\"tab-item overflowing\"><span>Settings</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f469dc695\" class=\"tab-item overflowing\"><span>Help center</span></button><!--!-->\n    <!--!--><!--!--><!--!--><button type=\"button\" id=\"f76195387\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f43380a3\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f596f42d0\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button></div>",
+          "directTabCount": 6,
+          "overflowing": [
+            "Documents",
+            "Activity feed",
+            "Notifications",
+            "Settings",
+            "Help center"
+          ],
+          "clientWidth": 176,
+          "scrollWidth": 176,
+          "computedWidth": "176px",
+          "flex": "0 0 176px",
+          "minWidth": "176px",
+          "items": [
+            {
+              "text": "Overview",
+              "width": 120,
+              "flex": "0 0 120px",
+              "minWidth": "120px"
+            },
+            {
+              "text": "Documents",
+              "width": 0,
+              "flex": "0 0 120px",
+              "minWidth": "120px"
+            },
+            {
+              "text": "Activity feed",
+              "width": 0,
+              "flex": "0 0 120px",
+              "minWidth": "120px"
+            },
+            {
+              "text": "Notifications",
+              "width": 0,
+              "flex": "0 0 120px",
+              "minWidth": "120px"
+            },
+            {
+              "text": "Settings",
+              "width": 0,
+              "flex": "0 0 120px",
+              "minWidth": "120px"
+            },
+            {
+              "text": "Help center",
+              "width": 0,
+              "flex": "0 0 120px",
+              "minWidth": "120px"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TabList Overflow mounts all six direct tabs before measurement",
+      "pass": true,
+      "observed": {
+        "root": "<div id=\"menulist-consumer-overflow_overflow\" class=\"bui-overflow horizontal\" style=\"width: 176px !important; min-width: 176px !important; max-width: 176px !important; flex: 0 0 176px !important;\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f3070174d\" class=\"tab-item selected\"><span>Overview</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f6469ba5a\" class=\"tab-item overflowing\"><span>Documents</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f46e7cf32\" class=\"tab-item overflowing\"><span>Activity feed</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f47c0a8a7\" class=\"tab-item overflowing\"><span>Notifications</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"fe25984c\" class=\"tab-item overflowing\"><span>Settings</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f469dc695\" class=\"tab-item overflowing\"><span>Help center</span></button><!--!-->\n    <!--!--><!--!--><!--!--><button type=\"button\" id=\"f76195387\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f43380a3\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f596f42d0\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button></div>",
+        "directTabCount": 6,
+        "overflowing": [
+          "Documents",
+          "Activity feed",
+          "Notifications",
+          "Settings",
+          "Help center"
+        ],
+        "clientWidth": 176,
+        "scrollWidth": 176,
+        "computedWidth": "176px",
+        "flex": "0 0 176px",
+        "minWidth": "176px",
+        "items": [
+          {
+            "text": "Overview",
+            "width": 120,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Documents",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Activity feed",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Notifications",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Settings",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Help center",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TabList Overflow fixture pins a 176px root and 120px tab basis",
+      "pass": true,
+      "observed": {
+        "root": "<div id=\"menulist-consumer-overflow_overflow\" class=\"bui-overflow horizontal\" style=\"width: 176px !important; min-width: 176px !important; max-width: 176px !important; flex: 0 0 176px !important;\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f3070174d\" class=\"tab-item selected\"><span>Overview</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f6469ba5a\" class=\"tab-item overflowing\"><span>Documents</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f46e7cf32\" class=\"tab-item overflowing\"><span>Activity feed</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f47c0a8a7\" class=\"tab-item overflowing\"><span>Notifications</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"fe25984c\" class=\"tab-item overflowing\"><span>Settings</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f469dc695\" class=\"tab-item overflowing\"><span>Help center</span></button><!--!-->\n    <!--!--><!--!--><!--!--><button type=\"button\" id=\"f76195387\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f43380a3\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f596f42d0\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button></div>",
+        "directTabCount": 6,
+        "overflowing": [
+          "Documents",
+          "Activity feed",
+          "Notifications",
+          "Settings",
+          "Help center"
+        ],
+        "clientWidth": 176,
+        "scrollWidth": 176,
+        "computedWidth": "176px",
+        "flex": "0 0 176px",
+        "minWidth": "176px",
+        "items": [
+          {
+            "text": "Overview",
+            "width": 120,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Documents",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Activity feed",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Notifications",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Settings",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Help center",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TabList Overflow hides trailing tabs and exposes its overflow trigger",
+      "pass": true,
+      "observed": {
+        "root": "<div id=\"menulist-consumer-overflow_overflow\" class=\"bui-overflow horizontal\" style=\"width: 176px !important; min-width: 176px !important; max-width: 176px !important; flex: 0 0 176px !important;\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f3070174d\" class=\"tab-item selected\"><span>Overview</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f6469ba5a\" class=\"tab-item overflowing\"><span>Documents</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f46e7cf32\" class=\"tab-item overflowing\"><span>Activity feed</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f47c0a8a7\" class=\"tab-item overflowing\"><span>Notifications</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"fe25984c\" class=\"tab-item overflowing\"><span>Settings</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f469dc695\" class=\"tab-item overflowing\"><span>Help center</span></button><!--!-->\n    <!--!--><!--!--><!--!--><button type=\"button\" id=\"f76195387\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f43380a3\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f596f42d0\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button></div>",
+        "directTabCount": 6,
+        "overflowing": [
+          "Documents",
+          "Activity feed",
+          "Notifications",
+          "Settings",
+          "Help center"
+        ],
+        "clientWidth": 176,
+        "scrollWidth": 176,
+        "computedWidth": "176px",
+        "flex": "0 0 176px",
+        "minWidth": "176px",
+        "items": [
+          {
+            "text": "Overview",
+            "width": 120,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Documents",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Activity feed",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Notifications",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Settings",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          },
+          {
+            "text": "Help center",
+            "width": 0,
+            "flex": "0 0 120px",
+            "minWidth": "120px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Toolbar consumer renders one semantic MenuList and expected command",
+      "pass": true,
+      "observed": {
+        "surfaceId": "f2a096d16_surface",
+        "menuId": "fbf0ffde",
+        "role": "menu",
+        "label": "Menu",
+        "labelledBy": null,
+        "items": [
+          {
+            "text": "Document 1",
+            "disabled": null
+          },
+          {
+            "text": "Document 2",
+            "disabled": null
+          },
+          {
+            "text": "Document 3",
+            "disabled": null
+          }
+        ],
+        "activeInside": true,
+        "activeText": "Document 1",
+        "activeId": "f3dace1d2"
+      }
+    },
+    {
+      "name": "Toolbar consumer begins with focus inside its menu surface",
+      "pass": true,
+      "observed": {
+        "focusEvents": [
+          {
+            "type": "in",
+            "time": 1325.6000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 1388.5,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 1388.6000000089407,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          }
+        ],
+        "focused": "<div id=\"f3dace1d2\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Document 1</div></div>",
+        "focusedTag": "DIV",
+        "focusedId": "f3dace1d2",
+        "focusedClass": "menu-item ",
+        "focusedText": "Document 1",
+        "activeMenuItem": "<div id=\"f3dace1d2\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Document 1</div></div>",
+        "surfaces": [
+          {
+            "id": "f2a096d16_surface",
+            "menu": "Menu",
+            "expanded": "true"
+          }
+        ],
+        "triggerStates": [
+          {
+            "id": "f70c640b3",
+            "text": "File actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f46614711",
+            "text": "Bottom start",
+            "expanded": "false"
+          },
+          {
+            "id": "f501fca1c",
+            "text": "Top end",
+            "expanded": "false"
+          },
+          {
+            "id": "f357e02fd",
+            "text": "Right start",
+            "expanded": "false"
+          },
+          {
+            "id": "f6f63001",
+            "text": "More actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f5884aad0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f7dd6e8a3",
+            "text": "گزینه‌های سند",
+            "expanded": "false"
+          },
+          {
+            "id": "f2a096d16",
+            "text": "",
+            "expanded": "true"
+          },
+          {
+            "id": "f4e9503c0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f6b94da12",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f422f4934",
+            "text": "Backward",
+            "expanded": "false"
+          },
+          {
+            "id": "f80502c8",
+            "text": "Forward",
+            "expanded": "false"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Toolbar consumer participates in shared ArrowDown menu focus navigation",
+      "pass": true,
+      "observed": {
+        "before": {
+          "focusEvents": [
+            {
+              "type": "in",
+              "time": 1325.6000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 1388.5,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 1388.6000000089407,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            }
+          ],
+          "focused": "<div id=\"f3dace1d2\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Document 1</div></div>",
+          "focusedTag": "DIV",
+          "focusedId": "f3dace1d2",
+          "focusedClass": "menu-item ",
+          "focusedText": "Document 1",
+          "activeMenuItem": "<div id=\"f3dace1d2\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Document 1</div></div>",
+          "surfaces": [
+            {
+              "id": "f2a096d16_surface",
+              "menu": "Menu",
+              "expanded": "true"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "true"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        },
+        "after": {
+          "focusInside": true,
+          "activeText": "Document 2",
+          "activeIndex": 1,
+          "count": 3,
+          "focusTag": "DIV",
+          "focusId": "f305f7a82",
+          "focusClass": "menu-item ",
+          "focusOuter": "<div id=\"f305f7a82\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Document 2</div></div>",
+          "activeMenuItem": "<div id=\"f305f7a82\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Document 2</div></div>",
+          "surfaces": [
+            {
+              "id": "f2a096d16_surface",
+              "menu": "Menu"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "true"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Overflow consumer renders one semantic MenuList and expected command",
+      "pass": true,
+      "observed": {
+        "surfaceId": "f76195387_surface",
+        "menuId": "f3551cbac",
+        "role": "menu",
+        "label": "Menu",
+        "labelledBy": null,
+        "items": [
+          {
+            "text": "Overview",
+            "disabled": null
+          },
+          {
+            "text": "Documents",
+            "disabled": null
+          },
+          {
+            "text": "Activity feed",
+            "disabled": null
+          },
+          {
+            "text": "Notifications",
+            "disabled": null
+          },
+          {
+            "text": "Settings",
+            "disabled": null
+          },
+          {
+            "text": "Help center",
+            "disabled": null
+          }
+        ],
+        "activeInside": true,
+        "activeText": "Documents",
+        "activeId": "f2e5fca61"
+      }
+    },
+    {
+      "name": "Overflow consumer begins with focus inside its menu surface",
+      "pass": true,
+      "observed": {
+        "focusEvents": [
+          {
+            "type": "in",
+            "time": 1325.6000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 1388.5,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 1388.6000000089407,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1603,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1603,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1890.7000000029802,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1890.7999999970198,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2074.1000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2074.1000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2124.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2124.5,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          }
+        ],
+        "focused": "<div id=\"f2e5fca61\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Documents</div></div>",
+        "focusedTag": "DIV",
+        "focusedId": "f2e5fca61",
+        "focusedClass": "menu-item overflowing",
+        "focusedText": "Documents",
+        "activeMenuItem": "<div id=\"f2e5fca61\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Documents</div></div>",
+        "surfaces": [
+          {
+            "id": "f76195387_surface",
+            "menu": "Menu",
+            "expanded": "true"
+          }
+        ],
+        "triggerStates": [
+          {
+            "id": "f70c640b3",
+            "text": "File actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f46614711",
+            "text": "Bottom start",
+            "expanded": "false"
+          },
+          {
+            "id": "f501fca1c",
+            "text": "Top end",
+            "expanded": "false"
+          },
+          {
+            "id": "f357e02fd",
+            "text": "Right start",
+            "expanded": "false"
+          },
+          {
+            "id": "f6f63001",
+            "text": "More actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f5884aad0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f7dd6e8a3",
+            "text": "گزینه‌های سند",
+            "expanded": "false"
+          },
+          {
+            "id": "f2a096d16",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f4e9503c0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f6b94da12",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f422f4934",
+            "text": "Backward",
+            "expanded": "false"
+          },
+          {
+            "id": "f80502c8",
+            "text": "Forward",
+            "expanded": "false"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overflow consumer participates in shared ArrowDown menu focus navigation",
+      "pass": true,
+      "observed": {
+        "before": {
+          "focusEvents": [
+            {
+              "type": "in",
+              "time": 1325.6000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 1388.5,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 1388.6000000089407,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1603,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1603,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1890.7000000029802,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1890.7999999970198,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2074.1000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2074.1000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2124.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2124.5,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            }
+          ],
+          "focused": "<div id=\"f2e5fca61\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Documents</div></div>",
+          "focusedTag": "DIV",
+          "focusedId": "f2e5fca61",
+          "focusedClass": "menu-item overflowing",
+          "focusedText": "Documents",
+          "activeMenuItem": "<div id=\"f2e5fca61\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Documents</div></div>",
+          "surfaces": [
+            {
+              "id": "f76195387_surface",
+              "menu": "Menu",
+              "expanded": "true"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        },
+        "after": {
+          "focusInside": true,
+          "activeText": "Activity feed",
+          "activeIndex": 2,
+          "count": 6,
+          "focusTag": "DIV",
+          "focusId": "f7fbcde74",
+          "focusClass": "menu-item overflowing",
+          "focusOuter": "<div id=\"f7fbcde74\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity feed</div></div>",
+          "activeMenuItem": "<div id=\"f7fbcde74\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity feed</div></div>",
+          "surfaces": [
+            {
+              "id": "f76195387_surface",
+              "menu": "Menu"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dock activates a panel with a real action header",
+      "pass": true,
+      "observed": [
+        {
+          "text": "",
+          "aria": null,
+          "cls": "bui-button icon subtle small ",
+          "describedBy": null
+        },
+        {
+          "text": "",
+          "aria": null,
+          "cls": "bui-button icon subtle small ",
+          "describedBy": null
+        }
+      ]
+    },
+    {
+      "name": "Dock consumer renders one semantic MenuList and expected command",
+      "pass": true,
+      "observed": {
+        "surfaceId": "f538296c3_surface",
+        "menuId": "f10146a70",
+        "role": "menu",
+        "label": "Menu",
+        "labelledBy": null,
+        "items": [
+          {
+            "text": "Left",
+            "disabled": null
+          },
+          {
+            "text": "Right",
+            "disabled": null
+          },
+          {
+            "text": "Top",
+            "disabled": null
+          },
+          {
+            "text": "Pinned",
+            "disabled": null
+          },
+          {
+            "text": "Floating",
+            "disabled": null
+          }
+        ],
+        "activeInside": true,
+        "activeText": "Left",
+        "activeId": "f41b6982d"
+      }
+    },
+    {
+      "name": "Dock consumer begins with focus inside its menu surface",
+      "pass": true,
+      "observed": {
+        "focusEvents": [
+          {
+            "type": "in",
+            "time": 1325.6000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 1388.5,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 1388.6000000089407,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1603,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1603,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1890.7000000029802,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1890.7999999970198,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2074.1000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2074.1000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2124.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2124.5,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "out",
+            "time": 2331.1000000089407,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "in",
+            "time": 2331.1000000089407,
+            "id": "f7fbcde74",
+            "tag": "DIV",
+            "text": "Activity feed",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "out",
+            "time": 2688.4000000059605,
+            "id": "f7fbcde74",
+            "tag": "DIV",
+            "text": "Activity feed",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "in",
+            "time": 2688.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2868.9000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2869,
+            "id": "fa407a0c",
+            "tag": "BUTTON",
+            "text": "Toggle Dynamic Panels",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3109.6000000089407,
+            "id": "fa407a0c",
+            "tag": "BUTTON",
+            "text": "Toggle Dynamic Panels",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3109.6000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3193.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3193.4000000059605,
+            "id": "f27d84af6",
+            "tag": "BUTTON",
+            "text": "Activate Panel 7",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3460.4000000059605,
+            "id": "f27d84af6",
+            "tag": "BUTTON",
+            "text": "Activate Panel 7",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3460.6000000089407,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3506.4000000059605,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3506.5,
+            "id": "f41b6982d",
+            "tag": "DIV",
+            "text": "Left",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          }
+        ],
+        "focused": "<div id=\"f41b6982d\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">Left</div></div>",
+        "focusedTag": "DIV",
+        "focusedId": "f41b6982d",
+        "focusedClass": "menu-item ",
+        "focusedText": "Left",
+        "activeMenuItem": "<div id=\"f41b6982d\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">Left</div></div>",
+        "surfaces": [
+          {
+            "id": "f538296c3_surface",
+            "menu": "Menu",
+            "expanded": "true"
+          }
+        ],
+        "triggerStates": [
+          {
+            "id": "f70c640b3",
+            "text": "File actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f46614711",
+            "text": "Bottom start",
+            "expanded": "false"
+          },
+          {
+            "id": "f501fca1c",
+            "text": "Top end",
+            "expanded": "false"
+          },
+          {
+            "id": "f357e02fd",
+            "text": "Right start",
+            "expanded": "false"
+          },
+          {
+            "id": "f6f63001",
+            "text": "More actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f5884aad0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f7dd6e8a3",
+            "text": "گزینه‌های سند",
+            "expanded": "false"
+          },
+          {
+            "id": "f2a096d16",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f4e9503c0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f538296c3",
+            "text": "",
+            "expanded": "true"
+          },
+          {
+            "id": "f6b94da12",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f422f4934",
+            "text": "Backward",
+            "expanded": "false"
+          },
+          {
+            "id": "f80502c8",
+            "text": "Forward",
+            "expanded": "false"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dock consumer participates in shared ArrowDown menu focus navigation",
+      "pass": true,
+      "observed": {
+        "before": {
+          "focusEvents": [
+            {
+              "type": "in",
+              "time": 1325.6000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 1388.5,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 1388.6000000089407,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1603,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1603,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1890.7000000029802,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1890.7999999970198,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2074.1000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2074.1000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2124.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2124.5,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "out",
+              "time": 2331.1000000089407,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "in",
+              "time": 2331.1000000089407,
+              "id": "f7fbcde74",
+              "tag": "DIV",
+              "text": "Activity feed",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "out",
+              "time": 2688.4000000059605,
+              "id": "f7fbcde74",
+              "tag": "DIV",
+              "text": "Activity feed",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "in",
+              "time": 2688.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2868.9000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2869,
+              "id": "fa407a0c",
+              "tag": "BUTTON",
+              "text": "Toggle Dynamic Panels",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3109.6000000089407,
+              "id": "fa407a0c",
+              "tag": "BUTTON",
+              "text": "Toggle Dynamic Panels",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3109.6000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3193.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3193.4000000059605,
+              "id": "f27d84af6",
+              "tag": "BUTTON",
+              "text": "Activate Panel 7",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3460.4000000059605,
+              "id": "f27d84af6",
+              "tag": "BUTTON",
+              "text": "Activate Panel 7",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3460.6000000089407,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3506.4000000059605,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3506.5,
+              "id": "f41b6982d",
+              "tag": "DIV",
+              "text": "Left",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            }
+          ],
+          "focused": "<div id=\"f41b6982d\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">Left</div></div>",
+          "focusedTag": "DIV",
+          "focusedId": "f41b6982d",
+          "focusedClass": "menu-item ",
+          "focusedText": "Left",
+          "activeMenuItem": "<div id=\"f41b6982d\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">Left</div></div>",
+          "surfaces": [
+            {
+              "id": "f538296c3_surface",
+              "menu": "Menu",
+              "expanded": "true"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f538296c3",
+              "text": "",
+              "expanded": "true"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        },
+        "after": {
+          "focusInside": true,
+          "activeText": "Right",
+          "activeIndex": 1,
+          "count": 5,
+          "focusTag": "DIV",
+          "focusId": "f13c5799a",
+          "focusClass": "menu-item ",
+          "focusOuter": "<div id=\"f13c5799a\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4c6561cc\" class=\"bui-icon icon-ic_fluent_checkmark_20_regular checked\"></i><div class=\"title\">Right</div></div>",
+          "activeMenuItem": "<div id=\"f13c5799a\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4c6561cc\" class=\"bui-icon icon-ic_fluent_checkmark_20_regular checked\"></i><div class=\"title\">Right</div></div>",
+          "surfaces": [
+            {
+              "id": "f538296c3_surface",
+              "menu": "Menu"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f538296c3",
+              "text": "",
+              "expanded": "true"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Drawing consumer exposes its LineThickness dropdown command",
+      "pass": true,
+      "observed": [
+        {
+          "text": "",
+          "id": "f49c80ffd",
+          "cls": "bui-toolbar-button icon toggled",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f46148af7",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f5194241e",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f7767912f",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f1f83f83f",
+          "cls": "bui-toolbar-button icon",
+          "icons": [
+            "bui-icon icon-ic_fluent_line_20_filled active-icon",
+            "bui-icon icon-ic_fluent_line_20_regular icon"
+          ]
+        },
+        {
+          "text": "",
+          "id": "f327cab05",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f14495c78",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f14fd1922",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f152fd5c5",
+          "cls": "bui-toolbar-button icon",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f2bd3966a",
+          "cls": "bui-button icon transparent overflow-button align-self-center",
+          "icons": []
+        },
+        {
+          "text": "",
+          "id": "f6b94da12",
+          "cls": "bui-button icon ",
+          "icons": [
+            "bui-icon icon-ic_fluent_line_thickness_20_filled active-icon",
+            "bui-icon icon-ic_fluent_line_thickness_20_regular icon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drawing consumer renders one semantic MenuList and expected command",
+      "pass": true,
+      "observed": {
+        "surfaceId": "f6b94da12_surface",
+        "menuId": "f83915a8",
+        "role": "menu",
+        "label": "Menu",
+        "labelledBy": null,
+        "items": [
+          {
+            "text": "0",
+            "disabled": null
+          },
+          {
+            "text": "1",
+            "disabled": null
+          },
+          {
+            "text": "2",
+            "disabled": null
+          },
+          {
+            "text": "3",
+            "disabled": null
+          },
+          {
+            "text": "4",
+            "disabled": null
+          },
+          {
+            "text": "5",
+            "disabled": null
+          }
+        ],
+        "activeInside": true,
+        "activeText": "0",
+        "activeId": "f44e235bb"
+      }
+    },
+    {
+      "name": "Drawing consumer begins with focus inside its menu surface",
+      "pass": true,
+      "observed": {
+        "focusEvents": [
+          {
+            "type": "in",
+            "time": 1325.6000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 1388.5,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 1388.6000000089407,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1603,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1603,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1890.7000000029802,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1890.7999999970198,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2074.1000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2074.1000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2124.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2124.5,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "out",
+            "time": 2331.1000000089407,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "in",
+            "time": 2331.1000000089407,
+            "id": "f7fbcde74",
+            "tag": "DIV",
+            "text": "Activity feed",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "out",
+            "time": 2688.4000000059605,
+            "id": "f7fbcde74",
+            "tag": "DIV",
+            "text": "Activity feed",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "in",
+            "time": 2688.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2868.9000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2869,
+            "id": "fa407a0c",
+            "tag": "BUTTON",
+            "text": "Toggle Dynamic Panels",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3109.6000000089407,
+            "id": "fa407a0c",
+            "tag": "BUTTON",
+            "text": "Toggle Dynamic Panels",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3109.6000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3193.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3193.4000000059605,
+            "id": "f27d84af6",
+            "tag": "BUTTON",
+            "text": "Activate Panel 7",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3460.4000000059605,
+            "id": "f27d84af6",
+            "tag": "BUTTON",
+            "text": "Activate Panel 7",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3460.6000000089407,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3506.4000000059605,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3506.5,
+            "id": "f41b6982d",
+            "tag": "DIV",
+            "text": "Left",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "out",
+            "time": 3726,
+            "id": "f41b6982d",
+            "tag": "DIV",
+            "text": "Left",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "in",
+            "time": 3726.2000000029802,
+            "id": "f13c5799a",
+            "tag": "DIV",
+            "text": "Right",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "out",
+            "time": 4071.2000000029802,
+            "id": "f13c5799a",
+            "tag": "DIV",
+            "text": "Right",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "in",
+            "time": 4071.4000000059605,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 4249.79999999702,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 4249.9000000059605,
+            "id": "f6b94da12",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 4257,
+            "id": "f6b94da12",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 4257.100000008941,
+            "id": "f44e235bb",
+            "tag": "DIV",
+            "text": "0",
+            "className": "menu-item ",
+            "menuId": "f83915a8",
+            "surfaceId": "f6b94da12_surface"
+          }
+        ],
+        "focused": "<div id=\"f44e235bb\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">0</div></div>",
+        "focusedTag": "DIV",
+        "focusedId": "f44e235bb",
+        "focusedClass": "menu-item ",
+        "focusedText": "0",
+        "activeMenuItem": "<div id=\"f44e235bb\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">0</div></div>",
+        "surfaces": [
+          {
+            "id": "f6b94da12_surface",
+            "menu": "Menu",
+            "expanded": "true"
+          }
+        ],
+        "triggerStates": [
+          {
+            "id": "f70c640b3",
+            "text": "File actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f46614711",
+            "text": "Bottom start",
+            "expanded": "false"
+          },
+          {
+            "id": "f501fca1c",
+            "text": "Top end",
+            "expanded": "false"
+          },
+          {
+            "id": "f357e02fd",
+            "text": "Right start",
+            "expanded": "false"
+          },
+          {
+            "id": "f6f63001",
+            "text": "More actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f5884aad0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f7dd6e8a3",
+            "text": "گزینه‌های سند",
+            "expanded": "false"
+          },
+          {
+            "id": "f2a096d16",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f4e9503c0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f538296c3",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f6b94da12",
+            "text": "",
+            "expanded": "true"
+          },
+          {
+            "id": "f422f4934",
+            "text": "Backward",
+            "expanded": "false"
+          },
+          {
+            "id": "f80502c8",
+            "text": "Forward",
+            "expanded": "false"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Drawing consumer participates in shared ArrowDown menu focus navigation",
+      "pass": true,
+      "observed": {
+        "before": {
+          "focusEvents": [
+            {
+              "type": "in",
+              "time": 1325.6000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 1388.5,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 1388.6000000089407,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1603,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1603,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1890.7000000029802,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1890.7999999970198,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2074.1000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2074.1000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2124.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2124.5,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "out",
+              "time": 2331.1000000089407,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "in",
+              "time": 2331.1000000089407,
+              "id": "f7fbcde74",
+              "tag": "DIV",
+              "text": "Activity feed",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "out",
+              "time": 2688.4000000059605,
+              "id": "f7fbcde74",
+              "tag": "DIV",
+              "text": "Activity feed",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "in",
+              "time": 2688.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2868.9000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2869,
+              "id": "fa407a0c",
+              "tag": "BUTTON",
+              "text": "Toggle Dynamic Panels",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3109.6000000089407,
+              "id": "fa407a0c",
+              "tag": "BUTTON",
+              "text": "Toggle Dynamic Panels",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3109.6000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3193.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3193.4000000059605,
+              "id": "f27d84af6",
+              "tag": "BUTTON",
+              "text": "Activate Panel 7",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3460.4000000059605,
+              "id": "f27d84af6",
+              "tag": "BUTTON",
+              "text": "Activate Panel 7",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3460.6000000089407,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3506.4000000059605,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3506.5,
+              "id": "f41b6982d",
+              "tag": "DIV",
+              "text": "Left",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "out",
+              "time": 3726,
+              "id": "f41b6982d",
+              "tag": "DIV",
+              "text": "Left",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "in",
+              "time": 3726.2000000029802,
+              "id": "f13c5799a",
+              "tag": "DIV",
+              "text": "Right",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "out",
+              "time": 4071.2000000029802,
+              "id": "f13c5799a",
+              "tag": "DIV",
+              "text": "Right",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "in",
+              "time": 4071.4000000059605,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 4249.79999999702,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 4249.9000000059605,
+              "id": "f6b94da12",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 4257,
+              "id": "f6b94da12",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 4257.100000008941,
+              "id": "f44e235bb",
+              "tag": "DIV",
+              "text": "0",
+              "className": "menu-item ",
+              "menuId": "f83915a8",
+              "surfaceId": "f6b94da12_surface"
+            }
+          ],
+          "focused": "<div id=\"f44e235bb\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">0</div></div>",
+          "focusedTag": "DIV",
+          "focusedId": "f44e235bb",
+          "focusedClass": "menu-item ",
+          "focusedText": "0",
+          "activeMenuItem": "<div id=\"f44e235bb\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i class=\"checked\" aria-hidden=\"true\"></i><div class=\"title\">0</div></div>",
+          "surfaces": [
+            {
+              "id": "f6b94da12_surface",
+              "menu": "Menu",
+              "expanded": "true"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f538296c3",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "true"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        },
+        "after": {
+          "focusInside": true,
+          "activeText": "1",
+          "activeIndex": 1,
+          "count": 6,
+          "focusTag": "DIV",
+          "focusId": "f2908a22b",
+          "focusClass": "menu-item ",
+          "focusOuter": "<div id=\"f2908a22b\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7b46e28d\" class=\"bui-icon icon-ic_fluent_checkmark_20_regular checked\"></i><div class=\"title\">1</div></div>",
+          "activeMenuItem": "<div id=\"f2908a22b\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7b46e28d\" class=\"bui-icon icon-ic_fluent_checkmark_20_regular checked\"></i><div class=\"title\">1</div></div>",
+          "surfaces": [
+            {
+              "id": "f6b94da12_surface",
+              "menu": "Menu"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f538296c3",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "true"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Menu consumer renders one semantic MenuList and expected command",
+      "pass": true,
+      "observed": {
+        "surfaceId": "f70c640b3_surface",
+        "menuId": "f610a8472",
+        "role": "menu",
+        "label": "File commands",
+        "labelledBy": null,
+        "items": [
+          {
+            "text": "New document",
+            "disabled": null
+          },
+          {
+            "text": "Open…",
+            "disabled": null
+          },
+          {
+            "text": "Save",
+            "disabled": null
+          },
+          {
+            "text": "Help center",
+            "disabled": null
+          }
+        ],
+        "activeInside": true,
+        "activeText": "New document",
+        "activeId": "fa5f4526"
+      }
+    },
+    {
+      "name": "Menu consumer begins with focus inside its menu surface",
+      "pass": true,
+      "observed": {
+        "focusEvents": [
+          {
+            "type": "in",
+            "time": 1325.6000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 1388.5,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 1388.6000000089407,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1603,
+            "id": "f3dace1d2",
+            "tag": "DIV",
+            "text": "Document 1",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1603,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "out",
+            "time": 1890.7000000029802,
+            "id": "f305f7a82",
+            "tag": "DIV",
+            "text": "Document 2",
+            "className": "menu-item ",
+            "menuId": "fbf0ffde",
+            "surfaceId": "f2a096d16_surface"
+          },
+          {
+            "type": "in",
+            "time": 1890.7999999970198,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2074.1000000089407,
+            "id": "f2a096d16",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-toolbar-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2074.1000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2124.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2124.5,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "out",
+            "time": 2331.1000000089407,
+            "id": "f2e5fca61",
+            "tag": "DIV",
+            "text": "Documents",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "in",
+            "time": 2331.1000000089407,
+            "id": "f7fbcde74",
+            "tag": "DIV",
+            "text": "Activity feed",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "out",
+            "time": 2688.4000000059605,
+            "id": "f7fbcde74",
+            "tag": "DIV",
+            "text": "Activity feed",
+            "className": "menu-item overflowing",
+            "menuId": "f3551cbac",
+            "surfaceId": "f76195387_surface"
+          },
+          {
+            "type": "in",
+            "time": 2688.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 2868.9000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 2869,
+            "id": "fa407a0c",
+            "tag": "BUTTON",
+            "text": "Toggle Dynamic Panels",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3109.6000000089407,
+            "id": "fa407a0c",
+            "tag": "BUTTON",
+            "text": "Toggle Dynamic Panels",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3109.6000000089407,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3193.4000000059605,
+            "id": "f76195387",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon transparent overflow-button align-self-center",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3193.4000000059605,
+            "id": "f27d84af6",
+            "tag": "BUTTON",
+            "text": "Activate Panel 7",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3460.4000000059605,
+            "id": "f27d84af6",
+            "tag": "BUTTON",
+            "text": "Activate Panel 7",
+            "className": "bui-button d-block",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3460.6000000089407,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 3506.4000000059605,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 3506.5,
+            "id": "f41b6982d",
+            "tag": "DIV",
+            "text": "Left",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "out",
+            "time": 3726,
+            "id": "f41b6982d",
+            "tag": "DIV",
+            "text": "Left",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "in",
+            "time": 3726.2000000029802,
+            "id": "f13c5799a",
+            "tag": "DIV",
+            "text": "Right",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "out",
+            "time": 4071.2000000029802,
+            "id": "f13c5799a",
+            "tag": "DIV",
+            "text": "Right",
+            "className": "menu-item ",
+            "menuId": "f10146a70",
+            "surfaceId": "f538296c3_surface"
+          },
+          {
+            "type": "in",
+            "time": 4071.4000000059605,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 4249.79999999702,
+            "id": "f538296c3",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon subtle small ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 4249.9000000059605,
+            "id": "f6b94da12",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 4257,
+            "id": "f6b94da12",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 4257.100000008941,
+            "id": "f44e235bb",
+            "tag": "DIV",
+            "text": "0",
+            "className": "menu-item ",
+            "menuId": "f83915a8",
+            "surfaceId": "f6b94da12_surface"
+          },
+          {
+            "type": "out",
+            "time": 4509.600000008941,
+            "id": "f44e235bb",
+            "tag": "DIV",
+            "text": "0",
+            "className": "menu-item ",
+            "menuId": "f83915a8",
+            "surfaceId": "f6b94da12_surface"
+          },
+          {
+            "type": "in",
+            "time": 4509.600000008941,
+            "id": "f2908a22b",
+            "tag": "DIV",
+            "text": "1",
+            "className": "menu-item ",
+            "menuId": "f83915a8",
+            "surfaceId": "f6b94da12_surface"
+          },
+          {
+            "type": "out",
+            "time": 4901,
+            "id": "f2908a22b",
+            "tag": "DIV",
+            "text": "1",
+            "className": "menu-item ",
+            "menuId": "f83915a8",
+            "surfaceId": "f6b94da12_surface"
+          },
+          {
+            "type": "in",
+            "time": 4901.20000000298,
+            "id": "f6b94da12",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 5107.600000008941,
+            "id": "f6b94da12",
+            "tag": "BUTTON",
+            "text": "",
+            "className": "bui-button icon ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 5107.79999999702,
+            "id": "f70c640b3",
+            "tag": "BUTTON",
+            "text": "File actions",
+            "className": "bui-button ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "out",
+            "time": 5176.70000000298,
+            "id": "f70c640b3",
+            "tag": "BUTTON",
+            "text": "File actions",
+            "className": "bui-button ",
+            "menuId": "",
+            "surfaceId": ""
+          },
+          {
+            "type": "in",
+            "time": 5176.9000000059605,
+            "id": "fa5f4526",
+            "tag": "DIV",
+            "text": "New document",
+            "className": "menu-item ",
+            "menuId": "f610a8472",
+            "surfaceId": "f70c640b3_surface"
+          }
+        ],
+        "focused": "<div id=\"fa5f4526\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f297bf6ad\" class=\"bui-icon icon-ic_fluent_document_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2b95743a\" class=\"bui-icon icon-ic_fluent_document_add_20_regular icon\"></i><div class=\"title\">New document</div></div>",
+        "focusedTag": "DIV",
+        "focusedId": "fa5f4526",
+        "focusedClass": "menu-item ",
+        "focusedText": "New document",
+        "activeMenuItem": "<div id=\"fa5f4526\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f297bf6ad\" class=\"bui-icon icon-ic_fluent_document_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2b95743a\" class=\"bui-icon icon-ic_fluent_document_add_20_regular icon\"></i><div class=\"title\">New document</div></div>",
+        "surfaces": [
+          {
+            "id": "f70c640b3_surface",
+            "menu": "File commands",
+            "expanded": "true"
+          }
+        ],
+        "triggerStates": [
+          {
+            "id": "f70c640b3",
+            "text": "File actions",
+            "expanded": "true"
+          },
+          {
+            "id": "f46614711",
+            "text": "Bottom start",
+            "expanded": "false"
+          },
+          {
+            "id": "f501fca1c",
+            "text": "Top end",
+            "expanded": "false"
+          },
+          {
+            "id": "f357e02fd",
+            "text": "Right start",
+            "expanded": "false"
+          },
+          {
+            "id": "f6f63001",
+            "text": "More actions",
+            "expanded": "false"
+          },
+          {
+            "id": "f5884aad0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f7dd6e8a3",
+            "text": "گزینه‌های سند",
+            "expanded": "false"
+          },
+          {
+            "id": "f2a096d16",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f4e9503c0",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f538296c3",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f6b94da12",
+            "text": "",
+            "expanded": "false"
+          },
+          {
+            "id": "f422f4934",
+            "text": "Backward",
+            "expanded": "false"
+          },
+          {
+            "id": "f80502c8",
+            "text": "Forward",
+            "expanded": "false"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Menu consumer participates in shared ArrowDown menu focus navigation",
+      "pass": true,
+      "observed": {
+        "before": {
+          "focusEvents": [
+            {
+              "type": "in",
+              "time": 1325.6000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 1388.5,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 1388.6000000089407,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1603,
+              "id": "f3dace1d2",
+              "tag": "DIV",
+              "text": "Document 1",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1603,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "out",
+              "time": 1890.7000000029802,
+              "id": "f305f7a82",
+              "tag": "DIV",
+              "text": "Document 2",
+              "className": "menu-item ",
+              "menuId": "fbf0ffde",
+              "surfaceId": "f2a096d16_surface"
+            },
+            {
+              "type": "in",
+              "time": 1890.7999999970198,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2074.1000000089407,
+              "id": "f2a096d16",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-toolbar-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2074.1000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2124.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2124.5,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "out",
+              "time": 2331.1000000089407,
+              "id": "f2e5fca61",
+              "tag": "DIV",
+              "text": "Documents",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "in",
+              "time": 2331.1000000089407,
+              "id": "f7fbcde74",
+              "tag": "DIV",
+              "text": "Activity feed",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "out",
+              "time": 2688.4000000059605,
+              "id": "f7fbcde74",
+              "tag": "DIV",
+              "text": "Activity feed",
+              "className": "menu-item overflowing",
+              "menuId": "f3551cbac",
+              "surfaceId": "f76195387_surface"
+            },
+            {
+              "type": "in",
+              "time": 2688.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 2868.9000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 2869,
+              "id": "fa407a0c",
+              "tag": "BUTTON",
+              "text": "Toggle Dynamic Panels",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3109.6000000089407,
+              "id": "fa407a0c",
+              "tag": "BUTTON",
+              "text": "Toggle Dynamic Panels",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3109.6000000089407,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3193.4000000059605,
+              "id": "f76195387",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon transparent overflow-button align-self-center",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3193.4000000059605,
+              "id": "f27d84af6",
+              "tag": "BUTTON",
+              "text": "Activate Panel 7",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3460.4000000059605,
+              "id": "f27d84af6",
+              "tag": "BUTTON",
+              "text": "Activate Panel 7",
+              "className": "bui-button d-block",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3460.6000000089407,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 3506.4000000059605,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 3506.5,
+              "id": "f41b6982d",
+              "tag": "DIV",
+              "text": "Left",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "out",
+              "time": 3726,
+              "id": "f41b6982d",
+              "tag": "DIV",
+              "text": "Left",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "in",
+              "time": 3726.2000000029802,
+              "id": "f13c5799a",
+              "tag": "DIV",
+              "text": "Right",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "out",
+              "time": 4071.2000000029802,
+              "id": "f13c5799a",
+              "tag": "DIV",
+              "text": "Right",
+              "className": "menu-item ",
+              "menuId": "f10146a70",
+              "surfaceId": "f538296c3_surface"
+            },
+            {
+              "type": "in",
+              "time": 4071.4000000059605,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 4249.79999999702,
+              "id": "f538296c3",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon subtle small ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 4249.9000000059605,
+              "id": "f6b94da12",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 4257,
+              "id": "f6b94da12",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 4257.100000008941,
+              "id": "f44e235bb",
+              "tag": "DIV",
+              "text": "0",
+              "className": "menu-item ",
+              "menuId": "f83915a8",
+              "surfaceId": "f6b94da12_surface"
+            },
+            {
+              "type": "out",
+              "time": 4509.600000008941,
+              "id": "f44e235bb",
+              "tag": "DIV",
+              "text": "0",
+              "className": "menu-item ",
+              "menuId": "f83915a8",
+              "surfaceId": "f6b94da12_surface"
+            },
+            {
+              "type": "in",
+              "time": 4509.600000008941,
+              "id": "f2908a22b",
+              "tag": "DIV",
+              "text": "1",
+              "className": "menu-item ",
+              "menuId": "f83915a8",
+              "surfaceId": "f6b94da12_surface"
+            },
+            {
+              "type": "out",
+              "time": 4901,
+              "id": "f2908a22b",
+              "tag": "DIV",
+              "text": "1",
+              "className": "menu-item ",
+              "menuId": "f83915a8",
+              "surfaceId": "f6b94da12_surface"
+            },
+            {
+              "type": "in",
+              "time": 4901.20000000298,
+              "id": "f6b94da12",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 5107.600000008941,
+              "id": "f6b94da12",
+              "tag": "BUTTON",
+              "text": "",
+              "className": "bui-button icon ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 5107.79999999702,
+              "id": "f70c640b3",
+              "tag": "BUTTON",
+              "text": "File actions",
+              "className": "bui-button ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "out",
+              "time": 5176.70000000298,
+              "id": "f70c640b3",
+              "tag": "BUTTON",
+              "text": "File actions",
+              "className": "bui-button ",
+              "menuId": "",
+              "surfaceId": ""
+            },
+            {
+              "type": "in",
+              "time": 5176.9000000059605,
+              "id": "fa5f4526",
+              "tag": "DIV",
+              "text": "New document",
+              "className": "menu-item ",
+              "menuId": "f610a8472",
+              "surfaceId": "f70c640b3_surface"
+            }
+          ],
+          "focused": "<div id=\"fa5f4526\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f297bf6ad\" class=\"bui-icon icon-ic_fluent_document_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2b95743a\" class=\"bui-icon icon-ic_fluent_document_add_20_regular icon\"></i><div class=\"title\">New document</div></div>",
+          "focusedTag": "DIV",
+          "focusedId": "fa5f4526",
+          "focusedClass": "menu-item ",
+          "focusedText": "New document",
+          "activeMenuItem": "<div id=\"fa5f4526\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f297bf6ad\" class=\"bui-icon icon-ic_fluent_document_add_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2b95743a\" class=\"bui-icon icon-ic_fluent_document_add_20_regular icon\"></i><div class=\"title\">New document</div></div>",
+          "surfaces": [
+            {
+              "id": "f70c640b3_surface",
+              "menu": "File commands",
+              "expanded": "true"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "true"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f538296c3",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        },
+        "after": {
+          "focusInside": true,
+          "activeText": "Open…",
+          "activeIndex": 1,
+          "count": 4,
+          "focusTag": "DIV",
+          "focusId": "f5d8e5512",
+          "focusClass": "menu-item ",
+          "focusOuter": "<div id=\"f5d8e5512\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7a3b3d56\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f591bd059\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"title\">Open…</div></div>",
+          "activeMenuItem": "<div id=\"f5d8e5512\" class=\"menu-item \" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7a3b3d56\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f591bd059\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"title\">Open…</div></div>",
+          "surfaces": [
+            {
+              "id": "f70c640b3_surface",
+              "menu": "File commands"
+            }
+          ],
+          "triggerStates": [
+            {
+              "id": "f70c640b3",
+              "text": "File actions",
+              "expanded": "true"
+            },
+            {
+              "id": "f46614711",
+              "text": "Bottom start",
+              "expanded": "false"
+            },
+            {
+              "id": "f501fca1c",
+              "text": "Top end",
+              "expanded": "false"
+            },
+            {
+              "id": "f357e02fd",
+              "text": "Right start",
+              "expanded": "false"
+            },
+            {
+              "id": "f6f63001",
+              "text": "More actions",
+              "expanded": "false"
+            },
+            {
+              "id": "f5884aad0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f7dd6e8a3",
+              "text": "گزینه‌های سند",
+              "expanded": "false"
+            },
+            {
+              "id": "f2a096d16",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f4e9503c0",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f538296c3",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f6b94da12",
+              "text": "",
+              "expanded": "false"
+            },
+            {
+              "id": "f422f4934",
+              "text": "Backward",
+              "expanded": "false"
+            },
+            {
+              "id": "f80502c8",
+              "text": "Forward",
+              "expanded": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "no browser JavaScript exceptions across MenuList consumers",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no browser console warnings/errors across MenuList consumers",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no failed application network requests across MenuList consumers",
+      "pass": true,
+      "observed": []
+    }
+  ],
+  "exceptions": [],
+  "fixture": {
+    "sections": [
+      "consumer-menu",
+      "consumer-toolbar",
+      "consumer-overflow",
+      "consumer-dock",
+      "consumer-drawing"
+    ],
+    "buttons": [
+      {
+        "text": "File actions",
+        "id": "f70c640b3",
+        "cls": "bui-button ",
+        "aria": null,
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_document_20_filled active-icon",
+          "bui-icon icon-ic_fluent_document_20_regular icon"
+        ]
+      },
+      {
+        "text": "Bottom start",
+        "id": "f46614711",
+        "cls": "bui-button ",
+        "aria": null,
+        "popup": "menu",
+        "icons": []
+      },
+      {
+        "text": "Top end",
+        "id": "f501fca1c",
+        "cls": "bui-button ",
+        "aria": null,
+        "popup": "menu",
+        "icons": []
+      },
+      {
+        "text": "Right start",
+        "id": "f357e02fd",
+        "cls": "bui-button ",
+        "aria": null,
+        "popup": "menu",
+        "icons": []
+      },
+      {
+        "text": "More actions",
+        "id": "f6f63001",
+        "cls": "bui-button ",
+        "aria": null,
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+          "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f5884aad0",
+        "cls": "bui-button icon ",
+        "aria": "Account options",
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_person_circle_20_filled active-icon",
+          "bui-icon icon-ic_fluent_person_circle_20_regular icon"
+        ]
+      },
+      {
+        "text": "گزینه‌های سند",
+        "id": "f7dd6e8a3",
+        "cls": "bui-button ",
+        "aria": null,
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_document_20_filled active-icon",
+          "bui-icon icon-ic_fluent_document_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "",
+        "cls": "numeric-step-up",
+        "aria": "Increase value",
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "",
+        "cls": "numeric-step-down",
+        "aria": "Decrease value",
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "f7be99940",
+        "cls": "bui-toolbar-button icon ",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_arrow_circle_left_20_filled active-icon",
+          "bui-icon icon-ic_fluent_arrow_circle_left_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f2a096d16",
+        "cls": "bui-toolbar-button icon ",
+        "aria": "Open menu",
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_caret_down_20_filled dropdown-active-icon",
+          "bui-icon icon-ic_fluent_caret_down_20_regular dropdown-icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f4e9503c0",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_arrow_circle_right_20_filled active-icon",
+          "bui-icon icon-ic_fluent_arrow_circle_right_20_regular icon"
+        ]
+      },
+      {
+        "text": "Open",
+        "id": "f2e7a3c1a",
+        "cls": "bui-toolbar-button primary",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_folder_open_20_filled active-icon",
+          "bui-icon icon-ic_fluent_folder_open_20_regular icon"
+        ]
+      },
+      {
+        "text": "Save",
+        "id": "f725651a9",
+        "cls": "bui-toolbar-button",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_save_20_filled active-icon",
+          "bui-icon icon-ic_fluent_save_20_regular icon"
+        ]
+      },
+      {
+        "text": "Save All",
+        "id": "f12037d06",
+        "cls": "bui-toolbar-button",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_save_multiple_20_filled active-icon",
+          "bui-icon icon-ic_fluent_save_multiple_20_regular icon"
+        ]
+      },
+      {
+        "text": "Undo",
+        "id": "f2c4072b5",
+        "cls": "bui-toolbar-button overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_arrow_undo_20_filled active-icon",
+          "bui-icon icon-ic_fluent_arrow_undo_20_regular icon"
+        ]
+      },
+      {
+        "text": "Redo",
+        "id": "f122a66e7",
+        "cls": "bui-toolbar-button overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_arrow_redo_20_filled active-icon",
+          "bui-icon icon-ic_fluent_arrow_redo_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f4081cc12",
+        "cls": "bui-toolbar-button icon subtle overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_cut_20_filled active-icon",
+          "bui-icon icon-ic_fluent_cut_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f3e16aca1",
+        "cls": "bui-toolbar-button icon subtle overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_copy_20_filled active-icon",
+          "bui-icon icon-ic_fluent_copy_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f1a6d9ea0",
+        "cls": "bui-toolbar-button icon subtle overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_clipboard_paste_20_filled active-icon",
+          "bui-icon icon-ic_fluent_clipboard_paste_20_regular icon"
+        ]
+      },
+      {
+        "text": "Quick Actions",
+        "id": "f6633e944",
+        "cls": "bui-toolbar-button overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "f58c3b6e1",
+        "cls": "bui-button icon transparent overflow-button align-self-center",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+          "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "",
+        "cls": "numeric-step-up",
+        "aria": "Increase value",
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "",
+        "cls": "numeric-step-down",
+        "aria": "Decrease value",
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "Open",
+        "id": "f12a1dcc4",
+        "cls": "bui-toolbar-button primary",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_folder_open_20_filled active-icon",
+          "bui-icon icon-ic_fluent_folder_open_20_regular icon"
+        ]
+      },
+      {
+        "text": "Save",
+        "id": "f13bf4050",
+        "cls": "bui-toolbar-button",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_save_20_filled active-icon",
+          "bui-icon icon-ic_fluent_save_20_regular icon"
+        ]
+      },
+      {
+        "text": "Save All",
+        "id": "f2968dc03",
+        "cls": "bui-toolbar-button",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_save_multiple_20_filled active-icon",
+          "bui-icon icon-ic_fluent_save_multiple_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f14c6fdd2",
+        "cls": "bui-toolbar-button icon subtle",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_cut_20_filled active-icon",
+          "bui-icon icon-ic_fluent_cut_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f3debc010",
+        "cls": "bui-toolbar-button icon subtle",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_copy_20_filled active-icon",
+          "bui-icon icon-ic_fluent_copy_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f468bb988",
+        "cls": "bui-toolbar-button icon subtle",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_clipboard_paste_20_filled active-icon",
+          "bui-icon icon-ic_fluent_clipboard_paste_20_regular icon"
+        ]
+      },
+      {
+        "text": "Quick Actions",
+        "id": "f6390dde7",
+        "cls": "bui-toolbar-button overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "f5d0b3a8",
+        "cls": "bui-button icon transparent overflow-button align-self-center",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+          "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+        ]
+      },
+      {
+        "text": "Overview",
+        "id": "f3070174d",
+        "cls": "tab-item selected",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "Documents",
+        "id": "f6469ba5a",
+        "cls": "tab-item overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "Activity feed",
+        "id": "f46e7cf32",
+        "cls": "tab-item overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "Notifications",
+        "id": "f47c0a8a7",
+        "cls": "tab-item overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "Settings",
+        "id": "fe25984c",
+        "cls": "tab-item overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "Help center",
+        "id": "f469dc695",
+        "cls": "tab-item overflowing",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "f76195387",
+        "cls": "bui-button icon transparent overflow-button align-self-center",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+          "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+        ]
+      },
+      {
+        "text": "Toggle Dynamic Panels",
+        "id": "fa407a0c",
+        "cls": "bui-button d-block",
+        "aria": null,
+        "popup": null,
+        "icons": []
+      },
+      {
+        "text": "",
+        "id": "f49c80ffd",
+        "cls": "bui-toolbar-button icon toggled",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_cursor_20_filled active-icon",
+          "bui-icon icon-ic_fluent_cursor_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f46148af7",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_circle_hint_cursor_20_filled active-icon",
+          "bui-icon icon-ic_fluent_circle_hint_cursor_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f5194241e",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_arrow_undo_20_filled active-icon",
+          "bui-icon icon-ic_fluent_arrow_undo_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f7767912f",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_arrow_redo_20_filled active-icon",
+          "bui-icon icon-ic_fluent_arrow_redo_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f1f83f83f",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_line_20_filled active-icon",
+          "bui-icon icon-ic_fluent_line_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f327cab05",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_rectangle_landscape_20_filled active-icon",
+          "bui-icon icon-ic_fluent_rectangle_landscape_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f14495c78",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_circle_20_filled active-icon",
+          "bui-icon icon-ic_fluent_circle_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f14fd1922",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_diamond_20_filled active-icon",
+          "bui-icon icon-ic_fluent_diamond_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f152fd5c5",
+        "cls": "bui-toolbar-button icon",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_ink_stroke_20_filled active-icon",
+          "bui-icon icon-ic_fluent_ink_stroke_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f2bd3966a",
+        "cls": "bui-button icon transparent overflow-button align-self-center",
+        "aria": null,
+        "popup": null,
+        "icons": [
+          "bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon",
+          "bui-icon icon-ic_fluent_more_horizontal_20_regular icon"
+        ]
+      },
+      {
+        "text": "",
+        "id": "f6b94da12",
+        "cls": "bui-button icon ",
+        "aria": null,
+        "popup": "menu",
+        "icons": [
+          "bui-icon icon-ic_fluent_line_thickness_20_filled active-icon",
+          "bui-icon icon-ic_fluent_line_thickness_20_regular icon"
+        ]
+      }
+    ],
+    "tabOverflow": {
+      "root": "<div id=\"menulist-consumer-overflow_overflow\" class=\"bui-overflow horizontal\" style=\"width: 176px !important; min-width: 176px !important; max-width: 176px !important; flex: 0 0 176px !important;\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f3070174d\" class=\"tab-item selected\"><span>Overview</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f6469ba5a\" class=\"tab-item overflowing\"><span>Documents</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f46e7cf32\" class=\"tab-item overflowing\"><span>Activity feed</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f47c0a8a7\" class=\"tab-item overflowing\"><span>Notifications</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"fe25984c\" class=\"tab-item overflowing\"><span>Settings</span></button><!--!-->\n            <!--!--><!--!--><button type=\"button\" id=\"f469dc695\" class=\"tab-item overflowing\"><span>Help center</span></button><!--!-->\n    <!--!--><!--!--><!--!--><button type=\"button\" id=\"f76195387\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f43380a3\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f596f42d0\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button></div>",
+      "directTabCount": 6,
+      "overflowing": [
+        "Documents",
+        "Activity feed",
+        "Notifications",
+        "Settings",
+        "Help center"
+      ],
+      "clientWidth": 176,
+      "scrollWidth": 176,
+      "computedWidth": "176px",
+      "flex": "0 0 176px",
+      "minWidth": "176px",
+      "items": [
+        {
+          "text": "Overview",
+          "width": 120,
+          "flex": "0 0 120px",
+          "minWidth": "120px"
+        },
+        {
+          "text": "Documents",
+          "width": 0,
+          "flex": "0 0 120px",
+          "minWidth": "120px"
+        },
+        {
+          "text": "Activity feed",
+          "width": 0,
+          "flex": "0 0 120px",
+          "minWidth": "120px"
+        },
+        {
+          "text": "Notifications",
+          "width": 0,
+          "flex": "0 0 120px",
+          "minWidth": "120px"
+        },
+        {
+          "text": "Settings",
+          "width": 0,
+          "flex": "0 0 120px",
+          "minWidth": "120px"
+        },
+        {
+          "text": "Help center",
+          "width": 0,
+          "flex": "0 0 120px",
+          "minWidth": "120px"
+        }
+      ]
+    }
+  },
+  "hostUrl": "http://127.0.0.1:63040",
+  "url": "http://127.0.0.1:63040/quality/menulist-consumers",
+  "runtimeExceptions": [],
+  "consoleErrors": [
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "networkErrors": [
+    {
+      "url": "http://127.0.0.1:63040/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "status": 404
+    }
+  ],
+  "ignoredKnownDiagnostics": [
+    {
+      "url": "http://127.0.0.1:63040/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "status": 404,
+      "reason": "Optional dotnet Hot Reload settings endpoint is not served by standalone Debug WASM host."
+    }
+  ],
+  "summary": {
+    "passed": 24,
+    "failed": 0
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "issue": 445,
+  "capturedAt": "2026-12-01T08:43:57.336Z",
+  "browser": "Chrome",
+  "mode": "WebAssembly",
+  "route": "/components/badges",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "shared Badge page route rendered its expected heading",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:55479/components/badges",
+        "title": "Badge | Bluent UI",
+        "heading": "Badge",
+        "preview": true,
+        "badges": 27,
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nCalendar\nSliders\nFile selects\nNAVIGATION\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTrees\nWizards\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nData pagers\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nStacks\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nRICH CAPABILITIES\nDrawing\nBadge\n\nCompact, non-interactive markers for short status and category labels. A Badge does not implement counting, overflow, or live announcements.\n\nLive playground\n\nChange the parameters to preview ",
+        "blazor": true,
+        "frameworkResources": 229,
+        "wasmResources": 215
+      }
+    },
+    {
+      "name": "Blazor live Badge preview root is present",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:55479/components/badges",
+        "title": "Badge | Bluent UI",
+        "heading": "Badge",
+        "preview": true,
+        "badges": 27,
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nCalendar\nSliders\nFile selects\nNAVIGATION\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTrees\nWizards\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nData pagers\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nStacks\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nRICH CAPABILITIES\nDrawing\nBadge\n\nCompact, non-interactive markers for short status and category labels. A Badge does not implement counting, overflow, or live announcements.\n\nLive playground\n\nChange the parameters to preview ",
+        "blazor": true,
+        "frameworkResources": 229,
+        "wasmResources": 215
+      }
+    },
+    {
+      "name": "all galleries and the live playground render real Badge elements",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "optional icon is aria-hidden and text uses dir=auto",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "Tooltip-bearing Badge is in the sequential keyboard focus order",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "Button composition uses the real Badge render-fragment slot",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "live Appearance binding updates the Badge class",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Persian text resolves to RTL direction",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "DropShadow and AnimateShadow activate the existing pulse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "reduced motion disables the pulse but retains static shadow",
+      "pass": true,
+      "detail": {
+        "animationName": "none",
+        "boxShadow": "rgb(18, 103, 180) 0px 0px 15px 2px"
+      }
+    },
+    {
+      "name": "normal motion preserves the Badge pulse keyframe",
+      "pass": true,
+      "detail": "badge-pulse-shadow"
+    },
+    {
+      "name": "Tooltip trigger receives real browser focus",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Badge page has no horizontal overflow at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      }
+    },
+    {
+      "name": "Button Badge composition remains within the named Button AX node",
+      "pass": true,
+      "detail": {
+        "role": "button",
+        "name": "Inbox +9"
+      }
+    },
+    {
+      "name": "no uncaught browser or console errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": []
+}

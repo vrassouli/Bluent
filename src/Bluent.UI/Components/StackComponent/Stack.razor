@@ -1,6 +1,6 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="GetRootAttributes()" id="@Id" class="@GetComponentClass()" style="@GetComponentStyle()">
     @ChildContent
 </div>

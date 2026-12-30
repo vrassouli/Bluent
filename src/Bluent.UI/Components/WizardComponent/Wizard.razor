@@ -1,47 +1,55 @@
 ﻿@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="AdditionalAttributes" id="@Id" class="@GetComponentClass()" style="@Style">
     <div class="content">
-        <ol class="steps">
-            @foreach (var step in _steps)
+        <ol class="steps" aria-label="@Localizer["Steps"]">
+            @for (var index = 0; index < _steps.Count; index++)
             {
-                var index = _steps.IndexOf(step);
+                var step = _steps[index];
+                var title = GetStepTitle(step, index);
+                var current = IsCurrentIndex(index);
+                var stateClass = current ? "current" : index < CurrentIndex ? "visited" : "upcoming";
 
-                <li class="@((index < CurrentStep) ? "visited" : "") @((index == CurrentStep) ? "current" : "") @(NavigateOnStepClick ? "active" : "")"
-                    @onclick="()=>StepClickHandler(index)">
-                    <div class="layout">
-                        <div class="icon">@(index + 1)</div>
-                        @if (DisplayStepTitles)
-                        {
-                            <div class="title @(StepTitleClass)">
-                                <div>@step.Title</div>
-                            </div>
-                        }
-                    </div>
+                <li @key="step" id="@GetStepHeaderId(index)" class="step-item @stateClass" aria-current="@(current ? "step" : null)">
+                    @if (NavigateOnStepClick)
+                    {
+                        <button type="button" class="step-action" @onclick="() => StepClickHandler(index)">
+                            <span class="icon" aria-hidden="true">@(index + 1)</span>
+                            <span class="title @(StepTitleClass) @(DisplayStepTitles ? string.Empty : "bui-wizard-visually-hidden")">@title</span>
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="step-static">
+                            <span class="icon" aria-hidden="true">@(index + 1)</span>
+                            <span class="title @(StepTitleClass) @(DisplayStepTitles ? string.Empty : "bui-wizard-visually-hidden")">@title</span>
+                        </div>
+                    }
                 </li>
             }
         </ol>
+
         <div class="panels @(_transitionDirection)">
             <CascadingValue Value="this" IsFixed>
                 @ChildContent
             </CascadingValue>
         </div>
     </div>
+
     @if (DisplayNavigationButtons)
     {
         <div class="nav">
+            <Button Text="@LabelPrevious" OnClick="PreviousHandler" disabled="@(!CanGoPrev)" type="button" />
+            @if (CanCancel)
+            {
+                <Button Text="@LabelCancel" OnClick="CancelHandler" type="button" />
+            }
             <Button Text="@(IsLastStep ? LabelDone : LabelNext)"
                     Appearance="ButtonAppearance.Primary"
                     OnClick="NextHandler"
                     disabled="@(!CanGoNext)"
-                    type="@(IsLastStep && SubmitWhenDone ? "submit" : "button")"/>
-            <Button Text="@LabelPrevious" OnClick="PreviousHandler"
-                    disabled="@(!CanGoPrev)"/>
-            @if (CanCancel)
-            {
-                <Button Text="@LabelCancel" OnClick="CancelHandler"/>
-            }
+                    type="@(IsLastStep && SubmitWhenDone ? "submit" : "button")" />
         </div>
     }
 </div>

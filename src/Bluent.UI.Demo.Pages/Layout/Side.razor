@@ -6,8 +6,11 @@
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
             <Tab Text="@Label("Home")" Icon="@FluentIcons.Home" Href="@Navigation.BaseUri" Match="NavLinkMatch.All" Orientation="Orientation.Vertical" />
             <Tab Text="@Label("Getting started")" Icon="@FluentIcons.BookOpen" Href="getting-started" Orientation="Orientation.Vertical" />
+            <Tab Text="Component Lab (v3)" Icon="@FluentIcons.Apps" Href="component-lab" Orientation="Orientation.Vertical" />
+            <Tab Text="All components" Icon="@FluentIcons.Grid" Href="components" Orientation="Orientation.Vertical" />
             <Tab Text="@Label("Charts")" Icon="@FluentIcons.ChartMultiple" Href="components/charts" Orientation="Orientation.Vertical" />
             <Tab Text="@Label("Diagrams")" Icon="@FluentIcons.Diagram" Href="components/diagrams" Orientation="Orientation.Vertical" />
+            <Tab Text="@Label("Showcases")" Icon="@FluentIcons.Open" Href="https://vrassouli.github.io/Bluent.Showcases/" target="_blank" rel="noopener noreferrer" Orientation="Orientation.Vertical" />
         </TabList>
     </div>
 
@@ -32,6 +35,9 @@
         <Tab Text="@Label("Buttons")" Icon="@FluentIcons.Button" Href="components/buttons" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Links")" Icon="@FluentIcons.Link" Href="components/links" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Toolbars")" Icon="@FluentIcons.Apps" Href="components/toolbars" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Toolbar buttons")" Icon="@FluentIcons.Save" Href="components/toolbar-buttons" Orientation="Orientation.Vertical" />
+        <Tab Text="RedoToolbarButton" Icon="@FluentIcons.ArrowRedo" Href="components/redo-toolbar-buttons" Orientation="Orientation.Vertical" />
+        <Tab Text="ToolbarButtonItem (legacy)" Icon="@FluentIcons.Apps" Href="components/toolbar-button-items" Orientation="Orientation.Vertical" />
         </TabList>
     </section>
 
@@ -42,9 +48,18 @@
         }
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
         <Tab Text="@Label("Fields")" Icon="@FluentIcons.TextField" Href="components/fields" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Text fields")" Icon="@FluentIcons.TextField" Href="components/text-fields" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Masked fields")" Icon="@FluentIcons.TextField" Href="components/masked-fields" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("OTP field")" Icon="@FluentIcons.ShieldTask" Href="components/otp-fields" Orientation="Orientation.Vertical" />
+            <Tab Text="@Label("TimeField")" Icon="@FluentIcons.Clock" Href="components/time-fields" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("DateField")" Icon="@FluentIcons.Calendar" Href="components/date-fields" Orientation="Orientation.Vertical" />
+        <Tab Text="Numeric fields" Icon="@FluentIcons.NumberSymbol" Href="components/numeric-fields" Orientation="Orientation.Vertical" />
+        <Tab Text="SelectField" Icon="@FluentIcons.ListBarTree" Href="components/select-fields" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Checkboxes")" Icon="@FluentIcons.CheckboxChecked" Href="components/checkboxes" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Switch")" Icon="@FluentIcons.CheckboxChecked" Href="components/switches" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Radio")" Icon="@FluentIcons.RadioButton" Href="components/radios" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Dropdowns")" Icon="@FluentIcons.ListBarTree" Href="components/dropdowns" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Dropdown lists")" Icon="@FluentIcons.List" Href="components/dropdown-lists" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Calendar")" Icon="@FluentIcons.Calendar" Href="components/calendars" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Sliders")" Icon="@FluentIcons.LineFlowDiagonalUpRight" Href="components/sliders" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("File selects")" Icon="@FluentIcons.Attach" Href="components/file-selects" Orientation="Orientation.Vertical" />
@@ -57,12 +72,28 @@
             <h2 class="nav-group-title">Navigation</h2>
         }
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
+        <Tab Text="@Label("Accordion panels")" Icon="@FluentIcons.PanelRight" Href="components/accordion-panels" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Breadcrumbs")" Icon="@FluentIcons.DocumentChevronDouble" Href="components/breadcrumbs" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Menus")" Icon="@FluentIcons.TextBulletListSquare" Href="components/menus" Orientation="Orientation.Vertical" />
+        <Tab Text="Context menus" Icon="@FluentIcons.MoreHorizontal" Href="components/context-menus" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Nav lists")" Icon="@FluentIcons.Navigation" Href="components/nav-lists" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Tab lists")" Icon="@FluentIcons.TabDesktop" Href="components/tablists" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Tabs")" Icon="@FluentIcons.TabDesktop" Href="components/tabs" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Trees")" Icon="@FluentIcons.TextBulletListTree" Href="components/trees" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Tree items")" Icon="@FluentIcons.TextBulletListTree" Href="components/tree-items" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Wizards")" Icon="@FluentIcons.SlideTextSparkle" Href="components/wizards" Orientation="Orientation.Vertical" />
+        </TabList>
+    </section>
+
+    <section class="nav-group">
+        @if (Expanded)
+        {
+            <h2 class="nav-group-title">Multi-document tabs</h2>
+        }
+        <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
+            <Tab Text="MdiTab" Icon="@FluentIcons.TabDesktop" Href="components/mdi-tabs" Orientation="Orientation.Vertical" />
+            <Tab Text="MdiTabList" Icon="@FluentIcons.TabDesktop" Href="components/mdi-tab-lists" Orientation="Orientation.Vertical" />
+            <Tab Text="MdiTabToolbarItem" Icon="@FluentIcons.Apps" Href="components/mdi-tab-toolbar-items" Orientation="Orientation.Vertical" />
         </TabList>
     </section>
 
@@ -74,6 +105,7 @@
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
         <Tab Text="@Label("Dialogs")" Icon="@FluentIcons.Window" Href="components/dialogs" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Drawers")" Icon="@FluentIcons.SlideArrowRight" Href="components/drawers" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Overlays")" Icon="@FluentIcons.Window" Href="components/overlays" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Message bars")" Icon="@FluentIcons.Info" Href="components/message-bars" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Popovers")" Icon="@FluentIcons.TooltipQuote" Href="components/popovers" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Toasts")" Icon="@FluentIcons.AlertUrgent" Href="components/toasts" Orientation="Orientation.Vertical" />
@@ -88,7 +120,9 @@
         }
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
         <Tab Text="@Label("Data grids")" Icon="@FluentIcons.Grid" Href="components/data-grids" Orientation="Orientation.Vertical" />
+        <Tab Text="Property editor" Icon="@FluentIcons.Edit" Href="components/property-editors" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Data pagers")" Icon="@FluentIcons.ArrowFit" Href="components/data-pagers" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Data lists")" Icon="@FluentIcons.List" Href="components/data-lists" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Lists")" Icon="@FluentIcons.List" Href="components/lists" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Cards")" Icon="@FluentIcons.CardUi" Href="components/cards" Orientation="Orientation.Vertical" />
         </TabList>
@@ -102,7 +136,10 @@
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
         <Tab Text="@Label("Dock panels")" Icon="@FluentIcons.LayoutColumnTwoSplitLeft" Href="components/dock-panels" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Split panels")" Icon="@FluentIcons.SplitHint" Href="components/split-panels" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Master–detail")" Icon="@FluentIcons.LayoutColumnTwoSplitLeft" Href="components/master-containers" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Stacks")" Icon="@FluentIcons.StackVertical" Href="components/stacks" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Tile layouts")" Icon="@FluentIcons.Grid" Href="components/tile-layouts" Orientation="Orientation.Vertical" />
+        <Tab Text="@Label("Spacer")" Icon="@FluentIcons.Spacebar" Href="components/spacers" Orientation="Orientation.Vertical" />
         </TabList>
     </section>
 
@@ -120,6 +157,7 @@
         <Tab Text="@Label("Progress bars")" Icon="@FluentIcons.Apps" Href="components/progress-bars" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Skeletons")" Icon="@FluentIcons.Apps" Href="components/skeletons" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Spinners")" Icon="@FluentIcons.SpinnerIos" Href="components/spinners" Orientation="Orientation.Vertical" />
+        <Tab Text="App busy indicator" Icon="@FluentIcons.Apps" Href="components/app-busy-indicators" Orientation="Orientation.Vertical" />
         </TabList>
     </section>
 
@@ -130,6 +168,7 @@
         }
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
         <Tab Text="@Label("Drawing")" Icon="@FluentIcons.DrawImage" Href="components/drawing-canvases" Orientation="Orientation.Vertical" />
+        <Tab Text="Basic shapes" Icon="@FluentIcons.Circle" Href="components/basic-shapes" Orientation="Orientation.Vertical" />
         </TabList>
     </section>
 </nav>

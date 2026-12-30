@@ -1,0 +1,77 @@
+{
+  "origin": "http://127.0.0.1:54099",
+  "browser": "Edg/159.0.4402.78",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Medium default DateField fieldHeight == 32px and trigger == 32x30px",
+      "pass": true,
+      "details": {
+        "id": "datefield-day-bounded",
+        "fieldHeight": 32,
+        "triggerWidth": 32,
+        "triggerHeight": 30,
+        "fieldClasses": "bui-field bui-text-field"
+      }
+    },
+    {
+      "name": "Small DateField fieldHeight == 24px and trigger == 24x22px",
+      "pass": true,
+      "details": {
+        "id": "datefield-month-mode",
+        "fieldHeight": 24,
+        "triggerWidth": 24,
+        "triggerHeight": 22,
+        "fieldClasses": "bui-field small bui-text-field"
+      }
+    },
+    {
+      "name": "Medium explicit DateField fieldHeight == 32px and trigger == 32x30px",
+      "pass": true,
+      "details": {
+        "id": "datefield-year-mode",
+        "fieldHeight": 32,
+        "triggerWidth": 32,
+        "triggerHeight": 30,
+        "fieldClasses": "bui-field bui-text-field"
+      }
+    },
+    {
+      "name": "Large RTL DateField fieldHeight == 40px and trigger == 40x38px",
+      "pass": true,
+      "details": {
+        "id": "datefield-dateonly-fa",
+        "fieldHeight": 40,
+        "triggerWidth": 40,
+        "triggerHeight": 38,
+        "fieldClasses": "bui-field large bui-text-field"
+      }
+    },
+    {
+      "name": "Large DateField with calendar matches Large DateField without calendar (40px)",
+      "pass": true,
+      "details": {
+        "withCalendar": 40,
+        "withoutCalendar": 40
+      }
+    },
+    {
+      "name": "DateField Medium height matches sibling TextField/SelectField (32px) on /components/text-fields",
+      "pass": true,
+      "details": {
+        "dateFieldHeight": null,
+        "textFieldHeight": 32,
+        "selectFieldHeight": null
+      }
+    },
+    {
+      "name": "No uncaught JS exceptions",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "failures": [],
+  "exceptions": []
+}

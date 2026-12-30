@@ -1,0 +1,90 @@
+@page "/compatibility/chart-title-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using System.Globalization
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<section class="p-6">
+    <h1>Title InteractiveServer compatibility probe</h1>
+    <p>Live title text, visibility, font and padding updates on the same Chart.js title plugin.</p>
+    <Chart role="img"
+           aria-label="@($"{_titleText}. InteractiveServer chart showing actual and forecast monthly revenue.")"
+           aria-describedby="title-server-description">
+        <Title Text="@_titleText"
+               Display="@_titleVisible"
+               Family="Tahoma"
+               Size="22"
+               Weight="700"
+               Style="normal"
+               Bottom="8"
+               Left="0"
+               Right="0"
+               Top="2" />
+        <Legend Position="Position.Bottom" />
+        <Tooltip />
+        <XScale Text="Month" />
+        <YScale Text="Revenue" />
+        <Dataset Data="@_actual" Label="Actual" ChartType="ChartType.Line" Smooth />
+        <Dataset Data="@_forecast" Label="Forecast" ChartType="ChartType.Line" Smooth />
+    </Chart>
+    <p id="title-server-description">The table below is the text alternative for the chart data.</p>
+    <table id="title-server-table" aria-describedby="title-server-description">
+        <caption>Monthly revenue · USD thousands</caption>
+        <thead><tr><th scope="col">Month</th><th scope="col">Actual</th><th scope="col">Forecast</th></tr></thead>
+        <tbody>
+            @foreach (var month in _months)
+            {
+                <tr>
+                    <th scope="row">@month</th>
+                    <td>@_actual[month].ToString("N1", CultureInfo.InvariantCulture)</td>
+                    <td>@_forecast[month].ToString("N1", CultureInfo.InvariantCulture)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" id="title-server-toggle" data-title-toggle @onclick="ToggleTitle">
+            @(_titleVisible ? "Hide title" : "Show title")
+        </button>
+    </div>
+    <label for="title-server-text">Title text</label>
+    <input id="title-server-text" data-title-text @bind="_titleText" @bind:event="oninput" />
+    <p id="title-server-state"
+       data-ready="@(_interactiveReady ? "true" : "false")"
+       data-visible="@(_titleVisible ? "true" : "false")"
+       data-text="@_titleText"
+       aria-live="polite">
+        Title @(_titleVisible ? "visible" : "hidden") · @_titleText
+    </p>
+</section>
+
+@code {
+    private static readonly string[] _months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+    private Dictionary<string, double> _actual = new()
+    {
+        ["Jan"] = 8.2, ["Feb"] = 9.5, ["Mar"] = 7.8,
+        ["Apr"] = 11.2, ["May"] = 10.4, ["Jun"] = 12.6
+    };
+    private Dictionary<string, double> _forecast = new()
+    {
+        ["Jan"] = 7.9, ["Feb"] = 8.8, ["Mar"] = 8.7,
+        ["Apr"] = 9.6, ["May"] = 11.1, ["Jun"] = 11.8
+    };
+    private string _titleText = "Actual and forecast values · USD thousands";
+    private bool _titleVisible = true;
+    private bool _interactiveReady;
+
+    private void ToggleTitle() => _titleVisible = !_titleVisible;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

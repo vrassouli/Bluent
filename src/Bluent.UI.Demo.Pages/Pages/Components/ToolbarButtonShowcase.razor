@@ -1,0 +1,27 @@
+@page "/components/toolbar-button"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>ToolbarButton | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="ToolbarButton" Purpose="A command or link hosted by Toolbar. The Toolbar owns grouping, orientation, roving keyboard focus and responsive overflow; ToolbarButton maps the item to the shared Button and MenuItem primitives." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Text, MenuLabel, Icon, Href, Dropdown, DropdownPlacement, ShowDropdownIndicator, Appearance, Size, TextClass, OnClick, Toggled and ToggledChanged." SourcePath="ToolbarButtonShowcase.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Use MenuLabel for icon-only commands. Toggled/ToggledChanged is a controlled toggle state. Dropdown is a RenderFragment displayed through shared popup/menu behavior; it is not a custom focus manager." />
+    <h2 class="h4 mt-5">Command, link, toggle and dropdown</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <Toolbar aria-label="Document actions" Style="max-width: 100%;">
+            <ToolbarButton Text="Open" Icon="@FluentIcons.FolderOpen" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Open"))" />
+            <ToolbarButton Text="Save" Icon="@FluentIcons.Save" OnClick="@(() => SetMessage("Save"))" />
+            <ToolbarButton MenuLabel="Undo" Icon="@FluentIcons.ArrowUndo" Tooltip="Undo the last change" OnClick="@(() => SetMessage("Undo"))" />
+            <ToolbarButton Text="Bold" Icon="@FluentIcons.TextBold" TextClass="fw-bold text-primary" Toggled="@_bold" ToggledChanged="OnBoldChanged" />
+            <ToolbarButton Text="More" Icon="@FluentIcons.MoreHorizontal" ShowDropdownIndicator="true" DropdownPlacement="Placement.Bottom"><Dropdown><MenuList><MenuItem Title="Export" OnClick="@(() => SetMessage("Export"))" /><MenuItem Title="Archive" OnClick="@(() => SetMessage("Archive"))" /></MenuList></Dropdown></ToolbarButton>
+            <ToolbarButton Text="Disabled" Icon="@FluentIcons.LockClosed" disabled />
+            <ToolbarButton Text="Open Bluent docs" Href="/components" Icon="@FluentIcons.BookOpen" />
+        </Toolbar>
+        <p class="small mt-3 mb-0" role="status" aria-live="polite">@_message · Bold toggled: @_bold</p>
+    </section>
+    <h2 class="h4 mt-5">Size and appearance</h2>
+    <section class="p-4 rounded-4 shadow-2 d-grid gap-3">
+        <Toolbar aria-label="Small toolbar button examples"><ToolbarButton Text="Small primary" Size="ButtonSize.Small" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Small primary"))" /><ToolbarButton Text="Small subtle" Size="ButtonSize.Small" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("Small subtle"))" /></Toolbar>
+        <Toolbar aria-label="Large toolbar button examples"><ToolbarButton Text="Large default" Size="ButtonSize.Large" OnClick="@(() => SetMessage("Large default"))" /><ToolbarButton Text="Large primary" Size="ButtonSize.Large" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Large primary"))" /></Toolbar>
+    </section>
+</div></div>
+@code { private bool _bold; private string _message = "Choose a command."; private void SetMessage(string text) => _message = $"{text} command invoked."; private Task OnBoldChanged(bool value) { _bold = value; SetMessage(value ? "Bold enabled" : "Bold disabled"); return Task.CompletedTask; } }

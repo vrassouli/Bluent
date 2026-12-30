@@ -1,29 +1,33 @@
 ﻿@inherits Overflow
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="GetRootAttributes()" id="@Id" class="@GetComponentClass()" style="@Style">
     <div class="header">
         @{
             base.BuildRenderTree(__builder);
         }
     </div>
-    @if (_tabItems.Any())
+    @if (IsPanelMode && _tabItems.Any(tab => tab.ChildContent != null))
     {
         <div class="panels">
             @foreach (var tabItem in _tabItems.Where(tab => tab.ChildContent != null))
             {
-                var isSelected = SelectedTab == tabItem;
-
-                if (!tabItem.DeferredLoading || isSelected)
-                {
-                    <div class="tab-panel @(isSelected ? "selected" : "")">
+                var isSelected = IsSelected(tabItem);
+                <div id="@GetTabPanelId(tabItem)"
+                     class="tab-panel @(isSelected ? "selected" : "")"
+                     role="tabpanel"
+                     aria-labelledby="@tabItem.Id"
+                     tabindex="0"
+                     hidden="@(!isSelected)">
+                    @if (!tabItem.DeferredLoading || isSelected)
+                    {
                         @tabItem.ChildContent
-                    </div>
-                }
+                    }
+                </div>
             }
         </div>
     }
-    else
+    else if (!_tabItems.Any())
     {
         @EmptyContent
     }

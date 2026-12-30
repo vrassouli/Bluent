@@ -1,8 +1,9 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits BluentFieldComponentBase<TValue>
 @typeparam TValue
 
-<MaskedField Mask="@GetMask()"
+<CascadingValue TValue="string" Name="BluentDateFieldBindValueEvent" Value="@BindValueEvent">
+<MaskedField Mask="@GetMask()" BindValueEvent="@BindValueEvent"
              StartAddon="StartAddon"
              EndAddon="GetEndAddon()"
              Size="Size"
@@ -10,8 +11,9 @@
              Style="@Style"
              @bind-Value="CurrentValueAsString"
              AsciiDigits="true"
-             @attributes=GetInputAdditionalAttributes()
+             @attributes="GetInputAdditionalAttributes()"
              id="@GetInputId()"
              dir="ltr"
              autocomplete="off"
              name="@NameAttributeValue" />
+</CascadingValue>

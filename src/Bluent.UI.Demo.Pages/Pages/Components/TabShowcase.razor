@@ -1,0 +1,258 @@
+@namespace Bluent.UI.Demo.Pages.Pages.Components
+@using Bluent.UI.Components
+@using Bluent.UI.Icons
+@using Microsoft.AspNetCore.Components.Routing
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <h1>Tab</h1>
+        <p class="mb-5">
+            Tab is the declarative child item used inside TabList. It contributes one tab or route link,
+            its optional panel content, and its local actions. TabList remains the owner of collection
+            selection, ARIA relationships, keyboard navigation and overflow.
+        </p>
+
+
+        <h2>Appearance and size variants</h2>
+        <p>
+            Appearance and size are configured on the parent TabList, not on each Tab.
+            The family supports Transparent and Subtle appearances with Small, Medium and Large density.
+            All variants retain the same child API and interaction contract.
+        </p>
+        @foreach (var appearance in Enum.GetValues<TabListAppearance>())
+        {
+            <h3>@appearance</h3>
+            @foreach (var size in Enum.GetValues<TabListSize>())
+            {
+                <section class="p-5 rounded-5 shadow-3 mb-4">
+                    <p class="small text-muted mb-3">@size · @appearance</p>
+                    <TabList Appearance="@appearance" Size="@size" aria-label="@($"{appearance} {size} example")">
+                        <Tab Text="Overview" Icon="@FluentIcons.Home">
+                            <p>Workspace summary for the @size variant.</p>
+                        </Tab>
+                        <Tab Text="Activity" Icon="@FluentIcons.History">
+                            <p>Recent activity for the @appearance appearance.</p>
+                        </Tab>
+                        <Tab Text="Documents" Icon="@FluentIcons.Document">
+                            <p>Documents and shared resources.</p>
+                        </Tab>
+                        <Tab Text="Unavailable" disabled>
+                            <p>This disabled item is skipped by the parent keyboard sequence.</p>
+                        </Tab>
+                    </TabList>
+                </section>
+            }
+        }
+
+        <h2>Brand themes and selected state</h2>
+        <p>
+            The selected indicator and brand-tinted icon use the active Bluent theme tokens
+            <code>--colorCompoundBrandStroke</code> and <code>--colorNeutralForeground2BrandSelected</code>.
+            Brand is inherited from the host theme; it is not a third TabList appearance or a Tab parameter.
+            Use the header's <strong>Choose theme color</strong> control to compare Default, Excel, PowerApps,
+            Teams and the other built-in brand palettes. The same Selected state remains semantic while its
+            accent follows the chosen theme in both Light and Dark mode.
+        </p>
+        <section class="p-5 rounded-5 shadow-3 mb-6">
+            <TabList aria-label="Brand-themed workspace sections">
+                <Tab Text="Projects" Icon="@FluentIcons.Home">
+                    <p>The selected underline and icon accent follow the active brand theme.</p>
+                </Tab>
+                <Tab Text="Activity" Icon="@FluentIcons.History">
+                    <p>Hover and selected states use the matching semantic theme tokens.</p>
+                </Tab>
+                <Tab Text="Documents" Icon="@FluentIcons.Document">
+                    <p>Document content inherits the host's theme scope.</p>
+                </Tab>
+            </TabList>
+            <p class="small text-muted mb-0 mt-3">
+                The Tab API stays unchanged when the header switches between brand palettes.
+            </p>
+        </section>
+
+        <h2>Responsive overflow</h2>
+        <p>
+            When the available inline space is constrained, TabList moves excess items to its shared More menu.
+            The original tab remains registered once; the menu entry selects that original tab and returns focus
+            to the overflow trigger. For a very large number of destinations on a narrow phone, prefer a
+            Dropdown or Accordion composition rather than hiding most destinations in overflow.
+        </p>
+        <section class="p-5 rounded-5 shadow-3 mb-6">
+            <TabList Class="w-100" Style="width: 320px; max-width: 100%;" aria-label="Compact workspace pages">
+                <Tab Text="Overview and summary">
+                    <p>Overview content.</p>
+                </Tab>
+                <Tab Text="Activity timeline">
+                    <p>Activity content.</p>
+                </Tab>
+                <Tab Text="Documents and files">
+                    <p>Documents content.</p>
+                </Tab>
+                <Tab Text="Members and permissions">
+                    <p>Members content.</p>
+                </Tab>
+                <Tab Text="Administration settings">
+                    <p>Administration content.</p>
+                </Tab>
+                <Tab Text="Audit history">
+                    <p>Audit history content.</p>
+                </Tab>
+            </TabList>
+        </section>
+
+        <h2>Keyboard, pointer and touch behavior</h2>
+        <section class="p-5 rounded-5 shadow-3 mb-6">
+            <ul class="mb-0">
+                <li><strong>Keyboard:</strong> Arrow keys move focus; Home and End move to the first or last enabled tab. Enter and Space activate the focused panel tab.</li>
+                <li><strong>Pointer and touch:</strong> activating a visible tab with a pointer or tap selects its panel. The Actions slot is a separate sibling control.</li>
+                <li><strong>Focus:</strong> focus is not selection. The visible focus ring remains distinct from the selected brand indicator.</li>
+                <li><strong>Disabled:</strong> pass the native <code>disabled</code> attribute; disabled items are excluded from focus movement and activation.</li>
+            </ul>
+        </section>
+
+        <h2>Panel content and child composition</h2>
+        <p>
+            Each Tab may provide a panel through ChildContent. The selected index belongs to the parent TabList.
+            The sample below binds that parent state and uses an action slot beside the tab control.
+        </p>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <TabList aria-label="Workspace sections" @bind-SelectedIndex="_selectedWorkspaceTab">
+                <Tab Text="Overview" Icon="@FluentIcons.Home">
+                    <p>Workspace summary and current status.</p>
+                    <p class="mb-0 text-muted">The panel content is declared as the Tab child fragment.</p>
+                </Tab>
+                <Tab Text="Activity" Icon="@FluentIcons.History">
+                    <p>Recent project activity.</p>
+                </Tab>
+                <Tab Text="Documents" Icon="@FluentIcons.Document">
+                    <ChildContent>
+                        <p>Shared workspace documents.</p>
+                    </ChildContent>
+                    <Actions>
+                        <Button Appearance="ButtonAppearance.Subtle" Size="ButtonSize.Small"
+                                Icon="@FluentIcons.ArrowDownload" Tooltip="Download documents"
+                                aria-label="Download documents" OnClick="@DownloadDocuments" />
+                    </Actions>
+                </Tab>
+            </TabList>
+            <p class="mt-3 mb-0 small text-muted" role="status">Selected parent index: @_selectedWorkspaceTab</p>
+            <p class="small text-muted mb-0">
+                The download action is rendered as a sibling of the tab button, not nested inside it.
+            </p>
+            <p class="small text-muted mb-0" role="status">@_actionMessage</p>
+        </section>
+
+        <h2>Icon-only and accessible naming</h2>
+        <p>
+            An icon is decorative. When Text is empty, provide MenuLabel or an explicit aria-label
+            so the native anchor/button has an accessible name.
+        </p>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <TabList aria-label="Quick workspace sections">
+                <Tab Text="" MenuLabel="Home" Icon="@FluentIcons.Home"
+                     aria-label="Home" />
+                <Tab Text="" MenuLabel="Activity" Icon="@FluentIcons.History"
+                     aria-label="Activity" />
+                <Tab Text="" MenuLabel="Documents" Icon="@FluentIcons.Document"
+                     aria-label="Documents" />
+            </TabList>
+        </section>
+
+        <h2>Deferred panel content</h2>
+        <p>
+            DeferredLoading delays creation of the panel fragment until the item is selected.
+            It does not introduce a separate loading state or change the parent's activation model.
+        </p>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <TabList aria-label="Deferred content example">
+                <Tab Text="Summary">
+                    <p>This panel is available immediately.</p>
+                </Tab>
+                <Tab Text="Audit history" DeferredLoading>
+                    <ChildContent>
+                        <p>Audit history content is mounted when this tab is first selected.</p>
+                        <ul class="mb-0">
+                            <li>Created by a project administrator.</li>
+                            <li>Last reviewed today.</li>
+                        </ul>
+                    </ChildContent>
+                </Tab>
+            </TabList>
+        </section>
+
+        <h2>Native route links</h2>
+        <p>
+            Href changes the Tab into route navigation. Use a separate TabList for links;
+            do not mix route anchors with panel tabs.
+        </p>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <TabList Orientation="Orientation.Vertical" aria-label="Workspace navigation">
+                <Tab Text="TabList" Href="/components/tablists" Icon="@FluentIcons.TabDesktop"
+                     Match="NavLinkMatch.All" />
+                <Tab Text="Current showcase" Href="/components/tabs" Icon="@FluentIcons.Code"
+                     Match="NavLinkMatch.All" />
+                <Tab Text="" MenuLabel="Repository" Icon="@FluentIcons.Code"
+                     Href="https://github.com/vrassouli/Bluent" Target="_blank"
+                     aria-label="Bluent repository" />
+            </TabList>
+        </section>
+
+        <h2>Disabled and vertical items</h2>
+        <p>
+            Tab has no dedicated Disabled parameter. Pass the native disabled attribute; TabList excludes
+            the disabled item from its roving tab stop. Orientation controls the child item's visual orientation,
+            while the parent TabList owns the composite keyboard orientation.
+        </p>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <TabList Orientation="Orientation.Vertical" aria-label="Vertical settings">
+                <Tab Text="General" Orientation="Orientation.Vertical">
+                    <p>General settings.</p>
+                </Tab>
+                <Tab Text="Security" Orientation="Orientation.Vertical">
+                    <p>Security settings.</p>
+                </Tab>
+                <Tab Text="Unavailable" Orientation="Orientation.Vertical" disabled>
+                    <p>This content cannot be selected.</p>
+                </Tab>
+            </TabList>
+        </section>
+
+        <h2>Persian and RTL content</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-6" dir="rtl">
+            <TabList aria-label="بخش‌های فضای کاری" SelectedIndex="0">
+                <Tab Text="نمای کلی">
+                    <p>نمای کلی پروژه و وضعیت فعلی آن.</p>
+                </Tab>
+                <Tab Text="فعالیت‌ها">
+                    <p>آخرین فعالیت‌های ثبت‌شده.</p>
+                </Tab>
+                <Tab Text="مستندات">
+                    <p>مستندات و فایل‌های اشتراکی.</p>
+                </Tab>
+            </TabList>
+        </section>
+
+        <h2>API and ownership</h2>
+        <section class="p-7 rounded-5 shadow-3">
+            <p>
+                Direct parameters: Text, MenuLabel, Icon, Href, Match, Data, DeferredLoading,
+                OnClick, Orientation, ChildContent and Actions.
+            </p>
+            <p class="mb-0">
+                Tab must be nested in TabList. TabList owns selection, tablist/tab/tabpanel roles,
+                focus management, keyboard movement and overflow. The shared Bluent component base
+                supplies common attributes and Tooltip parameters.
+            </p>
+        </section>
+    </div>
+</div>
+
+@code {
+    private int _selectedWorkspaceTab;
+    private string _actionMessage = string.Empty;
+
+    private void DownloadDocuments()
+    {
+        _actionMessage = "Document download requested (showcase action).";
+    }
+}

@@ -1,0 +1,256 @@
+{
+  "issue": 469,
+  "environment": "actual Chrome/Blazor WebAssembly",
+  "url": "http://127.0.0.1:54321",
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "real WebAssembly Accordion showcase rendered and hydrated",
+      "pass": true
+    },
+    {
+      "name": "every Accordion item has a native heading button and reciprocal stable IDREF",
+      "pass": true,
+      "detail": {
+        "items": 15,
+        "buttons": 15,
+        "broken": 0,
+        "headings": true
+      }
+    },
+    {
+      "name": "default Expand begins collapsed with an active native button",
+      "pass": true,
+      "detail": {
+        "expanded": "false",
+        "disabled": null,
+        "hidden": true,
+        "role": "region",
+        "headerId": "f2c0b796b-header",
+        "panelId": "f2c0b796b-panel"
+      }
+    },
+    {
+      "name": "native Enter expands an Accordion header",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "disabled": "true",
+        "hidden": false,
+        "role": "region",
+        "headerId": "f2c0b796b-header",
+        "panelId": "f2c0b796b-panel"
+      }
+    },
+    {
+      "name": "default Expand mode stays open after a second Enter and announces aria-disabled",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "disabled": "true",
+        "hidden": false,
+        "role": "region",
+        "headerId": "f2c0b796b-header",
+        "panelId": "f2c0b796b-panel"
+      }
+    },
+    {
+      "name": "single-open mode closes the previous item when another header is activated",
+      "pass": true,
+      "detail": {
+        "first": {
+          "expanded": "false",
+          "disabled": null,
+          "hidden": true,
+          "role": "region",
+          "headerId": "f2c0b796b-header",
+          "panelId": "f2c0b796b-panel"
+        },
+        "second": {
+          "expanded": "true",
+          "disabled": "true",
+          "hidden": false,
+          "role": "region",
+          "headerId": "f1df52c1d-header",
+          "panelId": "f1df52c1d-panel"
+        }
+      }
+    },
+    {
+      "name": "native Tab reaches the independent HeaderAction immediately after its disclosure",
+      "pass": true,
+      "detail": {
+        "text": "Edit contact",
+        "insideAction": true,
+        "focusVisible": true
+      }
+    },
+    {
+      "name": "native Enter activates HeaderAction without toggling its expanded panel",
+      "pass": true,
+      "detail": {
+        "actionAfter": {
+          "expanded": "true",
+          "disabled": "true",
+          "hidden": false,
+          "role": "region",
+          "headerId": "f62e62f31-header",
+          "panelId": "f62e62f31-panel"
+        },
+        "actionStatus": "Independent action activated: Billing contact. The panel disclosure state is unchanged."
+      }
+    },
+    {
+      "name": "native Space expands Toggle-mode header",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "disabled": null,
+        "hidden": false,
+        "role": "region",
+        "headerId": "f60262ef-header",
+        "panelId": "f60262ef-panel"
+      }
+    },
+    {
+      "name": "native Space collapses Toggle-mode header",
+      "pass": true,
+      "detail": {
+        "expanded": "false",
+        "disabled": null,
+        "hidden": true,
+        "role": "region",
+        "headerId": "f60262ef-header",
+        "panelId": "f60262ef-panel"
+      }
+    },
+    {
+      "name": "Multiple=true allows three simultaneous expanded panels without region landmark proliferation",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Profile",
+          "expanded": "true",
+          "hidden": false,
+          "region": null
+        },
+        {
+          "name": "Notifications",
+          "expanded": "true",
+          "hidden": false,
+          "region": null
+        },
+        {
+          "name": "Privacy",
+          "expanded": "true",
+          "hidden": false,
+          "region": null
+        }
+      ]
+    },
+    {
+      "name": "DeferredLoading mounts child content on expand and removes it on collapse",
+      "pass": true,
+      "detail": {
+        "deferredOpen": true,
+        "deferredClosed": true
+      }
+    },
+    {
+      "name": "caller ID anchors stable trigger/panel IDs and consumer heading level",
+      "pass": true,
+      "detail": {
+        "root": true,
+        "trigger": true,
+        "panel": true,
+        "controls": "profile-preferences-panel",
+        "labelled": "profile-preferences-header",
+        "level": "4"
+      }
+    },
+    {
+      "name": "programmatic Expand/Collapse/Toggle controls raise exactly one callback per transition",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Expand()",
+          "pass": true
+        },
+        {
+          "label": "Collapse()",
+          "pass": true
+        },
+        {
+          "label": "Toggle()",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "Persian specimen keeps the native disclosure in RTL document direction",
+      "pass": true,
+      "detail": {
+        "section": true,
+        "direction": "rtl",
+        "headingLevel": "3"
+      }
+    },
+    {
+      "name": "Accordion content and item rows remain within 320px viewport",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "content": {
+          "left": 10,
+          "right": 295,
+          "width": 285
+        },
+        "panelsWithin": true,
+        "contentWithin": true
+      }
+    },
+    {
+      "name": "Accordion content and item rows remain within 768px viewport",
+      "pass": true,
+      "detail": {
+        "viewport": 768,
+        "content": {
+          "left": 385.25,
+          "right": 645.59375,
+          "width": 260.34375
+        },
+        "panelsWithin": true,
+        "contentWithin": true
+      }
+    },
+    {
+      "name": "reduced-motion media preference disables accordion transitions",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "browser-emulated forced-colors preserves visible keyboard focus",
+      "pass": true,
+      "detail": {
+        "isButton": true,
+        "focusVisible": true,
+        "outline": "solid",
+        "color": "rgb(26, 235, 255)",
+        "width": "2px"
+      }
+    },
+    {
+      "name": "no failed framework, static-web-asset, CSS or JS requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no uncaught browser JavaScript exceptions",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "runtimeSignals": []
+}

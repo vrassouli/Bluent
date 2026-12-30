@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Basic;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Components;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Basic;
@@ -91,6 +91,8 @@ public class DrawRectTool<TOptions> : ElementDrawingToolBase
     {
         Cancel();
     }
+
+    protected override void OnUnregister() => Cancel();
 
     private void Cancel()
     {

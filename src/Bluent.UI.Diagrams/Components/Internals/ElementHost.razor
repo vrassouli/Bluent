@@ -1,5 +1,23 @@
-﻿<g cursor="@GetCursor()">
+﻿<g class="bui-drawing-element"
+   cursor="@GetCursor()"
+   role="group"
+   tabindex="0"
+   aria-label="@Canvas.GetAccessibleElementLabel(Element)"
+   aria-keyshortcuts="@Canvas.GetElementKeyboardShortcuts()"
+   @onfocusin="HandleFocusIn"
+   @onfocusout="HandleFocusOut">
     @Element.Render()
+
+    @if (_hasFocus)
+    {
+        <rect class="bui-drawing-element-focus-ring"
+              x="@(Element.Boundary.X - 3)"
+              y="@(Element.Boundary.Y - 3)"
+              width="@(Math.Max(Element.Boundary.Width, 4) + 6)"
+              height="@(Math.Max(Element.Boundary.Height, 4) + 6)"
+              fill="none"
+              pointer-events="none" />
+    }
 
     @if (Element.IsSelected)
     {

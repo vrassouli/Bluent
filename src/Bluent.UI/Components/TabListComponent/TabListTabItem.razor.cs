@@ -8,6 +8,10 @@ namespace Bluent.UI.Components.TabListComponent;
 public partial class TabListTabItem
 {
     private string? _href;
+    private string? _overflowText;
+    private IconDefinition? _overflowIcon;
+    private bool _hasOverflowActions;
+    private bool _hasOverflowLayoutSnapshot;
     [Parameter] public string Text { get; set; } = default!;
     [Parameter] public string? MenuLabel { get; set; }
     [Parameter] public IconDefinition? Icon { get; set; }
@@ -22,7 +26,10 @@ public partial class TabListTabItem
     [CascadingParameter] public Overflow TabList { get; set; } = default!;
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
-    private bool IsLink => !string.IsNullOrEmpty(Href);
+    internal bool IsLink => !string.IsNullOrEmpty(Href);
+    internal bool IsDisabledTab => IsDisabled;
+    internal bool IsLinkActive => _isLinkActive;
+    private bool _isLinkActive;
 
     protected override void OnInitialized()
     {
@@ -58,6 +65,20 @@ public partial class TabListTabItem
             CheckLinkActiveState();
         }
 
+        var hasOverflowActions = Actions is not null;
+        var overflowLayoutChanged = !_hasOverflowLayoutSnapshot ||
+            !string.Equals(_overflowText, Text, StringComparison.Ordinal) ||
+            !Equals(_overflowIcon, Icon) ||
+            _hasOverflowActions != hasOverflowActions;
+
+        _overflowText = Text;
+        _overflowIcon = Icon;
+        _hasOverflowActions = hasOverflowActions;
+        _hasOverflowLayoutSnapshot = true;
+
+        if (overflowLayoutChanged && TabList is TabList tabList)
+            tabList.RequestOverflowCheck();
+
         base.OnParametersSet();
     }
 
@@ -67,16 +88,16 @@ public partial class TabListTabItem
         if (Orientation != Orientation.Horizontal)
             yield return Orientation.ToString().Kebaberize();
 
-        if (TabList is TabList tabList && tabList.IsSelected(this))
+        if (IsLink ? _isLinkActive : TabList is TabList tabList && tabList.IsSelected(this))
             yield return "selected";
     }
 
-    private void ClickHandler()
+    private async Task ClickHandler()
     {
-        if (TabList is TabList tabList)
+        if (!IsLink && TabList is TabList tabList)
             tabList.SelectTab(this);
 
-        OnClick.InvokeAsync();
+        await OnClick.InvokeAsync();
     }
 
     internal void OnStateChanged()
@@ -105,12 +126,10 @@ public partial class TabListTabItem
         var hrefAbsolute = Href == null ? null : NavigationManager.ToAbsoluteUri(Href).AbsoluteUri;
         var isActive = UrlMatcher.ShouldMatch(Match, NavigationManager.Uri, hrefAbsolute);
 
-        if (TabList is TabList tabList)
+        if (_isLinkActive != isActive)
         {
-            if (isActive)
-                tabList.SelectTab(this);
-            else
-                tabList.DeselectTab(this);
+            _isLinkActive = isActive;
+            StateHasChanged();
         }
     }
 }

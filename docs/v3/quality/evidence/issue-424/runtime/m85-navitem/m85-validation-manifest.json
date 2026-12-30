@@ -1,0 +1,66 @@
+{
+  "issue": 424,
+  "milestone": "M85 NavItem (#518)",
+  "capturedAt": "2026-12-23T18:48:14.7050776+03:30",
+  "currentTaskHead": "8c6e3570c474ac2d9ca136f03771bbbf9e1e6697",
+  "integration": {
+    "issue": 518,
+    "project5Status": "Done",
+    "pr": 678,
+    "finalPrHead": "6b0c99d6c0cc22d16f8414c3521e27661b089b0c",
+    "mergeCommit": "13698bff397a8d49186b78fe78b4a64e76975915",
+    "mergedAt": "2026-12-16",
+    "issueClosedAt": "2026-12-16",
+    "exactHeadCI": {
+      "success": 64,
+      "skipped": 3,
+      "failed": 0
+    }
+  },
+  "currentIssue424Validation": {
+    "focusedTests": {
+      "NavItemComponentTestsAndNavListRenderSemanticsTests": "13/13"
+    },
+    "BluentUIReleaseBuild": "0 warnings / 0 errors",
+    "DemoPagesReleaseBuild": "0 warnings / 0 errors",
+    "SCSSBuild": "passed",
+    "fullReleaseBuild": "0 warnings / 0 errors",
+    "fullReleaseTests": "1108/1108; 0 failed; 0 skipped",
+    "trackedGeneratedAssetsChanged": false
+  },
+  "sourceOwnership": {
+    "NavItemRazorChangedAfterMerge": false,
+    "NavItemCodeBehindChangedAfterMerge": false,
+    "NavListsShowcaseChangedAfterMerge": false,
+    "NavListSassChangedAfterMerge": false,
+    "NavItemFocusedTestsChangedAfterMerge": false,
+    "parentOwner": "NavList #466 / Drawer / NavigationManager"
+  },
+  "historicalBrowserEvidence": {
+    "source": "docs/v3/quality/evidence/issue-518/README.md",
+    "browser": "Chrome",
+    "modes": [
+      "InteractiveServer",
+      "WebAssembly"
+    ],
+    "checks": [
+      "Native route anchor/disclosure sibling semantics",
+      "Tab/Shift+Tab traversal, Space activation and Escape dismissal",
+      "Disabled destination skipped in keyboard traversal",
+      "Current-route indication distinct from focus-visible outline",
+      "RTL reflow and logical disclosure indicator",
+      "320px long-label wrapping without clipping",
+      "Production-published Chrome SSR DOM and semantic smoke"
+    ],
+    "perRunJsonPngRetained": false,
+    "edgeSpecificNavItemMatrix": false
+  },
+  "limitations": [
+    "No new browser run was performed during this M85 reconciliation.",
+    "No separate NavItem Edge/WebAssembly task evidence is retained.",
+    "Native Windows/macOS Contrast Themes were not tested.",
+    "Spoken Narrator/NVDA/VoiceOver was not tested.",
+    "Penpot Page 106 remains editable AI-reviewed engineering draft; no independent human designer sign-off or pixel-diff certification.",
+    "No stable 2.x/NuGet release or production deployment is part of Issue #518."
+  ]
+}

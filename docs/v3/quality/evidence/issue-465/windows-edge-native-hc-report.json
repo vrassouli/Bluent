@@ -1,0 +1,852 @@
+{
+  "issue": 465,
+  "branch": "v3/issue-465-tablist",
+  "browser": "Edge",
+  "nativeContrast": "Windows High Contrast Black",
+  "headSha": "705c093f5f7681f97840cbe4f99e2725d002d2e2",
+  "mode": "WebAssembly (Debug host; root base href)",
+  "route": "/components/tablists",
+  "checks": [
+    {
+      "name": "Edge target page is visible and owns native input focus",
+      "pass": true,
+      "detail": {
+        "hasFocus": true,
+        "visibility": "visible",
+        "activeTag": "BODY"
+      }
+    },
+    {
+      "name": "Panel composition exposes tablist and an accessible name",
+      "pass": true,
+      "detail": {
+        "listCount": 15,
+        "wrapperRole": "tablist",
+        "wrapperName": "Arrivals, departures and conditions",
+        "panelTabs": [
+          {
+            "id": "f7f27d202",
+            "text": "Arrivals",
+            "selected": "true",
+            "tabIndex": 0,
+            "disabled": false,
+            "controls": "f7f27d202_panel",
+            "visible": true
+          },
+          {
+            "id": "f504c191d",
+            "text": "Departures",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f504c191d_panel",
+            "visible": false
+          },
+          {
+            "id": "f2283acab",
+            "text": "Conditions",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f2283acab_panel",
+            "visible": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "f7f27d202_panel",
+            "selected": true,
+            "label": "f7f27d202",
+            "tabIndex": 0,
+            "visible": true
+          },
+          {
+            "id": "f504c191d_panel",
+            "selected": false,
+            "label": "f504c191d",
+            "tabIndex": -1,
+            "visible": false
+          },
+          {
+            "id": "f2283acab_panel",
+            "selected": false,
+            "label": "f2283acab",
+            "tabIndex": -1,
+            "visible": false
+          }
+        ],
+        "overflow": {
+          "found": true,
+          "root": "<div data-testid=\"tablist-overflow\" id=\"f2ff70318\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"f2ff70318_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f4a648764\" class=\"tab-item selected\" role=\"tab\" aria-selected"
+        },
+        "href": {
+          "found": true,
+          "anchors": [
+            {
+              "href": "/components/tablists?tab1",
+              "label": "Item 1",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab2",
+              "label": "Item 2",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab3",
+              "label": "Item 3",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab4",
+              "label": "Item 4",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists",
+              "label": "Current page",
+              "visibleText": "",
+              "current": "page",
+              "role": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Panel tabs expose reciprocal tab/panel relationships",
+      "pass": true,
+      "detail": {
+        "listCount": 15,
+        "wrapperRole": "tablist",
+        "wrapperName": "Arrivals, departures and conditions",
+        "panelTabs": [
+          {
+            "id": "f7f27d202",
+            "text": "Arrivals",
+            "selected": "true",
+            "tabIndex": 0,
+            "disabled": false,
+            "controls": "f7f27d202_panel",
+            "visible": true
+          },
+          {
+            "id": "f504c191d",
+            "text": "Departures",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f504c191d_panel",
+            "visible": false
+          },
+          {
+            "id": "f2283acab",
+            "text": "Conditions",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f2283acab_panel",
+            "visible": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "f7f27d202_panel",
+            "selected": true,
+            "label": "f7f27d202",
+            "tabIndex": 0,
+            "visible": true
+          },
+          {
+            "id": "f504c191d_panel",
+            "selected": false,
+            "label": "f504c191d",
+            "tabIndex": -1,
+            "visible": false
+          },
+          {
+            "id": "f2283acab_panel",
+            "selected": false,
+            "label": "f2283acab",
+            "tabIndex": -1,
+            "visible": false
+          }
+        ],
+        "overflow": {
+          "found": true,
+          "root": "<div data-testid=\"tablist-overflow\" id=\"f2ff70318\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"f2ff70318_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f4a648764\" class=\"tab-item selected\" role=\"tab\" aria-selected"
+        },
+        "href": {
+          "found": true,
+          "anchors": [
+            {
+              "href": "/components/tablists?tab1",
+              "label": "Item 1",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab2",
+              "label": "Item 2",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab3",
+              "label": "Item 3",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab4",
+              "label": "Item 4",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists",
+              "label": "Current page",
+              "visibleText": "",
+              "current": "page",
+              "role": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Panel selection has exactly one selected visible panel",
+      "pass": true,
+      "detail": [
+        {
+          "id": "f7f27d202_panel",
+          "selected": true,
+          "label": "f7f27d202",
+          "tabIndex": 0,
+          "visible": true
+        },
+        {
+          "id": "f504c191d_panel",
+          "selected": false,
+          "label": "f504c191d",
+          "tabIndex": -1,
+          "visible": false
+        },
+        {
+          "id": "f2283acab_panel",
+          "selected": false,
+          "label": "f2283acab",
+          "tabIndex": -1,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "name": "Selected panels expose a sequential focus target",
+      "pass": true,
+      "detail": [
+        {
+          "id": "f7f27d202_panel",
+          "selected": true,
+          "label": "f7f27d202",
+          "tabIndex": 0,
+          "visible": true
+        },
+        {
+          "id": "f504c191d_panel",
+          "selected": false,
+          "label": "f504c191d",
+          "tabIndex": -1,
+          "visible": false
+        },
+        {
+          "id": "f2283acab_panel",
+          "selected": false,
+          "label": "f2283acab",
+          "tabIndex": -1,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "name": "Href items remain accessible native anchors, not panel tabs",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "anchors": [
+          {
+            "href": "/components/tablists?tab1",
+            "label": "Item 1",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists?tab2",
+            "label": "Item 2",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists?tab3",
+            "label": "Item 3",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists?tab4",
+            "label": "Item 4",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists",
+            "label": "Current page",
+            "visibleText": "",
+            "current": "page",
+            "role": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Horizontal ArrowRight moves focus without activating a tab",
+      "pass": true,
+      "detail": {
+        "before": [
+          "true",
+          "false",
+          "false"
+        ],
+        "afterArrow": {
+          "active": "Details",
+          "selected": [
+            "true",
+            "false",
+            "false"
+          ],
+          "tabIndexes": [
+            -1,
+            0,
+            -1
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enter manually activates focused panel tab",
+      "pass": true,
+      "detail": {
+        "active": "Details",
+        "selected": [
+          "false",
+          "true",
+          "false"
+        ],
+        "visiblePanels": 1,
+        "activePanelTabIndex": -1
+      }
+    },
+    {
+      "name": "Interactive panel is not an extra sequential focus stop",
+      "pass": true,
+      "detail": {
+        "active": "Details",
+        "selected": [
+          "false",
+          "true",
+          "false"
+        ],
+        "visiblePanels": 1,
+        "activePanelTabIndex": -1
+      }
+    },
+    {
+      "name": "Tab from a selected tab with interactive content enters its first child control",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "Details action",
+        "testId": "tab-panel-action"
+      }
+    },
+    {
+      "name": "Shift+Tab from a panel control returns to its selected tab",
+      "pass": true,
+      "detail": {
+        "role": "tab",
+        "text": "Details",
+        "selected": "true",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "End moves focus to the last enabled tab without selecting it",
+      "pass": true,
+      "detail": {
+        "expected": "History",
+        "actual": "History"
+      }
+    },
+    {
+      "name": "Home moves focus to the first enabled tab",
+      "pass": true,
+      "detail": {
+        "expected": "Summary",
+        "actual": "Summary"
+      }
+    },
+    {
+      "name": "Space manually activates the focused panel tab",
+      "pass": true,
+      "detail": {
+        "active": "Summary",
+        "selected": [
+          "true",
+          "false",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "Tab from the selected tab enters its active panel",
+      "pass": true,
+      "detail": {
+        "role": "tabpanel",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Shift+Tab re-enters on the selected tab, not the last focused unselected tab",
+      "pass": true,
+      "detail": {
+        "role": "tab",
+        "text": "Summary",
+        "selected": "true",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Vertical TabList declares vertical orientation",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "orientation": "vertical",
+        "tabs": [
+          {
+            "id": "f7523ce57",
+            "text": "Arrivals"
+          },
+          {
+            "id": "f554297e2",
+            "text": "Departures"
+          },
+          {
+            "id": "f16529bc7",
+            "text": "Conditions"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vertical ArrowDown moves focus to the next visible tab",
+      "pass": true,
+      "detail": {
+        "expected": "Departures",
+        "actual": "Departures"
+      }
+    },
+    {
+      "name": "Disabled tabs are skipped by arrow navigation",
+      "pass": true,
+      "detail": {
+        "disabled": {
+          "found": true,
+          "tabs": [
+            {
+              "id": "f6047e4ab",
+              "text": "First Tab",
+              "disabled": false,
+              "tabIndex": 0,
+              "visible": true
+            },
+            {
+              "id": "f5193b5",
+              "text": "Second Tab",
+              "disabled": true,
+              "tabIndex": -1,
+              "visible": true
+            },
+            {
+              "id": "f6a0eb26c",
+              "text": "Third Tab",
+              "disabled": false,
+              "tabIndex": -1,
+              "visible": true
+            },
+            {
+              "id": "f132383ba",
+              "text": "Fourth Tab",
+              "disabled": false,
+              "tabIndex": -1,
+              "visible": true
+            }
+          ]
+        },
+        "next": "Third Tab"
+      }
+    },
+    {
+      "name": "RTL TabList reports RTL direction and tab semantics",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "direction": "rtl",
+        "tabs": [
+          {
+            "id": "f77a41eaf",
+            "text": "نمای کلی",
+            "tabIndex": 0
+          },
+          {
+            "id": "f2c132428",
+            "text": "فعالیت‌ها",
+            "tabIndex": -1
+          },
+          {
+            "id": "f7fe20b3e",
+            "text": "گزارش‌ها",
+            "tabIndex": -1
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL ArrowLeft moves to the next visual tab",
+      "pass": true,
+      "detail": {
+        "expected": "فعالیت‌ها",
+        "actual": "فعالیت‌ها"
+      }
+    },
+    {
+      "name": "320px TabList moves excess tabs into overflow and shows trigger",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "width": 477,
+        "wrapperWidth": 445,
+        "triggerDisplay": "flex",
+        "triggerRect": {
+          "w": 32,
+          "h": 32,
+          "x": 1058.5,
+          "y": 358.96875
+        },
+        "tabs": [
+          {
+            "id": "f4a648764",
+            "text": "Overview",
+            "selected": "true",
+            "tabIndex": 0,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f7a7ed1e3",
+            "text": "Activity",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f79f480cd",
+            "text": "Reports and analytics",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f31339099",
+            "text": "Administration settings",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": true,
+            "display": "none",
+            "visible": false
+          },
+          {
+            "id": "f1e123244",
+            "text": "Unavailable destination",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": true,
+            "display": "none",
+            "visible": false
+          }
+        ],
+        "overflowItems": [
+          "Administration settings",
+          "Unavailable destination"
+        ],
+        "menuItems": []
+      }
+    },
+    {
+      "name": "Overflow leaves a visible tab navigation entry point",
+      "pass": true,
+      "detail": {
+        "visibleTabs": [
+          {
+            "id": "f4a648764",
+            "text": "Overview",
+            "selected": "true",
+            "tabIndex": 0,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f7a7ed1e3",
+            "text": "Activity",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f79f480cd",
+            "text": "Reports and analytics",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          }
+        ],
+        "overflow": {
+          "found": true,
+          "width": 477,
+          "wrapperWidth": 445,
+          "triggerDisplay": "flex",
+          "triggerRect": {
+            "w": 32,
+            "h": 32,
+            "x": 1058.5,
+            "y": 358.96875
+          },
+          "tabs": [
+            {
+              "id": "f4a648764",
+              "text": "Overview",
+              "selected": "true",
+              "tabIndex": 0,
+              "overflowing": false,
+              "display": "flex",
+              "visible": true
+            },
+            {
+              "id": "f7a7ed1e3",
+              "text": "Activity",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": false,
+              "display": "flex",
+              "visible": true
+            },
+            {
+              "id": "f79f480cd",
+              "text": "Reports and analytics",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": false,
+              "display": "flex",
+              "visible": true
+            },
+            {
+              "id": "f31339099",
+              "text": "Administration settings",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": true,
+              "display": "none",
+              "visible": false
+            },
+            {
+              "id": "f1e123244",
+              "text": "Unavailable destination",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": true,
+              "display": "none",
+              "visible": false
+            }
+          ],
+          "overflowItems": [
+            "Administration settings",
+            "Unavailable destination"
+          ],
+          "menuItems": []
+        }
+      }
+    },
+    {
+      "name": "Overflow trigger opens the shared Popover/MenuList surface",
+      "pass": true,
+      "detail": {
+        "triggerClick": {
+          "x": 1074.5,
+          "y": 569.96875,
+          "disabled": false,
+          "tag": "BUTTON",
+          "text": ""
+        },
+        "opened": {
+          "active": "<div id=\"f61a245e0\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Administration settings</div></div>",
+          "surfaces": [
+            "<div id=\"f75b47f1c_surface\" class=\"bui-popover-surface default bottom-end show\" data-bui-v3-modal-trigger=\"f75b47f1c\" style=\"left: 914.078px; top: 591.969px;\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f58859ccd\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f401a890f\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Overview</div></div><!--!-->\n                <!--!--><!--!--><div id=\"f4d44027c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity</div></div><!--!-->\n                <!--!--><!--!--><di"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Selecting an overflow MenuItem selects and reveals its original panel",
+      "pass": true,
+      "detail": {
+        "overflowSelection": {
+          "x": 1002.2734375,
+          "y": 616.96875,
+          "visible": true,
+          "role": "menuitem",
+          "text": "Administration settings"
+        },
+        "afterOverflowSelection": {
+          "selectedText": "Administration settings",
+          "selectedVisible": true,
+          "tabIndex": 0,
+          "panelFound": true,
+          "panelHidden": false,
+          "visiblePanels": 1,
+          "openSurfaces": 0,
+          "activeClass": "bui-button icon transparent overflow-button align-self-center",
+          "activeText": ""
+        }
+      }
+    },
+    {
+      "name": "Selecting an overflow MenuItem dismisses its Popover and restores focus to the trigger",
+      "pass": true,
+      "detail": {
+        "selectedText": "Administration settings",
+        "selectedVisible": true,
+        "tabIndex": 0,
+        "panelFound": true,
+        "panelHidden": false,
+        "visiblePanels": 1,
+        "openSurfaces": 0,
+        "activeClass": "bui-button icon transparent overflow-button align-self-center",
+        "activeText": ""
+      }
+    },
+    {
+      "name": "Native Windows High Contrast activates forced-colors in Edge without DevTools emulation",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "background": "rgba(32, 32, 32, 0)",
+        "tabOutline": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "Browser dark color-scheme emulation is active",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "bodyBackground": "rgba(32, 32, 32, 0)",
+        "tabListBackground": "rgba(32, 32, 32, 0)"
+      }
+    },
+    {
+      "name": "Native Windows High Contrast remains active in Edge without DevTools emulation",
+      "pass": true,
+      "detail": {
+        "active": true
+      }
+    },
+    {
+      "name": "Native Tab navigation exposes a visible focus ring in Windows High Contrast",
+      "pass": true,
+      "detail": {
+        "target": {
+          "targetId": "f747b3918",
+          "previousTag": "DIV",
+          "previousText": "Administration panel content.",
+          "targetFound": true
+        },
+        "focus": {
+          "id": "f747b3918",
+          "active": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(142, 227, 240)",
+          "focusVisible": true
+        }
+      }
+    },
+    {
+      "name": "320px viewport does not create document-level horizontal scroll",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "hostWidth": 253,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": 3,
+        "trigger": "flex"
+      }
+    },
+    {
+      "name": "320px TabList still exposes overflow trigger and hidden tabs",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "hostWidth": 253,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": 3,
+        "trigger": "flex"
+      }
+    },
+    {
+      "name": "No unexpected browser runtime, console, or HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "pass": 33,
+  "fail": 0,
+  "capturedAt": "2026-12-10T04:44:11.583Z"
+}

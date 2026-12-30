@@ -1,23 +1,32 @@
-﻿using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Forms;
+using Bluent.UI.Components.TimeFieldComponent.Internal;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Linq;
 
 namespace Bluent.UI.Components;
 
 public partial class TimeField<TValue>
 {
-    private string _parsingErrorMessage = default!;
-    private string? _lastValidInput;
+    private string _parsingErrorMessage = "The {0} field is not a valid time.";
 
     /// <summary>
-    /// Gets or sets the error message used when displaying an a parsing error.
+    /// Gets or sets the error message used when displaying a parsing error.
     /// </summary>
     [Parameter] public string ParsingErrorMessage { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets whether seconds are included in the input and formatted value.
+    /// </summary>
     [Parameter] public bool Seconds { get; set; }
+
+    /// <summary>
+    /// Gets or sets the culture used for clock-time parsing, formatting and validation messages.
+    /// TimeSpan values use an invariant elapsed-time structure.
+    /// </summary>
     [Parameter] public CultureInfo Culture { get; set; } = CultureInfo.CurrentUICulture;
+
     [Inject] private IStringLocalizer<TimeFieldComponent.Resources.TimeField> Localizer { get; set; } = default!;
 
     public TimeField()
@@ -48,89 +57,115 @@ public partial class TimeField<TValue>
 
     protected override string? FormatValueAsString(TValue? value)
     {
-        if(!string.IsNullOrEmpty(_lastValidInput))
-            return _lastValidInput;
-
         if (value is null)
             return null;
 
-        if (value is TimeOnly timeOnly)
+        return value switch
         {
-            var dt = new DateTime(timeOnly.Ticks);
-
-            if (Seconds)
-                return dt.ToString("H:m:s");
-
-            return dt.ToString("H:m");
-        }
-
-        if (value is DateTime dateTime)
-        {
-            if (Seconds)
-                return dateTime.ToString("H:m:s");
-
-            return dateTime.ToString("H:m");
-        }
-        
-        if (value is TimeSpan timeSpan)
-        {
-            if (timeSpan.Days >= 1)
-            {
-                if (Seconds)
-                    return timeSpan.ToString(@"d\.h\:m\:s");
-
-                return timeSpan.ToString(@"d\.h\:m");
-            }
-
-            if (Seconds)
-                return timeSpan.ToString(@"h\:m\:s");
-
-            return timeSpan.ToString(@"h\:m");
-        }
-
-        return null;
+            TimeOnly timeOnly => TimeFieldValueParser.FormatClockTime(timeOnly, Seconds, Culture),
+            DateTime dateTime => TimeFieldValueParser.FormatClockTime(dateTime, Seconds, Culture),
+            TimeSpan timeSpan => TimeFieldValueParser.FormatDuration(timeSpan, Seconds),
+            _ => null
+        };
     }
 
-    protected override bool TryParseValueFromString(string? value, [MaybeNullWhen(false)] out TValue result, [NotNullWhen(false)] out string? validationErrorMessage)
+    protected override bool TryParseValueFromString(
+        string? value,
+        [MaybeNullWhen(false)] out TValue result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
     {
-        if (BindConverter.TryConvertTo(value, Culture, out result))
+        if (string.IsNullOrWhiteSpace(value))
         {
-            if (Value is DateTime dateTime && result is DateTime resultDt)
+            if (Nullable.GetUnderlyingType(typeof(TValue)) is not null)
             {
-                // keep the date, update time part
-                var dt = new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, resultDt.Hour, resultDt.Minute, resultDt.Second);
-                
-                result = (TValue)(object)dt;
+                result = default!;
+                validationErrorMessage = null;
+                return true;
             }
-            
-            _lastValidInput = value;
 
-            Debug.Assert(result != null);
+            return SetParsingError(out result, out validationErrorMessage);
+        }
+
+        var type = Nullable.GetUnderlyingType(typeof(TValue)) ?? typeof(TValue);
+
+        if (type == typeof(TimeOnly) &&
+            TimeFieldValueParser.TryParseClockTime(value, Seconds, Culture, out var timeOnly))
+        {
+            result = (TValue)(object)timeOnly;
             validationErrorMessage = null;
             return true;
         }
-        else
+
+        if (type == typeof(DateTime) &&
+            TimeFieldValueParser.TryParseClockTime(value, Seconds, Culture, out var parsedTime))
         {
-            validationErrorMessage = string.Format(Culture, _parsingErrorMessage, DisplayName ?? FieldIdentifier.FieldName);
-            return false;
+            // A DateTime binding represents a time on its existing calendar date.
+            // A nullable DateTime that is still empty uses today's date without assuming a time zone.
+            var dateTimeValue = Value is DateTime currentDateTime
+                ? currentDateTime
+                : DateTime.SpecifyKind(DateTime.Today, DateTimeKind.Unspecified);
+
+            var combined = new DateTime(
+                dateTimeValue.Year,
+                dateTimeValue.Month,
+                dateTimeValue.Day,
+                parsedTime.Hour,
+                parsedTime.Minute,
+                parsedTime.Second,
+                dateTimeValue.Kind);
+
+            result = (TValue)(object)combined;
+            validationErrorMessage = null;
+            return true;
         }
+
+        if (type == typeof(TimeSpan) &&
+            TimeFieldValueParser.TryParseDuration(value, Seconds, out var duration))
+        {
+            result = (TValue)(object)duration;
+            validationErrorMessage = null;
+            return true;
+        }
+
+        return SetParsingError(out result, out validationErrorMessage);
+    }
+
+    private bool SetParsingError(
+        [MaybeNullWhen(false)] out TValue result,
+        [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        result = default;
+        validationErrorMessage = string.Format(
+            Culture,
+            _parsingErrorMessage,
+            DisplayName ?? FieldIdentifier.FieldName);
+        return false;
+    }
+
+    private bool IsFieldInvalid =>
+        EditContext?.GetValidationMessages(FieldIdentifier).Any() == true;
+
+    private string GetTimeFieldClass()
+    {
+        var classes = new[] { Class, CssClass }
+            .Where(value => !string.IsNullOrWhiteSpace(value))
+            .SelectMany(value => value!.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            .Where(value => !IsFieldInvalid || !string.Equals(value, "valid", StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        if (IsFieldInvalid && !classes.Contains("invalid", StringComparer.Ordinal))
+            classes.Add("invalid");
+
+        return string.Join(' ', classes);
     }
 
     private string GetMask()
     {
         var type = Nullable.GetUnderlyingType(typeof(TValue)) ?? typeof(TValue);
 
-        if (type == typeof(TimeOnly) || type == typeof(DateTime))
-        {
-            if (Seconds)
-                return @"^\d{1,2}:\d{1,2}:\d{1,2}$";
-
-            return @"^\d{1,2}:\d{1,2}$";
-        }
-
-        if (Seconds)
-            return @"^(\d{1,10}\.)?\d{1,2}:\d{1,2}:\d{1,2}$";
-
-        return @"^(\d{1,10}\.)?\d{1,2}:\d{1,2}$";
+        return type == typeof(TimeOnly) || type == typeof(DateTime)
+            ? TimeFieldValueParser.GetClockTimeMask(Culture, Seconds)
+            : TimeFieldValueParser.GetDurationMask(Seconds);
     }
 }

@@ -1,0 +1,27 @@
+﻿{
+    "issue":  475,
+    "capturedAt":  "2026-12-13T06:21:22.0246231Z",
+    "host":  "VHD-PC",
+    "scheme":  "High Contrast Black",
+    "original":  {
+                     "success":  true,
+                     "flags":  126,
+                     "enabled":  false,
+                     "scheme":  "High Contrast Black"
+                 },
+    "testState":  {
+                      "success":  true,
+                      "flags":  127,
+                      "enabled":  true,
+                      "scheme":  "High Contrast Black"
+                  },
+    "browser":  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "renderMode":  "Production-published InteractiveServer",
+    "restored":  {
+                     "success":  true,
+                     "flags":  126,
+                     "enabled":  false,
+                     "scheme":  "High Contrast Black"
+                 },
+    "restoredExactly":  true
+}

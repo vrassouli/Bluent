@@ -1,55 +1,49 @@
 ﻿@using Bluent.UI.Components.PropertyEditorComponent.Internal
-
 @inherits Bluent.Core.BluentComponentBase
 @namespace Bluent.UI.Components
 
-<CascadingValue Value="EditorRootObject" Name="EditorRootObject" IsFixed>
+<CascadingValue Value="EffectiveEditorRootObject" Name="EditorRootObject">
     <CascadingValue Value="this">
-        <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-            @if (Object is null)
-            {
-                <Bluent.UI.Components.MessageBar>Nothing is selected.</Bluent.UI.Components.MessageBar>
-            }
-            else if (_context != null)
-            {
-                if (Categorize && _context.Categories.Any())
+        <CascadingValue Value="this" Name="ParentPropertyEditor">
+            <div @attributes="AdditionalAttributes" id="@Id" class="@GetComponentClass()" style="@GetComponentStyle()">
+                @if (Object is null)
+                {
+                    <Bluent.UI.Components.MessageBar>No object is selected.</Bluent.UI.Components.MessageBar>
+                }
+                else if (_context is not null && Categorize && _context.Categories.Any())
                 {
                     <div class="property-editor-content">
                         <Bluent.UI.Components.Accordion HeaderAction="AccordionHeaderAction.Toggle" Multiple>
-
                             @foreach (var category in _context.Categories)
                             {
                                 <Bluent.UI.Components.AccordionPanel Header="@category.Name">
                                     <div class="row-group">
                                         @foreach (var property in category.Properties)
                                         {
-                                            <PropertyEditorItem Property="property"
-                                                                Object="Object"
-                                                                LabelWidth="LabelWidth"
-                                                                ValueUpdated="PropertyUpdated"/>
+                                            <PropertyEditorItem @key="property" Property="@property" Object="@Object" LabelWidth="@LabelWidth" ValueUpdated="@PropertyUpdated" />
                                         }
                                     </div>
                                 </Bluent.UI.Components.AccordionPanel>
                             }
-
                         </Bluent.UI.Components.Accordion>
                     </div>
                 }
-                else if (_context.Properties.Any())
+                else if (_context is not null && _context.Properties.Any())
                 {
                     <div class="property-editor-content">
                         <div class="row-group">
                             @foreach (var property in _context.Properties)
                             {
-                                <PropertyEditorItem Property="property"
-                                                    Object="Object"
-                                                    LabelWidth="LabelWidth"
-                                                    ValueUpdated="PropertyUpdated"/>
+                                <PropertyEditorItem @key="property" Property="@property" Object="@Object" LabelWidth="@LabelWidth" ValueUpdated="@PropertyUpdated" />
                             }
                         </div>
                     </div>
                 }
-            }
-        </div>
+                else
+                {
+                    <div class="property-editor-empty" role="status">No editable properties are available.</div>
+                }
+            </div>
+        </CascadingValue>
     </CascadingValue>
 </CascadingValue>

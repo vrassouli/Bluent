@@ -1,12 +1,14 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <span class="spinner">
+<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style"
+     role="@(HasLabel ? "status" : null)"
+     aria-labelledby="@(HasLabel ? LabelId : null)">
+    <span class="spinner" aria-hidden="true">
         <span class="tail"></span>
     </span>
-    @if(!string.IsNullOrEmpty(Label))
+    @if (HasLabel)
     {
-        <label>@Label</label>
+        <span id="@LabelId" class="label" dir="auto">@Label</span>
     }
 </div>

@@ -1,34 +1,39 @@
-﻿using Bluent.UI.Charts.ChartJs;
+using Bluent.UI.Charts.ChartJs;
 using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Charts.Components;
 
 public class Legend : ComponentBase, IDisposable
 {
-    private ChartPlugin _plugin = default!;
+    private ChartPlugin? _plugin;
 
     [CascadingParameter] public ChartJs Chart { get; set; } = default!;
     [Parameter] public Position Position { get; set; } = Position.Bottom;
     [Parameter] public bool Display { get; set; } = true;
 
-    public void Dispose()
-    {
-        Chart.Remove(_plugin);
-    }
-
-    protected override void OnInitialized()
+    protected override void OnParametersSet()
     {
         if (Chart is null)
-            throw new InvalidOperationException($"{nameof(ChartJs)} should be nested in a Chart component.");
+        {
+            throw new InvalidOperationException($"{nameof(Legend)} should be nested in a Chart component.");
+        }
 
-        _plugin = ToPlugin();
+        if (_plugin is not null)
+        {
+            Chart.Remove(_plugin);
+        }
+
+        _plugin = new ChartLegendPlugin(Position, Display);
         Chart.Add(_plugin);
-
-        base.OnInitialized();
+        base.OnParametersSet();
     }
 
-    private ChartPlugin ToPlugin()
+    public void Dispose()
     {
-        return new ChartLegendPlugin(Position, Display);
+        if (_plugin is not null)
+        {
+            Chart.Remove(_plugin);
+            _plugin = null;
+        }
     }
 }

@@ -1,0 +1,171 @@
+{
+  "browser": "Google Chrome headed; macOS system keyboard input",
+  "renderer": "Blazor WebAssembly — merged List #468 + NavList #466 package assets",
+  "route": "http://127.0.0.1:5011/components/nav-lists",
+  "input": "MateMCP keyboard_press; all captured keyboard events have isTrusted=true",
+  "tabOrder": {
+    "from": [
+      "Components",
+      "Buttons",
+      "Button groups",
+      "Navigation",
+      "Advanced",
+      "NavList reference",
+      "Button groups"
+    ],
+    "destination": [
+      "Buttons",
+      "Button groups",
+      "Navigation",
+      "Advanced",
+      "NavList reference",
+      "Button groups",
+      "Reports"
+    ]
+  },
+  "keyCounts": {
+    "Tab": 7,
+    "Enter": 2,
+    "Space": 2,
+    "Escape": 2
+  },
+  "focusRestoration": {
+    "afterFirstEscape": "NavList reference → Advanced disclosure (verified immediately after first Escape)",
+    "afterSecondEscape": "Advanced disclosure → Components disclosure (verified immediately after second Escape)"
+  },
+  "assertions": {
+    "sevenNativeTabStopsFollowDomOrder": true,
+    "enterTogglesParentDisclosure": true,
+    "spaceTogglesNestedDisclosure": true,
+    "escapeClosesNearestThenParent": true,
+    "nearestEscapeRestoresAdvancedFocus": true,
+    "parentEscapeRestoresComponentsFocus": true,
+    "bothGroupsCollapsedAtEnd": true,
+    "finalBrowserFocusRemainsInsideNavList": true
+  },
+  "passed": true,
+  "final": {
+    "route": "http://127.0.0.1:5011/components/nav-lists",
+    "title": "Nav Lists — Bluent",
+    "hasDocumentFocus": true,
+    "components": {
+      "id": "f158fa4d0",
+      "expanded": "false"
+    },
+    "advanced": {
+      "id": "f1a4470e8",
+      "expanded": "false"
+    },
+    "active": {
+      "id": "f158fa4d0",
+      "text": "Components",
+      "tag": "BUTTON"
+    },
+    "events": [
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f158fa4d0",
+        "targetText": "Components",
+        "activeId": "f158fa4d0",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f5f737c8",
+        "targetText": "Buttons",
+        "activeId": "f5f737c8",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f6a457369",
+        "targetText": "Button groups",
+        "activeId": "f6a457369",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f41a1340c",
+        "targetText": "Navigation",
+        "activeId": "f41a1340c",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f1a4470e8",
+        "targetText": "Advanced",
+        "activeId": "f1a4470e8",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f75ef100d",
+        "targetText": "NavList reference",
+        "activeId": "f75ef100d",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "targetId": "f77b39e2d",
+        "targetText": "Button groups",
+        "activeId": "f77b39e2d",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "targetId": "f158fa4d0",
+        "targetText": "Components",
+        "activeId": "f158fa4d0",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "targetId": "f158fa4d0",
+        "targetText": "Components",
+        "activeId": "f158fa4d0",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Space",
+        "trusted": true,
+        "targetId": "f1a4470e8",
+        "targetText": "Advanced",
+        "activeId": "f1a4470e8",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Space",
+        "trusted": true,
+        "targetId": "f1a4470e8",
+        "targetText": "Advanced",
+        "activeId": "f1a4470e8",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Escape",
+        "trusted": true,
+        "targetId": "f75ef100d",
+        "targetText": "NavList reference",
+        "activeId": "f75ef100d",
+        "defaultPrevented": false
+      },
+      {
+        "key": "Escape",
+        "trusted": true,
+        "targetId": "f1a4470e8",
+        "targetText": "Advanced",
+        "activeId": "f1a4470e8",
+        "defaultPrevented": false
+      }
+    ]
+  }
+}

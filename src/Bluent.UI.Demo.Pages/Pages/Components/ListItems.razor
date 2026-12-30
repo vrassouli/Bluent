@@ -1,0 +1,44 @@
+@page "/components/list-items"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.Core
+@using Bluent.UI.Components
+@using Microsoft.AspNetCore.Components.Routing
+
+<PageTitle>ListItem | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="ListItem" Purpose="One selectable, actionable or navigable entry registered by its parent ItemsList. The parent owns list/listbox semantics and the keyboard focus model; the child supplies item content and state." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="ChildContent, Data, Text, Icon, Size, Appearance, Selected, SelectedChanged, OnClick, Href and Match. ItemsList is the required cascading owner; optional AccordionPanel and DndContext values are also cascading context." SourcePath="ListItems.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Selection is meaningful only under a selectable ItemsList. Use SelectionMode.None for navigation links and action-only items. The Data object is consumer context and is not interpreted by Bluent." />
+    <h2 class="h4 mt-5">Controlled selection</h2>
+    <section class="p-4 rounded-4 shadow-2"><ItemsList SelectionMode="SelectionMode.Single" aria-label="Choose a workspace section">
+        <ListItem Text="Overview" Icon="@FluentIcons.Home" Data="@_overviewData" Selected="@IsOverviewSelected" SelectedChanged="OnOverviewSelected" />
+        <ListItem Text="Documents" Icon="@FluentIcons.Document" Data="@_documentsData" Selected="@IsDocumentsSelected" SelectedChanged="OnDocumentsSelected" />
+        <ListItem Text="Activity" Icon="@FluentIcons.History" Selected="@IsActivitySelected" SelectedChanged="OnActivitySelected" />
+        <ListItem Text="Action item" Icon="@FluentIcons.Play" OnClick="OnActionItemClick" />
+    </ItemsList><p class="small mt-3 mb-0" role="status" aria-live="polite">Selected item: @_selectedId · @_actionStatus</p></section>
+    <h2 class="h4 mt-5">Appearance, size, link and custom content</h2>
+    <section class="p-4 rounded-4 shadow-2"><ItemsList SelectionMode="SelectionMode.None" aria-label="Presentation variants">
+        <ListItem Text="Small subtle" Size="ListItemSize.Small" Appearance="ListItemAppearance.Subtle" />
+        <ListItem Text="Medium outlined" Appearance="ListItemAppearance.Outlined" />
+        <ListItem Text="Large standard" Size="ListItemSize.Large" />
+        <ListItem Text="Open lists showcase" Href="/components/lists" Match="NavLinkMatch.All" Icon="@FluentIcons.Open" />
+        <ListItem Data="@_customData"><ChildContent><span class="fw-semibold">Custom child content</span><span class="d-block small text-secondary">A secondary description rendered in the same list item.</span></ChildContent></ListItem>
+        <ListItem Text="Disabled item" disabled />
+    </ItemsList></section>
+    <section class="p-4 rounded-4 shadow-2 mt-4" dir="rtl" lang="fa"><ItemsList SelectionMode="SelectionMode.None" aria-label="گزینه‌های پرونده">
+        <ListItem Text="اسناد اخیر" Icon="@FluentIcons.Document" />
+        <ListItem Text="گزارش‌ها" Icon="@FluentIcons.ChartMultiple" />
+    </ItemsList></section>
+</div></div>
+@code {
+    private readonly object _overviewData = new { Key = "overview" };
+    private readonly object _documentsData = new { Key = "documents" };
+    private readonly object _customData = new { Key = "custom" };
+    private string _selectedId = "overview";
+    private string _actionStatus = "No action item activated.";
+    private bool IsOverviewSelected => _selectedId == "overview";
+    private bool IsDocumentsSelected => _selectedId == "documents";
+    private bool IsActivitySelected => _selectedId == "activity";
+    private void OnOverviewSelected(bool selected) { if (selected) _selectedId = "overview"; }
+    private void OnDocumentsSelected(bool selected) { if (selected) _selectedId = "documents"; }
+    private void OnActivitySelected(bool selected) { if (selected) _selectedId = "activity"; }
+    private void OnActionItemClick() => _actionStatus = "ListItem OnClick callback invoked.";
+}

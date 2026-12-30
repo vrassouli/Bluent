@@ -1,0 +1,18 @@
+@page "/components/mdi-tab-lists"
+@using Bluent.UI.Demo.Pages.Pages.Mdi
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Pages.Layout.MdiInteractiveLayout
+
+<PageTitle>MdiTabList | Bluent</PageTitle>
+<div class="container-fluid pt-3">
+    <h1 class="h3">MdiTabList</h1>
+    <p class="text-secondary">The MDI document-tab host owns document registration, selected TabId, overflow and reorder state. This dedicated route exercises TabChanged, Reorderable, controlled TabOrder and TabOrderChanged in the production InteractiveServer renderer.</p>
+    <nav class="d-flex flex-wrap gap-3 small mb-3" aria-label="MDI component demos">
+        <a href="/components">All components</a>
+        <a href="/components/mdi-tabs">MdiTab</a>
+        <a href="/components/mdi-tab-lists">MdiTabList</a>
+        <a href="/components/mdi-tab-toolbar-items">MdiTabToolbarItem</a>
+    </nav>
+</div>
+<MdiWorkspace />

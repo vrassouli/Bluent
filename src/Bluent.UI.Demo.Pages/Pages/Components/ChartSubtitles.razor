@@ -1,0 +1,21 @@
+@page "/components/chart-subtitles"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>Subtitle | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Subtitle" Purpose="Configures the subtitle plugin within a parent Chart. The chart remains responsible for rendering, accessible name and data alternative." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Text (required), Display, Family, Size, Weight, Style, Bottom, Left, Right and Top. Chart is the required cascading parent." SourcePath="ChartSubtitles.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Subtitle is a configuration child, not a standalone text widget. Numeric padding and typography are delegated to Chart.js; preserve the chart's accessible name and text/table alternative." />
+    <h2 class="h4 mt-5">Live subtitle text and typography</h2>
+    <section class="p-4 rounded-4 shadow-2"><div class="row g-3 mb-3"><div class="col-12"><label for="subtitle-text" class="form-label">Text</label><input id="subtitle-text" class="form-control" @bind="_text" @bind:event="oninput" /></div><div class="col-6"><label for="subtitle-size" class="form-label">Size</label><input id="subtitle-size" type="number" min="8" max="32" class="form-control" @bind="_size" /></div><div class="col-6"><label for="subtitle-weight" class="form-label">Weight</label><select id="subtitle-weight" class="form-select" @bind="_weight"><option>normal</option><option>bold</option></select></div></div>
+        <label class="form-check mb-3"><input class="form-check-input" type="checkbox" @bind="_display" /> Display subtitle</label>
+        <Chart role="img" aria-label="Orders chart with a configurable subtitle"><Title Text="Monthly orders" /><Subtitle Text="@_text" Display="@_display" Family="Arial" Size="@_size" Weight="@_weight" Style="italic" Bottom="8" Top="4" Left="0" Right="0" /><Legend Position="Position.Bottom" /><Dataset Data="@_values" Label="Orders" /></Chart>
+    </section>
+</div></div>
+@code {
+    private string _text = "Completed orders across the reporting period";
+    private int _size = 13;
+    private string _weight = "normal";
+    private bool _display = true;
+    private readonly Dictionary<string,double> _values = new() { ["Jan"] = 28, ["Feb"] = 32, ["Mar"] = 25, ["Apr"] = 41, ["May"] = 46 };
+}

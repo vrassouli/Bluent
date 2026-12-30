@@ -8,7 +8,7 @@ internal class ToastContext
     {
         Content = content;
         Config = config;
-        ResultTCS = new TaskCompletionSource<dynamic?>();
+        ResultTCS = new TaskCompletionSource<dynamic?>(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 
     public RenderFragment Content { get; }

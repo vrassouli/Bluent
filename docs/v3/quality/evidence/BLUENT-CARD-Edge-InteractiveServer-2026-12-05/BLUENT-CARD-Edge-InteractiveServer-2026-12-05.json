@@ -1,0 +1,258 @@
+{
+  "issue": 452,
+  "component": "Card",
+  "browser": "Edge",
+  "renderMode": "InteractiveServer",
+  "url": "http://127.0.0.1:63781/compatibility/cards-server",
+  "classification": "Real browser CDP against live Bluent host. Accessibility tree inspected. Forced-colors and reduced-motion are Chromium emulation, not native OS or spoken assistive technology certification.",
+  "generatedAt": "2026-12-05T07:41:11.716Z",
+  "passed": 24,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Composite Card is a named group outside the tab order",
+      "passed": true,
+      "details": {
+        "tag": "DIV",
+        "role": "group",
+        "name": "Elvia Atkins document card",
+        "tabIndex": null,
+        "buttons": [
+          {
+            "label": "More actions for Elvia's update",
+            "marker": "more"
+          },
+          {
+            "label": "Reply",
+            "marker": "reply"
+          },
+          {
+            "label": "Share",
+            "marker": "share"
+          },
+          {
+            "label": "Pin this card",
+            "marker": "pin"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Composite Card preserves four independent child buttons",
+      "passed": true,
+      "details": [
+        {
+          "label": "More actions for Elvia's update",
+          "marker": "more"
+        },
+        {
+          "label": "Reply",
+          "marker": "reply"
+        },
+        {
+          "label": "Share",
+          "marker": "share"
+        },
+        {
+          "label": "Pin this card",
+          "marker": "pin"
+        }
+      ]
+    },
+    {
+      "name": "Accessibility tree exposes a named group",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Elvia Atkins document card"
+      }
+    },
+    {
+      "name": "All child actions have accessible names",
+      "passed": true,
+      "details": [
+        {
+          "role": "button",
+          "name": "More actions for Elvia's update"
+        },
+        {
+          "role": "button",
+          "name": "Reply"
+        },
+        {
+          "role": "button",
+          "name": "Share"
+        },
+        {
+          "role": "button",
+          "name": "Pin this card"
+        }
+      ]
+    },
+    {
+      "name": "OnClick Card is a focusable button-like surface",
+      "passed": true,
+      "details": {
+        "tag": "DIV",
+        "role": "button",
+        "tabIndex": 0,
+        "marker": "button",
+        "active": true
+      }
+    },
+    {
+      "name": "Accessibility tree exposes the action as a named button",
+      "passed": true,
+      "details": {
+        "role": "button",
+        "name": "Open release summary"
+      }
+    },
+    {
+      "name": "Pointer, Enter and Space each invoke the Blazor callback exactly once",
+      "passed": true,
+      "details": "Card action count: 3"
+    },
+    {
+      "name": "Space activation does not scroll the page",
+      "passed": true,
+      "details": {
+        "before": 1496,
+        "after": 1496
+      }
+    },
+    {
+      "name": "Selectable Card exposes checkbox semantics and false initial state",
+      "passed": true,
+      "details": {
+        "role": "checkbox",
+        "tabIndex": 0,
+        "checked": "false",
+        "marker": "checkbox"
+      }
+    },
+    {
+      "name": "Accessibility tree exposes a named checkbox",
+      "passed": true,
+      "details": {
+        "role": "checkbox",
+        "name": "Select iOS app prototype"
+      }
+    },
+    {
+      "name": "Pointer and Space toggle selection through SelectedChanged",
+      "passed": true,
+      "details": "Selected: False"
+    },
+    {
+      "name": "Href Card uses a native anchor with browser navigation",
+      "passed": true,
+      "details": {
+        "tag": "A",
+        "href": "/components/buttons",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Accessibility tree exposes native link semantics",
+      "passed": true,
+      "details": {
+        "role": "link",
+        "name": "Explore Button components"
+      }
+    },
+    {
+      "name": "Disabled action is removed from focus and activation",
+      "passed": true,
+      "details": {
+        "role": "button",
+        "ariaDisabled": "true",
+        "tabIndex": -1,
+        "active": false,
+        "disabled": true,
+        "hasClick": false
+      }
+    },
+    {
+      "name": "Disabled action callback remains silent",
+      "passed": true,
+      "details": "Disabled callback count: 0"
+    },
+    {
+      "name": "Disabled link loses href and sequential focus",
+      "passed": true,
+      "details": {
+        "tag": "DIV",
+        "role": "link",
+        "href": null,
+        "ariaDisabled": "true",
+        "tabIndex": -1
+      }
+    },
+    {
+      "name": "Tab follows composite child actions in DOM order",
+      "passed": true,
+      "details": "reply"
+    },
+    {
+      "name": "Keyboard focus on whole-card action has visible focus ring",
+      "passed": true,
+      "details": {
+        "isAction": true,
+        "visible": true,
+        "outline": "solid",
+        "width": "2px",
+        "offset": "2px"
+      }
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 305,
+        "bodyWidth": 289
+      }
+    },
+    {
+      "name": "Card inherits RTL direction without changing DOM structure",
+      "passed": true,
+      "details": {
+        "direction": "rtl",
+        "dir": "rtl",
+        "documentWidth": 305,
+        "viewport": 320
+      }
+    },
+    {
+      "name": "Forced-colors emulation preserves a visible action outline",
+      "passed": true,
+      "details": {
+        "active": true,
+        "outline": "solid",
+        "width": "2px",
+        "role": "button"
+      }
+    },
+    {
+      "name": "Reduced-motion emulation removes Card transitions",
+      "passed": true,
+      "details": {
+        "matches": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "No unhandled browser runtime errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network requests",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

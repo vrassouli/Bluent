@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "browser": "Chrome/159.0.8154.112",
+  "runtime": "Production InteractiveServer",
+  "url": "http://127.0.0.1:5187/components/data-grids-server",
+  "scroll": {
+    "gridIndex": 0,
+    "scrollTop": 16000,
+    "clientHeight": 218,
+    "scrollHeight": 32000
+  },
+  "virtualizedRows": {
+    "busy": "false",
+    "scrollTop": 16000,
+    "clientHeight": 218,
+    "scrollHeight": 32000,
+    "firstIds": [
+      "f48ac7430-cell-496-0",
+      "f48ac7430-cell-496-1",
+      "f48ac7430-cell-496-2",
+      "f48ac7430-cell-496-3",
+      "f48ac7430-cell-496-4",
+      "f48ac7430-cell-496-5"
+    ],
+    "lastIds": [
+      "f48ac7430-cell-511-0",
+      "f48ac7430-cell-511-1",
+      "f48ac7430-cell-511-2",
+      "f48ac7430-cell-511-3",
+      "f48ac7430-cell-511-4",
+      "f48ac7430-cell-511-5"
+    ],
+    "maxRow": 511
+  },
+  "target": {
+    "cellId": "f48ac7430-cell-498-4",
+    "x": 600,
+    "y": 378.640625,
+    "hitCell": true,
+    "frozenRight": 0,
+    "scrollTop": 15843
+  },
+  "activeRowIndex": 498,
+  "state": {
+    "activeId": "f48ac7430-cell-498-4",
+    "activeCount": 1,
+    "ariaActive": "f48ac7430-cell-498-4",
+    "focusedOnGrid": true
+  }
+}

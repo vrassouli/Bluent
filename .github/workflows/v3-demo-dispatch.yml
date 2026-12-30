@@ -1,0 +1,39 @@
+name: Trigger Bluent v3 demo deployment
+
+on:
+  push:
+    branches:
+      - bluent-v3
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bluent-v3-demo-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    name: Request GitHub Pages deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch deployment in Bluent-V3-Demo
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+        shell: bash
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Repository secret PAT is not configured."
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "https://api.github.com/repos/vrassouli/Bluent-V3-Demo/actions/workflows/deploy.yml/dispatches" \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --data '{"ref":"main"}'
+
+          echo "GitHub Pages deployment requested successfully."

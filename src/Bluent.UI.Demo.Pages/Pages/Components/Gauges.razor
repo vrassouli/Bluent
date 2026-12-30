@@ -1,0 +1,18 @@
+@page "/components/gauges"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<PageTitle>Gauge | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-xl-90 m-auto">
+        <ShowcaseHeader Title="Gauge"
+                        Purpose="A read-only measurement extension from Bluent.UI.Charts. Gauge is independent of Chart/Dataset composition; the interactive builder below covers its complete public parameter surface."
+                        Package="Bluent.UI.Charts"
+                        Namespace="Bluent.UI.Charts.Components"
+                        ApiSummary="15 direct parameters: Value, Min, Max, StartAngle, EndAngle, Radius, HideValue, DisableAnimation, FormatValue, Colors, GaugeClass, DialClass, ValueDialClass, ValueClass and ViewBox. No ValueChanged or @@bind-Value API exists."
+                        SourcePath="DynamicGaugeBuilder.razor"
+                        SourceBranch="v3/issue-421-component-lab-coverage-completion"
+                        Notes="The same DynamicGaugeBuilder is also embedded in the Charts showcase. This dedicated route makes the standalone Gauge discoverable without duplicating its interactive implementation. The SVG is a read-only meter; consumers must provide an accessible name and equivalent text for important values." />
+        <DynamicGaugeBuilder />
+        <p class="small text-muted mt-4">See the canonical <a href="https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/gauge.md">Gauge reference</a> for range validation, configuration rebuilds, forced-colors, reduced-motion and lifecycle details.</p>
+    </div>
+</div>

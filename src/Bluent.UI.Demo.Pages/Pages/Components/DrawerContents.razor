@@ -1,0 +1,46 @@
+@page "/components/drawer-contents"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using Bluent.UI.Demo.Pages.Pages.Components.DrawerComponents
+
+<PageTitle>DrawerContent | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="DrawerContent" Purpose="The header, body and footer content contract rendered inside its cascading Drawer. Drawer owns geometry, overlay, responsive behavior and dismissal; DrawerContent declares the visible content and optional actions." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title, ChildContent, FooterContent, ContentComponentType, ContentParameters, ShowDismissButton and DismissButtonLabel. Drawer is the required cascading parent." SourcePath="DrawerContents.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="ContentComponentType and ContentParameters activate the DynamicComponent path. DrawerContent is not a standalone surface; it must be nested in Drawer or supplied through IDrawerService, which owns the host lifecycle." />
+    <h2 class="h4 mt-5">Body, dismiss button and FooterContent</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <p>Open the Drawer to inspect its visible heading, body, built-in dismiss button and independent footer action.</p>
+        <Button Text="Open DrawerContent sample" Appearance="ButtonAppearance.Primary" OnClick="OpenDrawer" />
+        <Drawer @ref="_drawer">
+            <DrawerContent Title="Submission review" DismissButtonLabel="Close submission review">
+                <ChildContent>
+                    <p>The body slot contains consumer content and may include form controls or explanatory text.</p>
+                    <label class="form-label" for="drawer-content-note">Reviewer note</label>
+                    <textarea id="drawer-content-note" class="form-control" rows="3" @bind="_note"></textarea>
+                </ChildContent>
+                <FooterContent>
+                    <Button Text="Cancel" OnClick="CloseDrawer" />
+                    <Button Text="Approve" Appearance="ButtonAppearance.Primary" OnClick="Approve" />
+                </FooterContent>
+            </DrawerContent>
+        </Drawer>
+        <p class="small mt-3 mb-0" role="status" aria-live="polite">@_status</p>
+    </section>
+    <h2 class="h4 mt-5">Dynamic component content</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <Button Text="Open dynamic DrawerContent" OnClick="OpenDynamic" />
+        <Drawer @ref="_dynamicDrawer">
+            <DrawerContent Title="Dynamic child content" ContentComponentType="@typeof(SampleContent)" ContentParameters="@_parameters" ShowDismissButton="true" />
+        </Drawer>
+    </section>
+</div></div>
+@code {
+    private Drawer? _drawer;
+    private Drawer? _dynamicDrawer;
+    private string _note = "";
+    private string _status = "Drawer closed.";
+    private IDictionary<string, object?> _parameters = new Dictionary<string, object?>();
+    private void OpenDrawer() => _drawer?.Open();
+    private void CloseDrawer() => _drawer?.Close(false);
+    private void Approve() { _status = $"Approved. Note: {_note}"; _drawer?.Close(true); }
+    private void OpenDynamic() => _dynamicDrawer?.Open();
+}

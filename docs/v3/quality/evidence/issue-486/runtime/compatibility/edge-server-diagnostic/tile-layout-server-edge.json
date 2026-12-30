@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "route": "http://127.0.0.1:53956/compatibility/tile-layouts-server",
+  "mode": "Server",
+  "browser": "Edge",
+  "initial": {
+    "count": 18,
+    "min": "300px",
+    "gap": "1rem",
+    "direction": "ltr",
+    "frameDirection": "ltr",
+    "rootClass": "bui-tile-layout tile-layout-demo-grid",
+    "rootRole": null,
+    "tabIndex": null
+  },
+  "configured": {
+    "width": "360px",
+    "gap": "24px",
+    "columns": "451px 451px",
+    "children": 48
+  },
+  "rtl": {
+    "dir": "rtl",
+    "computed": "rtl",
+    "first": [
+      "Workspace 1",
+      "Workspace 2"
+    ],
+    "count": 48
+  },
+  "selection": "Selected workspace 12.",
+  "desktop": {
+    "viewport": 1280,
+    "documentScroll": 1265,
+    "frame": {
+      "width": 960,
+      "scroll": 958,
+      "client": 958
+    },
+    "root": {
+      "width": 926,
+      "scroll": 926,
+      "client": 926,
+      "count": 48,
+      "columns": "451px 451px",
+      "gap": "24px"
+    }
+  },
+  "mobile": {
+    "viewport": 320,
+    "documentScroll": 305,
+    "frame": {
+      "width": 243.40625,
+      "client": 241,
+      "scroll": 241,
+      "columns": "none"
+    },
+    "root": {
+      "width": 209.40625,
+      "client": 209,
+      "scroll": 209,
+      "columns": "209.406px"
+    },
+    "narrowParent": {
+      "width": 243.40625,
+      "client": 241,
+      "scroll": 241,
+      "columns": "none"
+    },
+    "narrow": {
+      "width": 217.40625,
+      "client": 217,
+      "scroll": 217,
+      "columns": "217.406px"
+    },
+    "count": 48,
+    "direction": "rtl",
+    "tableResponsive": {
+      "x": 30.8,
+      "right": 274.2,
+      "width": 243.4,
+      "client": 243,
+      "scroll": 326,
+      "overflowX": "auto"
+    },
+    "selection": "Selected workspace 12."
+  },
+  "accessibility": {
+    "namedActionCount": 1,
+    "hasGridRole": false
+  },
+  "screenshots": [
+    {
+      "filename": "tile-layout-server-edge-desktop.png",
+      "width": 1280,
+      "height": 820,
+      "bytes": 35961,
+      "sha256": "c845c6d6079eb2c9db2d9518d1e44a148c39d14bc8e36134892563ab1741df9d",
+      "sampledPixels": 7488,
+      "uniqueSampleColors": 59,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "tile-layout-server-edge-mobile.png",
+      "width": 320,
+      "height": 820,
+      "bytes": 23619,
+      "sha256": "e171c244264b83a9dc2ecdc898458faa983e38fe3cb7552e054806ea6746e0e6",
+      "sampledPixels": 1920,
+      "uniqueSampleColors": 23,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    }
+  ]
+}

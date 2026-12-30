@@ -1,0 +1,638 @@
+{
+  "browser": "Edge",
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.78",
+    "revision": "@61046c966d521af1a09faa023fb22cbcbb7fe70e",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.7"
+  },
+  "base": "http://127.0.0.1:59679",
+  "route": "/compatibility/split-panel-floating-server",
+  "checks": [
+    {
+      "name": "All four pinned regions start in normal Grid layout",
+      "passed": true,
+      "detail": {
+        "split": {
+          "left": 177,
+          "right": 1249,
+          "top": 86,
+          "bottom": 646,
+          "width": 1072,
+          "height": 560,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "bui-split-panel floating-probe-split"
+        },
+        "header": {
+          "left": 178,
+          "right": 1248,
+          "top": 87,
+          "bottom": 131,
+          "width": 1070,
+          "height": 44,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel header-panel "
+        },
+        "footer": {
+          "left": 178,
+          "right": 1248,
+          "top": 609,
+          "bottom": 645,
+          "width": 1070,
+          "height": 36,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel footer-panel "
+        },
+        "startSide": {
+          "left": 178,
+          "right": 226,
+          "top": 131,
+          "bottom": 609,
+          "width": 48,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel startside-panel "
+        },
+        "endSide": {
+          "left": 1200,
+          "right": 1248,
+          "top": 131,
+          "bottom": 609,
+          "width": 48,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel endside-panel "
+        },
+        "start": {
+          "left": 226,
+          "right": 411,
+          "top": 131,
+          "bottom": 609,
+          "width": 185,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel resizable"
+        },
+        "end": {
+          "left": 1013,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 187,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel end-panel resizable"
+        },
+        "top": {
+          "left": 435,
+          "right": 989,
+          "top": 131,
+          "bottom": 227,
+          "width": 554,
+          "height": 96,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel top-panel resizable"
+        },
+        "bottom": {
+          "left": 435,
+          "right": 989,
+          "top": 513,
+          "bottom": 609,
+          "width": 554,
+          "height": 96,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel bottom-panel resizable"
+        },
+        "center": {
+          "left": 435,
+          "right": 989,
+          "top": 251,
+          "bottom": 489,
+          "width": 554,
+          "height": 238,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        },
+        "dir": "ltr",
+        "overflow": -15
+      }
+    },
+    {
+      "name": "Pinned Start resizes via pointer drag",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 422.5,
+          "y": 370,
+          "value": 185,
+          "min": 180,
+          "max": 360
+        },
+        "after": {
+          "x": 462.5,
+          "y": 370,
+          "value": 225,
+          "min": 180,
+          "max": 360
+        }
+      }
+    },
+    {
+      "name": "Floating removes all 4 panels from Grid allocation (position: absolute)",
+      "passed": true,
+      "detail": {
+        "start": "absolute",
+        "end": "absolute",
+        "top": "absolute",
+        "bottom": "absolute"
+      }
+    },
+    {
+      "name": "Center expands to full workspace bounds when all 4 panels float",
+      "passed": true,
+      "detail": {
+        "center": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 974,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        },
+        "workspace": {
+          "workspaceLeft": 226,
+          "workspaceRight": 1200,
+          "workspaceTop": 131,
+          "workspaceBottom": 609
+        }
+      }
+    },
+    {
+      "name": "All 4 floating panels align to workspace edges without covering Header, Footer, StartSide or EndSide",
+      "passed": true,
+      "detail": {
+        "start": {
+          "left": 226,
+          "right": 446,
+          "top": 131,
+          "bottom": 609,
+          "width": 220,
+          "height": 478,
+          "position": "absolute",
+          "zIndex": 1000,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel floating resizable"
+        },
+        "end": {
+          "left": 980,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 220,
+          "height": 478,
+          "position": "absolute",
+          "zIndex": 1001,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel end-panel floating resizable"
+        },
+        "top": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 251,
+          "width": 974,
+          "height": 120,
+          "position": "absolute",
+          "zIndex": 1002,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel top-panel floating resizable"
+        },
+        "bottom": {
+          "left": 226,
+          "right": 1200,
+          "top": 489,
+          "bottom": 609,
+          "width": 974,
+          "height": 120,
+          "position": "absolute",
+          "zIndex": 1003,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel bottom-panel floating resizable"
+        },
+        "workspace": {
+          "workspaceLeft": 226,
+          "workspaceRight": 1200,
+          "workspaceTop": 131,
+          "workspaceBottom": 609
+        }
+      }
+    },
+    {
+      "name": "Center action is not intercepted by floating overlays (elementFromPoint)",
+      "passed": true,
+      "detail": {
+        "found": true,
+        "hitMatchesButton": true,
+        "x": 719.9921875,
+        "y": 382
+      }
+    },
+    {
+      "name": "Real pointer click reaches Center while floating panels are open",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pointer interaction promotes floating Start panel to top of stacking order",
+      "passed": true,
+      "detail": {
+        "before": {
+          "start": 1000,
+          "bottom": 1003
+        },
+        "after": {
+          "start": 1003,
+          "bottom": 1002
+        }
+      }
+    },
+    {
+      "name": "Floating Start pointer drag resizes overlay without changing Center geometry",
+      "passed": true,
+      "detail": {
+        "drag": {
+          "before": {
+            "x": 457.5,
+            "y": 370,
+            "value": 220,
+            "min": 180,
+            "max": 360
+          },
+          "after": {
+            "x": 527.5,
+            "y": 370,
+            "value": 290,
+            "min": 180,
+            "max": 360
+          }
+        },
+        "centerBefore": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 974,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        },
+        "centerAfter": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 974,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        }
+      }
+    },
+    {
+      "name": "Floating End keyboard resize (Shift+ArrowLeft) grows overlay without changing Center geometry",
+      "passed": true,
+      "detail": {
+        "kb": {
+          "before": {
+            "x": 967.5,
+            "y": 370,
+            "value": 220,
+            "min": 180,
+            "max": 360
+          },
+          "after": {
+            "x": 957.5,
+            "y": 370,
+            "value": 230,
+            "min": 180,
+            "max": 360
+          }
+        },
+        "centerAfter": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 974,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        }
+      }
+    },
+    {
+      "name": "Floating Top keyboard Home/End respects configured Min/Max bounds (96..200)",
+      "passed": true,
+      "detail": {
+        "max": 200,
+        "min": 96
+      }
+    },
+    {
+      "name": "Returning to Pinned restores independent pinned Start size",
+      "passed": true,
+      "detail": {
+        "pinnedStartSize": 225,
+        "floatingStartSize": 290,
+        "restored": 225
+      }
+    },
+    {
+      "name": "Returning to Floating restores independent floating Start size",
+      "passed": true,
+      "detail": {
+        "floatingStartSize": 290,
+        "restored": 290
+      }
+    },
+    {
+      "name": "Closing floating Start removes overlay cleanly without moving Center",
+      "passed": true,
+      "detail": {
+        "start": {
+          "left": 226,
+          "right": 226,
+          "top": 131,
+          "bottom": 609,
+          "width": 0,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel "
+        },
+        "center": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 974,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        },
+        "centerBeforeClose": {
+          "left": 226,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 974,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        }
+      }
+    },
+    {
+      "name": "Reopening floating Start restores its floating size cleanly",
+      "passed": true,
+      "detail": {
+        "reopenedStart": {
+          "x": 527.5,
+          "y": 370,
+          "value": 290,
+          "min": 180,
+          "max": 360
+        },
+        "floatingStartSize": 290
+      }
+    },
+    {
+      "name": "In RTL, Start floats on the right workspace edge and End floats on the left workspace edge",
+      "passed": true,
+      "detail": {
+        "start": {
+          "left": 910,
+          "right": 1200,
+          "top": 131,
+          "bottom": 609,
+          "width": 290,
+          "height": 478,
+          "position": "absolute",
+          "zIndex": 1003,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel floating resizable"
+        },
+        "end": {
+          "left": 226,
+          "right": 456,
+          "top": 131,
+          "bottom": 609,
+          "width": 230,
+          "height": 478,
+          "position": "absolute",
+          "zIndex": 1000,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel end-panel floating resizable"
+        },
+        "rtlWorkspaceLeft": 226,
+        "rtlWorkspaceRight": 1200
+      }
+    },
+    {
+      "name": "Switching DockName resets SplitPanel floating state without leaking",
+      "passed": true,
+      "detail": {
+        "left": 226,
+        "right": 412,
+        "top": 131,
+        "bottom": 609,
+        "width": 187,
+        "height": 478,
+        "position": "relative",
+        "zIndex": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "classes": "split-panel start-panel resizable"
+      }
+    },
+    {
+      "name": "tablet-768 viewport has no page-level horizontal overflow with floating overlays",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "overflow": -15,
+        "start": {
+          "left": 96,
+          "right": 316,
+          "top": 130,
+          "bottom": 608,
+          "width": 220,
+          "height": 478,
+          "position": "absolute",
+          "zIndex": 1003,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel floating resizable"
+        },
+        "center": {
+          "left": 96,
+          "right": 657,
+          "top": 130,
+          "bottom": 608,
+          "width": 562,
+          "height": 478,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        }
+      }
+    },
+    {
+      "name": "mobile-390 viewport has no page-level horizontal overflow with floating overlays",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "overflow": -15,
+        "start": {
+          "left": 81,
+          "right": 301,
+          "top": 187,
+          "bottom": 565,
+          "width": 220,
+          "height": 378,
+          "position": "absolute",
+          "zIndex": 1003,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel floating resizable"
+        },
+        "center": {
+          "left": 81,
+          "right": 294,
+          "top": 187,
+          "bottom": 565,
+          "width": 214,
+          "height": 378,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        }
+      }
+    },
+    {
+      "name": "mobile-320 viewport has no page-level horizontal overflow with floating overlays",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "overflow": -15,
+        "start": {
+          "left": 78,
+          "right": 298,
+          "top": 184,
+          "bottom": 562,
+          "width": 220,
+          "height": 378,
+          "position": "absolute",
+          "zIndex": 1003,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel start-panel floating resizable"
+        },
+        "center": {
+          "left": 78,
+          "right": 227,
+          "top": 184,
+          "bottom": 562,
+          "width": 149,
+          "height": 378,
+          "position": "relative",
+          "zIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "classes": "split-panel center-panel "
+        }
+      }
+    },
+    {
+      "name": "Reduced-motion emulation activates cleanly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Browser-emulated forced-colors activates cleanly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Opening transient floating DockContainer moves focus into the floating panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Clicking inside transient floating panel keeps it open",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dragging transient floating panel resizer keeps it open",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pointer click outside transient floating panel dismisses it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pressing Escape dismisses transient floating panel and restores focus to DockBar",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Moving focus outside transient floating panel (focusout) dismisses it",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 28,
+  "failed": [],
+  "runtimeErrors": [],
+  "httpFailures": [],
+  "limitations": [
+    "Forced-colors check is browser-emulated via CDP, not a native OS Contrast Theme.",
+    "No spoken screen-reader (Narrator/NVDA/VoiceOver) output was captured."
+  ]
+}

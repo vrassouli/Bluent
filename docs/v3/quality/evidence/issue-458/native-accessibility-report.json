@@ -1,0 +1,44 @@
+{
+  "issue": 458,
+  "capturedAt": "2026-12-06",
+  "host": {
+    "os": "Windows 11 Pro",
+    "build": "28000",
+    "browser": "Microsoft Edge",
+    "screenReader": "NVDA with Speech Viewer"
+  },
+  "nativeHighContrast": {
+    "scheme": "High Contrast Black",
+    "enabledDuringCapture": true,
+    "spiFlagsDuringCapture": 127,
+    "originalSpiFlags": 126,
+    "restoredAfterCapture": true,
+    "restoredSpiFlags": 126,
+    "note": "The retained PNG was captured during the earlier native High Contrast Black run. A later QA run re-read flags=126 and preserved that original value."
+  },
+  "standaloneOverlay": {
+    "openedStatusAnnounced": true,
+    "closedStatusAnnounced": true,
+    "launcherAnnounced": true
+  },
+  "dialog": {
+    "accessibleName": "Overlay demonstration dialog",
+    "accessibleDescription": "This modal dialog owns the sibling Overlay. Press Escape to close it.",
+    "nvdaAnnouncedNameAndDescription": true,
+    "nvdaTriggerText": "Open modal message box (earlier MessageBox demo, not current launcher label)",
+    "escapeCloses": "Verified in current Chrome/WASM browser probe (not claimed from the native Speech Viewer transcript).",
+    "focusReturnsToTrigger": "Verified in current Chrome/WASM browser probe (not claimed from the native Speech Viewer transcript).",
+    "currentTriggerId": "overlay-dialog-launcher"
+  },
+  "evidenceFiles": [
+    "windows-high-contrast-black-dialog.png",
+    "nvda-speech-viewer.txt"
+  ],
+  "limitations": [
+    "Native NVDA Speech Viewer transcript is from the earlier MessageBox demo trigger; it confirms announcement of the Dialog name/description, not native focus restoration for the current launcher.",
+    "Current named-Dialog role/name/description/aria-modal, Escape and focus-return checks are confirmed by the 21/21 Chrome/WASM runtime probe.",
+    "Targeted Edge/NVDA and High Contrast screenshot only; not cross-screen-reader or blanket WCAG certification.",
+    "Drawer sibling-overlay/backdrop demonstration only; Drawer semantics/focus/Escape tracked in issue #460.",
+    "Independent Figma design/parity approval remains open."
+  ]
+}

@@ -1,0 +1,1532 @@
+{
+  "issue": 461,
+  "scope": "Menu root only; MenuList #462 and MenuItem #517 are separate ownership.",
+  "mode": "WASM",
+  "browser": "chrome",
+  "platform": "win32-x64",
+  "node": "v24.19.0",
+  "timestamp": "2026-12-08T06:58:17.506Z",
+  "checks": [
+    {
+      "name": "default managed trigger exposes its menu disclosure relationship",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": false,
+        "activeId": "",
+        "activeTag": "BODY",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "Bluent\n\n\n\n    Dark theme\n\n    Right-to-left layout\n    Home\n            Getting started\n            Component Lab (v3)\n            Charts\n            Diagrams\n    \n\n    Enterprise scenariosCustomer profile\n            Operations dashboard\n            Confirmation flow\n    \n\n    ActionsButtons\n        Links\n        Toolbars\n    \n\n    Inputs and formsFields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selects\n    \n\n    NavigationBreadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        Wizards\n    \n\n    Feedback and overlaysDialogs\n        Drawers\n        Overlays\n        Message bars\n        Popovers\n        Toasts\n        Tooltips\n    \n\n    Data displayData grids\n        Data pagers\n        Lists\n        Cards\n    \n\n    LayoutDock panels\n        Split panels\n        Stacks\n        Spacer\n    \n\n    Status and visualsAvatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        Spinners\n    \n\n    Rich capabilitiesDrawing\n    \n        Menu\n        \n            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,\n            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered\n            by their own component issues.\n        \n\n        Default placement\n        File actions\n            Last action: None\n\n        Placement variants\n        Bottom start\n            Top end\n            Right start\n\n        Accessible name fallback\n        More actions\n            When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.\n\n        Custom trigger and accessible naming\n        Account commands\n            \n            The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.\n\n        Persian and RTL placement\n        گزینه‌های سند\n\n\n\nHome\n            Getting started\n            Component Lab (v3)\n            Charts\n            DiagramsCustomer profile\n            Operations dashboard\n            Confirmation flowButtons\n        Links\n        ToolbarsFields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selectsBreadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        WizardsDialogs\n        Drawers\n        Overlays\n        Message bars\n        Popovers\n        Toasts\n        TooltipsData grids\n        Data pagers\n        Lists\n        CardsDock panels\n        Split panels\n        Stacks\n        SpacerAvatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        SpinnersDrawingDocument\n    New document\n                        Open…\n                        Save\n                    \n                    Help centerFirst command\n                    Second commandFirst command\n                    Second commandFirst command\n                    Second commandRefreshProfile\n                    Settingsایجاد سند جدید\n                    باز کردن سند\n\n\n        \n\n    \n        An unhandled error has occurred.\n        Reload\n        🗙\n    \n    \n    \n    navigator.serviceWorker.register('service-worker.js');",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 456.25,
+          "y": 258.25,
+          "width": 551.5,
+          "height": 32,
+          "top": 258.25,
+          "right": 1007.75,
+          "bottom": 290.25,
+          "left": 456.25
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "pointer opens the detached Menu surface and updates aria-expanded",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f94f7bc",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 456.25,
+          "y": 258.25,
+          "width": 551.5,
+          "height": 32,
+          "top": 258.25,
+          "right": 1007.75,
+          "bottom": 290.25,
+          "left": 456.25
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Menu root emits one semantic menu node with its caller accessible name",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f94f7bc",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 456.25,
+          "y": 258.25,
+          "width": 551.5,
+          "height": 32,
+          "top": 258.25,
+          "right": 1007.75,
+          "bottom": 290.25,
+          "left": 456.25
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "pointer-opened menu has a visible command list and moves focus into it",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f94f7bc",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 456.25,
+          "y": 258.25,
+          "width": 551.5,
+          "height": 32,
+          "top": 258.25,
+          "right": 1007.75,
+          "bottom": 290.25,
+          "left": 456.25
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "browser accessibility tree computes the explicit File commands name",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "File commands",
+        "ignored": false
+      }
+    },
+    {
+      "name": "Escape closes root surface and restores trigger focus",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f9f4b946",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Enter opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f94f7bc",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Enter chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 0,
+        "itemCount": 4
+      }
+    },
+    {
+      "name": "Enter menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f9f4b946",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Space opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f94f7bc",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Space chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 0,
+        "itemCount": 4
+      }
+    },
+    {
+      "name": "Space menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f9f4b946",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowDown opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f94f7bc",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowDown chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 0,
+        "itemCount": 4
+      }
+    },
+    {
+      "name": "ArrowDown menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f9f4b946",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowUp opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f6d46ff55",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "Help center",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 656.640625,
+          "y": 296.25,
+          "width": 150.703125,
+          "height": 191,
+          "top": 296.25,
+          "right": 807.34375,
+          "bottom": 487.25,
+          "left": 656.640625
+        },
+        "menuBounds": {
+          "x": 665.640625,
+          "y": 305.25,
+          "width": 132.703125,
+          "height": 173,
+          "top": 305.25,
+          "right": 798.34375,
+          "bottom": 478.25,
+          "left": 665.640625
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowUp chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 3,
+        "itemCount": 4
+      }
+    },
+    {
+      "name": "ArrowUp menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f9f4b946",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Tab dismisses root menu without trapping focus",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": false,
+        "activeId": "",
+        "activeTag": "BODY",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "Bluent\n\n\n\n    Dark theme\n\n    Right-to-left layout\n    Home\n            Getting started\n            Component Lab (v3)\n            Charts\n            Diagrams\n    \n\n    Enterprise scenariosCustomer profile\n            Operations dashboard\n            Confirmation flow\n    \n\n    ActionsButtons\n        Links\n        Toolbars\n    \n\n    Inputs and formsFields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selects\n    \n\n    NavigationBreadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        Wizards\n    \n\n    Feedback and overlaysDialogs\n        Drawers\n        Overlays\n        Message bars\n        Popovers\n        Toasts\n        Tooltips\n    \n\n    Data displayData grids\n        Data pagers\n        Lists\n        Cards\n    \n\n    LayoutDock panels\n        Split panels\n        Stacks\n        Spacer\n    \n\n    Status and visualsAvatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        Spinners\n    \n\n    Rich capabilitiesDrawing\n    \n        Menu\n        \n            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,\n            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered\n            by their own component issues.\n        \n\n        Default placement\n        File actions\n            Last action: None\n\n        Placement variants\n        Bottom start\n            Top end\n            Right start\n\n        Accessible name fallback\n        More actions\n            When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.\n\n        Custom trigger and accessible naming\n        Account commands\n            \n            The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.\n\n        Persian and RTL placement\n        گزینه‌های سند\n\n\n\nHome\n            Getting started\n            Component Lab (v3)\n            Charts\n            DiagramsCustomer profile\n            Operations dashboard\n            Confirmation flowButtons\n        Links\n        ToolbarsFields\n        Text fields\n        Masked fields\n        OTP field\n            TimeField\n        Numeric fields\n        SelectField\n        Checkboxes\n        Switch\n        Radio\n        Dropdowns\n        Calendar\n        Sliders\n        File selectsBreadcrumbs\n        Menus\n        Nav lists\n        Tab lists\n        Trees\n        WizardsDialogs\n        Drawers\n        Overlays\n        Message bars\n        Popovers\n        Toasts\n        TooltipsData grids\n        Data pagers\n        Lists\n        CardsDock panels\n        Split panels\n        Stacks\n        SpacerAvatars\n        Badges\n        Icons\n        Labels\n        Tags\n        Progress bars\n        Skeletons\n        SpinnersDrawingDocument\n    New document\n                        Open…\n                        Save\n                    \n                    Help centerFirst command\n                    Second commandFirst command\n                    Second commandFirst command\n                    Second commandRefreshProfile\n                    Settingsایجاد سند جدید\n                    باز کردن سند\n\n\n        \n\n    \n        An unhandled error has occurred.\n        Reload\n        🗙\n    \n    \n    \n    navigator.serviceWorker.register('service-worker.js');",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 445,
+          "y": 258.25,
+          "width": 574,
+          "height": 32,
+          "top": 258.25,
+          "right": 1019,
+          "bottom": 290.25,
+          "left": 445
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "outside pointer closes the root surface",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f9f4b946",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f9f4b946_surface",
+        "controlsExists": true,
+        "surfaceId": "f9f4b946_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": false,
+        "activeId": "f69b6641d",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "activeText": "First command",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 443.125,
+          "y": 258.25,
+          "width": 562.75,
+          "height": 32,
+          "top": 258.25,
+          "right": 1005.875,
+          "bottom": 290.25,
+          "left": 443.125
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "custom icon trigger keeps its own accessible name and Menu uses aria-labelledby",
+      "pass": true,
+      "observed": {
+        "triggerName": "Account options",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "menuCount": 1,
+        "role": "menu",
+        "label": null,
+        "labelledBy": "custom-menu-label",
+        "labelText": "Account commands",
+        "surfaceId": "f7960c500_surface"
+      }
+    },
+    {
+      "name": "browser accessibility tree computes the aria-labelledby Account commands name",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "Account commands",
+        "ignored": false
+      }
+    },
+    {
+      "name": "MenuList uses the fallback accessible name when caller naming is absent",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "menuCount": 1,
+        "role": "menu",
+        "label": "Menu",
+        "labelledBy": null,
+        "surfaceId": "f2b69518f_surface"
+      }
+    },
+    {
+      "name": "browser accessibility tree computes the fallback Menu name",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "Menu",
+        "ignored": false
+      }
+    },
+    {
+      "name": "Bottom start uses visible bottom placement",
+      "pass": true,
+      "observed": {
+        "triggerId": "f3d02a882",
+        "controls": "f3d02a882_surface",
+        "surfaceId": "f3d02a882_surface",
+        "expanded": "true",
+        "trigger": {
+          "left": 443.125,
+          "right": 558.390625,
+          "top": 404.625,
+          "bottom": 436.625
+        },
+        "surface": {
+          "left": 443.125,
+          "right": 589.125,
+          "top": 442.625,
+          "bottom": 526.625,
+          "width": 146,
+          "height": 84
+        },
+        "positionClass": [
+          "bottom-start"
+        ]
+      }
+    },
+    {
+      "name": "Top end uses visible top placement",
+      "pass": true,
+      "observed": {
+        "triggerId": "f1e22a394",
+        "controls": "f1e22a394_surface",
+        "surfaceId": "f1e22a394_surface",
+        "expanded": "true",
+        "trigger": {
+          "left": 570.390625,
+          "right": 666.390625,
+          "top": 404.625,
+          "bottom": 436.625
+        },
+        "surface": {
+          "left": 520.390625,
+          "right": 666.390625,
+          "top": 314.625,
+          "bottom": 398.625,
+          "width": 146,
+          "height": 84
+        },
+        "positionClass": [
+          "top-end"
+        ]
+      }
+    },
+    {
+      "name": "Right start uses visible right placement",
+      "pass": true,
+      "observed": {
+        "triggerId": "f1a2c600d",
+        "controls": "f1a2c600d_surface",
+        "surfaceId": "f1a2c600d_surface",
+        "expanded": "true",
+        "trigger": {
+          "left": 678.390625,
+          "right": 779.765625,
+          "top": 404.625,
+          "bottom": 436.625
+        },
+        "surface": {
+          "left": 785.765625,
+          "right": 931.765625,
+          "top": 404.625,
+          "bottom": 488.625,
+          "width": 146,
+          "height": 84
+        },
+        "positionClass": [
+          "right-start"
+        ]
+      }
+    },
+    {
+      "name": "Persian RTL Menu retains its caller accessible name",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "label": "دستورهای سند",
+        "dir": "rtl",
+        "surfaceDir": "rtl",
+        "trigger": {
+          "left": 857.25,
+          "right": 1005.875,
+          "top": 819.75,
+          "bottom": 851.75
+        },
+        "surface": {
+          "left": 859.875,
+          "right": 1005.875,
+          "top": 729.75,
+          "bottom": 813.75,
+          "width": 146,
+          "height": 84
+        }
+      }
+    },
+    {
+      "name": "detached RTL Menu surface inherits the trigger writing direction",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "label": "دستورهای سند",
+        "dir": "rtl",
+        "surfaceDir": "rtl",
+        "trigger": {
+          "left": 857.25,
+          "right": 1005.875,
+          "top": 819.75,
+          "bottom": 851.75
+        },
+        "surface": {
+          "left": 859.875,
+          "right": 1005.875,
+          "top": 729.75,
+          "bottom": 813.75,
+          "width": 146,
+          "height": 84
+        }
+      }
+    },
+    {
+      "name": "RTL BottomStart aligns the floating surface to the trigger logical start edge",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "label": "دستورهای سند",
+        "dir": "rtl",
+        "surfaceDir": "rtl",
+        "trigger": {
+          "left": 857.25,
+          "right": 1005.875,
+          "top": 819.75,
+          "bottom": 851.75
+        },
+        "surface": {
+          "left": 859.875,
+          "right": 1005.875,
+          "top": 729.75,
+          "bottom": 813.75,
+          "width": 146,
+          "height": 84
+        }
+      }
+    },
+    {
+      "name": "light theme keeps the root surface visible and named",
+      "pass": true,
+      "observed": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(36, 36, 36)",
+        "border": "rgba(0, 0, 0, 0)",
+        "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 8px 16px 0px",
+        "theme": "light",
+        "menuName": "File commands"
+      }
+    },
+    {
+      "name": "dark theme keeps the root surface visible and named",
+      "pass": true,
+      "observed": {
+        "background": "rgb(41, 41, 41)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "shadow": "rgba(0, 0, 0, 0.24) 0px 0px 2px 0px, rgba(0, 0, 0, 0.28) 0px 8px 16px 0px",
+        "theme": "dark",
+        "menuName": "File commands"
+      }
+    },
+    {
+      "name": "light and dark root surface computed styles are distinct",
+      "pass": true,
+      "observed": {
+        "light": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(36, 36, 36)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 8px 16px 0px",
+          "theme": "light",
+          "menuName": "File commands"
+        },
+        "dark": {
+          "background": "rgb(41, 41, 41)",
+          "color": "rgb(255, 255, 255)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "rgba(0, 0, 0, 0.24) 0px 0px 2px 0px, rgba(0, 0, 0, 0.28) 0px 8px 16px 0px",
+          "theme": "dark",
+          "menuName": "File commands"
+        }
+      }
+    },
+    {
+      "name": "browser forced-colors emulation preserves a visible single semantic Menu surface",
+      "pass": true,
+      "observed": {
+        "media": true,
+        "background": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "outline": "rgb(255, 255, 255)",
+        "forcedColorAdjust": "auto",
+        "menuCount": 1
+      }
+    },
+    {
+      "name": "open Menu retains one named semantic menu and managed trigger disclosure",
+      "pass": true,
+      "observed": {
+        "trigger": {
+          "role": "button",
+          "hasPopup": "menu",
+          "expanded": "true",
+          "controls": "f9f4b946_surface"
+        },
+        "surfaceCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands"
+      }
+    },
+    {
+      "name": "no browser JavaScript exceptions during Menu root checks",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no browser console errors from application resources",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no failed application network requests during Menu root checks",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "Popover disclosure remains expanded when rebind occurs during opening",
+      "pass": true,
+      "observed": {
+        "initiallyCollapsed": true,
+        "openingRebindExpanded": true,
+        "closingRebindCollapsed": true
+      }
+    },
+    {
+      "name": "Popover disclosure remains collapsed when KeepSurface rebind occurs during closing transition",
+      "pass": true,
+      "observed": {
+        "initiallyCollapsed": true,
+        "openingRebindExpanded": true,
+        "closingRebindCollapsed": true
+      }
+    }
+  ],
+  "exceptions": [],
+  "hostUrl": "http://127.0.0.1:61653",
+  "url": "http://127.0.0.1:61653/components/menus",
+  "runtimeExceptions": [],
+  "consoleErrors": [
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "networkErrors": [
+    {
+      "url": "http://127.0.0.1:61653/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "status": 404,
+      "mimeType": ""
+    }
+  ],
+  "ignoredDevelopmentTooling404s": [
+    {
+      "url": "http://127.0.0.1:61653/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "status": 404,
+      "mimeType": ""
+    }
+  ],
+  "summary": {
+    "passed": 40,
+    "failed": 0,
+    "screenshots": [
+      "menu-open.png",
+      "menu-rtl-open.png",
+      "menu-light-open.png",
+      "menu-dark-open.png",
+      "menu-forced-colors-open.png"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "component": "Bluent.UI.Components.FileSelect",
+  "issue": 444,
+  "date": "2026-12-01",
+  "sourceCommitTested": "1b080e75c5867dc1c16ee96d9f25fdbb6e8a3bc6",
+  "environment": {
+    "host": "Dev01",
+    "operatingSystem": "Windows 11",
+    "browser": "Microsoft Edge 158.0.4370.45",
+    "application": "Bluent.UI.Demo Debug WebAssembly",
+    "route": "http://127.0.0.1:5016/components/file-selects",
+    "screenReader": "NVDA 2026.3.0.58174",
+    "transcriptCapture": "NVDA Speech Viewer text transcript retrieved through Windows UI Automation; speech text, not an audio recording."
+  },
+  "method": {
+    "fixture": "Temporary local PDF-named fixtures in the system temp directory; removed after the run.",
+    "interaction": "Actual Windows Open dialog and real Blazor InputFile selection; native UI Automation actions and NVDA Speech Viewer.",
+    "scope": "Focused FileSelect showcase: empty state, single selection/removal, four-file atomic rejection at MaxFiles=3, valid three-file selection, and removal/capacity recovery."
+  },
+  "scenarios": [
+    {
+      "id": "single-empty-state-and-trigger",
+      "result": "pass",
+      "observedState": "FileSelect group exposes the Choose a document button and empty state.",
+      "speechViewerTranscript": [
+        "File selection grouping",
+        "Choose a document button",
+        "No document selected."
+      ]
+    },
+    {
+      "id": "single-file-selection",
+      "result": "pass",
+      "input": "audit-sample.pdf (16 bytes)",
+      "observedState": "Filename and size rendered; the live status announced one selected file.",
+      "speechViewerTranscript": [
+        "Selection updated · 1 file."
+      ]
+    },
+    {
+      "id": "single-file-removal",
+      "result": "pass",
+      "action": "Remove audit-sample.pdf",
+      "observedState": "The row was removed and focus returned to Choose a document.",
+      "speechViewerTranscript": [
+        "Selection cleared.",
+        "Choose a document button"
+      ]
+    },
+    {
+      "id": "atomic-overflow-rejection",
+      "result": "pass",
+      "maxFiles": 3,
+      "attemptedBatch": [
+        "audit-1.pdf",
+        "audit-2.pdf",
+        "audit-3.pdf",
+        "audit-sample.pdf"
+      ],
+      "observedState": "All four incoming files were rejected atomically; selected count remained zero and no partial batch was shown.",
+      "speechViewerTranscript": [
+        "Add attachments button",
+        "alert You can select up to 3 files. The new selection was not added; previously selected files were kept."
+      ]
+    },
+    {
+      "id": "valid-multiple-selection-at-capacity",
+      "result": "pass",
+      "maxFiles": 3,
+      "selectedFiles": [
+        "audit-1.pdf (30 bytes)",
+        "audit-2.pdf (30 bytes)",
+        "audit-3.pdf (30 bytes)"
+      ],
+      "observedState": "All three rows appeared; selected list exposed three items and Add attachments became unavailable at capacity.",
+      "speechViewerTranscript": [
+        "Selection updated · 3 of 3 files.",
+        "Selected files list with 3 items"
+      ]
+    },
+    {
+      "id": "multiple-removal-and-capacity-recovery",
+      "result": "pass",
+      "action": "Remove audit-2.pdf",
+      "observedState": "audit-1.pdf and audit-3.pdf remained; selection count became two of three.",
+      "speechViewerTranscript": [
+        "Selection updated · 2 of 3 files."
+      ]
+    }
+  ],
+  "decision": {
+    "result": "PASS",
+    "meaning": "NVDA Speech Viewer confirms the relevant FileSelect names, empty state, single/multiple selection status, filename-specific removal, and atomic-overflow alert are surfaced in NVDA speech text.",
+    "limitations": [
+      "Focused NVDA Speech Viewer transcript check, not an audio recording or cross-screen-reader parity claim.",
+      "Narrator and VoiceOver are not separate acceptance gates for FileSelect #444.",
+      "Native picker parity on other operating systems/browsers and consumer-owned upload endpoint security are outside this component's acceptance scope."
+    ]
+  },
+  "cleanup": {
+    "nvdaConfigurationRestored": true,
+    "temporaryFixturesRemoved": true,
+    "localDemoStopped": true,
+    "screenReaderStopped": true
+  }
+}

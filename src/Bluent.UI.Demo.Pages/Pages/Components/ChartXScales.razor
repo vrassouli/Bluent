@@ -1,0 +1,18 @@
+@page "/components/chart-x-scales"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>XScale | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="XScale" Purpose="Configures the horizontal axis of its cascading Chart. It inherits the shared Scale parameters; the chart owns data category order, canvas and accessible alternative." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Inherited Display (bool) and Text (string?). No additional XScale-specific direct parameter or EventCallback. Chart is required cascading context." SourcePath="ChartXScales.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="XScale is a keyed configuration child (x), not a standalone scale widget. Dataset and Chart own category keys and order; RTL must not reverse source/category/numeric order." />
+    <h2 class="h4 mt-5">Horizontal axis visibility and title</h2>
+    <section class="p-4 rounded-4 shadow-2"><div class="row g-3 mb-3"><div class="col"><label for="xscale-title" class="form-label">Axis title</label><input id="xscale-title" class="form-control" @bind="_text" @bind:event="oninput" /></div><div class="col-auto d-flex align-items-end"><label class="form-check mb-2"><input class="form-check-input" type="checkbox" @bind="_display" /> Display</label></div></div>
+        <Chart role="img" aria-label="Monthly values with configurable horizontal axis"><Title Text="Monthly values" /><XScale Text="@_text" Display="@_display" /><YScale Text="Value" /><Dataset Data="@_values" Label="Value" /></Chart>
+    </section>
+</div></div>
+@code {
+    private string _text = "Month";
+    private bool _display = true;
+    private readonly Dictionary<string,double> _values = new() { ["Jan"] = 15, ["Feb"] = 21, ["Mar"] = 18, ["Apr"] = 26, ["May"] = 31 };
+}

@@ -1,0 +1,1690 @@
+{
+  "status": "passed",
+  "schema": 1,
+  "issue": 476,
+  "browserName": "Chrome",
+  "browserVersion": "Chrome/159.0.8154.58",
+  "runtimeMode": "WebAssembly",
+  "commit": "local",
+  "url": "http://127.0.0.1:5742/Bluent/components/data-pagers",
+  "checks": [
+    {
+      "name": "controlled pager and named landmarks render",
+      "passed": true,
+      "details": {
+        "title": "Bluent.UI.Demo",
+        "url": "http://127.0.0.1:5742/Bluent/components/data-pagers",
+        "namedNavCount": 9,
+        "ordersText": "First\nPrevious\n8\n9\n10\n11\n12\nNext\nLast",
+        "urlText": "1\n2\n3\n4\n5\n6\n7",
+        "currentPageCount": 1,
+        "currentPageText": "10",
+        "rtlDirection": "rtl",
+        "ordersRect": {
+          "left": 606,
+          "right": 1098,
+          "width": 492
+        }
+      }
+    },
+    {
+      "name": "active page control has one aria-current marker",
+      "passed": true,
+      "details": {
+        "title": "Bluent.UI.Demo",
+        "url": "http://127.0.0.1:5742/Bluent/components/data-pagers",
+        "namedNavCount": 9,
+        "ordersText": "First\nPrevious\n8\n9\n10\n11\n12\nNext\nLast",
+        "urlText": "1\n2\n3\n4\n5\n6\n7",
+        "currentPageCount": 1,
+        "currentPageText": "10",
+        "rtlDirection": "rtl",
+        "ordersRect": {
+          "left": 606,
+          "right": 1098,
+          "width": 492
+        }
+      }
+    },
+    {
+      "name": "RTL specimen uses RTL direction",
+      "passed": true,
+      "details": "rtl"
+    },
+    {
+      "name": "callback Next action is a native button",
+      "passed": true,
+      "details": "<button type=\"button\" id=\"f22aa3432\" class=\"bui-button compact circular bui-data-pager-directional bui-data-pager-next\"><!--!--><i aria-hidden=\"true\" id=\"f4a19ea90\" class=\"bui-icon icon-ic_fluent_chevron_right_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2b4e186c\" class=\"bui-icon icon-ic_fluent_chevron_right_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Next</div></div></button>"
+    },
+    {
+      "name": "Next control is hit-tested with real pointer coordinates",
+      "passed": true,
+      "details": {
+        "x": 647.7109375,
+        "y": 569.90625,
+        "width": 83.421875,
+        "height": 32,
+        "tag": "button",
+        "href": null,
+        "disabled": false
+      }
+    },
+    {
+      "name": "DOM click advances parent-owned page",
+      "passed": true,
+      "details": "Current page: 11 of 200"
+    },
+    {
+      "name": "native pager button receives keyboard focus",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "Enter activates focused pager action",
+      "passed": true,
+      "details": "Current page: 12 of 200"
+    },
+    {
+      "name": "URL boundary controls are native disabled buttons",
+      "passed": true,
+      "details": {
+        "disabled": [
+          {
+            "text": "",
+            "disabled": true,
+            "href": null
+          },
+          {
+            "text": "",
+            "disabled": true,
+            "href": null
+          }
+        ],
+        "anchors": [
+          {
+            "text": "1",
+            "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=1#section",
+            "current": "page"
+          },
+          {
+            "text": "2",
+            "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=2#section",
+            "current": null
+          },
+          {
+            "text": "3",
+            "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=3#section",
+            "current": null
+          },
+          {
+            "text": "4",
+            "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=4#section",
+            "current": null
+          },
+          {
+            "text": "5",
+            "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=5#section",
+            "current": null
+          },
+          {
+            "text": "6",
+            "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=6#section",
+            "current": null
+          }
+        ],
+        "current": 1
+      }
+    },
+    {
+      "name": "URL page choices remain native anchors",
+      "passed": true,
+      "details": [
+        {
+          "text": "1",
+          "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=1#section",
+          "current": "page"
+        },
+        {
+          "text": "2",
+          "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=2#section",
+          "current": null
+        },
+        {
+          "text": "3",
+          "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=3#section",
+          "current": null
+        },
+        {
+          "text": "4",
+          "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=4#section",
+          "current": null
+        },
+        {
+          "text": "5",
+          "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=5#section",
+          "current": null
+        },
+        {
+          "text": "6",
+          "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=6#section",
+          "current": null
+        }
+      ]
+    },
+    {
+      "name": "page 2 anchor is activated through native pointer input",
+      "passed": true,
+      "details": {
+        "x": 728.1328125,
+        "y": 569.65625,
+        "width": 34.671875,
+        "height": 32,
+        "tag": "a",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=2#section",
+        "disabled": false
+      }
+    },
+    {
+      "name": "URL navigation preserves duplicate unrelated values and fragment",
+      "passed": true,
+      "details": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=2#section"
+    },
+    {
+      "name": "URL query binding selects the current page after navigation",
+      "passed": true,
+      "details": "2"
+    },
+    {
+      "name": "320px viewport has no document or pager overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bounds": [
+          {
+            "name": "Orders pages",
+            "left": 26,
+            "right": 294,
+            "width": 268,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "268px",
+            "clientWidth": 268,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 218.703125,
+                "width": 192.703125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 193
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 26,
+                "right": 219.53125,
+                "width": 193.53125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 194
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 190.34375,
+                "width": 164.34375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 164
+              }
+            ]
+          },
+          {
+            "name": "URL page navigation",
+            "left": 26,
+            "right": 294,
+            "width": 268,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "268px",
+            "clientWidth": 268,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 90,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 26,
+                "right": 268.0625,
+                "width": 242.0625,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 242
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 90,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          },
+          {
+            "name": "RTL page navigation",
+            "left": 26,
+            "right": 294,
+            "width": 268,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "268px",
+            "clientWidth": 268,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 230,
+                "right": 294,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 28.46875,
+                "right": 222,
+                "width": 193.53125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 194
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 230,
+                "right": 294,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "390px viewport has no document or pager overflow",
+      "passed": true,
+      "details": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bounds": [
+          {
+            "name": "Orders pages",
+            "left": 26,
+            "right": 364,
+            "width": 338,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "338px",
+            "clientWidth": 338,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 218.703125,
+                "width": 192.703125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 193
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 26,
+                "right": 219.53125,
+                "width": 193.53125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 194
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 190.34375,
+                "width": 164.34375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 164
+              }
+            ]
+          },
+          {
+            "name": "URL page navigation",
+            "left": 26,
+            "right": 364,
+            "width": 338,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "338px",
+            "clientWidth": 338,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 90,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 98,
+                "right": 340.0625,
+                "width": 242.0625,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 242
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26,
+                "right": 90,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          },
+          {
+            "name": "RTL page navigation",
+            "left": 26,
+            "right": 364,
+            "width": 338,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "338px",
+            "clientWidth": 338,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 300,
+                "right": 364,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 98.46875,
+                "right": 292,
+                "width": 193.53125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 194
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 26.46875,
+                "right": 90.46875,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "768px viewport has no document or pager overflow",
+      "passed": true,
+      "details": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "bounds": [
+          {
+            "name": "Orders pages",
+            "left": 438.203125,
+            "right": 594.0625,
+            "width": 155.859375,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "155.859px",
+            "clientWidth": 156,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 438.203125,
+                "right": 594.0625,
+                "width": 155.859375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 156
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 438.203125,
+                "right": 594.0625,
+                "width": 155.859375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 156
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 438.203125,
+                "right": 594.0625,
+                "width": 155.859375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 156
+              }
+            ]
+          },
+          {
+            "name": "URL page navigation",
+            "left": 438.203125,
+            "right": 594.0625,
+            "width": 155.859375,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "155.859px",
+            "clientWidth": 156,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 438.203125,
+                "right": 502.203125,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 438.203125,
+                "right": 594.0625,
+                "width": 155.859375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 156
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 438.203125,
+                "right": 502.203125,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          },
+          {
+            "name": "RTL page navigation",
+            "left": 438.203125,
+            "right": 594.0625,
+            "width": 155.859375,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "155.859px",
+            "clientWidth": 156,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 530.0625,
+                "right": 594.0625,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 438.203125,
+                "right": 594.0625,
+                "width": 155.859375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 156
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 530.0625,
+                "right": 594.0625,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "1440px viewport has no document or pager overflow",
+      "passed": true,
+      "details": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bounds": [
+          {
+            "name": "Orders pages",
+            "left": 606,
+            "right": 1098,
+            "width": 492,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "492px",
+            "clientWidth": 492,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 606,
+                "right": 798.703125,
+                "width": 192.703125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 193
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 806.703125,
+                "right": 1000.234375,
+                "width": 193.53125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 194
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 606,
+                "right": 770.34375,
+                "width": 164.34375,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 164
+              }
+            ]
+          },
+          {
+            "name": "URL page navigation",
+            "left": 606,
+            "right": 1098,
+            "width": 492,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "492px",
+            "clientWidth": 492,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 606,
+                "right": 670,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 678,
+                "right": 920.0625,
+                "width": 242.0625,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 242
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 928.0625,
+                "right": 992.0625,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          },
+          {
+            "name": "RTL page navigation",
+            "left": 606,
+            "right": 1098,
+            "width": 492,
+            "display": "flex",
+            "flexDirection": "row",
+            "flexWrap": "wrap",
+            "gap": "8px",
+            "computedWidth": "492px",
+            "clientWidth": 492,
+            "children": [
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 1034,
+                "right": 1098,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              },
+              {
+                "class": "bui-button-group bui-data-pager-pages",
+                "left": 832.46875,
+                "right": 1026,
+                "width": 193.53125,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 194
+              },
+              {
+                "class": "bui-button-group bui-data-pager-boundary",
+                "left": 760.46875,
+                "right": 824.46875,
+                "width": 64,
+                "display": "flex",
+                "flex": "0 1 auto",
+                "flexBasis": "auto",
+                "flexShrink": "1",
+                "flexWrap": "wrap",
+                "minWidth": "0px",
+                "clientWidth": 64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "dark theme selects a distinct token palette",
+      "passed": true,
+      "details": {
+        "light": {
+          "foreground": "#242424",
+          "background": "#fff",
+          "color": "rgb(36, 36, 36)"
+        },
+        "dark": {
+          "theme": "dark",
+          "foreground": "#fff",
+          "background": "#292929",
+          "color": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "name": "forced-colors and reduced-motion media emulation activate",
+      "passed": true,
+      "details": {
+        "forced": true,
+        "reduced": true
+      }
+    },
+    {
+      "name": "accessibility tree exposes named navigation landmarks",
+      "passed": true,
+      "details": [
+        "Demo navigation",
+        "Orders pages",
+        "URL page navigation",
+        "Beginning page window",
+        "Middle page window",
+        "End page window",
+        "Short page window",
+        "Normalized page window",
+        "RTL page navigation"
+      ]
+    },
+    {
+      "name": "no uncaught runtime exception was emitted",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "no browser console errors were emitted",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "pager route has no failed resource requests",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "initial": {
+    "title": "Bluent.UI.Demo",
+    "url": "http://127.0.0.1:5742/Bluent/components/data-pagers",
+    "namedNavCount": 9,
+    "ordersText": "First\nPrevious\n8\n9\n10\n11\n12\nNext\nLast",
+    "urlText": "1\n2\n3\n4\n5\n6\n7",
+    "currentPageCount": 1,
+    "currentPageText": "10",
+    "rtlDirection": "rtl",
+    "ordersRect": {
+      "left": 606,
+      "right": 1098,
+      "width": 492
+    }
+  },
+  "afterClick": "Current page: 11 of 200",
+  "afterEnter": "Current page: 12 of 200",
+  "urlBoundary": {
+    "disabled": [
+      {
+        "text": "",
+        "disabled": true,
+        "href": null
+      },
+      {
+        "text": "",
+        "disabled": true,
+        "href": null
+      }
+    ],
+    "anchors": [
+      {
+        "text": "1",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=1#section",
+        "current": "page"
+      },
+      {
+        "text": "2",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=2#section",
+        "current": null
+      },
+      {
+        "text": "3",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=3#section",
+        "current": null
+      },
+      {
+        "text": "4",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=4#section",
+        "current": null
+      },
+      {
+        "text": "5",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=5#section",
+        "current": null
+      },
+      {
+        "text": "6",
+        "href": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=6#section",
+        "current": null
+      }
+    ],
+    "current": 1
+  },
+  "afterUrl": "http://127.0.0.1:5742/Bluent/components/data-pagers?filter=active&filter=waiting&pageIndex=2#section",
+  "responsive": [
+    {
+      "width": 320,
+      "passed": true,
+      "viewport": 320,
+      "documentWidth": 320,
+      "bounds": [
+        {
+          "name": "Orders pages",
+          "left": 26,
+          "right": 294,
+          "width": 268,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "268px",
+          "clientWidth": 268,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 218.703125,
+              "width": 192.703125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 193
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 26,
+              "right": 219.53125,
+              "width": 193.53125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 194
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 190.34375,
+              "width": 164.34375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 164
+            }
+          ]
+        },
+        {
+          "name": "URL page navigation",
+          "left": 26,
+          "right": 294,
+          "width": 268,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "268px",
+          "clientWidth": 268,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 90,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 26,
+              "right": 268.0625,
+              "width": 242.0625,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 242
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 90,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        },
+        {
+          "name": "RTL page navigation",
+          "left": 26,
+          "right": 294,
+          "width": 268,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "268px",
+          "clientWidth": 268,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 230,
+              "right": 294,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 28.46875,
+              "right": 222,
+              "width": 193.53125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 194
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 230,
+              "right": 294,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "passed": true,
+      "viewport": 390,
+      "documentWidth": 390,
+      "bounds": [
+        {
+          "name": "Orders pages",
+          "left": 26,
+          "right": 364,
+          "width": 338,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "338px",
+          "clientWidth": 338,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 218.703125,
+              "width": 192.703125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 193
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 26,
+              "right": 219.53125,
+              "width": 193.53125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 194
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 190.34375,
+              "width": 164.34375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 164
+            }
+          ]
+        },
+        {
+          "name": "URL page navigation",
+          "left": 26,
+          "right": 364,
+          "width": 338,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "338px",
+          "clientWidth": 338,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 90,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 98,
+              "right": 340.0625,
+              "width": 242.0625,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 242
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26,
+              "right": 90,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        },
+        {
+          "name": "RTL page navigation",
+          "left": 26,
+          "right": 364,
+          "width": 338,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "338px",
+          "clientWidth": 338,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 300,
+              "right": 364,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 98.46875,
+              "right": 292,
+              "width": 193.53125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 194
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 26.46875,
+              "right": 90.46875,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "passed": true,
+      "viewport": 768,
+      "documentWidth": 768,
+      "bounds": [
+        {
+          "name": "Orders pages",
+          "left": 438.203125,
+          "right": 594.0625,
+          "width": 155.859375,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "155.859px",
+          "clientWidth": 156,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 438.203125,
+              "right": 594.0625,
+              "width": 155.859375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 156
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 438.203125,
+              "right": 594.0625,
+              "width": 155.859375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 156
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 438.203125,
+              "right": 594.0625,
+              "width": 155.859375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 156
+            }
+          ]
+        },
+        {
+          "name": "URL page navigation",
+          "left": 438.203125,
+          "right": 594.0625,
+          "width": 155.859375,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "155.859px",
+          "clientWidth": 156,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 438.203125,
+              "right": 502.203125,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 438.203125,
+              "right": 594.0625,
+              "width": 155.859375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 156
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 438.203125,
+              "right": 502.203125,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        },
+        {
+          "name": "RTL page navigation",
+          "left": 438.203125,
+          "right": 594.0625,
+          "width": 155.859375,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "155.859px",
+          "clientWidth": 156,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 530.0625,
+              "right": 594.0625,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 438.203125,
+              "right": 594.0625,
+              "width": 155.859375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 156
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 530.0625,
+              "right": 594.0625,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "passed": true,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bounds": [
+        {
+          "name": "Orders pages",
+          "left": 606,
+          "right": 1098,
+          "width": 492,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "492px",
+          "clientWidth": 492,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 606,
+              "right": 798.703125,
+              "width": 192.703125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 193
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 806.703125,
+              "right": 1000.234375,
+              "width": 193.53125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 194
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 606,
+              "right": 770.34375,
+              "width": 164.34375,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 164
+            }
+          ]
+        },
+        {
+          "name": "URL page navigation",
+          "left": 606,
+          "right": 1098,
+          "width": 492,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "492px",
+          "clientWidth": 492,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 606,
+              "right": 670,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 678,
+              "right": 920.0625,
+              "width": 242.0625,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 242
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 928.0625,
+              "right": 992.0625,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        },
+        {
+          "name": "RTL page navigation",
+          "left": 606,
+          "right": 1098,
+          "width": 492,
+          "display": "flex",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": "8px",
+          "computedWidth": "492px",
+          "clientWidth": 492,
+          "children": [
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 1034,
+              "right": 1098,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            },
+            {
+              "class": "bui-button-group bui-data-pager-pages",
+              "left": 832.46875,
+              "right": 1026,
+              "width": 193.53125,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 194
+            },
+            {
+              "class": "bui-button-group bui-data-pager-boundary",
+              "left": 760.46875,
+              "right": 824.46875,
+              "width": 64,
+              "display": "flex",
+              "flex": "0 1 auto",
+              "flexBasis": "auto",
+              "flexShrink": "1",
+              "flexWrap": "wrap",
+              "minWidth": "0px",
+              "clientWidth": 64
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dark": {
+    "theme": "dark",
+    "foreground": "#fff",
+    "background": "#292929",
+    "color": "rgb(255, 255, 255)"
+  },
+  "media": {
+    "forced": true,
+    "reduced": true
+  },
+  "navigationNodes": [
+    "Demo navigation",
+    "Orders pages",
+    "URL page navigation",
+    "Beginning page window",
+    "Middle page window",
+    "End page window",
+    "Short page window",
+    "Normalized page window",
+    "RTL page navigation"
+  ],
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedNetwork": [],
+  "accessibilityEvidence": "Chromium full accessibility tree names for the two primary navigation landmarks; not spoken screen-reader output or native OS acceptance.",
+  "evidenceDirectory": "docs/v3/quality/evidence/issue-476/browser-local"
+}

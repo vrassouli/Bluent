@@ -1,0 +1,1172 @@
+﻿name: Bluent v3 Real Compatibility Browsers
+
+# #425: independent Chrome/Edge x InteractiveServer/WebAssembly baseline.
+# Every PR to isolated bluent-v3, including docs-only changes.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [bluent-v3]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v3-compat-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    name: ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [Server, WASM]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify PNG integrity policy with positive and negative image fixtures
+        run: node --test scripts/quality/test_v3_png_evidence.mjs
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Exercise real Blazor interactions and capture screenshot evidence
+        shell: pwsh
+        env:
+          BLUENT_V3_RENDER_MODE: ${{ matrix.render_mode }}
+          BLUENT_V3_BROWSER_NAME: ${{ matrix.browser }}
+          BLUENT_V3_EVIDENCE_DIR: ${{ runner.temp }}/v3-compat-evidence
+        run: node scripts/quality/probe_v3_compatibility_runtime.mjs
+      - name: Preserve JSON and viewport screenshots regardless of success
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-compat-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/v3-compat-evidence
+          if-no-files-found: error
+          retention-days: 7
+
+
+  hierarchy-treebrowser-491:
+    name: HierarchyTreeBrowser #491 / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-491-hierarchy'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Run dedicated HierarchyTreeBrowser real-browser acceptance
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_hierarchy_treebrowser_acceptance.ps1 -Mode "${{ matrix.render_mode }}" -Browser "${{ matrix.browser }}" -EvidenceDirectory "${{ runner.temp }}/hierarchy-${{ matrix.browser }}-${{ matrix.render_mode }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve HierarchyTreeBrowser JSON and screenshots regardless of success
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hierarchy-treebrowser-491-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/hierarchy-${{ matrix.browser }}-${{ matrix.render_mode }}
+          if-no-files-found: warn
+          retention-days: 7
+
+
+  datapager-acceptance:
+    name: DataPager #476 / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-476-datapager'
+    runs-on: windows-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, InteractiveServer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run DataPager WebAssembly acceptance
+        if: matrix.render_mode == 'WebAssembly'
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_datapager.ps1 -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run DataPager production InteractiveServer acceptance
+        if: matrix.render_mode == 'InteractiveServer'
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_datapager_server.ps1 -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve DataPager browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: datapager-476-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: docs/v3/quality/evidence/issue-476/browser-local
+          if-no-files-found: error
+          retention-days: 7
+
+
+  label-info-runtime:
+    name: Label Info / ${{ matrix.browser }} / ${{ matrix.culture }}
+    runs-on: windows-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [Chrome, Edge]
+        culture: [en-US, fa-IR]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Detect Label runtime probe in this checkout
+        id: label
+        shell: pwsh
+        run: |
+          $present = (Test-Path 'scripts/quality/probe_v3_label_runtime.mjs') -and (Test-Path 'src/Bluent.UI/Components/LabelComponent/Label.razor')
+          "present=$($present.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+      - name: Select real installed browser
+        id: browser
+        if: steps.label.outputs.present == 'true'
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+            $engine = 'chrome'
+            $engineUpper = 'CHROME'
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+            $engine = 'edge'
+            $engineUpper = 'EDGE'
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          $culture = '${{ matrix.culture }}'
+          $cultureSuffix = if ($culture -eq 'fa-IR') { '-FA-IR' } else { '' }
+          $evidence = "docs/v3/quality/evidence/BLUENT-LABEL-$engineUpper$cultureSuffix.json"
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "engine=$engine" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "culture=$culture" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "evidence=$evidence" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+      - name: Restore Bluent solution
+        if: steps.label.outputs.present == 'true'
+        run: dotnet restore Bluent.sln --nologo
+      - name: Run live Label association, Info and keyboard probe
+        if: steps.label.outputs.present == 'true'
+        run: node scripts/quality/probe_v3_label_runtime.mjs ${{ steps.browser.outputs.engine }} ${{ steps.browser.outputs.culture }}
+      - name: Preserve Label browser evidence
+        if: always() && steps.label.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-label-${{ matrix.browser }}-${{ matrix.culture }}-${{ github.sha }}
+          path: ${{ steps.browser.outputs.evidence }}
+          if-no-files-found: error
+          retention-days: 7
+
+  textfield-runtime:
+    name: TextField / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [InteractiveServer, WebAssembly]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build current Bluent UI JavaScript and CSS assets
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI.Scripts ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI.Scripts run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          exit $LASTEXITCODE
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Build current WebAssembly and Server hosts
+        shell: pwsh
+        run: |
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # The SSR project build runs BundlerMinifier for Bluent.UI after the
+          # first WASM build. Rebuild WASM last so its static assets and service-worker
+          # integrity manifest reflect the final shared CSS/JS bundles.
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $manifestPath = 'src/Bluent.UI.Demo/obj/Debug/net10.0/service-worker/service-worker-assets.js.build'
+          if (-not (Test-Path $manifestPath)) { throw "Missing WebAssembly service-worker asset manifest: $manifestPath" }
+          $manifestText = Get-Content $manifestPath -Raw
+          $jsonStart = $manifestText.IndexOf('{')
+          $jsonEnd = $manifestText.LastIndexOf('}')
+          if ($jsonStart -lt 0 -or $jsonEnd -le $jsonStart) { throw 'WebAssembly service-worker asset manifest is not valid JSON.' }
+          $assetManifest = $manifestText.Substring($jsonStart, $jsonEnd - $jsonStart + 1) | ConvertFrom-Json
+          $cssAsset = $assetManifest.assets | Where-Object { $_.url -eq '_content/Bluent.UI/bluent.ui.components.min.css' } | Select-Object -First 1
+          if (-not $cssAsset) { throw 'WebAssembly service-worker manifest does not contain Bluent component CSS.' }
+          $cssBytes = [IO.File]::ReadAllBytes('src/Bluent.UI/wwwroot/bluent.ui.components.min.css')
+          $sha256 = [Security.Cryptography.SHA256]::Create()
+          try { $expectedCssHash = 'sha256-' + [Convert]::ToBase64String($sha256.ComputeHash($cssBytes)) }
+          finally { $sha256.Dispose() }
+          if ($cssAsset.hash -ne $expectedCssHash) {
+            throw "WebAssembly static CSS manifest is stale. Manifest=$($cssAsset.hash); actual=$expectedCssHash"
+          }
+          Write-Host "WebAssembly CSS integrity verified: $expectedCssHash"
+      - name: Select installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe')
+          } else {
+            $candidates = @('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BLUENT_BROWSER_LABEL=${{ matrix.browser }}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Start host, run real-browser TextField matrix and clean up
+        shell: pwsh
+        env:
+          BLUENT_MODE: ${{ matrix.render_mode }}
+        run: |
+          if ($env:BLUENT_MODE -eq 'InteractiveServer') {
+            $project = 'src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj'
+            $port = 5081
+            $route = '/compatibility/text-fields-server'
+          } else {
+            $project = 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj'
+            $port = 5080
+            $route = '/components/text-fields'
+          }
+
+          $hostStdOut = Join-Path $env:RUNNER_TEMP "bluent-textfield-$env:BLUENT_MODE-host.log"
+          $hostStdErr = Join-Path $env:RUNNER_TEMP "bluent-textfield-$env:BLUENT_MODE-host.err.log"
+          $hostProcess = $null
+          try {
+            $arguments = "run --project $project --no-build --configuration Debug --urls http://127.0.0.1:$port"
+            $hostProcess = Start-Process -FilePath dotnet -ArgumentList $arguments -WorkingDirectory $env:GITHUB_WORKSPACE -WindowStyle Hidden -PassThru -RedirectStandardOutput $hostStdOut -RedirectStandardError $hostStdErr
+
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 90; $attempt++) {
+              if ($hostProcess.HasExited) {
+                throw "TextField host exited before readiness (exit=$($hostProcess.ExitCode)): $project"
+              }
+              try {
+                $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port$route" -UseBasicParsing -TimeoutSec 3
+                if ($response.StatusCode -eq 200) { $ready = $true; break }
+              } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "TextField host did not become ready: $project on port $port" }
+
+            $env:BLUENT_HOST_PORT = [string]$port
+            $env:BLUENT_TEXTFIELD_ROUTE = $route
+            $env:BLUENT_TEXTFIELD_RENDER_MODE = $env:BLUENT_MODE
+            node scripts/quality/probe_v3_textfield_demo.mjs "http://127.0.0.1:$port"
+            if ($LASTEXITCODE -ne 0) { throw "TextField browser probe failed with exit code $LASTEXITCODE" }
+          }
+          finally {
+            if ($hostProcess) {
+              & taskkill.exe /PID $hostProcess.Id /T /F 2>$null | Out-Null
+            }
+            Start-Sleep -Milliseconds 250
+            foreach ($logPath in @($hostStdOut,$hostStdErr)) {
+              if ($logPath -and (Test-Path $logPath)) {
+                Write-Output "--- TextField host log: $logPath ---"
+                Get-Content $logPath -Tail 160
+              }
+            }
+            $owned = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and
+              $_.CommandLine -like '*bluent-v3-432-textfield-*'
+            })
+            foreach ($item in $owned) {
+              Stop-Process -Id ([int]$item.ProcessId) -Force -ErrorAction SilentlyContinue
+            }
+            Start-Sleep -Milliseconds 250
+            $remaining = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and
+              $_.CommandLine -like '*bluent-v3-432-textfield-*'
+            })
+            if ($remaining.Count -gt 0) { throw "QA-owned browser processes remain: $($remaining.Count)" }
+          }
+      - name: Preserve TextField JSON and viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-textfield-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: |
+            docs/v3/quality/evidence/BLUENT-TEXTFIELD-*.json
+            docs/v3/quality/evidence/BLUENT-TEXTFIELD-*.png
+          if-no-files-found: error
+          retention-days: 7
+
+  numericfield-runtime:
+    name: NumericField / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build NumericField stylesheet from SCSS source
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check scripts/quality/probe_v3_numericfield.mjs
+          exit $LASTEXITCODE
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Exercise NumericField in the real browser matrix
+        shell: pwsh
+        env:
+          BLUENT_NUMERIC_EVIDENCE_PATH: ${{ runner.temp }}\numericfield-evidence\${{ matrix.browser }}-${{ matrix.render_mode }}.json
+        run: |
+          $evidenceDir = Join-Path $env:RUNNER_TEMP "numericfield-evidence"
+          New-Item -ItemType Directory -Force -Path $evidenceDir | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_numericfield.ps1 -Mode "${{ matrix.render_mode }}" -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve NumericField browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-numericfield-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/numericfield-evidence/*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  switch-runtime:
+    name: Switch / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build Switch stylesheet and validate the probe
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check scripts/quality/probe_v3_switch.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/quality/check_v3_switch_contract.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s scripts/quality -p test_v3_switch_contract.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/quality/check_v3_skill_contract.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Exercise Switch in the real browser matrix
+        shell: pwsh
+        env:
+          BLUENT_SWITCH_ISSUE: "658"
+          BLUENT_SWITCH_EVIDENCE_DIR: ${{ runner.temp }}\switch-evidence
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:BLUENT_SWITCH_EVIDENCE_DIR | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_switch.ps1 -Mode "${{ matrix.render_mode }}" -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve Switch JSON and viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-switch-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/switch-evidence/*
+          if-no-files-found: warn
+          retention-days: 7
+
+  radio-group-contract:
+    name: RadioGroup / source and evidence contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate RadioGroup source, migration, design and retained browser evidence
+        run: python scripts/quality/check_v3_radiogroup_contract.py
+      - name: Run fail-closed RadioGroup contract regressions
+        run: python -m unittest discover -s scripts/quality -p test_v3_radiogroup_contract.py -v
+
+  radio-group-runtime:
+    name: RadioGroup / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    needs: radio-group-contract
+    runs-on: windows-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build RadioGroup styles and validate source contracts
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check scripts/quality/probe_v3_radiogroup.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/quality/check_v3_radiogroup_contract.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s scripts/quality -p test_v3_radiogroup_contract.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Exercise RadioGroup in the real browser matrix
+        shell: pwsh
+        env:
+          BLUENT_RADIO_EVIDENCE_DIR: ${{ runner.temp }}\radio-evidence
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:BLUENT_RADIO_EVIDENCE_DIR | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_radiogroup.ps1 -Mode "${{ matrix.render_mode }}" -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve RadioGroup JSON and viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-radiogroup-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/radio-evidence/*
+          if-no-files-found: warn
+          retention-days: 7
+
+  selectfield-contract:
+    name: SelectField / source and evidence contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SelectField source, demo, migration and retained browser evidence
+        run: python scripts/quality/check_v3_selectfield_contract.py
+      - name: Run fail-closed SelectField contract regressions
+        run: python -m unittest discover -s scripts/quality -p 'test_v3_selectfield_contract.py' -v
+
+  selectfield-runtime:
+    name: SelectField / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    needs: selectfield-contract
+    runs-on: windows-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build SelectField styles and validate source contracts
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check scripts/quality/probe_v3_selectfield.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/quality/check_v3_selectfield_contract.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s scripts/quality -p 'test_v3_selectfield_contract.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore solution and run SelectField HtmlRenderer tests
+        shell: pwsh
+        run: |
+          dotnet restore Bluent.sln --nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj -c Release --no-restore --filter FullyQualifiedName~SelectFieldRenderSemanticsTests
+      - name: Exercise SelectField in the real browser matrix
+        shell: pwsh
+        env:
+          BLUENT_SELECT_EVIDENCE_DIR: '${{ runner.temp }}/selectfield-evidence'
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:BLUENT_SELECT_EVIDENCE_DIR | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_selectfield.ps1 -Mode "${{ matrix.render_mode }}" -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve SelectField JSON and viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-selectfield-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/selectfield-evidence/*
+          if-no-files-found: error
+          retention-days: 7
+
+  selectfield-culture-runtime:
+    name: SelectField / Chrome / Server / ${{ matrix.culture }}
+    needs: selectfield-runtime
+    runs-on: windows-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      matrix:
+        culture: [de-DE, fa-IR]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore solution
+        shell: pwsh
+        run: |
+          dotnet restore Bluent.sln --nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run culture-specific decimal[] and nullable-bool[] browser contract
+        shell: pwsh
+        env:
+          BLUENT_SELECT_EVIDENCE_DIR: '${{ runner.temp }}/selectfield-culture-evidence'
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:BLUENT_SELECT_EVIDENCE_DIR | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_selectfield.ps1 -Mode Server -Browser Chrome -Culture "${{ matrix.culture }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve culture-specific SelectField evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-selectfield-culture-${{ matrix.culture }}-${{ github.sha }}
+          path: ${{ runner.temp }}/selectfield-culture-evidence/*
+          if-no-files-found: error
+          retention-days: 7
+
+  dialog-runtime:
+    name: Dialog / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [InteractiveServer, WebAssembly]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build current Bluent UI JavaScript and CSS assets
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI.Scripts ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI.Scripts run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Publish InteractiveServer host and build WebAssembly host
+        shell: pwsh
+        run: |
+          dotnet publish src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Select installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe')
+          } else {
+            $candidates = @('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Start exact Dialog host, run the real-browser Dialog probe and clean up
+        shell: pwsh
+        env:
+          BLUENT_MODE: ${{ matrix.render_mode }}
+          BLUENT_BROWSER: ${{ matrix.browser }}
+          BLUENT_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          if ($env:BLUENT_MODE -eq 'InteractiveServer') {
+            $port = 5189
+            $route = '/compatibility/dialogs-server'
+            $publishDirectory = Join-Path $env:GITHUB_WORKSPACE 'src/Bluent.UI.Demo.SSR/bin/Release/net10.0/publish'
+            $hostFile = Join-Path $publishDirectory 'Bluent.UI.Demo.SSR.dll'
+            $arguments = 'Bluent.UI.Demo.SSR.dll'
+            $workingDirectory = $publishDirectory
+          } else {
+            $port = 5188
+            $route = ''
+            $hostFile = Join-Path $env:GITHUB_WORKSPACE 'src/Bluent.UI.Demo/bin/Debug/net10.0/Bluent.UI.Demo.dll'
+            $arguments = "run --project src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --no-build --configuration Debug --urls http://127.0.0.1:$port"
+            $workingDirectory = $env:GITHUB_WORKSPACE
+          }
+          if (-not (Test-Path $hostFile)) { throw "Dialog host output is missing: $hostFile" }
+          $hostStdOut = Join-Path $env:RUNNER_TEMP "bluent-dialog-$env:BLUENT_MODE-host.log"
+          $hostStdErr = Join-Path $env:RUNNER_TEMP "bluent-dialog-$env:BLUENT_MODE-host.err.log"
+          $hostProcess = $null
+          $previousAspNetCoreUrls = $env:ASPNETCORE_URLS
+          $env:ASPNETCORE_URLS = "http://127.0.0.1:$port"
+          try {
+            $hostProcess = Start-Process -FilePath dotnet -ArgumentList $arguments -WorkingDirectory $workingDirectory -WindowStyle Hidden -PassThru -RedirectStandardOutput $hostStdOut -RedirectStandardError $hostStdErr
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 90; $attempt++) {
+              if ($hostProcess.HasExited) { throw "Dialog host exited before readiness (exit=$($hostProcess.ExitCode)): $env:BLUENT_MODE" }
+              try {
+                $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port$route" -UseBasicParsing -TimeoutSec 3
+                if ($response.StatusCode -eq 200) { $ready = $true; break }
+              } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "Dialog host did not become ready: $env:BLUENT_MODE on port $port" }
+            $modeKey = if ($env:BLUENT_MODE -eq 'InteractiveServer') { 'server' } else { 'wasm' }
+            $key = "$($env:BLUENT_BROWSER.ToLowerInvariant())-$modeKey"
+            $env:BLUENT_DIALOG_ROUTE = $route
+            $env:BLUENT_DIALOG_RENDER_MODE = if ($env:BLUENT_MODE -eq 'InteractiveServer') { 'InteractiveServer (production published)' } else { 'Blazor WebAssembly Debug' }
+            $env:BLUENT_DIALOG_BROWSER = $env:BLUENT_BROWSER
+            $env:BLUENT_DIALOG_EVIDENCE_KEY = $key
+            $env:BLUENT_DIALOG_SOURCE_SHA = $env:BLUENT_SOURCE_SHA
+            node scripts/quality/probe_v3_dialog_issue459.mjs "http://127.0.0.1:$port"
+            if ($LASTEXITCODE -ne 0) { throw "Dialog browser probe failed with exit code $LASTEXITCODE" }
+            # Issue #657 checks the real pointer hit target and per-instance
+            # overlay opt-out on the same WASM / production InteractiveServer host.
+            $env:BLUENT_DIALOG_SOURCE_SHA = $env:BLUENT_SOURCE_SHA
+            node scripts/quality/probe_v3_dialog_issue657.mjs "http://127.0.0.1:$port" $env:BLUENT_BROWSER_PATH $env:BLUENT_BROWSER (Join-Path $env:GITHUB_WORKSPACE 'docs/v3/quality/evidence/issue-657/browser-ci')
+            if ($LASTEXITCODE -ne 0) { throw "Dialog #657 browser probe failed with exit code $LASTEXITCODE" }
+          }
+          finally {
+            if ($hostProcess) { & taskkill.exe /PID $hostProcess.Id /T /F 2>$null | Out-Null }
+            Start-Sleep -Milliseconds 250
+            foreach ($logPath in @($hostStdOut,$hostStdErr)) {
+              if ($logPath -and (Test-Path $logPath)) {
+                Write-Output "--- Dialog host log: $logPath ---"
+                Get-Content $logPath -Tail 160
+              }
+            }
+            $owned = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and ($_.CommandLine -like '*bluent-v3-459-*' -or $_.CommandLine -like '*bluent-v3-657-*')
+            })
+            foreach ($item in $owned) { Stop-Process -Id ([int]$item.ProcessId) -Force -ErrorAction SilentlyContinue }
+            Start-Sleep -Milliseconds 250
+            $remaining = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and ($_.CommandLine -like '*bluent-v3-459-*' -or $_.CommandLine -like '*bluent-v3-657-*')
+            })
+            if ($remaining.Count -gt 0) { throw "Dialog-owned browser processes remain: $($remaining.Count)" }
+            if ($null -eq $previousAspNetCoreUrls) { Remove-Item Env:ASPNETCORE_URLS -ErrorAction SilentlyContinue }
+            else { $env:ASPNETCORE_URLS = $previousAspNetCoreUrls }
+          }
+      - name: Preserve Dialog JSON and viewport screenshots regardless of success
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-dialog-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: |
+            docs/v3/quality/evidence/issue-459
+            docs/v3/quality/evidence/issue-657/browser-ci
+          if-no-files-found: error
+          retention-days: 7
+
+  app-busy-indicator-490:
+    name: "AppBusyIndicator #490 / ${{ matrix.browser }} / ${{ matrix.render_mode }}"
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-490-appbusyindicator'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [InteractiveServer, WebAssembly]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify dedicated AppBusyIndicator browser probe contract
+        run: python -m unittest discover -s scripts/quality -p 'test_v3_appbusyindicator_acceptance.py' -v
+      - name: Initialize browser evidence directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path "${{ runner.temp }}/appbusyindicator-${{ matrix.browser }}-${{ matrix.render_mode }}" | Out-Null
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run dedicated AppBusyIndicator production browser acceptance
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_appbusyindicator_acceptance.ps1 -Browser "${{ matrix.browser }}" -RenderMode "${{ matrix.render_mode }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve AppBusyIndicator browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appbusyindicator-490-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/appbusyindicator-${{ matrix.browser }}-${{ matrix.render_mode }}
+          if-no-files-found: warn
+          retention-days: 7
+
+
+  radio-runtime-519:
+    name: Radio #519 / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-519-radio'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, InteractiveServer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build Bluent UI CSS from source
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Build current WebAssembly and InteractiveServer hosts
+        shell: pwsh
+        run: |
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # The SSR build can regenerate shared Bluent assets; rebuild WASM last
+          # so its service-worker manifest matches the final compiled CSS bundle.
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          exit $LASTEXITCODE
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BLUENT_BROWSER_LABEL=${{ matrix.browser }}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run Radio child-option browser acceptance and capture evidence
+        shell: pwsh
+        env:
+          BLUENT_RADIO_RENDER_MODE: ${{ matrix.render_mode }}
+          BLUENT_RADIO_EVIDENCE_PATH: ${{ runner.temp }}\radio-519-evidence${{ matrix.browser }}-${{ matrix.render_mode }}.json
+        run: |
+          $evidenceDir = Join-Path $env:RUNNER_TEMP 'radio-519-evidence'
+          New-Item -ItemType Directory -Force -Path $evidenceDir | Out-Null
+
+          if ($env:BLUENT_RADIO_RENDER_MODE -eq 'InteractiveServer') {
+            $project = 'src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj'
+            $port = 5086
+            $route = '/compatibility/radios-server'
+          } else {
+            $project = 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj'
+            $port = 5085
+            $route = '/components/radios'
+          }
+
+          $hostStdOut = Join-Path $env:RUNNER_TEMP "bluent-radio-$port-host.log"
+          $hostStdErr = Join-Path $env:RUNNER_TEMP "bluent-radio-$port-host.err.log"
+          $hostProcess = $null
+          try {
+            $arguments = "run --project $project --no-build --configuration Debug --urls http://127.0.0.1:$port"
+            $hostProcess = Start-Process -FilePath dotnet -ArgumentList $arguments -WorkingDirectory $env:GITHUB_WORKSPACE -WindowStyle Hidden -PassThru -RedirectStandardOutput $hostStdOut -RedirectStandardError $hostStdErr
+
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 90; $attempt++) {
+              if ($hostProcess.HasExited) {
+                throw "Radio host exited before readiness (exit=$($hostProcess.ExitCode)): $project"
+              }
+              try {
+                $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port$route" -UseBasicParsing -TimeoutSec 3
+                if ($response.StatusCode -eq 200) { $ready = $true; break }
+              } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "Radio host did not become ready: $project on port $port" }
+
+            node scripts/quality/probe_v3_radio.mjs "http://127.0.0.1:$port"
+            if ($LASTEXITCODE -ne 0) { throw "Radio browser acceptance failed with exit code $LASTEXITCODE" }
+          }
+          finally {
+            if ($hostProcess) {
+              & taskkill.exe /PID $hostProcess.Id /T /F 2>$null | Out-Null
+            }
+            Start-Sleep -Milliseconds 250
+            foreach ($logPath in @($hostStdOut,$hostStdErr)) {
+              if ($logPath -and (Test-Path $logPath)) {
+                Write-Output "--- Radio host log: $logPath ---"
+                Get-Content $logPath -Tail 160
+              }
+            }
+            $owned = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and
+              $_.CommandLine -like '*bluent-v3-519-radio-*'
+            })
+            foreach ($item in $owned) {
+              Stop-Process -Id ([int]$item.ProcessId) -Force -ErrorAction SilentlyContinue
+            }
+            Start-Sleep -Milliseconds 250
+            $remaining = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and
+              $_.CommandLine -like '*bluent-v3-519-radio-*'
+            })
+            if ($remaining.Count -gt 0) { throw "Radio QA-owned browser processes remain: $($remaining.Count)" }
+          }
+      - name: Preserve Radio JSON and viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radio-519-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}\radio-519-evidence${{ matrix.browser }}-${{ matrix.render_mode }}*
+          if-no-files-found: error
+          retention-days: 7
+
+  undotoolbarbutton-543:
+    name: 'UndoToolbarButton #543 / ${{ matrix.browser }}'
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-543-undotoolbarbutton'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [Chrome, Edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_V3_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Production-published UndoToolbarButton interaction and accessibility probe
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_undotoolbarbutton.ps1 -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { throw "UndoToolbarButton browser acceptance failed: $LASTEXITCODE" }
+      - name: Preserve UndoToolbarButton JSON and viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: undo-toolbar-button-543-${{ matrix.browser }}-${{ github.sha }}
+          path: docs/v3/quality/evidence/issue-543/runtime/*
+          if-no-files-found: error
+          retention-days: 7
+
+  xscale-webassembly-535:
+    name: "XScale #535 / ${{ matrix.browser }} / WebAssembly"
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-535-xscale'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [Chrome, Edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore Chart.js runtime build dependencies
+        if: matrix.browser == 'Chrome'
+        run: npm ci --prefix src/Bluent.UI.Charts.Scripts --no-audit --no-fund
+      - name: Build TypeScript runtime and verify shipped static asset parity
+        if: matrix.browser == 'Chrome'
+        shell: pwsh
+        run: |
+          npm run build --prefix src/Bluent.UI.Charts.Scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bundleDirectory = Join-Path $env:RUNNER_TEMP "xscale-chartjs-build"
+          New-Item -ItemType Directory -Force -Path $bundleDirectory | Out-Null
+          Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js' (Join-Path $bundleDirectory 'bluent.ui.charts.js')
+          Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs' (Join-Path $bundleDirectory 'bluent.ui.charts.umd.cjs')
+          $generated = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js')
+          $shipped = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js')
+          $crlf = [string][char]13 + [char]10
+          $lf = [string][char]10
+          $generatedNormalized = $generated.Replace($crlf, $lf)
+          $shippedNormalized = $shipped.Replace($crlf, $lf)
+          if ($generatedNormalized -cne $shippedNormalized) { throw 'Generated Chart.js ESM bundle differs from the shipped Bluent.UI.Charts static web asset beyond line-ending differences.' }
+          node --check src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate the dedicated XScale WebAssembly probe
+        run: node --check scripts/quality/probe_v3_chart_x_scale_wasm.mjs
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_CHART_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run dedicated live XScale WebAssembly acceptance
+        shell: pwsh
+        run: |
+          $evidenceDirectory = Join-Path $env:RUNNER_TEMP "xscale-wasm-${{ matrix.browser }}"
+          New-Item -ItemType Directory -Force -Path $evidenceDirectory | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_chart_x_scale_wasm.ps1 -Browser "${{ matrix.browser }}" -EvidenceDirectory $evidenceDirectory
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve XScale WebAssembly JSON, screenshots and host logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xscale-535-${{ matrix.browser }}-wasm-${{ github.sha }}
+          path: ${{ runner.temp }}/xscale-wasm-${{ matrix.browser }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve generated Chart.js bundles for ESM/static parity remediation
+        if: always() && matrix.browser == 'Chrome'
+        uses: actions/upload-artifact@v4
+        with:
+          name: xscale-535-chartjs-build-${{ github.sha }}
+          path: ${{ runner.temp }}/xscale-chartjs-build/*
+          if-no-files-found: error
+          retention-days: 7
+
+
+  yscale-webassembly-536:
+    name: "YScale #536 / ${{ matrix.browser }} / WebAssembly"
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-536-yscale'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [Chrome, Edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore Chart.js runtime build dependencies
+        if: matrix.browser == 'Chrome'
+        run: npm ci --prefix src/Bluent.UI.Charts.Scripts --no-audit --no-fund
+      - name: Build TypeScript runtime and verify shipped static asset parity
+        if: matrix.browser == 'Chrome'
+        shell: pwsh
+        run: |
+          npm run build --prefix src/Bluent.UI.Charts.Scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bundleDirectory = Join-Path $env:RUNNER_TEMP "yscale-chartjs-build"
+          New-Item -ItemType Directory -Force -Path $bundleDirectory | Out-Null
+          Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js' (Join-Path $bundleDirectory 'bluent.ui.charts.js')
+          Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs' (Join-Path $bundleDirectory 'bluent.ui.charts.umd.cjs')
+          $generated = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js')
+          $shipped = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js')
+          $crlf = [string][char]13 + [char]10
+          $lf = [string][char]10
+          $generatedNormalized = $generated.Replace($crlf, $lf)
+          $shippedNormalized = $shipped.Replace($crlf, $lf)
+          if ($generatedNormalized -cne $shippedNormalized) { throw 'Generated Chart.js ESM bundle differs from the shipped Bluent.UI.Charts static web asset beyond line-ending differences.' }
+          node --check src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Validate the dedicated YScale WebAssembly probe
+        run: node --check scripts/quality/probe_v3_chart_y_scale_wasm.mjs
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_CHART_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run dedicated live YScale WebAssembly acceptance
+        shell: pwsh
+        run: |
+          $evidenceDirectory = Join-Path $env:RUNNER_TEMP "yscale-wasm-${{ matrix.browser }}"
+          New-Item -ItemType Directory -Force -Path $evidenceDirectory | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_chart_y_scale_wasm.ps1 -Browser "${{ matrix.browser }}" -EvidenceDirectory $evidenceDirectory
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve YScale WebAssembly JSON, screenshots and host logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yscale-536-${{ matrix.browser }}-wasm-${{ github.sha }}
+          path: ${{ runner.temp }}/yscale-wasm-${{ matrix.browser }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve generated Chart.js bundles for ESM/static parity remediation
+        if: always() && matrix.browser == 'Chrome'
+        uses: actions/upload-artifact@v4
+        with:
+          name: yscale-536-chartjs-build-${{ github.sha }}
+          path: ${{ runner.temp }}/yscale-chartjs-build/*
+          if-no-files-found: error
+          retention-days: 7

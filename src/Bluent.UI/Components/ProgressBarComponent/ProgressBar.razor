@@ -1,18 +1,26 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="AdditionalAttributes"
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@Style"
+     role="progressbar"
+     aria-valuemin="0"
+     aria-valuemax="100"
+     aria-valuenow="@AriaValueNow"
+     aria-labelledby="@LabelledBy">
     <div class="progress">
         <div class="bar" style="@GetBarStyles()"></div>
     </div>
-    @if (!string.IsNullOrEmpty(Message))
+    @if (HasMessage)
     {
         <div class="message-bar">
-            @if(Icon.HasValue)
+            @if (Icon.HasValue)
             {
-                <Icon Value="@Icon" Class="icon me-2" />
+                <Icon Value="@Icon" Class="icon me-2" aria-hidden="true" />
             }
-            <div class="message">@Message</div>
+            <div id="@MessageId" class="message" dir="auto">@Message</div>
         </div>
     }
 </div>

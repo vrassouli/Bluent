@@ -1,0 +1,31 @@
+@namespace Bluent.UI.Components
+@inherits BluentUiComponentBase
+
+<div @attributes="GetContextMenuAttributes()"
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@GetHostStyle()"
+     tabindex="-1"
+     aria-haspopup="menu">
+    <CascadingValue Name="BluentButtonManagedMenuTrigger" Value="true" IsFixed="true">
+        @ChildContent
+    </CascadingValue>
+</div>
+
+<Popover @ref="_popover"
+         Placement="Placement.BottomStart"
+         Offset="4"
+         Padding="8"
+         TriggerEvents="@(null)"
+         HideEvents="@(null)"
+         DisplayArrow="false"
+         KeepSurface="true"
+         AccessibleTriggerState="true">
+    <Trigger></Trigger>
+    <Surface>
+        <MenuList aria-label="@GetMenuListAriaLabel()"
+                  aria-labelledby="@GetMenuListAriaLabelledBy()">
+            @Items
+        </MenuList>
+    </Surface>
+</Popover>

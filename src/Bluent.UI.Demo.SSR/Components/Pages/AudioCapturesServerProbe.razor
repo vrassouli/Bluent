@@ -1,0 +1,44 @@
+@page "/compatibility/audio-captures-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+
+@* Issue #485: reuse the actual AudioCaptures showcase in a production InteractiveServer circuit. *@
+@if (_showCapture)
+{
+    <AudioCaptures />
+}
+else
+{
+    <span id="audio-capture-unmounted" role="status">AudioCapture showcase unmounted.</span>
+}
+<div class="p-4">
+    <button id="audio-capture-native-event-probe" type="button" @onclick="IncrementProbe">Native event probe</button>
+    <span id="audio-capture-native-event-count">@_probeCount</span>
+    <button id="audio-capture-unmount" type="button" @onclick="UnmountCapture">Unmount AudioCapture</button>
+    <Bluent.UI.Components.Button Text="Shared Button event probe" OnClick="IncrementSharedButtonProbe" />
+    <span id="audio-capture-shared-button-count">@_sharedButtonCount</span>
+</div>
+<span id="audio-capture-server-ready" data-testid="audio-capture-server-ready" data-ready="@(_interactiveReady ? "true" : "false")" role="status" class="visually-hidden">AudioCapture InteractiveServer ready</span>
+
+@code {
+    private bool _interactiveReady;
+    private bool _showCapture = true;
+    private int _probeCount;
+    private int _sharedButtonCount;
+
+    private void IncrementProbe() => _probeCount++;
+    private void IncrementSharedButtonProbe() => _sharedButtonCount++;
+    private void UnmountCapture() => _showCapture = false;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

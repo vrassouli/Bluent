@@ -1,0 +1,1273 @@
+{
+  "schemaVersion": 1,
+  "issue": 421,
+  "status": "pilot_incomplete",
+  "designSource": {
+    "platform": "Penpot",
+    "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+    "pageId": "e775e67c-d9da-804b-8008-cc7c2dd7ecf7",
+    "boards": [
+      "e775e67c-d9da-804b-8008-cc7c2dec1d15",
+      "e775e67c-d9da-804b-8008-cc7c2e40c7d2"
+    ],
+    "approval": "pending"
+  },
+  "note": "Six representative live pilots / 66-family source queue, NOT full API or Fluent visual acceptance. Actual Dev01 Chrome/Edge x WebAssembly/published InteractiveServer each passed 27/27 live browser checks on 2026-10-16 after adding real pointer Copy source, Enter/focus, disabled focus and hit testing. Previous commit aac0d057 passed all 8 jobs in two CI runs; new exact-head CI remains pending. Penpot page 42 source-owned QA annotations updated, not maintainer approved. Native OS/AT and all 66 exhaustive demos remain separate. 2026-10-17 incremental EXISTING-API Button Lab specimens for Toggled/ToggledChanged (two native CDP Enter events + exact callback count) and Href native anchor, with synchronized Razor source. New exact-head 32-check four-mode CI is pending; 27/27 entries are historical proof, not claims about new specimens. Toggle aria-pressed/AT remains unapproved #428 work. 2026-10-17 advanced current API pilot: Badge/Compound/Compact and Dropdown/BottomEnd with two real menu callbacks, 40/40 Edge/WASM actual local, remaining three new-head CI pending; 16/20 declared Button params represented in Lab (plus disabled AdditionalAttributes); NOT full API or design parity. 2026-10-17 local Chrome/published InteractiveServer 40/40 also passed after adding same-interactive-boundary PopoverContainer to SERVER-ONLY test host; no stable library change. 2026-10-17 Icon+Label live parameter explorers added. Icon both declared parameters Value/Variant in lab; Label all six declared parameters shown in representative specimens incl Auto [Required] / native label-input focus and Info Popover. These counts DO NOT imply complete API permutations, Fluent design or AT acceptance. Original 40-check exact-head CI prior commit remains historical; new suite 53 checks pending. Current source local Edge/WASM and Chrome/published Server each 53/53 real tests PASS after Label Info, plus source-only regression gates; four-mode new-head CI pending. Color SVG source-backed research prototype uses existing FromSvg and HCM fallback only, not new public IconVariant.Color. 2026-10-17 Color Icon decorative accessibility proof strengthened: +4 real native keyboard, DOM aria-hidden, Chromium AX exclusion and forced-colors Filled fallback checks; local Edge/fresh WASM 61/61, Chrome/published Server 61/61 PASS, CI exact-head pending. No public API or native OS/AT acceptance. 2026-10-17 advanced existing-API Button source coverage now all 20 declared [Parameter] names represented (plus disabled attribute), adding Icon/TextClass, Vertical Orientation and Rotated alongside real CDP geometry, keyboard focus and copyable Razor contracts; exact-head CI pending. Still representative-only. New 2026-10-18 TextField current-API sixth interactive pilot: Chrome/WASM and Edge/Server 103/103 actual native CDP checks each. All four Dev01 modes 103/103 each; exact GitHub latest-head CI pending. No #432 product implementation or final a11y/Penpot acceptance. 2026-10-18 seventh current-API Checkbox pilot added, actual browser matrix still pending; not product implementation. Current source Checkbox 2026-10-18 all four independent Dev01 browser modes 113/113 (452/452), GitHub exact-head CI pending; native OS/AT not certified. 2026-10-18 eighth current public Switch example added; browser QA pending, no #435 product implementation. Eighth current Switch pilot 2026-10-18 all independent source browser modes 123/123 (492/492), exact-head GitHub CI pending. Ninth current public NumericField sample added 2026-10-18; actual browser not yet verified. Ninth current NumericField pilot all four source Dev01 real browser modes 133/133, latest-head GitHub CI pending. Min/Max invalid ranges not accepted. Tenth existing RadioGroup/Radio source-only pilot added 2026-10-18; browser evidence pending. Tenth current RadioGroup existing API pilot 2026-10-18: real 4-mode QA 148/148 each (592/592), exact-head GitHub CI pending. Native radiogroup arrow keys / AT unaccepted. 2026-10-18 11th existing SelectField native specimen; actual browser matrix pending. 2026-10-18 11th SelectField current API real native keyboard and value binding: 4 x 158/158 local tests. GitHub CI new head pending. 2026-10-18 12th current DateField existing-API sample added; browser verification pending. 12th DateField current API all 4 source browser modes 168/168 (672/672), latest-head GitHub CI pending. Disabled backing model independent to avoid false assertion. 2026-10-18 13th source-backed current TimeField API sample added; browser matrix pending. Current TimeField 13th pilot 2026-10-18 four independent real browser modes 177/177 each (708/708); GitHub exact head CI pending. No OS/AT acceptance. Current 14th native MaskedField demo added 2026-10-18. On 2026-10-19 four independent real browser runs passed 187/187 each (Chrome and Edge x WebAssembly and published InteractiveServer; 748/748 total): regex bound input, Persian digit to ASCII, disabled native focus, copyable source, RTL 320px compact card spacing >=8px and #440 queue launch. Temporary Chromium processes cleaned (remaining=0). This is source-backed representative Lab evidence, not v3 Fluent2 Penpot acceptance, native OS/AT certification, full API permutations or exact-head GitHub CI. 2026-10-19 fifteenth OtpField current JS-backed live pilot passed actual independent four-mode Dev01 runtime Chrome/Edge x WebAssembly/published InteractiveServer 199/199 each (796/796 total). Real digit insertion focuses next cell, updates Blazor Value, completes AutoSubmit form exactly once; 320px RTL compact cards have >=8px gap without clipping. Source contract and Debug demo build passed; no native OS/AT or Penpot approval, and exact-head GitHub CI pending. #441 remains product backlog; no new v3 API or component acceptance. 2026-10-19 sixteenth Slider current-API source pilot: local Chrome/Edge WebAssembly 208/208 each including real pointer value changes; Chrome/Edge published InteractiveServer 206/206 each for existing other families and Slider render/RTL/layout ONLY. InteractiveServer Slider CDP click left bound value unchanged (unverified; excluded from passed checks). WebAssembly pointer coordinate discrepancy ScreenX vs DOM Rect observed. This remains an open product gap #442; no four-mode Slider pointer acceptance. New GitHub exact-head CI and Penpot design approval pending. 2026-10-19 seventeenth current public RangeSlider pilot: real Chrome and Edge WASM each 217/217 including int/decimal pointer-driven bound ValueRange changes; Chrome and Edge published InteractiveServer each 213/213 for render/layout/queue only. Server pointer intentionally NOT tested as success due to sibling Slider #442 gap. Across all modes 860/860 passing verified assertions, but no four-mode pointer acceptance. No production API/CSS or #443 product approval. 2026-10-19 eighteenth FileSelect source-backed pilot verified via CDP synthetic QA fixture uploads/removal in Chrome and Edge x WebAssembly/published InteractiveServer: 228/228 WASM each, 224/224 Server each, 904/904 actual PASS. Server CSS had an actual file Card 6px spacing override; tightened Lab scoped CSS to >=8px and reran all modes. Existing FileSelect demo uses undocumented Multiple; new Lab correctly uses MaxFiles. Real native OS file picker, AT, upload server validation, product #444 and Penpot parity still pending. SSR host Release build surfaced two NU1903 advisories for 10.0.7 (not fixed by this Lab change). 2026-11-13 TextField transform combinations extended: two live current-API fixtures cover AsciiDigits+ArabicToPersianConversion and all three flags; real native Ctrl+V and native insertion are included. Four-mode Dev01 result 1098/1098 full shared-Lab checks with 26 TextField-targeted checks per mode. Synthetic DOM IME observation remains explicitly non-native. New exact-head CI pending; v3 implementation and design approval remain open. 2026-11-13 transform matrix complete: all 8 boolean combinations of DigitOnly, AsciiDigits and ArabicToPersianConversion have current-API live specimens; all four multi-flag combinations have real native Ctrl+V coverage. Four-mode Dev01 runs 1106/1106 shared-Lab assertions (278 WASM, 275 Server; 28 dedicated TextField checks per run), with browser cleanup remaining=0. This remains existing API regression coverage and is not a v3 runtime/IME/design sign-off. Issue #668 (2026-12-20): dedicated per-family demos are linked from the Fields index; this route map records where each current-API showcase lives. The existing Component Lab family classification remains representative_only, not full API or v3 Fluent 2 acceptance.",
+  "families": [
+    {
+      "id": "button",
+      "family": "Button",
+      "existingDemoRoute": "/components/buttons",
+      "labRoute": "/component-lab",
+      "scenarioId": "button-actions",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Text",
+        "Appearance",
+        "OnClick",
+        "disabled",
+        "Size",
+        "Shape",
+        "Toggled",
+        "ToggledChanged",
+        "Href",
+        "SecondaryText",
+        "Compact",
+        "Badge",
+        "BadgeHorizontalPosition",
+        "BadgeVerticalPosition",
+        "Dropdown",
+        "ShowDropdownIndicator",
+        "DropdownPlacement",
+        "TextClass",
+        "Icon",
+        "Rotated",
+        "Orientation"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed; Button Appearance/Size/Shape explorer exercised",
+        "Edge/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed; Button Appearance/Size/Shape explorer exercised",
+        "Chrome/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed; published InteractiveServer with corrected content root",
+        "Edge/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed; published InteractiveServer with corrected content root"
+      ],
+      "remaining": "All 20 currently declared public Button [Parameter] names now have a representative Lab specimen (plus disabled AdditionalAttributes); this is NOT full permutation or Fluent2 acceptance. Additional unaccepted scenarios: split button (OnClick plus Dropdown), disabled anchor semantics, accessible toggle aria-pressed and pressed focus, menu keyboard and native AT semantics, grouping, icon-only labels, all appearance/size combinations, real theme contrast/RTL, visual Fluent 2 parity, migration and final reviewer acceptance. 20/20 currently declared public parameter NAMES represented plus disabled AdditionalAttributes do not mean exhaustive combination, keyboard, visual or native AT acceptance. Split Button primary vs dropdown event paths now have real native-CDP keyboard and pointer regression coverage in all four browser/modes; full Fluent v3 split semantics and accessible secondary label still belong to #428.",
+      "incremental20261017Evidence": {
+        "kind": "actual-local-browser; representative-only, not design or AT signoff",
+        "Chrome/Server": "32/32 actual Dev01 published InteractiveServer browser assertions after status selector fix; cleanup remaining=0",
+        "Edge/WebAssembly": "32/32 actual Dev01 freshly compiled WebAssembly browser assertions after fresh-build runner fix and self-contained Razor source; cleanup remaining=0",
+        "Chrome/WebAssembly": "New 32-check exact-head CI pending; historic 27/27 remains separate",
+        "Edge/Server": "New 32-check exact-head CI pending; historic 27/27 remains separate",
+        "accessibilityGap": "Existing public toggled Button observed aria-pressed=null in real Edge/WASM: route review to #428, do not claim accessible toggle parity",
+        "designReview": "Existing canonical Penpot Component Lab page42 board is source-owned DRAFT, currently disconnected; no new board change or design acceptance claimed. Advanced API variants reuse existing source-owned live scenario layout.",
+        "advanced20261017": "Current source local Edge/WebAssembly 40/40 and Chrome/production-published InteractiveServer 40/40 real browser checks. Fixed Server-only missing interactive PopoverContainer in compatibility page; neither error reflected a core Button API change. 320px scroll and exact two MenuItem callbacks passed in both. Chrome/WebAssembly and Edge/Server on exact-head GitHub CI still pending."
+      },
+      "splitButton20261018Evidence": {
+        "classification": "representative_existing_public_api_only_not_fluent_v3_acceptance",
+        "design": "Existing canonical Bluent v3 Component Lab page42 desktop/mobile DRAFT arrangement reused; no new Penpot design or approval claimed",
+        "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+        "states": [
+          "OnClick plus Dropdown supplies distinct primary action and secondary disclosure",
+          "native Enter on primary invokes exactly one primary callback",
+          "native Enter on indicator reveals live menu and preserves primary callback count",
+          "real hit-tested mouse click on Schedule send invokes only secondary callback",
+          "copyable Razor includes actual handlers"
+        ],
+        "localRealBrowser": [
+          "Chrome/WebAssembly Dev01 83/83, host 127.0.0.1:55735, cleanup remaining=0",
+          "Chrome/production-published InteractiveServer Dev01 83/83, host 127.0.0.1:65189, cleanup remaining=0",
+          "Edge/WebAssembly Dev01 83/83, host 127.0.0.1:64421, cleanup remaining=0",
+          "Edge/production-published InteractiveServer Dev01 83/83, host 127.0.0.1:56738, cleanup remaining=0"
+        ],
+        "checksPerMode": 83,
+        "totalChecksPassed": 332,
+        "disabledSplit20261018LocalEvidence": {
+          "classification": "representative_existing_api_only_not_v3_acceptance",
+          "newAssertionsPerMode": 5,
+          "testedPublicBehavior": [
+            "both primary and disclosure are native disabled buttons",
+            "neither native keyboard Enter can focus or activate either button",
+            "both hit-tested native pointer clicks have no effect",
+            "copyable Razor includes disabled plus real split event handlers"
+          ],
+          "sourceOwnedChromeWebAssembly": "88/88 PASS, localhost 64430, own browser cleanup remaining=0",
+          "sourceOwnedEdgePublishedServer": "88/88 PASS, localhost 63588, own browser cleanup remaining=0",
+          "visual": "evidence/component-lab-split-disabled-rtl-mobile-chrome-wasm.png",
+          "limitations": "v3 disabled Split behavior still requires native OS AT, WCAG contrast, RTL design and Penpot review; this is a current-API laboratory specimen"
+        },
+        "knownUnaccepted": [
+          "secondary icon-only disclosure accessible name and native screen reader behavior",
+          "disabled Split native keyboard/pointer state sampled, but full focus cycling and Escape unaccepted",
+          "Light/Dark RTL and high contrast actual OS",
+          "v3 Fluent 2 design and migration acceptance"
+        ]
+      }
+    },
+    {
+      "id": "icon",
+      "family": "Icon",
+      "existingDemoRoute": "/components/icons",
+      "labRoute": "/component-lab",
+      "scenarioId": "icon-basic",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "Variant"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed",
+        "Edge/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed",
+        "Chrome/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed; published InteractiveServer with corrected content root",
+        "Edge/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); interactive controls observed; published InteractiveServer with corrected content root"
+      ],
+      "remaining": "The dedicated v3 Icon showcase now covers CSS-font, trusted SVG and image roots; inherited 1em sizing and explicit Style override; Regular/Filled switching and missing-variant fallback; decorative/informative intent; parent Button action naming; and direction-specific RTL glyph use. Local four-mode Icon route/browser evidence is recorded in BLUENT-ICON-EDGE-WASM.json. This Component Lab row remains representative_only and is not exhaustive API permutation, full Fluent visual parity, native OS/AT acceptance or family approval. Maintainer design direction approved 2026-11-04 and synchronized to Penpot page 47. Remaining: matched-state pixel review, native assistive technology, and review/disposition of all source/catalog gaps.",
+      "incremental20261017Evidence": {
+        "classification": "existing-current-API-live-pilot; NOT Fluent2 design approval",
+        "local": "Final source current Dev01 Edge/fresh WebAssembly 53/53 and Chrome/production-published InteractiveServer 53/53 browser checks, zero errors, QA-owned Chromium remaining=0. Exact-head GitHub four-mode CI still pending.",
+        "canonicalDesign": "Existing Penpot page42 source-owned Component Lab DRAFT reused for live public-API exploration; Penpot plugin disconnected; no new design artifact mutation or acceptance.",
+        "accessibility": "Real Label/native input and Popover semantics tested; no screen reader or OS Contrast Themes signoff"
+      },
+      "colorResearchPreview20261017": {
+        "status": "prototype only; public IconVariant.Color is NOT implemented",
+        "asset": "official MIT @fluentui/svg-icons 1.1.344 package/icons/apps_20_color.svg",
+        "design": "editable Figma working file JfxkDgSbNr8W0ppUZPQPHc page 26:2 board 26:3; DRAFT research",
+        "api": "existing trusted IconDefinition.FromSvg and existing Filled fallback; no change to production",
+        "evidence": "Dev01 Edge/WebAssembly 57/57 CDP checks PASS after Blazor scoped CSS ::deep fix; includes emulated forced-colors active and none",
+        "risk": "upstream Color deprecated and limited subset; Windows HCM / dark contrast native AT not accepted",
+        "tracked": "#429 Backlog",
+        "decorativeAccessibilityEvidence": {
+          "scope": "source-owned demo-only, public IconVariant.Color NOT implemented",
+          "browserProbes": "four real CDP checks: both variants aria-hidden/non-tabbable, AX tree ignores visible Color SVG, native Tab bypasses both, forced-colors Filled remains decorative next to readable human label",
+          "Edge/WebAssembly": "61/61 actual Dev01 freshly-built WASM browser assertions, errors=[], owned Chromium cleanup remaining=0",
+          "Chrome/Server": "61/61 actual Dev01 production-published InteractiveServer browser assertions, errors=[], owned Chromium cleanup remaining=0",
+          "CI": "Exact new SHA GitHub Actions four browser modes pending",
+          "remaining": "Native Windows Contrast Themes/NVDA/Narrator, public color variant API and complete Fluent parity are NOT approved; #429 Backlog"
+        }
+      },
+      "dedicatedShowcase20261104": {
+        "route": "/components/icons",
+        "serverRoute": "/compatibility/icons-server",
+        "sourceKinds": [
+          "CSS font",
+          "trusted inline SVG",
+          "image"
+        ],
+        "variants": [
+          "Regular",
+          "Filled"
+        ],
+        "fallback": "Regular-only PresenceOffline and Filled-only BookDefault covered by regression test",
+        "localBrowserMatrix": {
+          "Edge/InteractiveServer": "234/234",
+          "Edge/WebAssembly": "237/237",
+          "Chrome/InteractiveServer": "234/234",
+          "Chrome/WebAssembly": "237/237"
+        },
+        "limitations": [
+          "Maintainer-approved visual direction; exhaustive pixel parity and native OS/AT acceptance remain separate.",
+          "Native OS/AT acceptance pending",
+          "not full 5,694-glyph pixel parity",
+          "Component Lab classification remains representative_only"
+        ],
+        "designApproval": {
+          "status": "approved",
+          "date": "2026-11-04",
+          "source": "Maintainer approval recorded in PR #558 and Penpot page 47",
+          "scope": "Visual design direction and three boards; comparison board explicitly scoped"
+        }
+      }
+    },
+    {
+      "id": "label",
+      "family": "Label",
+      "existingDemoRoute": "/components/labels",
+      "labRoute": "/component-lab",
+      "scenarioId": "label-basic",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Text",
+        "ForExpression",
+        "RequiredSymbol",
+        "Size",
+        "Required",
+        "Info"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed",
+        "Edge/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed",
+        "Chrome/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed; published InteractiveServer with corrected content root",
+        "Edge/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed; published InteractiveServer with corrected content root"
+      ],
+      "remaining": "All six public Label parameters have representative live usages (Text, ForExpression, RequiredSymbol, Size, Required, Info), including DataAnnotations auto-required, explicit NotRequired/Required and native input focus. Still incomplete: full forms, DisplayName fallback, validation/error messaging, disabled/contrast RTL, accessibility of Info trigger to assistive technology and automated keyboard traversal, all state combinations, design review and migration.",
+      "incremental20261017Evidence": {
+        "classification": "existing-current-API-live-pilot; NOT Fluent2 design approval",
+        "local": "Final source current Dev01 Edge/fresh WebAssembly 53/53 and Chrome/production-published InteractiveServer 53/53 browser checks, zero errors, QA-owned Chromium remaining=0. Exact-head GitHub four-mode CI still pending.",
+        "canonicalDesign": "Existing Penpot page42 source-owned Component Lab DRAFT reused for live public-API exploration; Penpot plugin disconnected; no new design artifact mutation or acceptance.",
+        "accessibility": "Real Label/native input and Popover semantics tested; no screen reader or OS Contrast Themes signoff"
+      }
+    },
+    {
+      "id": "link",
+      "family": "Link",
+      "existingDemoRoute": "/components/links",
+      "labRoute": "/component-lab",
+      "scenarioId": "link-basic",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Text",
+        "Href",
+        "Appearance",
+        "OnClick"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed; current actual browser run 255/255 with Link navigation/action/disabled/AX/focus/RTL/forced-colors checks (2026-11-09).",
+        "Edge/WebAssembly Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed; current actual browser run 255/255 with Link navigation/action/disabled/AX/focus/RTL/forced-colors checks (2026-11-09).",
+        "Chrome/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed; published InteractiveServer with corrected content root; current Production-published run 252/252, SignalR HTTP 101, Link behavior matrix passed (2026-11-09).",
+        "Edge/Server Dev01: Component Lab shared browser smoke 27/27 (2026-10-16); native rendered markup observed; published InteractiveServer with corrected content root; current Production-published run 252/252, SignalR HTTP 101, Link behavior matrix passed (2026-11-09)."
+      ],
+      "remaining": "Issue #431 engineering acceptance evidence is recorded in docs/v3/quality/evidence/link-browser-matrix-20261109.json. The Link component's own implementation, reference, Skill, migration record, unit tests and four-cell browser matrix are complete on its task branch. This Lab row intentionally remains representative_only: it classifies the shared 66-family platform ledger, not the completion status of Issue #431. Native Windows Contrast Themes and spoken assistive-technology output are not claimed; browser forced-colors emulation and AX-tree inspection are documented separately.",
+      "browserEvidence20261017": {
+        "Chrome/WebAssembly": "Dev01 freshly built Blazor WASM; 72/72 actual CDP checks passed; browser errors=[]; owned Chromium remaining=0",
+        "Edge/InteractiveServer": "Dev01 production-published InteractiveServer; 72/72 actual CDP checks passed; browser errors=[]; owned Chromium remaining=0",
+        "otherModes": "New-head GitHub CI pending for Chrome/Server and Edge/WebAssembly"
+      },
+      "browserEvidence20261109": {
+        "Chrome/WebAssembly": {
+          "status": "passed",
+          "passed": 255,
+          "total": 255,
+          "server": "freshly built Blazor WebAssembly host"
+        },
+        "Edge/WebAssembly": {
+          "status": "passed",
+          "passed": 255,
+          "total": 255,
+          "server": "freshly built Blazor WebAssembly host"
+        },
+        "Chrome/InteractiveServer": {
+          "status": "passed",
+          "passed": 252,
+          "total": 252,
+          "server": "Production-published InteractiveServer; SignalR WebSocket handshake HTTP 101"
+        },
+        "Edge/InteractiveServer": {
+          "status": "passed",
+          "passed": 252,
+          "total": 252,
+          "server": "Production-published InteractiveServer; SignalR WebSocket handshake HTTP 101"
+        }
+      }
+    },
+    {
+      "id": "badge",
+      "family": "Badge",
+      "existingDemoRoute": "/components/badges",
+      "labRoute": "/component-lab",
+      "scenarioId": "badge-variants",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Appearance",
+        "Size",
+        "Shape",
+        "Color",
+        "Text",
+        "Icon",
+        "DropShadow",
+        "AnimateShadow"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Badge CDP 77/77 PASS (2026-10-17, actual fresh WASM); browser errors=[]; owned Chromium remaining=0",
+        "Edge/WebAssembly Dev01: pending new current-commit Badge CDP checks",
+        "Chrome/Server Dev01: pending new current-commit Badge CDP checks",
+        "Edge/Server Dev01: Badge CDP 77/77 PASS (2026-10-17, production-published InteractiveServer); browser errors=[]; owned Chromium remaining=0"
+      ],
+      "remaining": "All eight declared Badge parameters have runnable scenarios verified locally on Chrome/WASM and Edge/published InteractiveServer, both 77/77. New-head GitHub Chrome/Server and Edge/WASM still pending. Final Fluent2 parity, complete enum combinations, native OS contrast/AT, RTL, responsive, color semantics and migration remain."
+    },
+    {
+      "id": "textfield",
+      "family": "TextField",
+      "existingDemoRoute": "/components/text-fields",
+      "focusedDemoRoute": "/components/text-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "textfield-binding-validation-focus-transforms-addons-sizing-native-states-label-attrs-interactive-addon-clipboard-ime-observation-all-transform-combinations",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "BindValueEvent",
+        "Rows",
+        "ResizeTextarea",
+        "DigitOnly",
+        "AsciiDigits",
+        "ArabicToPersianConversion",
+        "StartAddon",
+        "EndAddon",
+        "Size",
+        "readonly",
+        "disabled",
+        "GainFocus",
+        "EditContext",
+        "DataAnnotationsValidator",
+        "ValidationMessage",
+        "Label",
+        "Display",
+        "Required",
+        "InputAdditionalAttributes",
+        "Class",
+        "Style",
+        "InteractiveAddon",
+        "Keyboard",
+        "Clipboard",
+        "Paste",
+        "ImeCompositionSimulation",
+        "TransformCombinations",
+        "AllTransformFlagCombinations"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: 21 specimens; full shared Component Lab 278/278; 28 TextField-targeted checks pass; errors=[]; cleanup remaining=0",
+        "Edge/WebAssembly Dev01: 21 specimens; full shared Component Lab 278/278; 28 TextField-targeted checks pass; errors=[]; cleanup remaining=0",
+        "Chrome/Server Dev01: 21 specimens; full shared Component Lab 275/275; 28 TextField-targeted checks pass; SignalR WebSocket HTTP 101; errors=[]; cleanup remaining=0",
+        "Edge/Server Dev01: 21 specimens; full shared Component Lab 275/275; 28 TextField-targeted checks pass; SignalR WebSocket HTTP 101; errors=[]; cleanup remaining=0"
+      ],
+      "remaining": "Current-API Lab demonstrates live oninput and default onchange binding; native input/textarea; both textarea resize modes; disabled versus readonly; DigitOnly, AsciiDigits and ArabicToPersianConversion; real Ctrl+V clipboard-paste normalization for each transform; a synthetic DOM insertCompositionText/isComposing observation (not a real OS IME); independent and combined StartAddon/EndAddon; a separately named, keyboard-focusable EndAddon button that remains enabled beside a disabled native input; Small/Large sizes; first-interactive-render GainFocus; required DataAnnotations/EditContext validation; Bluent Label Display/Required association; native type/autocomplete/inputmode/aria-describedby/data-* forwarding; and Class/Style wrapper ownership. Still outstanding: all eight on/off combinations of DigitOnly, AsciiDigits and ArabicToPersianConversion now have live specimens and browser-paste coverage; real OS/physical IME engine behavior and native IME stability; caret/selection preservation under filtering/paste/composition; mobile/external keyboard behavior; the complete keyboard/focus state matrix; RTL and theme/forced-colors visual verification; native Windows assistive technology; Fluent 2 Penpot approval; v3 runtime implementation and migration acceptance. These remain current-API regression evidence only; no #432 implementation or product acceptance is implied.",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-textfield-live-rtl-chrome-wasm.png",
+      "fourModeLocalBrowserEvidence": "2026-11-13 final local Dev01 runs after completing all eight flag combinations: Chrome/Edge WebAssembly 278/278 shared-Lab assertions each; Chrome/Edge published InteractiveServer 275/275 each; aggregate 1106/1106 across four runs. All 28 named TextField-targeted checks passed in every run; browser errors=[] and cleanup remaining=0. Each of the eight on/off combinations of DigitOnly, AsciiDigits and ArabicToPersianConversion has a live fixture; the four enabled combinations that contain more than one transform are exercised by native Ctrl+V clipboard cases, including Unicode-digit filtering/normalization order. Synthetic DOM insertCompositionText/isComposing remains non-native OS IME evidence.",
+      "designAndAcceptance": "Canonical #421 Penpot source-owned Lab design reference reused; human visual approval pending. #432 TextField is In progress; this is current v2 API baseline evidence only, with no v3 implementation or product acceptance. Native OS ScreenReader/AT is not tested.",
+      "expandedCurrentApiEvidence": {
+        "date": "2026-11-13",
+        "environment": "Dev01 local Chromium DevTools Protocol against the actual Blazor Component Lab",
+        "matrix": [
+          "Chrome / WebAssembly",
+          "Chrome / published InteractiveServer (SignalR WebSocket HTTP 101)",
+          "Microsoft Edge / WebAssembly",
+          "Microsoft Edge / published InteractiveServer (SignalR WebSocket HTTP 101)"
+        ],
+        "result": "All 28 explicitly named TextField-targeted checks passed in all four Chrome/Edge × WebAssembly/published InteractiveServer combinations. Full shared Component Lab counts: 278/278 per WebAssembly run and 275/275 per InteractiveServer run; aggregate 1106/1106. Browser errors=[] and owned profile cleanup remaining=0 in every run.",
+        "verified": [
+          "native input and textarea; Rows=3; resize enabled and disabled",
+          "disabled versus readonly native semantics and focus behavior",
+          "DigitOnly preserves ASCII, Persian and Arabic-Indic digits while removing non-digits",
+          "AsciiDigits normalizes Persian and Arabic-Indic numerals to ASCII",
+          "ArabicToPersianConversion normalizes Arabic kaf and yeh variants",
+          "StartAddon and EndAddon composition; Small and Large sizes",
+          "live oninput Blazor binding and copyable Razor source",
+          "GainFocus requests focus on the native input after its first interactive render",
+          "InputBase/EditContext required validation displays and clears the DataAnnotations message on form submit",
+          "default BindValueEvent=onchange does not update on input and commits on change",
+          "Bluent Label ForExpression derives Display name, associates with the TextField member id and renders the required marker",
+          "native type, autocomplete, inputmode, aria-describedby and data-testid attributes reach the input; Class and Style remain on the wrapper",
+          "StartAddon-only and EndAddon-only rendering without the opposite addon slot",
+          "interactive EndAddon button has an explicit accessible name and remains independently focusable/enabled when its parent TextField input is disabled",
+          "Tab from the preceding input reaches the EndAddon button and Enter activates its callback exactly once",
+          "real native Ctrl+V clipboard paste into DigitOnly normalizes mixed ASCII/Persian/Arabic-Indic digits and strips non-digits",
+          "real native Ctrl+V clipboard paste into AsciiDigits normalizes Persian and Arabic-Indic numerals to ASCII",
+          "real native Ctrl+V clipboard paste into ArabicToPersianConversion normalizes Arabic kaf/yeh to Persian kaf/yeh",
+          "synthetic DOM insertCompositionText input with isComposing=true is observed and normalized by the current v2 setter; this is not native OS/IME engine acceptance",
+          "AsciiDigits and ArabicToPersianConversion together normalize Arabic kaf/yeh and Arabic/Persian numerals in one real Ctrl+V paste",
+          "All three transform flags together preserve legacy DigitOnly → AsciiDigits → ArabicToPersianConversion order on mixed-script native Ctrl+V paste and native text entry",
+          "All eight on/off combinations of DigitOnly, AsciiDigits and ArabicToPersianConversion have live current-API fixtures (no flags, each single, each pair, all three)",
+          "DigitOnly plus AsciiDigits on native clipboard paste filters non-digits then converts Persian/Arabic-Indic digits to ASCII",
+          "DigitOnly plus ArabicToPersianConversion on native clipboard paste filters non-digits before Arabic-letter mapping, retaining Unicode decimal digit script"
+        ],
+        "boundary": "This is current released/v2 API baseline evidence in the shared Component Lab. It is not v3 TextField implementation, Fluent 2 parity, approved Penpot design, native OS contrast, or assistive-technology acceptance.",
+        "assertionScope": "278/278 is the full shared Component Lab probe count in each WebAssembly browser run; 275/275 is the full shared Component Lab count in each InteractiveServer browser run. The aggregate 1106/1106 is across all four runs, not a TextField-only count. The 28 explicitly named TextField-targeted checks passed in each run.",
+        "fullSharedLabAssertionsByRenderMode": {
+          "WebAssembly": 273,
+          "InteractiveServer": 270
+        }
+      },
+      "exactHeadGitHubCI": {
+        "commit": "23d733aca0060192800cf328fa28f24895ddef06",
+        "status": "success",
+        "componentLab": {
+          "runId": 42988085048,
+          "jobs": {
+            "Chrome/InteractiveServer": "success",
+            "Chrome/WebAssembly": "success",
+            "Edge/InteractiveServer": "success",
+            "Edge/WebAssembly": "success"
+          }
+        },
+        "compatibilityBrowsers": {
+          "runId": 42988085043,
+          "jobs": {
+            "Chrome/InteractiveServer": "success",
+            "Chrome/WebAssembly": "success",
+            "Edge/InteractiveServer": "success",
+            "Edge/WebAssembly": "success",
+            "LabelInfo/Chrome/en-US": "success",
+            "LabelInfo/Chrome/fa-IR": "success",
+            "LabelInfo/Edge/en-US": "success",
+            "LabelInfo/Edge/fa-IR": "success"
+          }
+        },
+        "qualityGate": {
+          "runId": 42988085036,
+          "releaseBuildTestsFivePackageValidation": "success",
+          "evidencePolicySourceDocs": "success"
+        },
+        "documentationContract": {
+          "runId": 42988085252,
+          "status": "success"
+        },
+        "note": "GitHub exact-head checks validate the shared Component Lab and reusable compatibility gates. These are not TextField-only accessibility, visual parity, or native OS acceptance."
+      }
+    },
+    {
+      "id": "checkbox",
+      "family": "Checkbox",
+      "existingDemoRoute": "/components/checkboxes",
+      "labRoute": "/component-lab",
+      "scenarioId": "checkbox-bool-nullable-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Label",
+        "IndeterminateLabel",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Checkbox native Blazor browser 113/113; native Space bool/nullable, checked/indeterminate/disabled and hit-tested disabled pointer; cleanup remaining=0",
+        "Edge/WebAssembly Dev01: Checkbox native Blazor browser 113/113; native Space bool/nullable, checked/indeterminate/disabled and hit-tested disabled pointer; cleanup remaining=0",
+        "Chrome/Server Dev01: Checkbox native Blazor browser 113/113; published InteractiveServer native Space bool/nullable and disabled pointer; cleanup remaining=0",
+        "Edge/Server Dev01: Checkbox native Blazor browser 113/113; published InteractiveServer native Space bool/nullable and disabled pointer; cleanup remaining=0"
+      ],
+      "remaining": "Current Checkbox bool/bool? tri-state plus disabled representative only. Circular, Size, LabelPosition, UncheckedLabel, Required, native AT, CSS contrast/RTL parity, full keyboard/pointer and Fluent2 visual acceptance remain #434 Backlog work.",
+      "fourModeLocalBrowserEvidence": "2026-10-18 four separate Dev01 Chrome/Edge x WASM/published InteractiveServer native-browser runs 113/113 each (452/452), errors=[], cleanup remaining=0",
+      "designAndAcceptance": "Existing canonical #421 Penpot Lab page42 design reused, no new Penpot parity or maintainer approval; #434 product status Backlog, native OS screen reader and ARIA mixed state unaccepted.",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-checkbox-live-rtl-chrome-wasm.png",
+      "knownAccessibilityReview": "Nullable indeterminate state uses a CSS indeterminate class and SVG; native input mixed ARIA/indeterminate and ScreenReader semantics are not yet verified. #434 AT acceptance pending."
+    },
+    {
+      "id": "switch",
+      "family": "Switch",
+      "existingDemoRoute": "/components/switches",
+      "labRoute": "/component-lab",
+      "scenarioId": "switch-bool-label-before-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Label",
+        "SwitchLabelPosition",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: Switch native Blazor browser 21/21; stable setting name, native switch role/state, Space, pointer, focus-visible, RTL and validation; cleanup remaining=0; full #435 evidence BLUENT-SWITCH-CHROME-WASM.",
+        "Edge/WebAssembly Dev01: Switch native Blazor browser 21/21; stable setting name, native switch role/state, Space, pointer, focus-visible, RTL and validation; cleanup remaining=0; full #435 evidence BLUENT-SWITCH-EDGE-WASM.",
+        "Chrome/Server Dev01: Switch native Blazor browser 21/21; InteractiveServer binding, stable setting name, native switch role/state, Space and disabled; cleanup remaining=0; full #435 evidence BLUENT-SWITCH-CHROME-INTERACTIVESERVER.",
+        "Edge/Server Dev01: Switch native Blazor browser 21/21; InteractiveServer binding, stable setting name, native switch role/state, Space and disabled; cleanup remaining=0; full #435 evidence BLUENT-SWITCH-EDGE-INTERACTIVESERVER."
+      ],
+      "remaining": "This Component Lab remains one representative Switch pilot, not full family acceptance. Complete design/maintainer parity review, native Windows contrast and named assistive-technology speech acceptance remain separate gates. Product #435 is under PR #565 review; do not mark this pilot or the family fully accepted from these specimens.",
+      "fourModeLocalBrowserEvidence": "Historical 2026-10-18 123/123 per cell is retained as an explicitly superseded pilot record. Current #435 evidence is 21/21 per cell (84/84 total) under docs/v3/quality/evidence/BLUENT-SWITCH-*.",
+      "designAndAcceptance": "Current Switch design proposal and Medium-first API decision are in source-owned Penpot file Bluent v3 Design System page 58 (40-case matrix, anatomy/accessibility contract and Medium-first board). PR #565 records implementation and current evidence; final reviewer/maintainer parity approval remains open.",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-switch-live-rtl-chrome-wasm.png",
+      "knownAccessibilityReview": "Current task-branch Switch uses native input[type=checkbox][role=switch], native checked state and a stable setting name. Browser AX/keyboard/forced-colors emulation evidence is retained under BLUENT-SWITCH-*. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver acceptance are not claimed and remain open."
+    },
+    {
+      "id": "numeric",
+      "family": "NumericField",
+      "existingDemoRoute": "/components/numeric-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "numeric-integer-decimal-bounds-focus-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "BindValueEvent",
+        "Min",
+        "Max",
+        "Format",
+        "OnFocus",
+        "OnBlur",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: NumericField native Blazor browser 133/133; input from 5 to 57, Focus and Blur once, RTL, disabled and source queue; cleanup=0",
+        "Edge/WebAssembly Dev01: NumericField native Blazor browser 133/133; input from 5 to 57, Focus and Blur once, RTL, disabled and source queue; cleanup=0",
+        "Chrome/Server Dev01: NumericField native Blazor browser 133/133; published InteractiveServer input binding, focus and blur and RTL; cleanup=0",
+        "Edge/Server Dev01: NumericField native Blazor browser 133/133; published InteractiveServer input binding, focus and blur and RTL; cleanup=0"
+      ],
+      "remaining": "Live integer, decimal format, Min/Max declared, native focus and disabled only. Invalid input validation, numeric ranges, overflows, CultureInfo, Step, custom error messages, native AT, RTL/focus and Fluent2 visual parity unaccepted; #433 Backlog.",
+      "fourModeLocalBrowserEvidence": "2026-10-18 four independent Dev01 Chrome/Edge x WASM/published InteractiveServer 133/133 each, 532/532 total; browser errors=[], cleanup 0",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-numeric-live-rtl-chrome-wasm.png",
+      "knownLimitations": "Min/Max values declared but invalid/out-of-range boundary and overflow behavior UNTESTED. Locale-specific decimal formatting, full native OS AT and v3 Fluent2 design unaccepted."
+    },
+    {
+      "id": "radio",
+      "family": "RadioGroup",
+      "existingDemoRoute": "/components/radios",
+      "labRoute": "/component-lab",
+      "scenarioId": "radio-group-choice-orientation-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Label",
+        "Orientation",
+        "ItemsLabelPosition",
+        "Radio.Value",
+        "Radio.Label",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: RadioGroup native Blazor browser 148/148; native Space, real option pointers, disabled, RTL typography and queue; browser cleanup remaining=0",
+        "Edge/WebAssembly Dev01: RadioGroup native Blazor browser 148/148; native Space, option pointers, disabled, RTL typography and queue; browser cleanup remaining=0",
+        "Chrome/Server Dev01: RadioGroup native Blazor browser 148/148; production published Server native Space and pointer, RTL punctuation, cleanup remaining=0",
+        "Edge/Server Dev01: RadioGroup native Blazor browser 148/148; production published Server native Space and pointer, RTL punctuation, cleanup remaining=0"
+      ],
+      "remaining": "This Component Lab specimen remains limited to one single-choice group, vertical label-before and a disabled option. Its classification remains representative_only: the Lab does not cover the complete v3 component API, full Fluent state matrix, maintainer-approved Penpot parity, native Windows Contrast Themes or named assistive-technology acceptance.",
+      "fourModeLocalBrowserEvidence": "2026-10-18 independent Chrome/Edge x WASM/production published InteractiveServer 148/148 each (592/592), errors=[], QA Chrome/Edge process cleanup 0",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-radio-live-rtl-chrome-wasm.png",
+      "knownAccessibilityReview": "The v3 #436 implementation now renders native fieldset/legend groups, a shared native name per group and a native value per option; it preserves InputBase binding/EditContext validation and uses browser-native keyboard traversal. The separate v3 Chrome/Edge × WebAssembly/InteractiveServer matrix passed 104/104 locally. Native Windows Contrast Themes and Narrator/other named screen-reader acceptance remain separate gates; this existing Component Lab record is still representative_only and does not certify them.",
+      "v3Implementation": {
+        "issue": 436,
+        "status": "done",
+        "taskBranch": "v3/issue-436-radiogroup",
+        "canonicalReference": "docs/v3/components/radio-group.md",
+        "designDecision": "Native fieldset/legend, shared native name per group, native option value; typed InputBase API unchanged.",
+        "designSource": {
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "0125a79e-69b2-807f-8008-f726bd56fcc7",
+          "boardIds": [
+            "0125a79e-69b2-807f-8008-f726bd61b423",
+            "0125a79e-69b2-807f-8008-f726c1464f5d",
+            "0125a79e-69b2-807f-8008-f726c665a5cf"
+          ],
+          "reviewStatus": "ai_reviewed_user_delegated",
+          "reviewDate": "2026-11-19",
+          "reviewNote": "User explicitly delegated remaining #436 technical/design review to the assistant. Three Penpot boards were inspected against current source and exports, corrected, and visibly marked AI REVIEWED. This is not human maintainer sign-off or spoken AT certification."
+        },
+        "focusedRendererTests": "9/9",
+        "localBrowserMatrix": {
+          "chromeWebAssembly": "26/26",
+          "edgeWebAssembly": "26/26",
+          "chromeInteractiveServer": "26/26",
+          "edgeInteractiveServer": "26/26",
+          "total": "104/104",
+          "runtimeSignals": 0
+        },
+        "evidenceDirectory": "docs/v3/quality/evidence/ (Chrome/Edge × WebAssembly/Server JSON and 320px/1280px PNGs)",
+        "acceptanceBoundary": "Issue #436 is complete and merged into bluent-v3. Native Windows High Contrast/UIA smoke evidence is retained; spoken Narrator/NVDA/VoiceOver output remains unverified and no WCAG/speech certification is claimed. #418 token foundation and #421 wider coverage ledger remain independent. One unrelated Button #428 runtime probe failed in the broad compatibility workflow; it is not part of #436.",
+        "hostedCI": {
+          "radioGroupSourceAndEvidenceContract": "passed",
+          "radioGroupBrowserMatrix": "4/4 jobs passed",
+          "componentLabBrowserMatrix": "4/4 jobs passed",
+          "baselineReleaseBuildTests": "passed",
+          "documentationAndSkillContracts": "passed",
+          "unrelatedSharedWorkflowFailure": "Button #428 menu/Tab focus restoration"
+        },
+        "completion": {
+          "pullRequest": 566,
+          "mergedInto": "bluent-v3",
+          "mergeCommit": "d23c17893e70efc0a1d2da95fec2c2f785e06770",
+          "completedDate": "2026-11-19",
+          "issueClosed": true,
+          "projectStatus": "Done"
+        }
+      }
+    },
+    {
+      "id": "selectfield",
+      "family": "SelectField",
+      "existingDemoRoute": "/components/select-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "select-field-string-int-native-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "ChildContent",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: SelectField native Blazor browser 158/158, ArrowDown string Blue to Green, ArrowUp int 2 to 1, disabled, RTL, queue; cleanup remaining=0",
+        "Edge/WebAssembly Dev01: SelectField native Blazor browser 158/158, native keyboard bound string/int, disabled, RTL, queue; cleanup remaining=0",
+        "Chrome/Server Dev01: SelectField native Blazor browser 158/158, published Server native keyboard bound string/int, RTL, queue; cleanup remaining=0",
+        "Edge/Server Dev01: SelectField native Blazor browser 158/158, published Server native keyboard bound string/int, RTL, queue; cleanup remaining=0"
+      ],
+      "remaining": "Current native single-choice string/int value and disabled only. Array multiple-select, custom validation, Addons, keyboard arrows, culture, native OS AT, forced-colors and Fluent2 Penpot parity pending #437. No production code touched.",
+      "fourModeLocalBrowserEvidence": "2026-10-18 Chrome and Edge × WebAssembly/published InteractiveServer 158/158 each, total 632/632; errors=[], browser cleanup remaining=0",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-selectfield-live-rtl-chrome-wasm.png",
+      "knownLimitations": "Current single value string/int selection only. Multiple array selection not tested; addons, validation, culture, native OS AT, size/themes/forced-colors and Fluent2 Penpot parity remain future #437."
+    },
+    {
+      "id": "datefield",
+      "family": "DateField",
+      "existingDemoRoute": "/components/date-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "datefield-day-month-dateonly-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "ValueExpression",
+        "EditContext",
+        "Culture",
+        "Mode",
+        "DateClass",
+        "Max",
+        "Min",
+        "DisplayCalendar",
+        "ParsingErrorMessage",
+        "StartAddon",
+        "EndAddon",
+        "Size",
+        "BindValueEvent",
+        "Class",
+        "Style",
+        "AdditionalAttributes",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: DateField native Blazor browser 168/168; native masked Day value changed 18 to 19, Month, DateOnly, calendar trigger, disabled, RTL and queue; cleanup=0",
+        "Edge/WebAssembly Dev01: DateField native Blazor browser 168/168; native masked Day binding, Month, DateOnly, disabled, RTL and queue; cleanup=0",
+        "Chrome/Server Dev01: DateField native Blazor browser 168/168; published InteractiveServer native masked edit, DateOnly, disabled, RTL; cleanup=0",
+        "Edge/Server Dev01: DateField native Blazor browser 168/168; published InteractiveServer native masked edit, DateOnly, disabled, RTL; cleanup=0"
+      ],
+      "remaining": "This row intentionally remains representative_only for the wider 66-family #421 Component Lab census; it is not the #438 component acceptance status. The dedicated DateField #438 public API and acceptance matrix records every public/inherited capability, runnable scenario or non-interactive classification, parser/renderer/browser/design/migration evidence and known limitation: docs/v3/quality/evidence/BLUENT-DATEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md. The live eight-card specimen demonstrates all modes, DateTime/DateOnly values, Small/Medium/Large, StartAddon/EndAddon, input timing, Min/Max, DateClass, parsing feedback, disabled state and native attributes.",
+      "fourModeLocalBrowserEvidence": "2026-10-18 Chrome/Edge × WebAssembly/published InteractiveServer real CDP browser 168/168 each (672/672 total); errors=[], QA-owned browser cleanup 0",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-datefield-live-rtl-chrome-wasm.png",
+      "knownLimitations": "The wider Component Lab census remains representative_only for #421; #438 has its own dedicated public API and acceptance matrix. Historical 2026-11-28 note: the aggregate /components/fields route showed a NumericField<float> cast failure; Issue #668 reproduced and fixed its InvalidCastException root cause, added /components/date-fields, and converted /components/fields to an index linking the nine family demos. NVDA and VoiceOver were not run; prior targeted Narrator/Chrome speech and Windows UIA keyboard-focus evidence is not cross-screen-reader certification.",
+      "dateFieldCurrentSourceAcceptance": "2026-11-28 current-source dedicated Chrome/WebAssembly probe 41/41 and production-published InteractiveServer probe 41/41 (82/82), no browser exceptions; live Chrome/WebAssembly Component Lab 290/290, all eight specimens, Small/Medium/Large and StartAddon assertion passed, cleanup 11/0; Component Lab source contract 18/18 and acceptance regression 12/12; Release build 0 warnings/errors, .NET tests 219/219; docs 0 findings, Skill 6 files/0 errors, Markdown links 257 files; exact-head hosted CI on sample commit cc6d062660660f2284ea204d4166fb24ce1c6b6e 13/13 and final acceptance head 895814f286048a4de306c0758bbd0d0453458b5e 13/13 success; Real Compatibility Browsers 32/32 jobs. See docs/v3/quality/evidence/BLUENT-DATEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md.",
+      "issue668DemoRestructure": {
+        "dateFieldDedicatedRoute": "/components/date-fields",
+        "fieldsIndexRoute": "/components/fields",
+        "rootCause": "NumericFieldValuePipeline.TryStep used a conditional expression that promoted float to double before boxing, causing a Double-to-Single InvalidCastException for NumericField<float>.",
+        "fix": "Preserve the boxed float runtime type with an explicit object cast on the float branch; add float and nullable-float regression tests.",
+        "evidence": "docs/v3/quality/evidence/issue-668/README.md"
+      }
+    },
+    {
+      "id": "timefield",
+      "family": "TimeField",
+      "existingDemoRoute": "/components/time-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "timefield-timeonly-seconds-timespan-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Culture",
+        "Seconds",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: TimeField native Blazor browser 177/177; native TimeOnly edit 9:30 to 9:31, seconds, TimeSpan, disabled, RTL and queue; browser cleanup remaining=0",
+        "Edge/WebAssembly Dev01: TimeField native Blazor browser 177/177; current TimeOnly masked edit, seconds, TimeSpan, disabled, RTL and queue; browser cleanup remaining=0",
+        "Chrome/Server Dev01: TimeField native Blazor browser 177/177; published InteractiveServer TimeOnly masked edit, disabled, RTL; cleanup remaining=0",
+        "Edge/Server Dev01: TimeField native Blazor browser 177/177; published InteractiveServer TimeOnly masked edit, disabled, RTL; cleanup remaining=0"
+      ],
+      "remaining": "Historical Component Lab specimen remains representative_only and does not provide complete #439 component acceptance. Current #439 coverage is recorded separately below. Native Windows contrast/spoken AT, human-approved Penpot parity and exact-head CI remain pending.",
+      "issue439CurrentSourceAcceptance": {
+        "classification": "component_issue_acceptance_evidence_not_a_component_lab_full_demo",
+        "publicApiCoverageDocument": "docs/v3/quality/evidence/BLUENT-TIMEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md",
+        "focusedTests": "56/56",
+        "fullReleaseSolutionTests": "275/275",
+        "releaseBuilds": {
+          "Bluent.UI": "0 warnings, 0 errors",
+          "Bluent.UI.Demo.Pages": "0 warnings, 0 errors"
+        },
+        "fourModeBrowserMatrix": [
+          "Chrome/WebAssembly: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-probe.json",
+          "Edge/WebAssembly: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-probe.json",
+          "Chrome/production-published InteractiveServer: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-InteractiveServer-2026-11-28/timefield-probe.json",
+          "Edge/production-published InteractiveServer: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-InteractiveServer-2026-11-28/timefield-probe.json"
+        ],
+        "totalBrowserAssertions": "80/80",
+        "showcaseScreenshots": [
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-showcase.png",
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-showcase.png",
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-InteractiveServer-2026-11-28/timefield-showcase.png",
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-InteractiveServer-2026-11-28/timefield-showcase.png"
+        ],
+        "design": {
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "e9bc1d7c-fd28-80dc-8009-038ef99e5d8a",
+          "boards": [
+            "e9bc1d7c-fd28-80dc-8009-038ef9c7fa2b",
+            "e9bc1d7c-fd28-80dc-8009-038efe116d5e",
+            "e9bc1d7c-fd28-80dc-8009-038f037b1110"
+          ],
+          "status": "DESIGN IN PROGRESS; not maintainer-approved"
+        },
+        "remaining": [
+          "Penpot page-62 boards remain DRAFT / DESIGN IN PROGRESS; screenshot-to-board pixel parity has not been established",
+          "Native Windows Contrast Themes acceptance",
+          "Spoken screen-reader output acceptance",
+          "Hosted exact-head CI after the task branch is pushed",
+          "Final v3 migration/API workflow sign-off"
+        ],
+        "accessibilityAndContrast": {
+          "chromiumAccessibilityTree": "Textbox role/name, EditContext invalid state and aria-describedby help relationship verified in all four cells",
+          "browserForcedColorsEmulation": "21:1 text contrast and 21:1 field-edge contrast in all four cells; not native Windows Contrast Themes",
+          "invalidStyling": "Wrapper has invalid and explicitly excludes contradictory valid class",
+          "callerAriaInvalidOverride": "Hostile aria-invalid=false is overridden on an EditContext-invalid field, leaving exactly one aria-invalid=true in all four real-browser cells"
+        }
+      },
+      "fourModeLocalBrowserEvidence": "2026-10-18 independent actual Dev01 Chrome/Edge x WASM/published InteractiveServer 177/177 per run (708/708 total), errors=[], QA-owned Chromium cleanup remaining=0",
+      "visualEvidence": "docs/v3/quality/evidence/component-lab-timefield-live-rtl-chrome-wasm.png",
+      "knownLimitations": "Historical Component Lab pilot only: limited TimeOnly/Seconds/TimeSpan/disabled specimens; its old render-mode counts do not represent the #439 component API acceptance. Current #439 API, typed values, parser, binding, validation, four-mode browser evidence and screenshots are recorded separately in issue439CurrentSourceAcceptance. Native Windows contrast/spoken AT, maintainer-approved design and exact-head hosted CI remain open."
+    },
+    {
+      "id": "masked",
+      "family": "MaskedField",
+      "existingDemoRoute": "/components/masked-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "maskedfield-regex-ascii-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Mask",
+        "AsciiDigits",
+        "disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: 2026-10-19 real native source browser 187/187 PASS incl #440 MaskedField; no OS/AT certification",
+        "Edge/WebAssembly Dev01: 2026-10-19 real native source browser 187/187 PASS incl #440 MaskedField; no OS/AT certification",
+        "Chrome/Server Dev01: 2026-10-19 real native source browser 187/187 PASS incl #440 MaskedField; no OS/AT certification",
+        "Edge/Server Dev01: 2026-10-19 real native source browser 187/187 PASS incl #440 MaskedField; no OS/AT certification"
+      ],
+      "remaining": "Existing fixed code regex, ASCII digit conversion and disabled only. Regex alternations/reflow/ArabicToPersianConversion, input rejection and OS AT including focus contrast, RTL and Fluent2 parity still require #440 acceptance."
+    },
+    {
+      "id": "otp",
+      "family": "OtpField",
+      "existingDemoRoute": "/components/otp-fields",
+      "labRoute": "/component-lab",
+      "scenarioId": "otpfield-js-four-six-password-auto",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "BindValueEvent",
+        "Length",
+        "Password",
+        "AutoSubmit"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: 2026-10-19 real 199/199 Chrome DevTools Protocol assertions PASS including OTP oninput binding, focus, AutoSubmit once and RTL card gaps; not native OS/AT acceptance",
+        "Edge/WebAssembly Dev01: 2026-10-19 real 199/199 Chrome DevTools Protocol assertions PASS including OTP oninput binding, focus, AutoSubmit once and RTL card gaps; not native OS/AT acceptance",
+        "Chrome/Server Dev01: 2026-10-19 real 199/199 Chrome DevTools Protocol assertions PASS including OTP oninput binding, focus, AutoSubmit once and RTL card gaps; not native OS/AT acceptance",
+        "Edge/Server Dev01: 2026-10-19 real 199/199 Chrome DevTools Protocol assertions PASS including OTP oninput binding, focus, AutoSubmit once and RTL card gaps; not native OS/AT acceptance"
+      ],
+      "remaining": "Existing JS-backed Length/Password/Value/AutoSubmit demonstrated including one actual Blazor form submit. Full API permutation, paste/backspace/arrow-key matrices, localized group/digit accessibility labels, native OS/AT, JS event listener cleanup after navigation, Fluent2 parity and approved Penpot work remain #441."
+    },
+    {
+      "id": "slider",
+      "family": "Slider",
+      "existingDemoRoute": "/components/sliders",
+      "labRoute": "/component-lab",
+      "scenarioId": "slider-pointer-int-double-thumb",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Min",
+        "Max",
+        "ThumbSize"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: 2026-10-19 real 208/208 PASS incl Slider CDP pointer ValueChanged, typed numeric source and RTL 320px card gaps; rail coordinate accuracy not accepted",
+        "Edge/WebAssembly Dev01: 2026-10-19 real 208/208 PASS incl Slider CDP pointer ValueChanged, typed numeric source and RTL 320px card gaps; rail coordinate accuracy not accepted",
+        "Chrome/Server Dev01: 2026-10-19 actual published InteractiveServer 206/206 PASS render/layout only; pointer mutation not verified: real CDP press left Slider bound value unchanged; #442 remains open",
+        "Edge/Server Dev01: 2026-10-19 actual published InteractiveServer 206/206 PASS render/layout only; pointer mutation not verified: real CDP press left Slider bound value unchanged; #442 remains open"
+      ],
+      "remaining": "The dedicated #442 issue-owned showcase now passes the four-cell Chrome/Edge x WebAssembly/production-published InteractiveServer matrix (92/92 current-source assertions) and nine focused HtmlRenderer tests, including 64-bit unsigned integer precision and full-range floating/decimal edge cases. The shared Component Lab specimen remains representative_only and is not upgraded to full family acceptance by this issue-scoped matrix. Native Windows Contrast Themes, spoken screen-reader acceptance, approved pixel-diff Fluent parity, maintainer design sign-off and the separate two-thumb RangeSlider #443 remain separate gates.",
+      "dedicatedIssue442Evidence": {
+        "route": "/components/sliders",
+        "serverRoute": "/compatibility/sliders-server",
+        "focusedHtmlRenderer": "9/9",
+        "currentSourceBrowserMatrix": [
+          "Issue #442 dedicated showcase / Chrome WebAssembly: 2026-11-29 current source 23/23 PASS; pointer, keyboard, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive.",
+          "Issue #442 dedicated showcase / Chrome production-published InteractiveServer: 2026-11-29 current source 23/23 PASS; real SignalR-interactive pointer and keyboard ValueChanged, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive.",
+          "Issue #442 dedicated showcase / Edge WebAssembly: 2026-11-29 current source 23/23 PASS; pointer, keyboard, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive.",
+          "Issue #442 dedicated showcase / Edge production-published InteractiveServer: 2026-11-29 current source 23/23 PASS; real SignalR-interactive pointer and keyboard ValueChanged, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive."
+        ],
+        "totalChecks": 92,
+        "classification": "issue_specific_evidence_not_shared_component_lab_acceptance",
+        "limitations": "Native Windows Contrast Themes, spoken AT, approved pixel-diff parity and independent maintainer design approval remain open; RangeSlider is tracked separately in #443.",
+        "unboundRerenderCheck": "On each Chrome/Edge × WebAssembly/InteractiveServer cell, a callback-only slider with Min=10 changes 10→11, causes an event-only parent re-render, and then changes 11→12 without losing its locally updated value. The check is included in the 23 assertions per cell."
+      }
+    },
+    {
+      "id": "range",
+      "family": "RangeSlider",
+      "existingDemoRoute": "/components/sliders",
+      "labRoute": "/component-lab",
+      "scenarioId": "rangeslider-int-decimal-twothumb",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Value",
+        "ValueChanged",
+        "Min",
+        "Max",
+        "ThumbSize"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: 2026-10-19 real 217/217 PASS including CDP pointer updates ValueRange<int> and ValueRange<decimal>, two-thumb geometry, RTL 320px gaps; coordinate precision not accepted",
+        "Edge/WebAssembly Dev01: 2026-10-19 real 217/217 PASS including CDP pointer updates ValueRange<int> and ValueRange<decimal>, two-thumb geometry, RTL 320px gaps; coordinate precision not accepted",
+        "Chrome/Server Dev01: 2026-10-19 real published InteractiveServer 213/213 PASS for rendering, initial bound ranges, copyable Razor, 320px RTL layout and queue; RangeSlider pointer binding deliberately NOT asserted",
+        "Edge/Server Dev01: 2026-10-19 real published InteractiveServer 213/213 PASS for rendering, initial bound ranges, copyable Razor, 320px RTL layout and queue; RangeSlider pointer binding deliberately NOT asserted"
+      ],
+      "remaining": "The Component Lab route itself still demonstrates only the five listed properties and remains representative_only. Issue #443 now has separate task-specific 14/14 Renderer evidence and a 84/84 Chrome/Edge × WebAssembly/production-published InteractiveServer matrix covering pointer click/drag, stable non-crossing thumbs, keyboard/ARIA, RTL/vertical, disabled state, target sizing (including the custom 36px thumb), Chromium accessibility tree, browser-emulated Forced Colors and 360px reflow. This separate evidence does not mark the Lab specimen exhaustive or accepted and does not update the 66-family Component Lab queue. Native Windows High Contrast, spoken screen-reader output and touch assistive technology remain unverified.",
+      "taskEvidence": {
+        "issue": 443,
+        "taskBranch": "v3/issue-443-range-slider",
+        "status": "dedicated_component_matrix_passed_pending_pr_acceptance",
+        "canonicalReference": "docs/v3/components/range-slider.md",
+        "reviewRecord": "docs/v3/quality/evidence/RANGESLIDER-REVIEW-2026-11-30.md",
+        "design": {
+          "platform": "Penpot",
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "07c521b9-e441-80bd-8008-c4ad87df93c3",
+          "boards": [
+            "deabb4f4-bae0-800e-8008-d5588803df4e",
+            "34bb0146-5016-80a7-8009-0620fd1d3e78"
+          ]
+        },
+        "focusedRenderer": {
+          "testClass": "RangeSliderRenderSemanticsTests",
+          "passed": 14,
+          "failed": 0
+        },
+        "browserMatrix": [
+          {
+            "browser": "Chrome",
+            "version": "158.0.8127.88",
+            "renderMode": "WebAssembly",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Chrome-WebAssembly-2026-11-30T09-30-01-840Z.json"
+          },
+          {
+            "browser": "Edge",
+            "version": "158.0.4370.45",
+            "renderMode": "WebAssembly",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Edge-WebAssembly-2026-11-30T09-30-24-617Z.json"
+          },
+          {
+            "browser": "Chrome",
+            "version": "158.0.8127.88",
+            "renderMode": "Production-published InteractiveServer",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Chrome-InteractiveServer-2026-11-30T09-31-20-630Z.json"
+          },
+          {
+            "browser": "Edge",
+            "version": "158.0.4370.45",
+            "renderMode": "Production-published InteractiveServer",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Edge-InteractiveServer-2026-11-30T09-31-47-595Z.json"
+          }
+        ],
+        "totalBrowserAssertionsPassed": 84,
+        "browserSignals": 0,
+        "scopeBoundary": "Task-specific RangeSlider acceptance evidence is separate from the Component Lab's own representative demo route. It does not change this family's representative_only classification, the Lab's acceptedFamilyCount, or the 66-family queue. Native Windows High Contrast, spoken Narrator/NVDA/VoiceOver and touch assistive technology remain unverified."
+      }
+    },
+    {
+      "id": "file",
+      "family": "FileSelect",
+      "existingDemoRoute": "/components/file-selects",
+      "labRoute": "/component-lab",
+      "scenarioId": "fileselect-input-native-single-multi-disabled",
+      "source": "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor",
+      "propertiesDemonstrated": [
+        "Text",
+        "Accept",
+        "MaxFiles",
+        "OnChange",
+        "AllowRemove",
+        "ShowFileInfo",
+        "Disabled"
+      ],
+      "classification": "representative_only",
+      "renderModesVerified": [
+        "Chrome/WebAssembly Dev01: 2026-10-19 real native synthetic InputFile single/multiple selection, OnChange and Card remove 228/228 PASS; 320px RTL nested card gaps >=8px; no OS picker/AT acceptance",
+        "Edge/WebAssembly Dev01: 2026-10-19 real native synthetic InputFile single/multiple selection, OnChange and Card remove 228/228 PASS; 320px RTL nested card gaps >=8px; no OS picker/AT acceptance",
+        "Chrome/Server Dev01: 2026-10-19 published InteractiveServer real synthetic InputFile selection + binding + removal 224/224 PASS; detected 6px inner file-card gap and repaired demo-only CSS to >=8px; no native OS picker/AT",
+        "Edge/Server Dev01: 2026-10-19 published InteractiveServer real synthetic InputFile selection + binding + removal 224/224 PASS; demo-only inner file-card gap >=8px; no native OS picker/AT"
+      ],
+      "remaining": "Real native Blazor InputFile synthetic fixtures and callback/remove verified in four modes; Accept is browser chooser hint, not security validation. Complete server upload/type/size/access authorization, accessible remove Button name, keyboard/native OS file picker/AT and Fluent 2 Penpot parity remain product #444. Source old demo <FileSelect Multiple/> is not public API; current multi selection is MaxFiles>1. SSR build emits two NU1903 warnings for Microsoft.AspNetCore.Components.WebAssembly.Server 10.0.7."
+    }
+  ],
+  "platformGate": {
+    "status": "implemented_pending_maintainer_review",
+    "platformEngineering": {
+      "status": "merged_into_bluent-v3",
+      "pullRequest": 551,
+      "taskBranch": "v3/issue-421-component-lab",
+      "validatedHead": "a6156adbf45f5a9d9679d2929b2026b37ff4efa3",
+      "mergeCommit": "8c9f2bd1c02fded8a2ecf8b9375a59531e4c8ccc",
+      "mergedAt": "2026-10-31T14:53:13Z",
+      "exactHeadCi": {
+        "status": "success",
+        "reportedChecks": 13,
+        "browserMatrix": [
+          {
+            "browser": "Chrome",
+            "renderMode": "WebAssembly",
+            "status": "success"
+          },
+          {
+            "browser": "Edge",
+            "renderMode": "WebAssembly",
+            "status": "success"
+          },
+          {
+            "browser": "Chrome",
+            "renderMode": "InteractiveServer",
+            "status": "success"
+          },
+          {
+            "browser": "Edge",
+            "renderMode": "InteractiveServer",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    "familyAcceptance": {
+      "status": "incomplete",
+      "sourceFamilyCount": 66,
+      "representativePilotCount": 18,
+      "familiesWithRealBrowserSpecimen": 16,
+      "acceptedFamilyCount": 0,
+      "perFamilyDefinitionOfDoneRequired": true,
+      "pilotClassification": "representative_only",
+      "note": "A merged Lab platform and successful shared browser matrix do not complete or approve any individual Fluent v3 component family."
+    },
+    "designReview": {
+      "status": "pending",
+      "platform": "Penpot",
+      "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+      "pageId": "e775e67c-d9da-804b-8008-cc7c2dd7ecf7",
+      "boardId": "fce13529-02e2-80e4-8008-de96e1fdaca3",
+      "boardTitle": "#421 · Lab platform vs component DoD · REVIEW REQUIRED",
+      "approvalEvidence": "No maintainer design approval is recorded. The board remains review-required; source code and browser checks are not design sign-off."
+    },
+    "knownPilotGaps": [
+      {
+        "issue": 442,
+        "family": "Slider",
+        "gap": "The shared Component Lab specimen remains representative_only. Dedicated issue #442 now has its own current-source Chrome/Edge x WebAssembly/production-published InteractiveServer pointer/keyboard/ARIA/RTL matrix (92/92); do not reinterpret that as full Component Lab or RangeSlider acceptance."
+      },
+      {
+        "issue": 443,
+        "family": "RangeSlider",
+        "gap": "InteractiveServer pointer-driven ValueRange changes remain unverified; do not describe the shared Lab matrix as RangeSlider pointer acceptance."
+      }
+    ]
+  },
+  "componentIssueEvidence": [
+    {
+      "issue": 447,
+      "family": "Tag",
+      "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+      "status": "implementation_complete_draft_pr",
+      "pullRequest": 584,
+      "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/584",
+      "pullRequestDraft": true,
+      "baseBranch": "bluent-v3",
+      "taskBranch": "v3/issue-447-tag",
+      "validatedHead": "2c73c87559852643d1ed3db696133d0a793656bd",
+      "localEvidence": {
+        "fullSolutionTests": "403/403",
+        "focusedTagHtmlRenderer": "16/16",
+        "compiledClrContractTests": "14/14",
+        "compiledClrContractDelta": "one_additive_Tag_DismissButtonAriaLabel_parameter",
+        "chromeWebAssembly": "28/28",
+        "chromeInteractiveServer": "28/28",
+        "edgeWebAssembly": "28/28",
+        "edgeInteractiveServer": "28/28",
+        "totalBrowserAssertions": "112/112",
+        "documentationContract": "0_findings",
+        "skillContract": "0_errors",
+        "markdownLinks": "285_files_0_broken",
+        "cleanupRemainingOwnedBrowserProcesses": 0
+      },
+      "designReview": {
+        "status": "pending",
+        "penpotFileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+        "page": 69,
+        "boards": [
+          "2d867da4-b22b-803b-8009-07cc76cc35e0",
+          "2d867da4-b22b-803b-8009-07cc7a6aa29e",
+          "2d867da4-b22b-803b-8009-07cc81141161"
+        ],
+        "approvalEvidence": "Editable AI-reviewed proposal boards exported and inspected; independent maintainer approval and pixel-diff acceptance are not recorded."
+      },
+      "hostedCi": {
+        "status": "rerun_required_after_reviewed_api_snapshot_and_whitespace_fix",
+        "note": "The original PR head exposed the expected Tag API snapshot delta and one trailing-whitespace defect. Both are fixed on the task branch; the updated head must pass exact-head CI."
+      },
+      "includedInRepresentativePilotCount": false,
+      "countingNote": "This issue-specific implementation evidence does not add a 19th Component Lab representative pilot and does not change the 18/66/0 family acceptance counts."
+    },
+    {
+      "issue": 476,
+      "family": "DataPager",
+      "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+      "status": "pr_open_ready_for_review",
+      "pullRequest": 631,
+      "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/631",
+      "pullRequestDraft": false,
+      "baseBranch": "bluent-v3",
+      "taskBranch": "v3/issue-476-datapager",
+      "validatedHead": "e138f17081e25d869d81f5b2053175f81bcb0072",
+      "localEvidence": {
+        "focusedDataPagerRenderSemantics": "20/20",
+        "bluentUiReleaseBuild": "0_warnings_0_errors",
+        "demoPagesReleaseBuild": "0_warnings_0_errors",
+        "scssBuild": "passed",
+        "remaining": "accepted_PR_merge_into_bluent-v3_only",
+        "realEmbeddedResourceManagerLocalization": "en-US_and_fa-IR_passed",
+        "fullSolutionReleaseBuild": "0_warnings_0_errors",
+        "fullSolutionReleaseTests": "623/623",
+        "manualChromeWebAssembly": "callback_click_and_enter_url_pageindex_2_rtl_and_320_390_768_1440_viewports_passed",
+        "productionInteractiveServer": "Chrome_and_Edge_Windows_158_23/23_each_hosted_plus_Chrome_159_23/23_local",
+        "automatedBrowserArtifacts": "hosted_Windows_Chrome_Edge_x_WebAssembly_InteractiveServer_4x23_92/92_JSON_and_16_PNGs_retained_under_browser-windows_plus_local_Chrome_JSON_PNG",
+        "dedicatedBrowserMatrix": "Windows_exact_head_run_49023053971_all_4_cells_passed_23/23_each_92/92_total",
+        "mergedBaseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4",
+        "browserViewportWidths": "320_390_768_1440_all_passed_in_all_4_hosted_Windows_cells_and_both_local_runtimes",
+        "browserDiagnostics": "zero_console_errors_uncaught_runtime_exceptions_or_failed_resources_in_all_4_hosted_Windows_reports_and_both_local_runtimes",
+        "cssBundleFreshness": "fixed_and_hosted_verified: both runners remove stale generated CSS, separately Release-build Bluent.UI, assert the bundle exists, then build/publish the consuming host; all four hosted cells had zero failed static resources",
+        "showcase": "expanded_and_Release-built: all 18 direct parameters across callback, URL, ButtonShape, four boundary Show flags, four text labels, four icon overrides, Page/PageChanged/PageCount/MaxPageButtons/PageQueryParameter; includes Int32.MaxValue with 100-button cap, zero PageCount, normalized invalid Page, beginning/middle/end/short, URL, RTL",
+        "demoReleaseBuild": "Bluent.UI.Demo.Pages Release build passed -warnaserror on current uncommitted docs/demo head; full solution Release build 0 warnings/0 errors and 623/623 tests passed"
+      },
+      "designReview": {
+        "status": "ai_reviewed_penpot_primary_design_implemented_parity_review_recorded",
+        "platform": "Penpot",
+        "file": "Bluent v3 Design System",
+        "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+        "pageName": "87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED",
+        "pageId": "f7ee29a8-1f36-8010-8009-162983595365",
+        "boards": [
+          {
+            "id": "f7ee29a8-1f36-8010-8009-1629cfeca6f2",
+            "name": "#476 · DataPager anatomy & public API"
+          },
+          {
+            "id": "f7ee29a8-1f36-8010-8009-1629e623b8db",
+            "name": "#476 · DataPager states, themes & responsive behavior"
+          },
+          {
+            "id": "f7ee29a8-1f36-8010-8009-1629e90a594d",
+            "name": "#476 · DataPager accessibility, keyboard & lifecycle contract"
+          }
+        ],
+        "verified": "Three editable Penpot boards were created, exported and visually inspected. Board 2 states: Effective MaxPageButtons = clamp(MaxPageButtons, 1, 100). AI-authored/reviewed; no independent human designer signature, pixel-diff certification or native spoken AT result is claimed.",
+        "historicalFigmaFallback": {
+          "fileKey": "JfxkDgSbNr8W0ppUZPQPHc",
+          "boards": [
+            "491:204",
+            "491:312",
+            "491:447"
+          ],
+          "role": "historical_alternate_not_current_source_of_truth"
+        }
+      },
+      "hostedCi": {
+        "status": "success",
+        "runId": 49023053971,
+        "runUrl": "https://github.com/vrassouli/Bluent/actions/runs/49023053971",
+        "branchHead": "e138f17081e25d869d81f5b2053175f81bcb0072",
+        "testedMergeCommit": "6a808dd7474cc22def49fe35ccca3eed02d0de42",
+        "dedicatedDataPagerMatrix": {
+          "status": "success",
+          "cells": 4,
+          "passed": 92,
+          "failed": 0,
+          "perCell": {
+            "Chrome/WebAssembly": "23/23",
+            "Chrome/InteractiveServer": "23/23",
+            "Edge/WebAssembly": "23/23",
+            "Edge/InteractiveServer": "23/23"
+          },
+          "browserVersions": {
+            "Chrome": "158.0.8127.108",
+            "Edge": "158.0.4370.61"
+          },
+          "consoleErrors": 0,
+          "uncaughtRuntimeExceptions": 0,
+          "failedResources": 0,
+          "viewportWidthsCssPx": [
+            320,
+            390,
+            768,
+            1440
+          ]
+        },
+        "genericCompatibilityMatrix": {
+          "status": "success",
+          "cells": 4,
+          "passed": 4,
+          "failed": 0
+        },
+        "pullRequestChecks": {
+          "success": 68,
+          "failure": 0,
+          "pending": 0
+        },
+        "baselineRelease": "passed_build_tests_and_five_package_validation",
+        "sourceDocsAndRepoQuality": "docs_skills_token_contract_public_census_package_boundary_component_lab_interaction_source_real_browser_lab_firefox_and_webkit_all_passed",
+        "artifacts": [
+          "browser-windows/chrome-webassembly-datapager.json",
+          "browser-windows/chrome-interactiveserver-datapager.json",
+          "browser-windows/edge-webassembly-datapager.json",
+          "browser-windows/edge-interactiveserver-datapager.json"
+        ],
+        "note": "Four hosted reports and sixteen PNG screenshots retained in repository. CI ran on the synthetic PR merge commit; branchHead records exact task branch head. No native Windows Contrast Themes or spoken screen-reader acceptance is claimed."
+      },
+      "includedInRepresentativePilotCount": false,
+      "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."
+    },
+    {
+      "issue": 483,
+      "family": "PropertyEditor",
+      "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+      "status": "implementation_complete_ready_for_exact_head_ci",
+      "pullRequest": 648,
+      "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/648",
+      "pullRequestDraft": false,
+      "baseBranch": "bluent-v3",
+      "taskBranch": "v3/issue-483-propertyeditor",
+      "localEvidence": {
+        "fullSolutionReleaseTests": "713/713",
+        "focusedPropertyEditorCollectionAndRenderTests": "27/27",
+        "compiledClrContractTests": "25/25",
+        "compiledClrInventory": "140 component types / 854 properties / 203 methods / 8 shared bases",
+        "aggregateApiLedgerTests": "8/8",
+        "componentLabAcceptanceBoundaryTests": "12/12",
+        "nugetBoundaryTests": "9/9",
+        "chromeWebAssembly": "34/34",
+        "chromeBrowser": "158.0.8127.108",
+        "browserRoute": "/components/property-editors",
+        "browserViewport": "1440x1000 desktop; 390x844 mobile",
+        "browserConsoleAndRuntimeErrors": 0,
+        "packagedComponentCss": "200228 bytes; HTTP 200; includes 24rem virtualizer viewport and 64px rows",
+        "demoBuilds": "WASM, SSR and Interactive Client Release builds succeeded; NU1900 feed metadata warning only on SSR/Interactive Client",
+        "documentationContract": "0 findings",
+        "skillContract": "0 errors",
+        "markdownLinkContract": "passed",
+        "ownedBrowserProcessesRemaining": 0
+      },
+      "designReview": {
+        "status": "ai_reviewed",
+        "penpotFileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+        "pageId": "051a1ecc-751a-80d6-8009-1726412a584a",
+        "boards": [
+          "051a1ecc-751a-80d6-8009-1726413f9dbb",
+          "051a1ecc-751a-80d6-8009-1726cb721c08",
+          "051a1ecc-751a-80d6-8009-1726cf62896d"
+        ],
+        "approvalEvidence": "Three editable anatomy, states and accessibility boards are AI-reviewed; this is not an independent human designer signature or pixel-diff certification."
+      },
+      "hostedCi": {
+        "status": "pending_exact_head_after_base_rebase",
+        "note": "Prior head CI passed, but branch was rebased onto the current bluent-v3 base and the demo/evidence were expanded. Exact-head hosted CI must pass on the final pushed SHA."
+      },
+      "includedInRepresentativePilotCount": false,
+      "countingNote": "This issue-specific evidence is deliberately outside the representative Lab families array. It does not add a 19th pilot or change the 18 representative pilots / 66 source families / 0 fully accepted family counters. The #421 maintainer decision accepted the shared Component Lab platform as an independent prerequisite; #421 remains In progress for the wider coverage ledger."
+    },
+    {
+      "issue": 490,
+      "family": "AppBusyIndicator",
+      "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+      "status": "implementation_checkpoint_draft_pr",
+      "pullRequest": 652,
+      "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/652",
+      "pullRequestDraft": true,
+      "baseBranch": "bluent-v3",
+      "taskBranch": "v3/issue-490-appbusyindicator",
+      "validatedHead": "442a0a8b2da2f373184f9ca0dc58ea785063adae",
+      "localEvidence": {
+        "utilitiesReleaseBuild": "0_warnings_0_errors_at_bc488673_product_sources_unchanged_in_442a0a8b",
+        "fullSolutionReleaseBuild": "0_warnings_0_errors_at_bc488673_product_sources_unchanged_in_442a0a8b",
+        "fullSolutionReleaseTests": "726/726_at_bc488673_product_sources_unchanged_in_442a0a8b",
+        "focusedAppBusyIndicatorHtmlRendererAndServiceTests": "8/8",
+        "parallelAcquireReleasePairs": 2000,
+        "inventoryTests": "20/20",
+        "issue418AggregateApiLedgerTests": "8/8_after_AriaLabel_baseline_updated_to_855",
+        "compiledClrContract": "140_public_candidate_types_855_component_properties_203_methods_8_shared_bases_PASS_26_of_26",
+        "publicSourceInventory": "66_family_queue_140_source_candidates_0_drift_PASS",
+        "documentationContract": "0_findings",
+        "skillContract": "0_errors",
+        "markdownLinkContract": "443_files_0_broken",
+        "safariProductionInteractiveServer": "single_overlap_background_thread_local_composition_RTL_aria_and_336px_no_overflow_pass",
+        "safariWebDriverInteraction": "HTMLElement.click_DOM_dispatched_not_physical_pointer",
+        "safariNarrowViewport": "336px_minimum_scrollWidth_equals_innerWidth_320px_not_tested",
+        "dedicatedShowcaseRoute": "/components/app-busy-indicators",
+        "productionInteractiveServerProbe": "/compatibility/app-busy-indicators-server",
+        "browserEvidenceScreenshot": "docs/v3/quality/evidence/issue-490/safari-interactive-server-busy.png",
+        "dedicatedBrowserMatrix": "workflow_added_for_Chrome_Edge_x_InteractiveServer_WebAssembly_awaiting_exact_head_CI",
+        "hostedGenericChromeWasmProbe": "79_of_79_browser_assertions_passed_then_job_failed_only_during_native_zoom_runner_PowerShell_cleanup_timeout",
+        "webAssemblyRuntimeProbeRoute": "/compatibility/app-busy-indicators-wasm",
+        "appBusyIndicatorBrowserMatrixStaticTests": "5/5",
+        "safariProductionWebAssembly": "same_published_SSR_host_interactive_webassembly_single_overlap_background_local_composition_RTL_aria_and_336px_no_overflow_pass",
+        "webAssemblyEvidenceScreenshot": "docs/v3/quality/evidence/issue-490/safari-webassembly-busy.png"
+      },
+      "designReview": {
+        "status": "ai_reviewed_draft_parity_review_pending",
+        "platform": "Penpot",
+        "file": "Bluent v3 Design System",
+        "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+        "pageId": "cc9c0965-9d7a-8047-8009-181bab1bb890",
+        "pageName": "98 · AppBusyIndicator anatomy, behavior & accessibility · #490",
+        "boards": [
+          "cc9c0965-9d7a-8047-8009-181bdad83006",
+          "cc9c0965-9d7a-8047-8009-181bdc1cf523",
+          "cc9c0965-9d7a-8047-8009-181bddc8cf27"
+        ],
+        "approvalEvidence": "Three editable boards created and AI-reviewed; all remain DRAFT. No independent human designer signature or pixel-diff acceptance is claimed."
+      },
+      "hostedCi": {
+        "status": "pending_new_commit",
+        "head": "442a0a8b2da2f373184f9ca0dc58ea785063adae",
+        "runs": {
+          "baselineQualityGate": 49240211553,
+          "tokenContract": 49240211530,
+          "componentLabPilot": 49240211524,
+          "realBrowserLab": 49240211658,
+          "realCompatibilityBrowsers": 49240211568,
+          "publicComponentCensus": 49240211683,
+          "documentationContract": 49240211586,
+          "skillRoutingContract": 49240211598,
+          "webkitPortalLab": 49240211712,
+          "firefoxPortalLab": 49240211523
+        },
+        "knownCompletedChecks": {
+          "tokenContract": "success",
+          "documentationContract": "success",
+          "skillRoutingContract": "success"
+        },
+        "note": "Dedicated 2x2 Chrome/Edge x InteractiveServer/WebAssembly browser jobs and a static probe-contract test are now part of PR #652. The exact-head jobs have not run yet; do not mark the matrix accepted until all four cells and all source/evidence guards pass."
+      },
+      "includedInRepresentativePilotCount": false,
+      "countingNote": "Issue-specific AppBusyIndicator implementation evidence is separate from the shared representative Component Lab families. It does not add a 19th pilot, does not increase the 16 families with existing real browser specimens, and does not change the 18 representative pilots / 66 source families / 0 fully accepted family counters. The broader #421 gate remains open."
+    }
+  ]
+}

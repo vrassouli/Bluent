@@ -1,0 +1,36 @@
+[
+  {
+    "browser": "chrome",
+    "browserVersion": "Chrome/159.0.8154.113",
+    "mode": "wasm",
+    "navIconCount": 7,
+    "ltrTransforms": [
+      "none"
+    ],
+    "rtlDirAttrTransforms": [
+      "matrix(-1, 0, 0, 1, 0, 0)"
+    ],
+    "rtlClassTransforms": [
+      "matrix(-1, 0, 0, 1, 0, 0)"
+    ],
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "browser": "edge",
+    "browserVersion": "Edg/159.0.4402.78",
+    "mode": "wasm",
+    "navIconCount": 7,
+    "ltrTransforms": [
+      "none"
+    ],
+    "rtlDirAttrTransforms": [
+      "matrix(-1, 0, 0, 1, 0, 0)"
+    ],
+    "rtlClassTransforms": [
+      "matrix(-1, 0, 0, 1, 0, 0)"
+    ],
+    "exceptions": [],
+    "pass": true
+  }
+]

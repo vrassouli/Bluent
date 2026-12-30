@@ -4,10 +4,9 @@ export class OtpField {
     private cells: HTMLInputElement[] = [];
     private length: number = 4;
     private initialized = false;
-    private autoSubmit = false; // when true, submit enclosing form once all digits are entered
-    private autoSubmitTriggered = false; // guard against duplicate submits
+    private autoSubmit = false;
+    private autoSubmitTriggered = false;
 
-    /** Keep bound handlers so we could support a future dispose() */
     private onInputHandler = (e: Event) => this.onInput(e);
     private onKeyDownHandler = (e: KeyboardEvent) => this.onKeyDown(e);
     private onPasteHandler = (e: ClipboardEvent) => this.onPaste(e);
@@ -17,152 +16,248 @@ export class OtpField {
 
     /**
      * Initialize OTP field behavior on the element with the given id or the element itself.
-     * Subsequent calls are ignored (idempotent) unless forceReinit = true.
+     * Does NOT dispatch synthetic input/change events on initial render.
      */
     public init(idOrElement: string | HTMLElement, forceReinit = false): void {
         const host = typeof idOrElement === 'string' ? document.getElementById(idOrElement) : idOrElement;
         if (!host) return;
 
-        // Prevent double init (mirrors __otpInited flag logic from inline script)
-        if ((host as any).__otpInited && !forceReinit) return;
-        (host as any).__otpInited = true;
+        if (this.initialized) {
+            if (!forceReinit && this.host === host) {
+                this.sync();
+                return;
+            }
+            this.dispose();
+        }
+
+        const existingOwner = (host as any).__otpOwner as OtpField | undefined;
+        if (existingOwner && existingOwner !== this) {
+            if (!forceReinit) return;
+            existingOwner.dispose();
+        }
 
         this.host = host;
-        this.length = Math.max(1, parseInt(host.getAttribute('data-otp-length') || '4', 10));
-    const autoAttr = host.getAttribute('data-otp-auto-submit');
-    this.autoSubmit = (autoAttr || '').toLowerCase() === 'true';
+        (host as any).__otpInited = true;
+        (host as any).__otpOwner = this;
 
-        const hiddenId = host.getAttribute('data-otp-hidden');
+        this.bindFromDom();
+        this.initialized = true;
+    }
+
+    /**
+     * Synchronize JS state and cell listeners after Blazor parameter updates (e.g. Length, AutoSubmit, disabled).
+     * Does NOT dispatch synthetic input/change events or trigger AutoSubmit.
+     */
+    public sync(): void {
+        if (!this.host || !this.initialized) return;
+        this.detachCellListeners();
+        this.bindFromDom();
+    }
+
+    /** Cleanly remove all listeners and clear ownership markers. */
+    public dispose(): void {
+        this.detachCellListeners();
+        if (this.host) {
+            if ((this.host as any).__otpOwner === this) {
+                delete (this.host as any).__otpOwner;
+            }
+            delete (this.host as any).__otpInited;
+            this.host.removeAttribute('data-otp-synced-length');
+        }
+        this.cells = [];
+        this.host = null;
+        this.hiddenInput = null;
+        this.initialized = false;
+        this.autoSubmitTriggered = false;
+    }
+
+    private bindFromDom(): void {
+        if (!this.host) return;
+
+        const parsedLength = parseInt(this.host.getAttribute('data-otp-length') || '4', 10);
+        this.length = Number.isFinite(parsedLength) && parsedLength >= 1 ? parsedLength : 1;
+
+        const autoAttr = this.host.getAttribute('data-otp-auto-submit');
+        this.autoSubmit = (autoAttr || '').toLowerCase() === 'true';
+
+        const hiddenId = this.host.getAttribute('data-otp-hidden');
         this.hiddenInput = hiddenId ? document.getElementById(hiddenId) as HTMLInputElement | null : null;
 
-        this.cells = Array.from(host.querySelectorAll<HTMLInputElement>('.otp-cell-input'));
-        this.cells.forEach((inp, idx) => inp.setAttribute('data-idx', String(idx)));
-
-        // Attach listeners
-        this.cells.forEach(inp => {
+        this.cells = Array.from(this.host.querySelectorAll<HTMLInputElement>('.otp-cell-input'));
+        this.cells.forEach((inp, idx) => {
+            inp.setAttribute('data-idx', String(idx));
             inp.addEventListener('input', this.onInputHandler);
             inp.addEventListener('keydown', this.onKeyDownHandler);
             inp.addEventListener('paste', this.onPasteHandler);
             inp.addEventListener('focus', this.onFocusHandler);
         });
 
-        this.setHidden();
-        this.initialized = true;
+        this.host.setAttribute('data-otp-synced-length', String(this.length));
+
+        // Pre-populated complete values must NOT auto-submit on init or sync.
+        const currentDigits = this.joinValue();
+        this.autoSubmitTriggered = currentDigits.length >= this.length;
     }
 
-    /** Optional teardown if needed externally */
-    public dispose(): void {
-        if (!this.host || !this.initialized) return;
+    private detachCellListeners(): void {
         this.cells.forEach(inp => {
             inp.removeEventListener('input', this.onInputHandler);
             inp.removeEventListener('keydown', this.onKeyDownHandler);
             inp.removeEventListener('paste', this.onPasteHandler);
             inp.removeEventListener('focus', this.onFocusHandler);
         });
-        this.initialized = false;
     }
 
-    private onlyDigits(s: string): string { return (s || '').replace(/\D+/g, ''); }
+    /**
+     * Normalize ASCII 0-9, Persian U+06F0..U+06F9, and Arabic-Indic U+0660..U+0669 to ASCII 0-9,
+     * stripping all non-digit characters and preserving leading zeros.
+     */
+    private normalizeDigits(s: string): string {
+        if (!s) return '';
+        let out = '';
+        for (let i = 0; i < s.length; i++) {
+            const code = s.charCodeAt(i);
+            if (code >= 0x30 && code <= 0x39) {
+                out += s[i];
+            } else if (code >= 0x06F0 && code <= 0x06F9) {
+                out += String.fromCharCode(0x30 + (code - 0x06F0));
+            } else if (code >= 0x0660 && code <= 0x0669) {
+                out += String.fromCharCode(0x30 + (code - 0x0660));
+            }
+        }
+        return out;
+    }
 
-    private focusIdx(i: number): void { if (i >= 0 && i < this.cells.length) this.cells[i].focus(); }
+    private focusIdx(i: number): void {
+        if (i >= 0 && i < this.cells.length && !this.cells[i].disabled) {
+            this.cells[i].focus();
+        }
+    }
 
-    private joinValue(): string { return this.cells.map(i => i.value).join(''); }
+    private joinValue(): string {
+        return this.cells.map(i => this.normalizeDigits(i.value).slice(0, 1)).join('');
+    }
 
-    private setHidden(): void {
-        if (!this.hiddenInput) return;
-        const joined = this.joinValue();
+    private commitValue(): void {
+        if (!this.hiddenInput || !this.host) return;
+        const joined = this.joinValue().slice(0, this.length);
         this.hiddenInput.value = joined;
-        const host = this.host;
-        if (!host) return;
-        const raw = host.getAttribute('data-otp-blazor-event') || 'onchange';
-        const evtName = raw.startsWith('on') ? raw.slice(2) : raw; // oninput -> input
+
+        const raw = this.host.getAttribute('data-otp-blazor-event') || 'onchange';
+        const evtName = raw.startsWith('on') ? raw.slice(2) : raw;
         this.hiddenInput.dispatchEvent(new Event(evtName, { bubbles: true }));
 
-        // Auto submit logic (works for plain HTML forms & Blazor EditForm)
         if (this.autoSubmit) {
             if (joined.length === this.length) {
                 if (!this.autoSubmitTriggered) {
-                    this.autoSubmitTriggered = true; // set early to avoid double triggers
-                    const form = this.hiddenInput.form || host.closest('form');
+                    this.autoSubmitTriggered = true;
+                    const form = this.hiddenInput.form || this.host.closest('form');
                     if (form) {
-                        // Defer to allow any pending model binding events to process first
                         setTimeout(() => {
                             try {
-                                // Prefer requestSubmit to fire submit event / validation
-                                (form as any).requestSubmit ? (form as any).requestSubmit() : form.submit();
+                                if (typeof (form as any).requestSubmit === 'function') {
+                                    (form as any).requestSubmit();
+                                } else {
+                                    form.submit();
+                                }
                             } catch { /* swallow */ }
                         }, 0);
                     }
                 }
             } else {
-                // Reset guard if user edits back to incomplete state
                 this.autoSubmitTriggered = false;
             }
+        } else {
+            this.autoSubmitTriggered = false;
         }
     }
 
-    /** Replicates distributeFrom logic from script */
-    private distributeFrom(startIdx: number, s: string): void {
+    private distributeFrom(startIdx: number, digits: string): void {
+        if (!digits) return;
+        const bounded = digits.slice(0, this.length);
         let p = 0;
-        for (let i = startIdx; i < this.cells.length && p < s.length; i++, p++) this.cells[i].value = s[p];
-        for (let i = 0; i < startIdx && p < s.length; i++, p++) this.cells[i].value = s[p];
-        const firstEmpty = this.cells.findIndex(inp => inp.value === '');
+        for (let i = startIdx; i < this.cells.length && p < bounded.length; i++) {
+            if (this.cells[i].disabled) continue;
+            this.cells[i].value = bounded[p++];
+        }
+        for (let i = 0; i < startIdx && p < bounded.length; i++) {
+            if (this.cells[i].disabled) continue;
+            this.cells[i].value = bounded[p++];
+        }
+        const firstEmpty = this.cells.findIndex(inp => !inp.disabled && inp.value === '');
         this.focusIdx(firstEmpty === -1 ? this.cells.length - 1 : firstEmpty);
-        this.setHidden();
+        this.commitValue();
     }
 
     private onInput(e: Event): void {
         const t = e.target;
-        if (!(t instanceof HTMLInputElement)) return;
+        if (!(t instanceof HTMLInputElement) || t.disabled) return;
         const idx = parseInt(t.getAttribute('data-idx') || '0', 10);
-        let v = this.onlyDigits(t.value);
+        const v = this.normalizeDigits(t.value);
         if (v.length === 0) {
             t.value = '';
-            this.setHidden();
+            this.commitValue();
             return;
         }
         if (v.length > 1) {
-            this.distributeFrom(idx, v.slice(0, this.length));
+            this.distributeFrom(idx, v);
         } else {
             t.value = v;
-            if (v && idx < this.cells.length - 1) this.focusIdx(idx + 1);
-            this.setHidden();
+            if (idx < this.cells.length - 1) this.focusIdx(idx + 1);
+            this.commitValue();
         }
     }
 
     private onKeyDown(e: KeyboardEvent): void {
         const t = e.target;
-        if (!(t instanceof HTMLInputElement)) return;
+        if (!(t instanceof HTMLInputElement) || t.disabled) return;
         const idx = parseInt(t.getAttribute('data-idx') || '0', 10);
 
-        if ((e.metaKey || e.ctrlKey) && ['v', 'V', 'a', 'c', 'x'].includes(e.key)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
 
         switch (e.key) {
             case 'Backspace':
-                if (t.value === '') {
-                    if (idx > 0) {
-                        const prev = this.cells[idx - 1];
+                e.preventDefault();
+                if (t.value !== '') {
+                    t.value = '';
+                    this.commitValue();
+                } else if (idx > 0) {
+                    const prev = this.cells[idx - 1];
+                    if (prev && !prev.disabled) {
+                        const hadValue = prev.value !== '';
                         prev.value = '';
                         prev.focus();
-                        e.preventDefault();
+                        if (hadValue) {
+                            this.commitValue();
+                        }
                     }
-                } else {
-                    t.value = '';
                 }
-                this.setHidden();
                 break;
             case 'Delete':
-                t.value = '';
-                this.setHidden();
+                e.preventDefault();
+                if (t.value !== '') {
+                    t.value = '';
+                    this.commitValue();
+                }
                 break;
             case 'ArrowLeft':
-                if (idx > 0) { this.focusIdx(idx - 1); e.preventDefault(); }
+                e.preventDefault();
+                if (idx > 0) this.focusIdx(idx - 1);
                 break;
             case 'ArrowRight':
-                if (idx < this.cells.length - 1) { this.focusIdx(idx + 1); e.preventDefault(); }
+                e.preventDefault();
+                if (idx < this.cells.length - 1) this.focusIdx(idx + 1);
+                break;
+            case 'Home':
+                e.preventDefault();
+                this.focusIdx(0);
+                break;
+            case 'End':
+                e.preventDefault();
+                this.focusIdx(this.cells.length - 1);
                 break;
             default:
-                if (e.key.length === 1 && !/\d/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                if (e.key.length === 1 && this.normalizeDigits(e.key).length === 0) {
                     e.preventDefault();
                 }
                 break;
@@ -171,20 +266,21 @@ export class OtpField {
 
     private onPaste(e: ClipboardEvent): void {
         const t = e.target;
-        if (!(t instanceof HTMLInputElement)) return;
+        if (!(t instanceof HTMLInputElement) || t.disabled) return;
         const idx = parseInt(t.getAttribute('data-idx') || '0', 10);
         const cd = e.clipboardData || (window as any).clipboardData;
         const text = cd ? cd.getData('text') : '';
-        const digits = this.onlyDigits(text);
-        if (!digits) return;
+        const digits = this.normalizeDigits(text);
         e.preventDefault();
-        this.distributeFrom(idx, digits.slice(0, this.length));
-        this.setHidden();
+        if (!digits) return;
+        this.distributeFrom(idx, digits);
     }
 
     private onFocus(e: FocusEvent): void {
         const t = e.target;
-        if (t instanceof HTMLInputElement) t.select();
+        if (t instanceof HTMLInputElement && !t.disabled) {
+            t.select();
+        }
     }
 
     public static create(): OtpField { return new OtpField(); }

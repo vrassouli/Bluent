@@ -1,0 +1,175 @@
+{
+  "issue": 470,
+  "branch": "v3/issue-470-toast",
+  "testedSourceCommit": "ad79bffe3e7e567b48a5af9e9ac58e3bf0c6941c",
+  "host": "Dev01 / Windows 11 Pro",
+  "browser": "Microsoft Edge headed native window (isolated temporary profile)",
+  "renderMode": "Production-published InteractiveServer",
+  "screenReader": "NVDA",
+  "screenReaderVersion": "2026.3.2",
+  "screenReaderProcessId": 23588,
+  "captureMethod": "NVDA debug speech.speak events, Speech Viewer window availability, Windows UIA focus, and native Enter key",
+  "url": "http://127.0.0.1:63392/compatibility/toasts-nvda",
+  "assertions": [
+    {
+      "name": "Production-published InteractiveServer circuit hydrated",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "A polite status region exists empty before any Toast is shown",
+      "pass": true,
+      "details": {
+        "initialStatus": {
+          "role": "status",
+          "live": "polite",
+          "atomic": "true",
+          "text": ""
+        }
+      }
+    },
+    {
+      "name": "Info inherits a pre-mounted polite status region without a nested live region",
+      "pass": true,
+      "details": {
+        "role": "presentation",
+        "live": null,
+        "atomic": null,
+        "slotClass": "bui-toast-slot-status has-toast",
+        "slotRole": "status",
+        "slotLive": "polite",
+        "slotAtomic": "true",
+        "text": "NVDA info announcement\nDismiss notification\nThe deployment was saved successfully."
+      }
+    },
+    {
+      "name": "NVDA speaks Info title and message",
+      "pass": true,
+      "details": {
+        "title": true,
+        "message": true,
+        "viewer": "NVDA Speech Viewer",
+        "events": 15
+      }
+    },
+    {
+      "name": "Info announcement is emitted exactly once",
+      "pass": true,
+      "details": {
+        "count": 1
+      }
+    },
+    {
+      "name": "Named dismiss link is keyboard-operable under NVDA",
+      "pass": true,
+      "details": {
+        "removed": true,
+        "focusedControlName": "Dismiss notification"
+      }
+    },
+    {
+      "name": "NVDA speaks a pre-mounted polite status update",
+      "pass": true,
+      "details": {
+        "dom": {
+          "role": "status",
+          "live": "polite",
+          "text": "NVDA persistent status announcement. The deployment was saved successfully."
+        },
+        "title": true,
+        "message": true
+      }
+    },
+    {
+      "name": "Error remains a single assertive alert inside the stable polite stack",
+      "pass": true,
+      "details": {
+        "role": "alert",
+        "live": "assertive",
+        "atomic": "true",
+        "slotClass": "bui-toast-slot-status is-empty",
+        "slotRole": "status",
+        "slotLive": "polite",
+        "slotAtomic": "true",
+        "isSibling": true,
+        "text": "NVDA error announcement\nDismiss notification\nThe deployment could not be saved."
+      }
+    },
+    {
+      "name": "NVDA speaks Error title and message",
+      "pass": true,
+      "details": {
+        "title": true,
+        "message": true,
+        "viewer": "NVDA Speech Viewer",
+        "events": 21
+      }
+    },
+    {
+      "name": "Error announcement is emitted exactly once",
+      "pass": true,
+      "details": {
+        "count": 1
+      }
+    },
+    {
+      "name": "Error dismiss link closes on native Enter",
+      "pass": true,
+      "details": {
+        "removed": true,
+        "focusedControlName": "Dismiss notification"
+      }
+    },
+    {
+      "name": "Warning remains an assertive alert inside the stable polite stack",
+      "pass": true,
+      "details": {
+        "role": "alert",
+        "live": "assertive",
+        "atomic": "true",
+        "slotClass": "bui-toast-slot-status is-empty",
+        "slotRole": "status",
+        "slotLive": "polite",
+        "slotAtomic": "true",
+        "isSibling": true,
+        "text": "NVDA warning announcement\nDismiss notification\nThe deployment is waiting for review."
+      }
+    },
+    {
+      "name": "NVDA speaks Warning title and message",
+      "pass": true,
+      "details": {
+        "title": true,
+        "message": true,
+        "events": 25
+      }
+    },
+    {
+      "name": "Warning announcement is emitted exactly once",
+      "pass": true,
+      "details": {
+        "count": 1
+      }
+    },
+    {
+      "name": "Warning dismiss link closes on native Enter",
+      "pass": true,
+      "details": {
+        "removed": true,
+        "focusedControlName": "Dismiss notification"
+      }
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "speechEventsCaptured": 26,
+  "speechViewerWindowAvailable": true,
+  "speechViewerTextPatternNonEmpty": false,
+  "scope": "Persistent per-placement Info/None live-region announcement, assertive Error/Warning announcement, and native keyboard dismissal. Speech text is captured; this is not audio recording or cross-screen-reader/WCAG certification.",
+  "limitations": [
+    "Narrator and VoiceOver were not run.",
+    "Audible speaker/headphone playback was not assessed.",
+    "Keyboard Enter was sent as a native Windows key event, not a physical hardware keyboard."
+  ],
+  "runtimeExceptions": []
+}

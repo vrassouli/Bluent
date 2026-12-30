@@ -1,0 +1,166 @@
+{
+  "issue": 512,
+  "component": "CardHeader",
+  "browser": "Edge",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:51504/components/card-headers",
+  "classification": "Real browser CDP checks of the live app. Forced-colors and reduced-motion are Chromium emulation only; not native OS Contrast Themes or spoken assistive technology certification.",
+  "generatedAt": "2026-12-16T03:59:59.229Z",
+  "passed": 18,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Static Card owns a named group; CardHeader is presentational",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly report",
+        "tabIndex": null,
+        "headerClass": "card-header contextual-action text-truncate ",
+        "actionTag": "BUTTON",
+        "actionName": "More actions for Elvia's update"
+      }
+    },
+    {
+      "name": "Trailing action is a named native button",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly report",
+        "tabIndex": null,
+        "headerClass": "card-header contextual-action text-truncate ",
+        "actionTag": "BUTTON",
+        "actionName": "More actions for Elvia's update"
+      }
+    },
+    {
+      "name": "CardHeader has no added focusable root",
+      "passed": true,
+      "details": {
+        "role": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "name": "Accessibility tree exposes a named Card group",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly report"
+      }
+    },
+    {
+      "name": "Accessibility tree exposes the action with its accessible name",
+      "passed": true,
+      "details": {
+        "role": "button",
+        "name": "More actions for Elvia's update"
+      }
+    },
+    {
+      "name": "Contextual action is hidden at rest only on fine hover devices",
+      "passed": true,
+      "details": {
+        "opacity": "0",
+        "pointerEvents": "none",
+        "hover": true,
+        "pointer": true
+      }
+    },
+    {
+      "name": "Contextual action is revealed by parent hover",
+      "passed": true,
+      "details": {
+        "opacity": "1"
+      }
+    },
+    {
+      "name": "Native child action invokes the Blazor callback",
+      "passed": true,
+      "details": {
+        "status": "Header action activated 1 time(s)."
+      }
+    },
+    {
+      "name": "Tab keyboard navigation reveals contextual action with visible focus",
+      "passed": true,
+      "details": {
+        "active": true,
+        "opacity": "1",
+        "focusVisible": true,
+        "cardFocusWithin": true
+      }
+    },
+    {
+      "name": "Enter activates the native child action exactly once",
+      "passed": true,
+      "details": {
+        "status": "Header action activated 2 time(s)."
+      }
+    },
+    {
+      "name": "Space activates the native child action exactly once",
+      "passed": true,
+      "details": {
+        "status": "Header action activated 3 time(s)."
+      }
+    },
+    {
+      "name": "Persian RTL composition places Image at logical start and Action at logical end",
+      "passed": true,
+      "details": {
+        "direction": "rtl",
+        "imageCenter": 1329,
+        "actionCenter": 403
+      }
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320
+      }
+    },
+    {
+      "name": "Touch emulation leaves the contextual action operable",
+      "passed": true,
+      "details": {
+        "hover": false,
+        "pointer": false,
+        "opacity": "1",
+        "pointerEvents": "auto"
+      }
+    },
+    {
+      "name": "Forced-colors emulation remains active and retains native button semantics",
+      "passed": true,
+      "details": {
+        "active": true,
+        "buttonColor": "rgb(255, 255, 255)",
+        "focusOutline": "solid"
+      }
+    },
+    {
+      "name": "Reduced-motion emulation is active and Card transition is disabled",
+      "passed": true,
+      "details": {
+        "matches": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "No unhandled runtime or console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network responses",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "issue": 524,
+  "capturedAt": "2026-12-16T19:47:04.637Z",
+  "browser": "Edge",
+  "mode": "Server",
+  "route": "/compatibility/lists-server",
+  "passed": 27,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "real List showcase is hydrated",
+      "pass": true,
+      "detail": {
+        "title": "Lists",
+        "lists": 12,
+        "listboxes": [
+          {
+            "tag": "DIV",
+            "label": "Workspace sections",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Choose categories",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Books without icons",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Mixed icon items",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "Recent documents",
+            "role": "listbox",
+            "children": 4,
+            "options": 4,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 1
+          },
+          {
+            "tag": "DIV",
+            "label": "People records",
+            "role": "listbox",
+            "children": 0,
+            "options": 0,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 0
+          }
+        ],
+        "nativeLists": [
+          {
+            "tag": "UL",
+            "label": "List item size and appearance examples",
+            "role": "list",
+            "children": 10,
+            "options": 0,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "فهرست نمونه فارسی",
+            "role": "list",
+            "children": 2,
+            "options": 0,
+            "links": 2,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Available categories",
+            "role": "list",
+            "children": 5,
+            "options": 0,
+            "links": 0,
+            "buttons": 1,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "External and internal destinations",
+            "role": "list",
+            "children": 7,
+            "options": 0,
+            "links": 7,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category one navigation",
+            "role": "list",
+            "children": 4,
+            "options": 0,
+            "links": 4,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category two navigation",
+            "role": "list",
+            "children": 3,
+            "options": 0,
+            "links": 3,
+            "buttons": 0,
+            "tabStops": 0
+          }
+        ],
+        "selectionLabels": [
+          "Workspace sections",
+          "Choose categories",
+          "Books without icons",
+          "Mixed icon items",
+          "Recent documents",
+          "People records"
+        ],
+        "activeRoute": null,
+        "pageWidth": 1425,
+        "viewport": 1425
+      }
+    },
+    {
+      "name": "direct selectable examples use named listboxes",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "DIV",
+          "label": "Workspace sections",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Choose categories",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Books without icons",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Mixed icon items",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Recent documents",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        }
+      ]
+    },
+    {
+      "name": "each selection example exposes exactly one roving Tab stop",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "DIV",
+          "label": "Workspace sections",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Choose categories",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Books without icons",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Mixed icon items",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        },
+        {
+          "tag": "DIV",
+          "label": "Recent documents",
+          "role": "listbox",
+          "children": 4,
+          "options": 4,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 1
+        }
+      ]
+    },
+    {
+      "name": "navigation and None examples use native ul/li semantics",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "UL",
+          "label": "List item size and appearance examples",
+          "role": "list",
+          "children": 10,
+          "options": 0,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "فهرست نمونه فارسی",
+          "role": "list",
+          "children": 2,
+          "options": 0,
+          "links": 2,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Available categories",
+          "role": "list",
+          "children": 5,
+          "options": 0,
+          "links": 0,
+          "buttons": 1,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "External and internal destinations",
+          "role": "list",
+          "children": 7,
+          "options": 0,
+          "links": 7,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category one navigation",
+          "role": "list",
+          "children": 4,
+          "options": 0,
+          "links": 4,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category two navigation",
+          "role": "list",
+          "children": 3,
+          "options": 0,
+          "links": 3,
+          "buttons": 0,
+          "tabStops": 0
+        }
+      ]
+    },
+    {
+      "name": "navigation examples retain native anchors and current route",
+      "pass": true,
+      "detail": {
+        "activeRoute": null,
+        "nativeLists": [
+          {
+            "tag": "UL",
+            "label": "List item size and appearance examples",
+            "role": "list",
+            "children": 10,
+            "options": 0,
+            "links": 0,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "فهرست نمونه فارسی",
+            "role": "list",
+            "children": 2,
+            "options": 0,
+            "links": 2,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Available categories",
+            "role": "list",
+            "children": 5,
+            "options": 0,
+            "links": 0,
+            "buttons": 1,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "External and internal destinations",
+            "role": "list",
+            "children": 7,
+            "options": 0,
+            "links": 7,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category one navigation",
+            "role": "list",
+            "children": 4,
+            "options": 0,
+            "links": 4,
+            "buttons": 0,
+            "tabStops": 0
+          },
+          {
+            "tag": "UL",
+            "label": "Category two navigation",
+            "role": "list",
+            "children": 3,
+            "options": 0,
+            "links": 3,
+            "buttons": 0,
+            "tabStops": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "None mode exposes the action as a native button",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "UL",
+          "label": "List item size and appearance examples",
+          "role": "list",
+          "children": 10,
+          "options": 0,
+          "links": 0,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "فهرست نمونه فارسی",
+          "role": "list",
+          "children": 2,
+          "options": 0,
+          "links": 2,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Available categories",
+          "role": "list",
+          "children": 5,
+          "options": 0,
+          "links": 0,
+          "buttons": 1,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "External and internal destinations",
+          "role": "list",
+          "children": 7,
+          "options": 0,
+          "links": 7,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category one navigation",
+          "role": "list",
+          "children": 4,
+          "options": 0,
+          "links": 4,
+          "buttons": 0,
+          "tabStops": 0
+        },
+        {
+          "tag": "UL",
+          "label": "Category two navigation",
+          "role": "list",
+          "children": 3,
+          "options": 0,
+          "links": 3,
+          "buttons": 0,
+          "tabStops": 0
+        }
+      ]
+    },
+    {
+      "name": "ListItem exposes Small/Medium/Large dimensions",
+      "pass": true,
+      "detail": {
+        "rowCount": 10,
+        "rowSamples": [
+          {
+            "text": "Small Ãƒâ€šÃ‚Â· Standard",
+            "className": "listitem small ",
+            "childClass": "content"
+          },
+          {
+            "text": "Medium Ãƒâ€šÃ‚Â· Standard",
+            "className": "listitem ",
+            "childClass": "content"
+          },
+          {
+            "text": "Large Ãƒâ€šÃ‚Â· Standard",
+            "className": "listitem large ",
+            "childClass": "content"
+          },
+          {
+            "text": "Small Ãƒâ€šÃ‚Â· Subtle",
+            "className": "listitem small subtle ",
+            "childClass": "content"
+          },
+          {
+            "text": "Medium Ãƒâ€šÃ‚Â· Subtle",
+            "className": "listitem subtle ",
+            "childClass": "content"
+          },
+          {
+            "text": "Large Ãƒâ€šÃ‚Â· Subtle",
+            "className": "listitem large subtle ",
+            "childClass": "content"
+          },
+          {
+            "text": "Small Ãƒâ€šÃ‚Â· Outlined",
+            "className": "listitem small outlined ",
+            "childClass": "content"
+          },
+          {
+            "text": "Medium Ãƒâ€šÃ‚Â· Outlined",
+            "className": "listitem outlined ",
+            "childClass": "content"
+          },
+          {
+            "text": "Large Ãƒâ€šÃ‚Â· Outlined",
+            "className": "listitem large outlined ",
+            "childClass": "content"
+          },
+          {
+            "text": "Disabled destination",
+            "className": "listitem ",
+            "childClass": "content"
+          }
+        ],
+        "sizes": [
+          {
+            "small": true,
+            "large": false,
+            "minHeight": "32px",
+            "height": 32
+          },
+          {
+            "small": false,
+            "large": false,
+            "minHeight": "40px",
+            "height": 40
+          },
+          {
+            "small": false,
+            "large": true,
+            "minHeight": "48px",
+            "height": 48
+          }
+        ],
+        "appearanceClasses": [
+          true,
+          true
+        ],
+        "subtleBackground": "rgb(250, 250, 250)",
+        "outlinedBorder": "1px",
+        "disabled": {
+          "href": null,
+          "role": "link",
+          "ariaDisabled": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "name": "ListItem exposes independent Subtle and Outlined appearances",
+      "pass": true,
+      "detail": {
+        "rowCount": 10,
+        "rowSamples": [
+          {
+            "text": "Small Ãƒâ€šÃ‚Â· Standard",
+            "className": "listitem small ",
+            "childClass": "content"
+          },
+          {
+            "text": "Medium Ãƒâ€šÃ‚Â· Standard",
+            "className": "listitem ",
+            "childClass": "content"
+          },
+          {
+            "text": "Large Ãƒâ€šÃ‚Â· Standard",
+            "className": "listitem large ",
+            "childClass": "content"
+          },
+          {
+            "text": "Small Ãƒâ€šÃ‚Â· Subtle",
+            "className": "listitem small subtle ",
+            "childClass": "content"
+          },
+          {
+            "text": "Medium Ãƒâ€šÃ‚Â· Subtle",
+            "className": "listitem subtle ",
+            "childClass": "content"
+          },
+          {
+            "text": "Large Ãƒâ€šÃ‚Â· Subtle",
+            "className": "listitem large subtle ",
+            "childClass": "content"
+          },
+          {
+            "text": "Small Ãƒâ€šÃ‚Â· Outlined",
+            "className": "listitem small outlined ",
+            "childClass": "content"
+          },
+          {
+            "text": "Medium Ãƒâ€šÃ‚Â· Outlined",
+            "className": "listitem outlined ",
+            "childClass": "content"
+          },
+          {
+            "text": "Large Ãƒâ€šÃ‚Â· Outlined",
+            "className": "listitem large outlined ",
+            "childClass": "content"
+          },
+          {
+            "text": "Disabled destination",
+            "className": "listitem ",
+            "childClass": "content"
+          }
+        ],
+        "sizes": [
+          {
+            "small": true,
+            "large": false,
+            "minHeight": "32px",
+            "height": 32
+          },
+          {
+            "small": false,
+            "large": false,
+            "minHeight": "40px",
+            "height": 40
+          },
+          {
+            "small": false,
+            "large": true,
+            "minHeight": "48px",
+            "height": 48
+          }
+        ],
+        "appearanceClasses": [
+          true,
+          true
+        ],
+        "subtleBackground": "rgb(250, 250, 250)",
+        "outlinedBorder": "1px",
+        "disabled": {
+          "href": null,
+          "role": "link",
+          "ariaDisabled": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "name": "disabled ListItem destination is discoverable but cannot navigate",
+      "pass": true,
+      "detail": {
+        "href": null,
+        "role": "link",
+        "ariaDisabled": "true",
+        "tabIndex": -1
+      }
+    },
+    {
+      "name": "single-select list starts with one active option",
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "activeText": "Recent",
+        "activeIndex": 1
+      }
+    },
+    {
+      "name": "single ArrowDown moves focus, the roving Tab stop and selection",
+      "pass": true,
+      "detail": {
+        "activeIndex": 2,
+        "activeTabIndex": 0,
+        "tabStops": 1,
+        "selected": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ],
+        "text": "Shared"
+      }
+    },
+    {
+      "name": "multiple-selection list declares multi-select semantics",
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "activeIndex": 2,
+        "selected": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "multiple ArrowUp moves the active option without changing selection",
+      "pass": true,
+      "detail": {
+        "activeIndex": 1,
+        "tabStops": 1,
+        "selected": [
+          "false",
+          "false",
+          "true",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "multiple Space toggles the focused option without nested interactive controls",
+      "pass": true,
+      "detail": {
+        "activeIndex": 1,
+        "selected": [
+          "false",
+          "true",
+          "true",
+          "false"
+        ],
+        "checkMarkers": 2,
+        "nestedInputs": 0
+      }
+    },
+    {
+      "name": "selected ListItem retains the Fluent brand accent",
+      "pass": true,
+      "detail": {
+        "token": "#1267b4",
+        "marker": "rgb(18, 103, 180)"
+      }
+    },
+    {
+      "name": "None-mode action button invokes its Blazor callback",
+      "pass": true,
+      "detail": {
+        "before": "0",
+        "after": "1"
+      }
+    },
+    {
+      "name": "native ListItem action button activates through touch",
+      "pass": true,
+      "detail": {
+        "target": {
+          "x": 712.5,
+          "y": 924.875
+        },
+        "before": "1",
+        "after": "2"
+      }
+    },
+    {
+      "name": "navigation items remain native anchors with current-route semantics",
+      "pass": true,
+      "detail": {
+        "rootTag": "UL",
+        "anchors": 7,
+        "current": 0,
+        "targetBlank": 4,
+        "hasListboxOption": false
+      }
+    },
+    {
+      "name": "Persian RTL ListItem navigation preserves native links and direction",
+      "pass": true,
+      "detail": {
+        "tag": "UL",
+        "dir": "rtl",
+        "lang": "fa",
+        "direction": "rtl",
+        "anchors": 2,
+        "texts": [
+          "گزارش‌های مالی",
+          "اسناد اخیر"
+        ]
+      }
+    },
+    {
+      "name": "320px and 390px pages do not introduce horizontal page overflow",
+      "pass": true,
+      "detail": [
+        {
+          "width": 320,
+          "viewport": 305,
+          "documentWidth": 305,
+          "navWidth": 211,
+          "listScrollWidth": 211
+        },
+        {
+          "width": 390,
+          "viewport": 375,
+          "documentWidth": 375,
+          "navWidth": 276,
+          "listScrollWidth": 276
+        }
+      ]
+    },
+    {
+      "name": "List inherits RTL direction without changing semantic markup",
+      "pass": true,
+      "detail": {
+        "old": "ltr",
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "theme tokens remain defined when the host theme changes",
+      "pass": true,
+      "detail": {
+        "before": {
+          "attribute": "light",
+          "background": "#fff",
+          "focus": "#000"
+        },
+        "after": {
+          "background": "#292929",
+          "focus": "#fff"
+        }
+      }
+    },
+    {
+      "name": "forced-colors browser emulation is active for List review",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "listCount": 12
+      }
+    },
+    {
+      "name": "ListItem appearances retain system contrast in forced-colors",
+      "pass": true,
+      "detail": {
+        "subtleBackground": "rgb(0, 0, 0)",
+        "outlinedBorderWidth": "1px",
+        "outlinedBorderColor": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "reduced-motion browser emulation is active and List transition is disabled",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes listbox, option and list structures",
+      "pass": true,
+      "detail": {
+        "listboxes": 6,
+        "options": 35,
+        "listsOrNavigation": 5
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or failed network requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

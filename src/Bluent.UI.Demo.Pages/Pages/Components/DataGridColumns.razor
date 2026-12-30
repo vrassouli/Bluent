@@ -1,0 +1,46 @@
+@page "/components/data-grid-columns"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using Bluent.UI.Demo.Pages.Components.ViewModels
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<PageTitle>DataGridColumn | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="DataGridColumn" Purpose="Declares one field, header, width and cell template in its cascading DataGrid. The grid owns virtualization and cell navigation; the column describes presentation and sorting metadata." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Header, Field, CellClasses, HeaderClasses, ChildContent, Format, Width, Wrap, Frozen, Freezed (legacy alias), Sortable, SortDirection and OnSort. DataGrid is a required cascading parent." SourcePath="DataGridColumns.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Sorting remains application/provider-owned: OnSort reports a requested direction, then the consumer refreshes the ItemsProvider. Frozen and Freezed are both source parameters; use Frozen for new code. Field supplies the semantic field even when a template renders custom content." />
+    <h2 class="h4 mt-5">Field, formatting, template and frozen columns</h2>
+    <p>Resize the viewport and scroll horizontally. The first column stays frozen; the amount and birthdate cells use custom presentation and formatting metadata.</p>
+    <section class="p-4 rounded-4 shadow-2">
+        <DataGrid TItem="DataGridSampleModel" ItemsProvider="LoadRows" RowSize="40" Style="height: 320px;" aria-label="People records with dedicated column configuration">
+            <Columns>
+                <DataGridColumn TItem="DataGridSampleModel" Header="Person" Field="x => x.FirstName" Width="180" Frozen HeaderClasses="@HeaderClasses" CellClasses="@NameCellClasses">
+                    <ChildContent Context="person"><strong>@person.FirstName</strong> <span class="text-secondary">@person.LastName</span></ChildContent>
+                </DataGridColumn>
+                <DataGridColumn TItem="DataGridSampleModel" Header="Birth date" Field="x => x.Birthdate" Width="140" Format="d" Sortable SortDirection="@_sortDirection" OnSort="OnSort" />
+                <DataGridColumn TItem="DataGridSampleModel" Header="Weight" Field="x => x.Weight" Width="120" Format="N0" />
+                <DataGridColumn TItem="DataGridSampleModel" Header="Nationality" Field="x => x.Nationality" Width="240" Wrap />
+                <DataGridColumn TItem="DataGridSampleModel" Header="Height" Field="x => x.Height" Width="120" Freezed />
+            </Columns>
+        </DataGrid>
+        <p class="small text-muted mt-3 mb-0" role="status" aria-live="polite">Sort request: @_sortDirection. The provider reorders the source before returning its next virtualized result.</p>
+    </section>
+    <p class="small text-muted mt-4">A DataGridColumn must be nested in DataGrid.Columns so the owner can register its column definition. There is no supported standalone column renderer.</p>
+</div></div>
+@code {
+    private readonly DataGridSampleModel[] _rows = DataGridSampleModel.LoadSample(48).ToArray();
+    private DataGridSortDirection _sortDirection;
+    private ValueTask<ItemsProviderResult<DataGridSampleModel>> LoadRows(ItemsProviderRequest request)
+    {
+        request.CancellationToken.ThrowIfCancellationRequested();
+        IEnumerable<DataGridSampleModel> query = _rows;
+        query = _sortDirection switch
+        {
+            DataGridSortDirection.Ascending => query.OrderBy(x => x.Birthdate),
+            DataGridSortDirection.Descending => query.OrderByDescending(x => x.Birthdate),
+            _ => query
+        };
+        return ValueTask.FromResult(new ItemsProviderResult<DataGridSampleModel>(query.Skip(request.StartIndex).Take(request.Count), _rows.Length));
+    }
+    private Task OnSort(DataGridSortDirection direction) { _sortDirection = direction; return Task.CompletedTask; }
+    private static IEnumerable<string> HeaderClasses() => ["fw-semibold"];
+    private static IEnumerable<string> NameCellClasses(DataGridSampleModel person) => person.Id % 2 == 0 ? ["data-grid-even"] : ["data-grid-odd"];
+}

@@ -1,0 +1,43 @@
+{
+  "classification": "Local WebKit / Published InteractiveServer / D2-D5 opt-in preview smoke",
+  "sourceCommit": "0e965d25cbe055d040be01ef223454215f1bca42",
+  "recordedOn": "2026-12-22",
+  "host": {
+    "operatingSystem": "macOS 27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "node": "v26.14.0"
+  },
+  "browser": {
+    "engine": "Playwright WebKit",
+    "playwrightVersion": "1.65.1",
+    "runner": "local macOS ARM64"
+  },
+  "result": {
+    "passed": 35,
+    "total": 35,
+    "failed": 0,
+    "uncaughtPageErrors": 0
+  },
+  "coverage": [
+    "InteractiveServer SSR portal boot and Bluent Popover registration",
+    "theme, Excel brand and RTL owner changes",
+    "detached and nested Popover owner snapshots and live updates",
+    "independent service Dialog snapshots and owner isolation",
+    "modal semantics, focus management and Tab containment",
+    "modal-owned portal interactivity while background is inert",
+    "Escape closes topmost surface and restores expected focus",
+    "outside click dismissal and route-change Dialog host disposal"
+  ],
+  "limitations": [
+    "Playwright WebKit is not native Safari.app certification",
+    "not native assistive-technology certification",
+    "not Windows Contrast Themes or forced-colors certification",
+    "not public v3 API acceptance"
+  ],
+  "trace": {
+    "file": "webkit-portal-trace.zip",
+    "sha256": "c1e031a146033f90ac24fd9d16c3f0ae184ed6598682543e599c1c70e90b4189",
+    "bytes": 2770392
+  }
+}

@@ -1,0 +1,1165 @@
+{
+  "issue": 511,
+  "capturedAt": "2026-12-10T12:43:26.759Z",
+  "browser": "Edge",
+  "mode": "Server",
+  "route": "/compatibility/breadcrumbs-server",
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "shared showcase and named navigation landmarks render",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 7,
+        "namedNavCount": 7,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 4,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f945cd77\" class=\"item current \"><span class=\"current\"><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "ancestor items are native anchors and current page is a single non-link node",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 7,
+        "namedNavCount": 7,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 4,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f945cd77\" class=\"item current \"><span class=\"current\"><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "current-page node preserves its visible title and aria-current semantics",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 7,
+        "namedNavCount": 7,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 4,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f945cd77\" class=\"item current \"><span class=\"current\"><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "native Target is forwarded to the ancestor anchor only",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 7,
+        "namedNavCount": 7,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 4,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f945cd77\" class=\"item current \"><span class=\"current\"><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "each ancestor separator is hidden from the accessibility tree",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 7,
+        "namedNavCount": 7,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 4,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f945cd77\" class=\"item current \"><span class=\"current\"><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "item icons are decorative and hidden from assistive technology",
+      "pass": true,
+      "detail": {
+        "heading": "Breadcrumbs",
+        "navCount": 7,
+        "namedNavCount": 7,
+        "mainFound": true,
+        "items": 4,
+        "links": 3,
+        "currentCount": 1,
+        "currentTag": "LI",
+        "currentText": "Order 42",
+        "currentFocusable": false,
+        "currentHasTarget": false,
+        "currentHasHref": false,
+        "targetBlank": "_blank",
+        "separators": 3,
+        "separatorsHidden": true,
+        "separatorIconsHidden": true,
+        "iconCount": 4,
+        "allAnchorsNative": true,
+        "apiTargets": 1,
+        "bodyWidth": 1409,
+        "currentMarkup": "<li aria-current=\"page\" id=\"f945cd77\" class=\"item current \"><span class=\"current\"><span class=\"title\">Order 42</span></span></li>"
+      }
+    },
+    {
+      "name": "Small, Medium and Large root sizes are inherited by the current item",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Breadcrumb",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Breadcrumb, item features",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Breadcrumb, small",
+          "classes": "bui-breadcrumb small ",
+          "height": "24px",
+          "currentHeight": 24,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Breadcrumb, medium",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Breadcrumb, large",
+          "classes": "bui-breadcrumb large ",
+          "height": "40px",
+          "currentHeight": 40,
+          "currentTag": "LI"
+        },
+        {
+          "label": "Breadcrumb, long hierarchy",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        },
+        {
+          "label": "مسیر راهنما",
+          "classes": "bui-breadcrumb ",
+          "height": "32px",
+          "currentHeight": 32,
+          "currentTag": "LI"
+        }
+      ]
+    },
+    {
+      "name": "native Tab traverses ancestor links and skips the non-link current location",
+      "pass": true,
+      "detail": {
+        "beforeTab": {
+          "count": 3,
+          "first": true,
+          "currentTabIndex": -1
+        },
+        "tabTwo": {
+          "second": true,
+          "activeText": "Projects"
+        },
+        "tabThree": {
+          "third": true,
+          "activeText": "Orders"
+        },
+        "tabAfter": false
+      }
+    },
+    {
+      "name": "Persian RTL inherits direction and mirrors separator while preserving current semantics",
+      "pass": true,
+      "detail": {
+        "nav": true,
+        "dir": "rtl",
+        "separatorTransform": "matrix(-1, 0, 0, -1, 0, 0)",
+        "separatorRotate": "none",
+        "currentTag": "LI",
+        "ariaCurrent": "page"
+      }
+    },
+    {
+      "name": "320px viewport does not create document-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 305,
+        "body": 289,
+        "listWidth": 219,
+        "listScrollWidth": 810,
+        "currentTag": "LI",
+        "currentCount": 1,
+        "navRect": {
+          "left": 42.796875,
+          "right": 262.203125,
+          "width": 219.40625,
+          "clientWidth": 219,
+          "scrollWidth": 219,
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        "ancestors": [
+          {
+            "tag": "NAV",
+            "id": "f2aabe32f",
+            "cls": "bui-breadcrumb ",
+            "left": 43,
+            "right": 262,
+            "width": 219,
+            "clientWidth": 219,
+            "scrollWidth": 219,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "position": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "",
+            "left": 43,
+            "right": 262,
+            "width": 219,
+            "clientWidth": 219,
+            "scrollWidth": 219,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "544px",
+            "position": "static"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "p-6 rounded-5 shadow-3",
+            "left": 31,
+            "right": 274,
+            "width": 243,
+            "clientWidth": 243,
+            "scrollWidth": 243,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "w-100 m-auto",
+            "left": 31,
+            "right": 274,
+            "width": 243,
+            "clientWidth": 243,
+            "scrollWidth": 243,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "p-5 py-md-10 px-md-12",
+            "left": 21,
+            "right": 284,
+            "width": 263,
+            "clientWidth": 263,
+            "scrollWidth": 263,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 297,
+            "width": 289,
+            "clientWidth": 289,
+            "scrollWidth": 289,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "1152px",
+            "position": "static"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 297,
+            "width": 289,
+            "clientWidth": 289,
+            "scrollWidth": 289,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "cls": "",
+            "left": 0,
+            "right": 305,
+            "width": 305,
+            "clientWidth": 305,
+            "scrollWidth": 305,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          }
+        ],
+        "bodyChildren": [
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 297,
+            "width": 289,
+            "clientWidth": 289,
+            "scrollWidth": 289,
+            "overflowX": "visible",
+            "display": "block",
+            "minWidth": "0px"
+          },
+          {
+            "tag": "BLAZOR-FOCUS-ON-NAVIGATE",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 8,
+            "width": 0,
+            "clientWidth": 0,
+            "scrollWidth": 0,
+            "overflowX": "visible",
+            "display": "inline",
+            "minWidth": "0px"
+          },
+          {
+            "tag": "SCRIPT",
+            "id": "",
+            "cls": "",
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "clientWidth": 0,
+            "scrollWidth": 0,
+            "overflowX": "visible",
+            "display": "none",
+            "minWidth": "0px"
+          }
+        ],
+        "overflow": [
+          {
+            "tag": "LI",
+            "id": "f5e381a33",
+            "cls": "item current ",
+            "aria": null,
+            "right": 847,
+            "left": 723,
+            "width": 124,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "current",
+            "aria": null,
+            "right": 847,
+            "left": 723,
+            "width": 124,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 840,
+            "left": 730,
+            "width": 110,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "",
+            "cls": "separator",
+            "aria": null,
+            "right": 723,
+            "left": 703,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "I",
+            "id": "f204cee5d",
+            "cls": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+            "aria": null,
+            "right": 723,
+            "left": 703,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f68f75a12",
+            "cls": "item ",
+            "aria": null,
+            "right": 703,
+            "left": 575,
+            "width": 128,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "aria": null,
+            "right": 703,
+            "left": 575,
+            "width": 128,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 696,
+            "left": 582,
+            "width": 114,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "",
+            "cls": "separator",
+            "aria": null,
+            "right": 575,
+            "left": 555,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "I",
+            "id": "f1715e3dd",
+            "cls": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+            "aria": null,
+            "right": 575,
+            "left": 555,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f5399e300",
+            "cls": "item ",
+            "aria": null,
+            "right": 555,
+            "left": 418,
+            "width": 137,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "aria": null,
+            "right": 555,
+            "left": 418,
+            "width": 137,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 548,
+            "left": 425,
+            "width": 123,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "",
+            "cls": "separator",
+            "aria": null,
+            "right": 418,
+            "left": 398,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "I",
+            "id": "f4718cefc",
+            "cls": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+            "aria": null,
+            "right": 418,
+            "left": 398,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f7bcc5065",
+            "cls": "item ",
+            "aria": null,
+            "right": 398,
+            "left": 284,
+            "width": 114,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "aria": null,
+            "right": 398,
+            "left": 284,
+            "width": 114,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 391,
+            "left": 291,
+            "width": 100,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f945cd77",
+            "cls": "item current ",
+            "aria": null,
+            "right": 348,
+            "left": 278,
+            "width": 70,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "current",
+            "aria": null,
+            "right": 348,
+            "left": 278,
+            "width": 70,
+            "overflowX": "hidden"
+          }
+        ]
+      }
+    },
+    {
+      "name": "long hierarchy stays inside root horizontal scrollport at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 305,
+        "body": 289,
+        "listWidth": 219,
+        "listScrollWidth": 810,
+        "currentTag": "LI",
+        "currentCount": 1,
+        "navRect": {
+          "left": 42.796875,
+          "right": 262.203125,
+          "width": 219.40625,
+          "clientWidth": 219,
+          "scrollWidth": 219,
+          "overflowX": "visible",
+          "overflowY": "visible"
+        },
+        "ancestors": [
+          {
+            "tag": "NAV",
+            "id": "f2aabe32f",
+            "cls": "bui-breadcrumb ",
+            "left": 43,
+            "right": 262,
+            "width": 219,
+            "clientWidth": 219,
+            "scrollWidth": 219,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "100%",
+            "position": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "",
+            "left": 43,
+            "right": 262,
+            "width": 219,
+            "clientWidth": 219,
+            "scrollWidth": 219,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "544px",
+            "position": "static"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "cls": "p-6 rounded-5 shadow-3",
+            "left": 31,
+            "right": 274,
+            "width": 243,
+            "clientWidth": 243,
+            "scrollWidth": 243,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "w-100 m-auto",
+            "left": 31,
+            "right": 274,
+            "width": 243,
+            "clientWidth": 243,
+            "scrollWidth": 243,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "p-5 py-md-10 px-md-12",
+            "left": 21,
+            "right": 284,
+            "width": 263,
+            "clientWidth": 263,
+            "scrollWidth": 263,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 297,
+            "width": 289,
+            "clientWidth": 289,
+            "scrollWidth": 289,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "1152px",
+            "position": "static"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 297,
+            "width": 289,
+            "clientWidth": 289,
+            "scrollWidth": 289,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          },
+          {
+            "tag": "HTML",
+            "id": "",
+            "cls": "",
+            "left": 0,
+            "right": 305,
+            "width": 305,
+            "clientWidth": 305,
+            "scrollWidth": 305,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "display": "block",
+            "minWidth": "0px",
+            "maxWidth": "none",
+            "position": "static"
+          }
+        ],
+        "bodyChildren": [
+          {
+            "tag": "MAIN",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 297,
+            "width": 289,
+            "clientWidth": 289,
+            "scrollWidth": 289,
+            "overflowX": "visible",
+            "display": "block",
+            "minWidth": "0px"
+          },
+          {
+            "tag": "BLAZOR-FOCUS-ON-NAVIGATE",
+            "id": "",
+            "cls": "",
+            "left": 8,
+            "right": 8,
+            "width": 0,
+            "clientWidth": 0,
+            "scrollWidth": 0,
+            "overflowX": "visible",
+            "display": "inline",
+            "minWidth": "0px"
+          },
+          {
+            "tag": "SCRIPT",
+            "id": "",
+            "cls": "",
+            "left": 0,
+            "right": 0,
+            "width": 0,
+            "clientWidth": 0,
+            "scrollWidth": 0,
+            "overflowX": "visible",
+            "display": "none",
+            "minWidth": "0px"
+          }
+        ],
+        "overflow": [
+          {
+            "tag": "LI",
+            "id": "f5e381a33",
+            "cls": "item current ",
+            "aria": null,
+            "right": 847,
+            "left": 723,
+            "width": 124,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "current",
+            "aria": null,
+            "right": 847,
+            "left": 723,
+            "width": 124,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 840,
+            "left": 730,
+            "width": 110,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "",
+            "cls": "separator",
+            "aria": null,
+            "right": 723,
+            "left": 703,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "I",
+            "id": "f204cee5d",
+            "cls": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+            "aria": null,
+            "right": 723,
+            "left": 703,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f68f75a12",
+            "cls": "item ",
+            "aria": null,
+            "right": 703,
+            "left": 575,
+            "width": 128,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "aria": null,
+            "right": 703,
+            "left": 575,
+            "width": 128,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 696,
+            "left": 582,
+            "width": 114,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "",
+            "cls": "separator",
+            "aria": null,
+            "right": 575,
+            "left": 555,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "I",
+            "id": "f1715e3dd",
+            "cls": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+            "aria": null,
+            "right": 575,
+            "left": 555,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f5399e300",
+            "cls": "item ",
+            "aria": null,
+            "right": 555,
+            "left": 418,
+            "width": 137,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "aria": null,
+            "right": 555,
+            "left": 418,
+            "width": 137,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 548,
+            "left": 425,
+            "width": 123,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "",
+            "cls": "separator",
+            "aria": null,
+            "right": 418,
+            "left": 398,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "I",
+            "id": "f4718cefc",
+            "cls": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+            "aria": null,
+            "right": 418,
+            "left": 398,
+            "width": 20,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f7bcc5065",
+            "cls": "item ",
+            "aria": null,
+            "right": 398,
+            "left": 284,
+            "width": 114,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "cls": "",
+            "aria": null,
+            "right": 398,
+            "left": 284,
+            "width": 114,
+            "overflowX": "hidden"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "title",
+            "aria": null,
+            "right": 391,
+            "left": 291,
+            "width": 100,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "LI",
+            "id": "f945cd77",
+            "cls": "item current ",
+            "aria": null,
+            "right": 348,
+            "left": 278,
+            "width": 70,
+            "overflowX": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "current",
+            "aria": null,
+            "right": 348,
+            "left": 278,
+            "width": 70,
+            "overflowX": "hidden"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reduced-motion suppresses ancestor link transition",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "native Windows High Contrast exposes forced-colors to Edge",
+      "pass": true,
+      "detail": {
+        "mediaActive": true,
+        "separatorHidden": "true",
+        "current": true,
+        "linkAdjust": "auto",
+        "outlineColor": "rgb(28, 94, 117)",
+        "outlineWidth": "3px"
+      }
+    },
+    {
+      "name": "Chromium AX tree maps the current breadcrumb item to a list item",
+      "pass": true,
+      "detail": {
+        "pageAx": [
+          {
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "namedCurrent": [
+          {
+            "role": "StaticText",
+            "name": "Order 42",
+            "properties": []
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Order 42",
+            "properties": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chromium AX tree preserves the non-link current item and its accessible title",
+      "pass": true,
+      "detail": {
+        "pageAx": [
+          {
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "namedCurrent": [
+          {
+            "role": "StaticText",
+            "name": "Order 42"
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Order 42"
+          }
+        ],
+        "ariaCurrentDom": "page",
+        "chromiumCurrentProperty": false
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes named ancestor links",
+      "pass": true,
+      "detail": [
+        "Home",
+        "Projects",
+        "Orders",
+        "Home",
+        "Projects",
+        "Home",
+        "Projects",
+        "Home",
+        "Projects",
+        "Home",
+        "Projects",
+        "Home",
+        "Business applications",
+        "Project portfolio",
+        "Regional operations",
+        "Delivery schedules",
+        "خانه",
+        "پروژه‌ها",
+        "عملیات منطقه‌ای"
+      ]
+    },
+    {
+      "name": "no uncaught browser exceptions, console errors or failed network responses",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "axCurrentPage": 1
+}

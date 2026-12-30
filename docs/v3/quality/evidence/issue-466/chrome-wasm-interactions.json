@@ -1,0 +1,248 @@
+{
+  "browser": "Chrome headless CDP",
+  "renderer": "Blazor WebAssembly",
+  "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+  "tests": [
+    {
+      "name": "named nav and disclosure present",
+      "passed": true,
+      "detail": {
+        "nav": {
+          "groups": [
+            {
+              "id": "f4a14be8e",
+              "text": "Components",
+              "controls": "f4a14be8e-submenu",
+              "expanded": "true"
+            },
+            {
+              "id": "f6c0ab032",
+              "text": "Advanced",
+              "controls": "f6c0ab032-submenu",
+              "expanded": "true"
+            }
+          ],
+          "rtl": true
+        },
+        "top": {
+          "id": "f4a14be8e",
+          "text": "Components",
+          "controls": "f4a14be8e-submenu",
+          "expanded": "true"
+        }
+      }
+    },
+    {
+      "name": "Space toggles expanded group closed",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "active": "f4a14be8e",
+        "hidden": true,
+        "parentExpanded": "false"
+      }
+    },
+    {
+      "name": "Space toggles group open",
+      "passed": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false
+      }
+    },
+    {
+      "name": "Space closes nested group",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "hidden": true
+      }
+    },
+    {
+      "name": "Space opens nested group",
+      "passed": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false
+      }
+    },
+    {
+      "name": "Escape closes nearest nested group and restores focus",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "active": "f6c0ab032",
+        "hidden": true,
+        "parentExpanded": "true"
+      }
+    },
+    {
+      "name": "subsequent Escape closes parent and restores focus",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "active": "f4a14be8e",
+        "hidden": true,
+        "parentExpanded": "false"
+      }
+    },
+    {
+      "name": "route link and disclosure are sibling controls",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "disclosure IDREFs resolve",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "no duplicate IDs",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "RTL specimen exists",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "native sequential focus order follows semantic DOM order",
+      "passed": true,
+      "detail": {
+        "ordered": true,
+        "toggleTabIndex": 0,
+        "firstTabIndex": 0,
+        "toggleTag": "BUTTON",
+        "firstTag": "A"
+      }
+    },
+    {
+      "name": "Enter activates native disclosure button",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "hidden": true
+      }
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "navs": [
+          {
+            "label": "Primary application navigation",
+            "clientWidth": 268,
+            "scrollWidth": 268,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Project navigation",
+            "clientWidth": 268,
+            "scrollWidth": 268,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Compact application navigation",
+            "clientWidth": 52,
+            "scrollWidth": 52,
+            "overflowX": "visible"
+          },
+          {
+            "label": "پیمایش اصلی",
+            "clientWidth": 268,
+            "scrollWidth": 268,
+            "overflowX": "visible"
+          }
+        ]
+      }
+    },
+    {
+      "name": "390px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "navs": [
+          {
+            "label": "Primary application navigation",
+            "clientWidth": 338,
+            "scrollWidth": 338,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Project navigation",
+            "clientWidth": 338,
+            "scrollWidth": 338,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Compact application navigation",
+            "clientWidth": 52,
+            "scrollWidth": 52,
+            "overflowX": "visible"
+          },
+          {
+            "label": "پیمایش اصلی",
+            "clientWidth": 338,
+            "scrollWidth": 338,
+            "overflowX": "visible"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Drawer owns named modal and contains named NavList",
+      "passed": true,
+      "detail": {
+        "exists": true,
+        "modal": "true",
+        "nav": "Drawer navigation",
+        "active": "drawer-nav-stay-open"
+      }
+    },
+    {
+      "name": "Drawer initial focus enters NavList",
+      "passed": true,
+      "detail": "drawer-nav-stay-open"
+    },
+    {
+      "name": "AutoCloseDrawer false leaves Drawer open",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "AutoCloseDrawer default starts Drawer close transition",
+      "passed": true,
+      "detail": {
+        "dialog": true,
+        "active": "drawer-nav-auto-close",
+        "hash": "#drawer-nav-auto-close",
+        "drawerClass": "bui-drawer end hiding ",
+        "wrapper": "Choose a destination from the application navigation.\n\nNavigation\n\nThe Drawer owns modal focus and d",
+        "events": [],
+        "animation": {
+          "name": "fade-out, slide-out-right",
+          "duration": "0.25s",
+          "playState": "running",
+          "active": [
+            {
+              "state": "finished",
+              "currentTime": 766.6360000000001
+            },
+            {
+              "state": "finished",
+              "currentTime": 766.6360000000001
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}

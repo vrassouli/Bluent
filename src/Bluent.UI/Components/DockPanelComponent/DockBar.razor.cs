@@ -11,6 +11,7 @@ public partial class DockBar
     [Parameter] public bool RotateItems { get; set; }
     [Inject] private IDockService DockService { get; set; } = default!;
 
+    private bool _disposed;
     private List<DockPanel> Panels => DockService.GetRegisteredPanels(DockName);
     private DockPanel? ActivePanel => DockService.GetActivePanel(DockName);
 
@@ -27,15 +28,15 @@ public partial class DockBar
 
     public override ValueTask DisposeAsync()
     {
+        _disposed = true;
         DockService.PanelActivated -= OnPanelActivated;
         DockService.PanelDeactivated -= OnPanelDeactivated;
         DockService.PanelRegistered -= OnDockPanelRegistered;
         DockService.PanelUnregistered -= OnDockPanelUnregistered;
-        DockService.PanelDockModeChanged += OnPanelDockModeChanged;
+        DockService.PanelDockModeChanged -= OnPanelDockModeChanged;
 
         return base.DisposeAsync();
     }
-
 
     public override IEnumerable<string> GetClasses()
     {
@@ -48,53 +49,34 @@ public partial class DockBar
             yield return "vertical";
     }
 
-    private void OnPanelDeactivated(object? sender, DockAreaUpdateEventArgs e)
-    {
-        if (e.DockName == DockName)
-        {
-            StateHasChanged();
-        }
-    }
+    private void OnPanelDeactivated(object? sender, DockAreaUpdateEventArgs e) => RequestRender(e);
+    private void OnPanelActivated(object? sender, DockAreaUpdateEventArgs e) => RequestRender(e);
+    private void OnDockPanelUnregistered(object? sender, DockAreaUpdateEventArgs e) => RequestRender(e);
+    private void OnDockPanelRegistered(object? sender, DockAreaUpdateEventArgs e) => RequestRender(e);
+    private void OnPanelDockModeChanged(object? sender, DockAreaUpdateEventArgs e) => RequestRender(e);
 
-    private void OnPanelActivated(object? sender, DockAreaUpdateEventArgs e)
+    private void RequestRender(DockAreaUpdateEventArgs e)
     {
-        if (e.DockName == DockName)
-        {
-            StateHasChanged();
-        }
-    }
+        if (_disposed || !string.Equals(e.DockName, DockName, StringComparison.Ordinal))
+            return;
 
-    private void OnDockPanelUnregistered(object? sender, DockAreaUpdateEventArgs e)
-    {
-        if (e.DockName == DockName)
+        _ = InvokeAsync(() =>
         {
-            StateHasChanged();
-        }
-    }
-
-    private void OnDockPanelRegistered(object? sender, DockAreaUpdateEventArgs e)
-    {
-        if (e.DockName == DockName)
-        {
-            StateHasChanged();
-        }
-    }
-
-    private void OnPanelDockModeChanged(object? sender, DockAreaUpdateEventArgs e)
-    {
-        if (e.DockName == DockName)
-        {
-            StateHasChanged();
-        }
+            if (!_disposed)
+                StateHasChanged();
+        });
     }
 
     private void TogglePanel(DockPanel panel)
     {
-        if (ActivePanel == panel)
+        if (_disposed)
+            return;
+
+        if (ReferenceEquals(ActivePanel, panel))
             DockService.DeactivatePanel(panel);
         else
             DockService.ActivatePanel(panel);
     }
-    
-    private bool IsActive(DockPanel panel) => ActivePanel == panel;
+
+    private bool IsActive(DockPanel panel) => ReferenceEquals(ActivePanel, panel);
 }

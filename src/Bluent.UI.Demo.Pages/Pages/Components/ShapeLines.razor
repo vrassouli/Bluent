@@ -1,0 +1,30 @@
+@page "/components/shape-lines"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Diagrams.Components
+
+<PageTitle>Line | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Line" Purpose="An SVG line primitive with caller-owned endpoints and presentation. The DrawingCanvas parent provides its required cascading context and interactive SVG host." Package="Bluent.UI.Diagrams" Namespace="Bluent.UI.Diagrams.Components" ApiSummary="X1, Y1, X2 and Y2 are required. Fill, Stroke and nullable StrokeWidth are optional. DrawingCanvas is a required cascading parameter." SourcePath="ShapeLines.razor" Notes="Line is a non-input geometry primitive. The consumer owns endpoint editing and the DrawingCanvas supplies cascading context." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <section class="p-4 p-md-6 rounded-4 shadow-2 mt-5">
+        <h2 class="h5">Live line endpoints</h2>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><label class="form-label" for="line-x1">Start X</label><input id="line-x1" class="form-control" type="number" step="any" @bind="_x1" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="line-y1">Start Y</label><input id="line-y1" class="form-control" type="number" step="any" @bind="_y1" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="line-x2">End X</label><input id="line-x2" class="form-control" type="number" step="any" @bind="_x2" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-3"><label class="form-label" for="line-y2">End Y</label><input id="line-y2" class="form-control" type="number" step="any" @bind="_y2" @bind:event="oninput" /></div>
+            <div class="col-6 col-md-4"><label class="form-label" for="line-fill">Fill</label><input id="line-fill" class="form-control form-control-color" type="color" @bind="_fill" /></div>
+            <div class="col-6 col-md-4"><label class="form-label" for="line-stroke">Stroke</label><input id="line-stroke" class="form-control form-control-color" type="color" @bind="_stroke" /></div>
+            <div class="col-6 col-md-4"><label class="form-label" for="line-width">Stroke width</label><input id="line-width" class="form-control" type="number" min="0" step="0.5" @bind="_strokeWidth" @bind:event="oninput" /></div>
+        </div>
+        <DrawingCanvas Class="component-shape-canvas" Style="height: 300px;" Selection="Bluent.Core.SelectionMode.Single" aria-label="Line primitive preview">
+            <Line X1="@_x1" Y1="@_y1" X2="@_x2" Y2="@_y2" Fill="@_fill" Stroke="@_stroke" StrokeWidth="@_strokeWidth" />
+        </DrawingCanvas>
+        <p class="small text-muted mt-3 mb-0" role="status" aria-live="polite">Line from (@_x1, @_y1) to (@_x2, @_y2).</p>
+    </section>
+    <p class="small text-muted mt-4">Line is a non-input geometry primitive. The consumer owns endpoint editing, validation and persistence; this component renders the supplied coordinates and style.</p>
+</div></div>
+@code {
+    private double _x1 = 36, _y1 = 38, _x2 = 260, _y2 = 190;
+    private double _strokeWidth = 4;
+    private string _stroke = "#616161"; private string _fill = "none";
+}

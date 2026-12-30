@@ -1,0 +1,65 @@
+{
+  "issue": 424,
+  "subtask": "M76 Gauge",
+  "capturedAt": "2026-12-23T11:22:15.284Z",
+  "host": "AIDEV01",
+  "os": "Microsoft Windows 11 Pro",
+  "browser": "Microsoft Edge headed",
+  "renderMode": "Production-published InteractiveServer",
+  "nvdaVersion": "2026.3.2",
+  "checksPassed": 6,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "name": "production InteractiveServer exposes named Gauge meter before NVDA",
+      "passed": true
+    },
+    {
+      "name": "actual NVDA Speech Viewer and debug speech channel produced utterances",
+      "passed": true
+    },
+    {
+      "name": "browser accessibility tree exposes Gauge as named non-focusable meter",
+      "passed": true
+    },
+    {
+      "name": "NVDA Browse Mode speaks Gauge accessible name and current value",
+      "passed": true
+    },
+    {
+      "name": "native Enter on Increment button updates live Gauge and ARIA to 52",
+      "passed": true
+    },
+    {
+      "name": "NVDA speaks updated Gauge value after rereading page",
+      "passed": true
+    }
+  ],
+  "meter": {
+    "Name": "Server CPU utilization",
+    "ControlType": "ControlType.ProgressBar",
+    "LocalizedControlType": "meter",
+    "IsKeyboardFocusable": false,
+    "ClassName": " ",
+    "AutomationId": "gauge-server-meter"
+  },
+  "initial": {
+    "name": "Server CPU utilization",
+    "role": "meter",
+    "min": "0",
+    "max": "100",
+    "value": "42",
+    "text": "42 percent",
+    "svgHidden": "true"
+  },
+  "updated": {
+    "value": "52",
+    "text": "52 percent",
+    "body": "52",
+    "svgHidden": "true"
+  },
+  "speechEvidence": "nvda-edge-nvda-gauge-speech.txt",
+  "uiaEvidence": "nvda-edge-nvda-gauge-uia.json",
+  "visualEvidence": "nvda-edge-nvda-gauge.png",
+  "notes": "Fresh native NVDA 2026.3.2 run. Speech output announced the accessible name and values 42 and 52. The browser/UIA localized control type is meter and is not keyboard-focusable. The Speech Viewer utterance string itself says progress bar, which is NVDA wording; the UIA LocalizedControlType is meter."
+}

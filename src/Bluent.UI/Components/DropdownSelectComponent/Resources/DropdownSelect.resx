@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -119,5 +119,11 @@
   </resheader>
   <data name="Select..." xml:space="preserve">
     <value>Select...</value>
+  </data>
+  <data name="ClearSelectedValue" xml:space="preserve">
+    <value>Clear selected value: {0}</value>
+  </data>
+  <data name="OpenSelectionList" xml:space="preserve">
+    <value>Open selection list</value>
   </data>
 </root>

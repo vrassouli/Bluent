@@ -1,0 +1,1094 @@
+{
+  "issue": 421,
+  "mode": "local GitHub Pages static-host simulation",
+  "browser": "Chrome/159.0.8154.112",
+  "origin": "http://127.0.0.1:61974/Bluent",
+  "publishRoot": "/tmp/bluent-issue421-wasm-publish/wwwroot",
+  "basePath": "/Bluent/",
+  "generatedAt": "2026-12-21T17:52:27.859Z",
+  "checksPassed": 6,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "name": "published base path is /Bluent/",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "GitHub Pages fallback is byte-identical to index.html",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "direct /components/accordion-panels boots from 404.html",
+      "pass": true,
+      "detail": {
+        "ready": "complete",
+        "title": "AccordionPanel | Bluent",
+        "heading": "AccordionPanel",
+        "base": "/Bluent/",
+        "url": "/Bluent/components/accordion-panels",
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/accordion-panels boots from 404.html",
+      "pass": true,
+      "detail": {
+        "ready": "complete",
+        "title": "AccordionPanel | Bluent",
+        "heading": "AccordionPanel",
+        "base": "/Bluent/",
+        "url": "/Bluent/components/accordion-panels",
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "each deep-link navigation and refresh used the Pages 404 fallback",
+      "pass": true,
+      "detail": {
+        "expected": [
+          {
+            "path": "/Bluent/components/accordion-panels",
+            "method": "GET",
+            "served": "404.html"
+          },
+          {
+            "path": "/Bluent/components/accordion-panels",
+            "method": "GET",
+            "served": "404.html"
+          }
+        ],
+        "actual": 2
+      }
+    },
+    {
+      "name": "no non-document asset/network HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "fallbacks": [
+    {
+      "path": "/Bluent/components/accordion-panels",
+      "method": "GET",
+      "served": "404.html"
+    },
+    {
+      "path": "/Bluent/components/accordion-panels",
+      "method": "GET",
+      "served": "404.html"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:61974/Bluent/components/accordion-panels",
+      "status": 404,
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/bluent.ui.components.min.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/css/app.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/Bluent.UI.Demo.styles.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Demo.Pages/demo.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/manifest.webmanifest",
+      "status": 200,
+      "type": "Manifest"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.w6usalp32i.bundle.scp.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/blazor.webassembly.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/favicon.png",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/icon-192.png",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.native.3bptkeu1pi.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.native.6ilbvndvcf.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.runtime.v2rwe8u38b.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.InteropServices.JavaScript.vs9238bmr6.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.CoreLib.ej67osmw7j.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Humanizer.wgyg55obep.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.bn0d5qxtbo.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Blazored.LocalStorage.12n6dz54qr.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.Forms.8ru78038l2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.Web.momx5ovm4n.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.WebAssembly.fk2i9f4y6l.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.WebUtilities.e42icwhewr.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Configuration.2ylx7mrai6.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Configuration.Abstractions.c334bt6td2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Configuration.Json.31nnq7pt8d.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.DependencyInjection.x6aqbw6u8g.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.0dxho30r6w.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Localization.2eft07pgn5.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Localization.Abstractions.3hkhztbqb0.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Logging.9jtare97ii.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Logging.Abstractions.qpry5653aj.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Options.z2ic05rj6m.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Primitives.hrsbgilxij.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Validation.9r8yxd6ahp.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.JSInterop.0wfo8u82ii.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.JSInterop.WebAssembly.78trgg8fyr.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Newtonsoft.Json.qkbufwhni2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/NUglify.obl0s3n6hg.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.CSharp.j5w78t2bev.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.Concurrent.37r3og6v0c.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.Immutable.4giqr71g3i.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.NonGeneric.7fim252hoa.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.Specialized.ud24utnys2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.rsqo4ywxew.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.Annotations.45fxlpqc96.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.Primitives.4lts9c99lo.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.TypeConverter.36ji3mjbl3.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.xtf0ti4w6y.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Console.1yq4jy1g85.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Data.Common.tecml2d7hi.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Diagnostics.DiagnosticSource.9nfpt2j04z.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Drawing.Primitives.7zv7iin0j1.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Drawing.n1ah0208hv.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Diagnostics.TraceSource.lo0j1xahn5.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.IO.FileSystem.ovfal5ogaj.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.IO.Pipelines.mpr9yuumcl.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Linq.Expressions.k2cgylpdl5.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Linq.Queryable.359rfaqnao.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Linq.v9c8xbg89x.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Memory.h9gjvxz2sx.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Net.Http.w646grqdcx.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Net.Primitives.nec1rlekxe.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ObjectModel.vw3j76uj79.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.Uri.t3wakv1uro.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.Xml.Linq.m92jqgm176.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.Xml.z2xstdmxme.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Reflection.Emit.ILGeneration.60d8twkm3x.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Reflection.Emit.Lightweight.o1rq3aaof1.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Reflection.Primitives.n4vvjn3p23.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.InteropServices.zvriv02ffz.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.Numerics.r7iytws2xz.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.Serialization.Formatters.g00hn651uq.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.Serialization.Primitives.ghq0hn8azm.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.fvi1khe8we.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Security.Cryptography.Algorithms.rymrfin4wq.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Security.Cryptography.Primitives.ibz20nv0lm.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.Encoding.Extensions.mo66izveyc.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Security.Cryptography.6kbn1p7rzc.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.Encodings.Web.8ssk9hkw1x.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.Json.fbeaqn2yp8.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.RegularExpressions.qqusalabe0.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Threading.se738bws6h.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.Linq.6wuwtpojma.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.ReaderWriter.qzgpers8rz.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.XDocument.lvyqsch0cm.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.XmlSerializer.y6ec2cbgi0.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.bzv2fdl90t.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.Core.w40668yumt.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Charts.dir4jwogp9.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Demo.Pages.x3k9xy1d93.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Diagrams.t3614uzmem.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.2ojidjv7ac.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Demo.tmflvxpv1r.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Utilities.ex22byxd8r.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/icudt_EFIGS.tptq2av103.dat",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/bluent.ui.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/components/accordion-panels",
+      "status": 404,
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/bluent.ui.components.min.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/css/app.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/Bluent.UI.Demo.styles.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Demo.Pages/demo.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.w6usalp32i.bundle.scp.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/manifest.webmanifest",
+      "status": 200,
+      "type": "Manifest"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/blazor.webassembly.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/icon-192.png",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/favicon.png",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.native.3bptkeu1pi.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.InteropServices.JavaScript.vs9238bmr6.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.CoreLib.ej67osmw7j.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Blazored.LocalStorage.12n6dz54qr.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Humanizer.wgyg55obep.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.bn0d5qxtbo.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.Forms.8ru78038l2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.Web.momx5ovm4n.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.Components.WebAssembly.fk2i9f4y6l.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.AspNetCore.WebUtilities.e42icwhewr.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Configuration.2ylx7mrai6.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Configuration.Abstractions.c334bt6td2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Configuration.Json.31nnq7pt8d.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.DependencyInjection.x6aqbw6u8g.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.native.6ilbvndvcf.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.0dxho30r6w.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Localization.2eft07pgn5.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Localization.Abstractions.3hkhztbqb0.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Logging.9jtare97ii.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/dotnet.runtime.v2rwe8u38b.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Logging.Abstractions.qpry5653aj.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Options.z2ic05rj6m.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Primitives.hrsbgilxij.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.Extensions.Validation.9r8yxd6ahp.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.JSInterop.0wfo8u82ii.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.JSInterop.WebAssembly.78trgg8fyr.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Newtonsoft.Json.qkbufwhni2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/NUglify.obl0s3n6hg.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Microsoft.CSharp.j5w78t2bev.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.Concurrent.37r3og6v0c.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.Immutable.4giqr71g3i.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.NonGeneric.7fim252hoa.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.Specialized.ud24utnys2.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Collections.rsqo4ywxew.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.Annotations.45fxlpqc96.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.Primitives.4lts9c99lo.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.TypeConverter.36ji3mjbl3.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ComponentModel.xtf0ti4w6y.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Console.1yq4jy1g85.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Data.Common.tecml2d7hi.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Diagnostics.DiagnosticSource.9nfpt2j04z.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Diagnostics.TraceSource.lo0j1xahn5.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Drawing.Primitives.7zv7iin0j1.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Drawing.n1ah0208hv.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.IO.FileSystem.ovfal5ogaj.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.IO.Pipelines.mpr9yuumcl.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Linq.Expressions.k2cgylpdl5.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Linq.Queryable.359rfaqnao.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Linq.v9c8xbg89x.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Memory.h9gjvxz2sx.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Net.Http.w646grqdcx.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Net.Primitives.nec1rlekxe.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.ObjectModel.vw3j76uj79.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.Uri.t3wakv1uro.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.Xml.Linq.m92jqgm176.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Private.Xml.z2xstdmxme.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Reflection.Emit.ILGeneration.60d8twkm3x.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Reflection.Emit.Lightweight.o1rq3aaof1.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Reflection.Primitives.n4vvjn3p23.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.InteropServices.zvriv02ffz.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.Numerics.r7iytws2xz.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.Serialization.Formatters.g00hn651uq.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.Serialization.Primitives.ghq0hn8azm.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Runtime.fvi1khe8we.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Security.Cryptography.Algorithms.rymrfin4wq.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Security.Cryptography.Primitives.ibz20nv0lm.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Security.Cryptography.6kbn1p7rzc.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.Encodings.Web.8ssk9hkw1x.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.RegularExpressions.qqusalabe0.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.Encoding.Extensions.mo66izveyc.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Text.Json.fbeaqn2yp8.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Threading.se738bws6h.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.Linq.6wuwtpojma.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.XDocument.lvyqsch0cm.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.ReaderWriter.qzgpers8rz.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.Xml.XmlSerializer.y6ec2cbgi0.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/System.bzv2fdl90t.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.Core.w40668yumt.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Charts.dir4jwogp9.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Demo.Pages.x3k9xy1d93.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Diagrams.t3614uzmem.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.2ojidjv7ac.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Utilities.ex22byxd8r.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/Bluent.UI.Demo.tmflvxpv1r.wasm",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:61974/Bluent/_framework/icudt_EFIGS.tptq2av103.dat",
+      "status": 200,
+      "type": "Fetch"
+    }
+  ],
+  "failures": [],
+  "sourceCommit": "9d58675ffca734af7e8c8f4abde2eca814964472"
+}

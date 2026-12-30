@@ -1,0 +1,205 @@
+{
+    "browserProcessId":  27072,
+    "browserWindow":  "127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft​ Edge",
+    "nvdaProcessId":  57300,
+    "nvdaVersion":  "2026.3.2",
+    "speechViewerWindow":  "NVDA Speech Viewer",
+    "meter":  {
+                  "Name":  "Server CPU utilization",
+                  "ControlType":  "ControlType.ProgressBar",
+                  "LocalizedControlType":  "meter",
+                  "IsKeyboardFocusable":  false,
+                  "ClassName":  " ",
+                  "AutomationId":  "gauge-server-meter"
+              },
+    "nativeKeyboardFocusable":  false,
+    "initialSpeech":  "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading NVDA. Please wait...\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027MateMCP Companion\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027pane\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027about:blank - Microsoft Edge\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027App bar\u0027, \u0027tool bar\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Address and search bar\u0027, \u0027edit\u0027, \u0027collapsed\u0027, \u0027has auto complete\u0027, \u0027Ctrl+\u0027, CharacterModeCommand(True), \u0027L\u0027, CharacterModeCommand(False), CancellableSpeech (still valid), \u0027selected about:blank\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading complete\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027, \u0027heading\u0027, \u0027level 1\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002742 percent\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]",
+    "initialViewerText":  "MateMCP Companion\rpane\rabout:blank - Microsoft Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected about:blank\rLoading complete\r127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft​ Edge  window\rmain landmark    Gauge InteractiveServer compatibility probe  heading    level 1\rheading    level 1  Gauge InteractiveServer compatibility probe\rServer CPU utilization  progress bar    42 percent\rbutton    Increment server value\r42\r42\r42\r42\r42\r42\r42\r42\r",
+    "initialAnnouncedName":  true,
+    "initialAnnouncedValue":  true,
+    "initialAnnouncedMeterRole":  false,
+    "incrementButtonPresent":  true,
+    "incrementButtonFocus":  {
+                                 "Name":  "Increment server value",
+                                 "ControlType":  "ControlType.Button"
+                             },
+    "updatedSpeech":  "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading NVDA. Please wait...\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027MateMCP Companion\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027pane\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027about:blank - Microsoft Edge\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027App bar\u0027, \u0027tool bar\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Address and search bar\u0027, \u0027edit\u0027, \u0027collapsed\u0027, \u0027has auto complete\u0027, \u0027Ctrl+\u0027, CharacterModeCommand(True), \u0027L\u0027, CharacterModeCommand(False), CancellableSpeech (still valid), \u0027selected about:blank\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading complete\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027, \u0027heading\u0027, \u0027level 1\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002742 percent\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002742\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Increment server value\u0027, \u0027button\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752 \u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027heading\u0027, \u0027level 1\u0027, \u0027Gauge InteractiveServer compatibility probe\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027Server CPU utilization\u0027, \u0027progress bar\u0027, \u002752 percent\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u0027button\u0027, \u0027Increment server value\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]\r\nSpeaking [LangChangeCommand (\u0027en_US\u0027), \u002752\u0027]",
+    "updatedViewerText":  "MateMCP Companion\rpane\rabout:blank - Microsoft Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected about:blank\rLoading complete\r127.0.0.1:56722/compatibility/gauge-server - Personal - Microsoft​ Edge  window\rmain landmark    Gauge InteractiveServer compatibility probe  heading    level 1\rheading    level 1  Gauge InteractiveServer compatibility probe\rServer CPU utilization  progress bar    42 percent\rbutton    Increment server value\r42\r42\r42\r42\r42\r42\r42\r42\rIncrement server value  button  \r52 \rheading    level 1  Gauge InteractiveServer compatibility probe\rServer CPU utilization  progress bar    52 percent\rbutton    Increment server value\r52\r52\r52\r52\r52\r52\r52\r52\r",
+    "inventory":  [
+                      {
+                          "Name":  "127.0.0.1:56722/compatibility/gauge-server - Microsoft Edge",
+                          "Type":  "ControlType.Pane",
+                          "LocalizedType":  "region",
+                          "Focusable":  false,
+                          "Class":  "BrowserRootView"
+                      },
+                      {
+                          "Name":  "Minimize",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeWindowsCaptionButton"
+                      },
+                      {
+                          "Name":  "Restore",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeWindowsCaptionButton"
+                      },
+                      {
+                          "Name":  "Close",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeWindowsCaptionButton"
+                      },
+                      {
+                          "Name":  "App bar",
+                          "Type":  "ControlType.ToolBar",
+                          "LocalizedType":  "tool bar",
+                          "Focusable":  false,
+                          "Class":  "EdgeToolbarView"
+                      },
+                      {
+                          "Name":  "Back",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "BackForwardButton"
+                      },
+                      {
+                          "Name":  "Refresh",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "ReloadButton"
+                      },
+                      {
+                          "Name":  "View site information",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "LocationIconView"
+                      },
+                      {
+                          "Name":  "Address and search bar",
+                          "Type":  "ControlType.Edit",
+                          "LocalizedType":  "edit",
+                          "Focusable":  true,
+                          "Class":  "OmniboxViewViews"
+                      },
+                      {
+                          "Name":  "Add this page to favorites (Ctrl+D)",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "StarView"
+                      },
+                      {
+                          "Name":  "Favorites",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "HubToggleToolbarButton"
+                      },
+                      {
+                          "Name":  "Sign in, Personal Profile",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeAvatarToolbarButton"
+                      },
+                      {
+                          "Name":  "Settings and more (Alt+F)",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "BrowserAppMenuButton"
+                      },
+                      {
+                          "Name":  "Chat",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeCopilotToolbarLabelButton"
+                      },
+                      {
+                          "Name":  "For quick access, place your favorites here on the favorites bar.",
+                          "Type":  "ControlType.Text",
+                          "LocalizedType":  "text",
+                          "Focusable":  false,
+                          "Class":  "Label"
+                      },
+                      {
+                          "Name":  "Manage favorites now",
+                          "Type":  "ControlType.Hyperlink",
+                          "LocalizedType":  "link",
+                          "Focusable":  true,
+                          "Class":  "Link"
+                      },
+                      {
+                          "Name":  "Gauge InteractiveServer compatibility probe",
+                          "Type":  "ControlType.Text",
+                          "LocalizedType":  "heading",
+                          "Focusable":  false,
+                          "Class":  ""
+                      },
+                      {
+                          "Name":  "Server CPU utilization",
+                          "Type":  "ControlType.ProgressBar",
+                          "LocalizedType":  "meter",
+                          "Focusable":  false,
+                          "Class":  " "
+                      },
+                      {
+                          "Name":  "Increment server value",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "bui-button "
+                      },
+                      {
+                          "Name":  "42",
+                          "Type":  "ControlType.Text",
+                          "LocalizedType":  "text",
+                          "Focusable":  false,
+                          "Class":  ""
+                      },
+                      {
+                          "Name":  "Tab bar",
+                          "Type":  "ControlType.Tab",
+                          "LocalizedType":  "tab",
+                          "Focusable":  false,
+                          "Class":  "EdgeTabStripRegionView"
+                      },
+                      {
+                          "Name":  "Search tabs",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeTabActionsMenuButton"
+                      },
+                      {
+                          "Name":  "127.0.0.1:56722/compatibility/gauge-server",
+                          "Type":  "ControlType.TabItem",
+                          "LocalizedType":  "tab item",
+                          "Focusable":  true,
+                          "Class":  "EdgeTab"
+                      },
+                      {
+                          "Name":  "Close tab",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeTabCloseButton"
+                      },
+                      {
+                          "Name":  "New Tab",
+                          "Type":  "ControlType.Button",
+                          "LocalizedType":  "button",
+                          "Focusable":  true,
+                          "Class":  "EdgeNewTabButton"
+                      }
+                  ]
+}

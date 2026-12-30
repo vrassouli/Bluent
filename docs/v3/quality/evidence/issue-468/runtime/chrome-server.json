@@ -1,0 +1,12 @@
+{
+  "issue": 468,
+  "capturedAt": "2026-12-11T08:43:46.730Z",
+  "browser": "Chrome",
+  "mode": "Server",
+  "route": "/compatibility/lists-server",
+  "passed": 0,
+  "failed": 0,
+  "checks": [],
+  "errors": [],
+  "fatal": "Error: InteractiveServer circuit did not become ready\n    at poll (file:///Users/vahid/projects/Bluent/scripts/quality/probe_v3_list.mjs:35:9)\n    at async file:///Users/vahid/projects/Bluent/scripts/quality/probe_v3_list.mjs:131:5"
+}

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
@@ -34,8 +34,8 @@
     </ItemGroup>
     
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.7" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.7" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
     </ItemGroup>
     
     <ItemGroup>
@@ -63,6 +63,7 @@
       <_ContentIncludedByDefault Remove="Pages\Components\DataPagers.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Diagrams.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\DialogComponents\SampleDialogContent.razor" />
+      <_ContentIncludedByDefault Remove="Pages\Components\DialogComponents\DialogInitialFocusContent.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Dialogs.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\DrawerComponents\SampleContent.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Drawers.razor" />
@@ -83,9 +84,11 @@
       <_ContentIncludedByDefault Remove="Pages\Components\Radios.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Skeletons.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Spinners.razor" />
+      <_ContentIncludedByDefault Remove="Pages\Components\Spacers.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Stacks.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\SubComponents\TreeViewItemRenderer.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\TabLists.razor" />
+      <_ContentIncludedByDefault Remove="Pages\Components\Tabs.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Tags.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Toasts.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\ToastsComponents\CustomToastComponent.razor" />

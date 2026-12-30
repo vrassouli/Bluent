@@ -1,0 +1,224 @@
+{
+  "issue": 516,
+  "branch": "v3/issue-516-cardfloatingaction",
+  "browser": "Chrome",
+  "mode": "WebAssembly",
+  "route": "/components/card-floating-actions",
+  "base": "http://127.0.0.1:60420",
+  "generatedAt": "2026-12-17T16:53:33.460Z",
+  "checks": [
+    {
+      "name": "Card is the relative positioning context and static composite group",
+      "passed": true,
+      "details": {
+        "cardTag": "DIV",
+        "cardClass": "bui-card w-100",
+        "cardRole": "group",
+        "cardPosition": "relative",
+        "wrapperTag": "DIV",
+        "wrapperRole": null,
+        "wrapperTabIndex": null,
+        "wrapperPosition": "absolute",
+        "top": "4px",
+        "right": "4px",
+        "left": "1084px",
+        "offsetTop": 4,
+        "offsetEnd": 4,
+        "offsetStart": 1084,
+        "buttonTag": "BUTTON",
+        "buttonName": "Pin this card",
+        "buttonTabIndex": null,
+        "buttonDisabled": false,
+        "children": [
+          "card-floating-action ",
+          "card-header text-truncate ",
+          "card-preview ",
+          "card-content ",
+          "card-footer "
+        ]
+      }
+    },
+    {
+      "name": "Floating wrapper is a direct child, absolute, and exactly 4px from top/logical end",
+      "passed": true,
+      "details": {
+        "cardTag": "DIV",
+        "cardClass": "bui-card w-100",
+        "cardRole": "group",
+        "cardPosition": "relative",
+        "wrapperTag": "DIV",
+        "wrapperRole": null,
+        "wrapperTabIndex": null,
+        "wrapperPosition": "absolute",
+        "top": "4px",
+        "right": "4px",
+        "left": "1084px",
+        "offsetTop": 4,
+        "offsetEnd": 4,
+        "offsetStart": 1084,
+        "buttonTag": "BUTTON",
+        "buttonName": "Pin this card",
+        "buttonTabIndex": null,
+        "buttonDisabled": false,
+        "children": [
+          "card-floating-action ",
+          "card-header text-truncate ",
+          "card-preview ",
+          "card-content ",
+          "card-footer "
+        ]
+      }
+    },
+    {
+      "name": "Wrapper adds no independent ARIA role or keyboard tab stop",
+      "passed": true,
+      "details": {
+        "cardTag": "DIV",
+        "cardClass": "bui-card w-100",
+        "cardRole": "group",
+        "cardPosition": "relative",
+        "wrapperTag": "DIV",
+        "wrapperRole": null,
+        "wrapperTabIndex": null,
+        "wrapperPosition": "absolute",
+        "top": "4px",
+        "right": "4px",
+        "left": "1084px",
+        "offsetTop": 4,
+        "offsetEnd": 4,
+        "offsetStart": 1084,
+        "buttonTag": "BUTTON",
+        "buttonName": "Pin this card",
+        "buttonTabIndex": null,
+        "buttonDisabled": false,
+        "children": [
+          "card-floating-action ",
+          "card-header text-truncate ",
+          "card-preview ",
+          "card-content ",
+          "card-footer "
+        ]
+      }
+    },
+    {
+      "name": "Descendant action remains a named native focusable Button",
+      "passed": true,
+      "details": {
+        "cardTag": "DIV",
+        "cardClass": "bui-card w-100",
+        "cardRole": "group",
+        "cardPosition": "relative",
+        "wrapperTag": "DIV",
+        "wrapperRole": null,
+        "wrapperTabIndex": null,
+        "wrapperPosition": "absolute",
+        "top": "4px",
+        "right": "4px",
+        "left": "1084px",
+        "offsetTop": 4,
+        "offsetEnd": 4,
+        "offsetStart": 1084,
+        "buttonTag": "BUTTON",
+        "buttonName": "Pin this card",
+        "buttonTabIndex": null,
+        "buttonDisabled": false,
+        "children": [
+          "card-floating-action ",
+          "card-header text-truncate ",
+          "card-preview ",
+          "card-content ",
+          "card-footer "
+        ]
+      }
+    },
+    {
+      "name": "Pointer activation reaches the descendant Button and updates state",
+      "passed": true,
+      "details": {
+        "pressed": "true",
+        "status": "Card pinned. 1 action(s) activated."
+      }
+    },
+    {
+      "name": "Sequential Tab proceeds to the next native Card action in DOM order",
+      "passed": true,
+      "details": {
+        "target": "open",
+        "tag": "BUTTON",
+        "text": "Open document"
+      }
+    },
+    {
+      "name": "Disabled semantics remain on the native descendant control",
+      "passed": true,
+      "details": {
+        "tag": "BUTTON",
+        "disabled": true,
+        "role": null,
+        "name": "Pin unavailable card"
+      }
+    },
+    {
+      "name": "Horizontal Card also anchors the floating slot to the Card root",
+      "passed": true,
+      "details": {
+        "orientation": "bui-card horizontal w-100",
+        "hasWrapper": true,
+        "offsetTop": 4,
+        "offsetEnd": 4
+      }
+    },
+    {
+      "name": "Persian RTL mirrors the logical inline-end to physical left without changing DOM order",
+      "passed": true,
+      "details": {
+        "direction": "rtl",
+        "top": "4px",
+        "left": "4px",
+        "offsetTop": 4,
+        "offsetStart": 4,
+        "offsetEnd": 1084
+      }
+    },
+    {
+      "name": "320px responsive showcase does not overflow its content container",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "pageWidth": 320,
+        "pageScrollWidth": 320,
+        "cardWidth": 320,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Browser forced-colors and reduced-motion preferences are observed",
+      "passed": true,
+      "details": {
+        "forcedColors": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "Existing composite Cards example keeps floating action as the sole top-corner action",
+      "passed": true,
+      "details": {
+        "found": true,
+        "headerAction": false,
+        "tag": "BUTTON"
+      }
+    }
+  ],
+  "failures": [],
+  "runtimeErrors": [],
+  "networkFailures": [],
+  "evidence": [
+    "01-card-floating-action-desktop.png",
+    "02-card-floating-action-keyboard.png",
+    "03-card-floating-action-rtl.png",
+    "04-card-floating-action-320px.png",
+    "05-card-floating-action-forced-colors-emulation.png",
+    "06-existing-card-header-floating-action-composition.png"
+  ]
+}

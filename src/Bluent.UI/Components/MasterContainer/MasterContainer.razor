@@ -3,7 +3,7 @@
 @namespace Bluent.UI.Components
 
 @inherits BluentComponentBase
-<div class="@GetComponentClass() ">
+<div @attributes="AdditionalAttributes" id="@Id" class="@GetComponentClass()" style="@GetComponentStyle()">
     <div class="master anim-hide-scroll" style="max-width: @(MasterWidth ?? (int)Breakpoint)px;">
         @MasterPanel
     </div>
@@ -16,4 +16,3 @@
         </Drawer>
     </div>
 </div>
-<MediaQuery OnChange="BreakpointChanged" />

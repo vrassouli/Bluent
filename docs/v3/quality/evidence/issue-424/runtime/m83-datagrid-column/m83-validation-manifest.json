@@ -1,0 +1,133 @@
+{
+  "issue": 424,
+  "milestone": "M83 DataGridColumn (#508)",
+  "capturedAt": "2026-12-23T18:32:05.3316174+03:30",
+  "taskBranch": "v3/issue-424-migration-path",
+  "taskHead": "6824f351e33def7f1290bdc6e3df0781ae7a5cf7",
+  "integration": {
+    "issue": 508,
+    "projectStatus": "Done",
+    "pr": 673,
+    "finalPrHead": "5c51fb5633c1a0d76ab8699deaec12d1e76293f7",
+    "mergeCommit": "10c1f1d83c515220d8aab0e1ea3150e62955033f",
+    "mergedAt": "2026-12-15",
+    "exactHeadCI": {
+      "success": 59,
+      "skipped": 3,
+      "failed": 0
+    }
+  },
+  "browserMatrix": {
+    "total": 80,
+    "passed": 80,
+    "failed": 0,
+    "cells": [
+      {
+        "total": 20,
+        "runtime": "WebAssembly",
+        "browser": "Chrome",
+        "passed": 20
+      },
+      {
+        "total": 20,
+        "runtime": "InteractiveServer",
+        "browser": "Chrome",
+        "passed": 20
+      },
+      {
+        "total": 20,
+        "runtime": "WebAssembly",
+        "browser": "Edge",
+        "passed": 20
+      },
+      {
+        "total": 20,
+        "runtime": "InteractiveServer",
+        "browser": "Edge",
+        "passed": 20
+      }
+    ],
+    "reports": [
+      {
+        "file": "chrome-interactiveserver-data-grid.json",
+        "browser": "Chrome",
+        "browserVersion": "Chrome/159.0.8154.58",
+        "runtimeMode": "InteractiveServer",
+        "status": "passed",
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "consoleErrors": 0,
+        "pageExceptions": 0,
+        "sourceUrl": "http://127.0.0.1:52133/components/data-grids"
+      },
+      {
+        "file": "chrome-webassembly-data-grid.json",
+        "browser": "Chrome",
+        "browserVersion": "Chrome/159.0.8154.58",
+        "runtimeMode": "WebAssembly",
+        "status": "passed",
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "consoleErrors": 0,
+        "pageExceptions": 0,
+        "sourceUrl": "http://127.0.0.1:64808/Bluent/components/data-grids"
+      },
+      {
+        "file": "edge-interactiveserver-data-grid.json",
+        "browser": "Edge",
+        "browserVersion": "Edg/159.0.4402.55",
+        "runtimeMode": "InteractiveServer",
+        "status": "passed",
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "consoleErrors": 0,
+        "pageExceptions": 0,
+        "sourceUrl": "http://127.0.0.1:52133/components/data-grids"
+      },
+      {
+        "file": "edge-webassembly-data-grid.json",
+        "browser": "Edge",
+        "browserVersion": "Edg/159.0.4402.55",
+        "runtimeMode": "WebAssembly",
+        "status": "passed",
+        "total": 20,
+        "passed": 20,
+        "failed": 0,
+        "consoleErrors": 0,
+        "pageExceptions": 0,
+        "sourceUrl": "http://127.0.0.1:64808/Bluent/components/data-grids"
+      }
+    ],
+    "files": {
+      "total": 20,
+      "json": 4,
+      "png": 16
+    }
+  },
+  "currentIssue424Validation": {
+    "focusedTestFilter": "DataGridColumnContractTests + DataGridRenderSemanticsTests",
+    "focusedTests": "25/25",
+    "BluentUIReleaseBuild": "0 warnings / 0 errors",
+    "DemoPagesReleaseBuild": "0 warnings / 0 errors",
+    "SCSSBuild": "passed",
+    "fullReleaseBaseline": "Full Release solution build: 0 warnings / 0 errors; full Release tests: 1108/1108, 0 failed, 0 skipped, rerun on current Issue #424 task head."
+  },
+  "sourceAttribution": {
+    "DataGridColumnSourceChangedAfterMerge": false,
+    "DataGridSortDirectionChangedAfterMerge": false,
+    "DataGridSassChangedAfterMerge": false,
+    "laterDataGridCellPointerActiveWorkIssue": 661,
+    "laterDataGridsShowcaseWorkIssue": 421
+  },
+  "designAndAccessibilityLimits": [
+    "Native Windows Contrast Themes not tested.",
+    "Spoken Narrator/NVDA/VoiceOver not tested.",
+    "Browser forced-colors was emulated.",
+    "Three larger Penpot Page 103 boards did not raster-export; editable hierarchy/text was inspected.",
+    "No independent human designer sign-off or pixel-diff certification is claimed.",
+    "No stable 2.x/NuGet release or production deployment is part of #508."
+  ]
+}

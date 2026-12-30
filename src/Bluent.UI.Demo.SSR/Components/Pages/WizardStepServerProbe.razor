@@ -1,0 +1,55 @@
+@page "/compatibility/wizardstep-521-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Components
+
+<div class="p-5" id="wizardstep-521-contract-probe">
+    <h1>WizardStep #521 InteractiveServer contract</h1>
+    <Wizard @bind-CurrentStep="_currentStep"
+            DisplayNavigationButtons="true"
+            LabelNext="Next panel"
+            LabelPrevious="Previous panel"
+            AllowNext="(_currentStep != 1 || !string.IsNullOrWhiteSpace(_requiredValue))"
+            OnNext="ValidateCurrentStepAsync">
+        <WizardStep Title="Panel attributes"
+                    id="wizardstep-521-attributes"
+                    Class="wizardstep-521-consumer-class"
+                    Style="min-width:0"
+                    data-testid="wizardstep-521-panel"
+                    data-owner="consumer">
+            <h2>Inherited attributes</h2>
+            <p>The consumer can supply id, class, style and unmatched data attributes.</p>
+        </WizardStep>
+        <WizardStep Title="Consumer validation">
+            <h2>Application-owned validation</h2>
+            <label for="wizardstep-521-required">Required workspace code</label>
+            <input id="wizardstep-521-required" @bind="_requiredValue" @bind:event="oninput" />
+            <p id="wizardstep-521-validation" role="status" aria-live="polite">@_validationMessage</p>
+        </WizardStep>
+        <WizardStep Title="Deferred content" DeferredLoading="true">
+            <h2>Deferred child fragment</h2>
+            <p id="wizardstep-521-deferred-payload">DEFERRED PAYLOAD READY</p>
+        </WizardStep>
+        <WizardStep Title="Persian RTL">
+            <div id="wizardstep-521-persian" dir="rtl" lang="fa-IR">
+                <h2>جزئیات مرحله</h2>
+                <p>محتوای فارسی در پنل مرحله.</p>
+            </div>
+        </WizardStep>
+    </Wizard>
+    <p id="wizardstep-521-result" role="status" aria-live="polite">@_resultMessage</p>
+</div>
+
+@code {
+    private int _currentStep;
+    private string _requiredValue = string.Empty;
+    private string _validationMessage = "Enter a workspace code to enable Next.";
+    private string _resultMessage = "Ready.";
+
+    private Task ValidateCurrentStepAsync()
+    {
+        _validationMessage = "Consumer validation passed.";
+        _resultMessage = "Navigation accepted by the consumer callback.";
+        return Task.CompletedTask;
+    }
+}

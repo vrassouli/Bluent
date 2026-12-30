@@ -30,8 +30,8 @@ Packages in the Bluent ecosystem should use aligned versions when they are relea
 
 ## Branch and Tag Policy
 
-- `Dev` is the primary integration branch.
-- Focused branches are merged into `Dev` through pull requests.
+- `dev` is the primary integration branch.
+- Focused branches are merged into `dev` through pull requests. During v3 isolation, task PRs target `bluent-v3`; the final GA integration requires explicit approval.
 - A stable release is represented by an annotated tag in the form `vMAJOR.MINOR.PATCH`.
 - A prerelease tag includes the SemVer suffix, for example `v2.0.0-preview.1`.
 - Tags must point to the exact commit used to build published packages.
@@ -77,7 +77,7 @@ preview can be used for a real GitHub Release.
 ## Automated release workflow
 
 `.github/workflows/publish.yml` is the only supported package publication path.
-Publication is manual by design. Pull requests to `Dev` also exercise the
+Publication is manual by design. Pull requests to `dev` also exercise the
 artifact-only path with a synthetic `0.0.0-ci.<run>` version so the workflow
 itself is proven before merge. The workflow's two dispatch modes are:
 
@@ -135,7 +135,7 @@ stored as repository variables.
 ### Prepare
 
 - [ ] Confirm the intended version and release scope.
-- [ ] Ensure approved changes are merged into `Dev`.
+- [ ] Ensure approved changes are merged into `dev`.
 - [ ] Restore tools and dependencies.
 - [ ] Build the solution in Release configuration.
 - [ ] Run all applicable tests.

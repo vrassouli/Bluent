@@ -4,18 +4,23 @@
 
 [![NuGet](https://img.shields.io/nuget/v/Bluent.UI.svg)](https://www.nuget.org/packages/Bluent.UI)
 [![NuGet downloads](https://img.shields.io/nuget/dt/Bluent.UI.svg)](https://www.nuget.org/packages/Bluent.UI)
-[![Demo](https://img.shields.io/badge/live-demo-visit-2563eb)](https://vrassouli.github.io/Bluent/)
+[![Demo](https://img.shields.io/badge/live-demo-visit-2563eb)](https://vrassouli.github.io/Bluent-V3-Demo/)
 [![.NET](https://img.shields.io/badge/.NET-10-512bd4)](https://dotnet.microsoft.com/)
 
 Bluent is a Blazor UI toolkit designed for developers building real-world web applications with a Fluent look and feel. It combines everyday form and navigation components with more advanced building blocks such as charts, diagrams, overlays, dialogs, and desktop-style application patterns.
 
 > Bluent is independently developed and is not affiliated with or endorsed by Microsoft.
 
-## Demo at a glance
+## Bluent 3.0
 
-[![Bluent product landing page in the light theme](https://raw.githubusercontent.com/vrassouli/Bluent/56812a0f324a47df51c50e5030cbe696ea3a3e92/docs/demo/screenshots/landing-light-ltr.jpg)](https://vrassouli.github.io/Bluent/)
+Bluent 3.0 targets .NET 10. Check NuGet for availability of the stable 3.0.0 packages. Before availability, use 2.1.2 or explicitly opt into a v3 prerelease. Do not mix package generations.
 
-The demo combines component references with runnable business workflows such as the [operations dashboard](docs/demo/screenshots/operations-dashboard.jpg). See the [Sprint 2 visual gallery](docs/demo/README.md) for the component showcase and validated dark/RTL presentation. For an end-to-end consumer structure, explore the [OrderDesk production-pattern reference application](docs/examples/reference-application.md).
+- [Interactive v3 demo](https://vrassouli.github.io/Bluent-V3-Demo/)
+- [V3 component documentation](https://github.com/vrassouli/Bluent/tree/bluent-v3/docs/v3)
+- [2.x to 3.x migration guide](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/migration/2x-to-3x.md)
+- [2.1.2 legacy release](https://github.com/vrassouli/Bluent/releases/tag/v2.1.2)
+
+V3 includes refreshed Fluent-inspired components, opt-in design tokens, RTL and localized input behavior, ContextMenu, unified DataGrid virtualization and floating workspace panels. See the migration guide before upgrading an existing application.
 
 ## Why Bluent?
 
@@ -29,6 +34,7 @@ The demo combines component references with runnable business workflows such as 
 
 | Package | Purpose |
 | --- | --- |
+| [Bluent.UI.Core](https://www.nuget.org/packages/Bluent.UI.Core) | Shared abstractions and base functionality |
 | [`Bluent.UI`](https://www.nuget.org/packages/Bluent.UI) | Main component library |
 | [`Bluent.UI.Charts`](https://www.nuget.org/packages/Bluent.UI.Charts) | Chart components |
 | [`Bluent.UI.Diagrams`](https://www.nuget.org/packages/Bluent.UI.Diagrams) | Diagramming components |
@@ -42,23 +48,23 @@ Bluent includes components for common application needs, including:
 - Text, numeric, date, and time input
 - Dropdowns and selection controls
 - Dialogs, message boxes, popovers, and tooltips
-- Navigation, tabs, lists, and menus
+- Navigation, tabs, lists, menus, and context menus
 - Cards, layout, and feedback components
 - File selection
 - Charts
 - Diagramming
-- MDI-style application interfaces
+- MDI-style application interfaces, split panels and floating dock panels
 
-Explore the available components in the [live demo](https://vrassouli.github.io/Bluent/).
+Explore the available components in the [live demo](https://vrassouli.github.io/Bluent-V3-Demo/).
 
 ## Installation
 
-For the complete, source-verified setup and troubleshooting path, see the [Getting Started guide](docs/getting-started/index.md).
+For the complete, source-verified setup and troubleshooting path, see the [v3 documentation](https://github.com/vrassouli/Bluent/tree/bluent-v3/docs/v3) and [migration guide](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/migration/2x-to-3x.md).
 
-Install the main package:
+Install the main package at the stable version when available (all Bluent packages used by an app should share the same version):
 
 ```bash
-dotnet add package Bluent.UI
+dotnet add package Bluent.UI --version 3.0.0
 ```
 
 Import the component and extension namespaces in `_Imports.razor`:
@@ -97,7 +103,7 @@ You can now use Bluent components in your Razor pages.
 </Button>
 ```
 
-For complete examples and component behavior, see the [demo application](https://vrassouli.github.io/Bluent/), the source under [`src/Bluent.UI.Demo.Pages`](src/Bluent.UI.Demo.Pages), and the standalone [OrderDesk reference application](samples/Bluent.OrderDesk/README.md).
+For complete examples and component behavior, see the [demo application](https://vrassouli.github.io/Bluent-V3-Demo/), the source under [`src/Bluent.UI.Demo.Pages`](src/Bluent.UI.Demo.Pages), and the standalone [OrderDesk reference application](samples/Bluent.OrderDesk/README.md).
 
 ## Repository structure
 

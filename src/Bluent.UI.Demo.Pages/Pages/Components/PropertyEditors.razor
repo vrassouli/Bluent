@@ -1,0 +1,409 @@
+@page "/components/property-editors"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.Core
+@using System.ComponentModel
+@using System.Xml.Serialization
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="PropertyEditor"
+                        Purpose="Inspect and edit reflected object properties, nested objects and collections while keeping mutation and persistence ownership with the host."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="All six parameters; both SetPropertyValue and command-factory overloads; Do; add/remove/reorder collection helpers; IPropertyEditorProvider and IPropertyEditorTypeRegistry."
+                        SourcePath="src/Bluent.UI/Components/PropertyEditorComponent/"
+                        Notes="The demo uses a caller-owned model, explicit EditorRootObject and CommandManager. PropertyEditor changes the in-memory object; saving and server validation remain the application's responsibility." />
+
+        <h2 class="h4 mt-5">Object inspection and editing</h2>
+        <p class="text-secondary">Categories are discovered from reflection and DisplayName/Category metadata. Read-only properties remain visible, and complex values are edited recursively.</p>
+        <section class="p-4 rounded-4 shadow-2">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <Button Text="Undo" Icon="@FluentIcons.ArrowUndo" OnClick="Undo" disabled="@(!_commands.CanUndo)" />
+                <Button Text="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="Redo" disabled="@(!_commands.CanRedo)" />
+                <Button Text="Reset sample" OnClick="ResetSample" />
+                <span class="small text-secondary ms-auto" role="status">@_status · @_changeCount edits</span>
+            </div>
+            <PropertyEditor @ref="_apiEditor" id="property-editor-primary" Object="@_model" EditorRootObject="@_demoRootContext" Categorize="true" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
+        </section>
+
+        <h2 class="h4 mt-5">Programmatic API and command helpers</h2>
+        <p class="text-secondary">The buttons exercise both overloads of SetPropertyValue and CreateSetPropertyValueCommand, direct and command-factory collection operations, ReorderCollection and Do. The same CommandManager drives the visible Undo/Redo history above.</p>
+        <section class="p-4 rounded-4 shadow-2">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <Button Text="SetPropertyValue generic" OnClick="ApiSetPropertyValueGeneric" />
+                <Button Text="SetPropertyValue PropertyInfo" OnClick="ApiSetPropertyValueByPropertyInfo" />
+                <Button Text="Create command generic + Do" OnClick="ApiCreateCommandGeneric" />
+                <Button Text="Create command PropertyInfo + Do" OnClick="ApiCreateCommandByPropertyInfo" />
+                <Button Text="AddToCollection" OnClick="ApiAddToCollection" />
+                <Button Text="GetAddToCollectionCommand + Do" OnClick="ApiAddCollectionCommand" />
+                <Button Text="RemoveFromCollection" OnClick="ApiRemoveFromCollection" />
+                <Button Text="GetRemoveFromCollectionCommand + Do" OnClick="ApiRemoveCollectionCommand" />
+                <Button Text="ReorderCollection" OnClick="ApiReorderCollection" />
+                <Button Text="Reset API sample" OnClick="ApiResetSample" />
+            </div>
+            <p class="small text-secondary" role="status">@_apiStatus</p>
+            <PropertyEditor Object="@_model" EditorRootObject="@_demoRootContext" Categorize="false" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
+        </section>
+
+        <h2 class="h4 mt-5">Nested values and collections</h2>
+        <p class="text-secondary">The Review checkpoints collection demonstrates compact, independently collapsible built-in rows with nested editing and item actions. Approvers remains a separate IPropertyEditorProvider example with a fixed-height virtualized summary list, async refresh/error/empty states, cancellation on disposal and a separately editable selected detail. Both built-in and custom collection changes participate in their shared command histories.</p>
+        <section class="p-4 rounded-4 shadow-2">
+            <PropertyEditor Object="@_model" Categorize="false" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
+        </section>
+
+        <h2 class="h4 mt-5">Collapsible complex property groups</h2>
+        <p class="text-secondary">Each complex object starts as an independent compact disclosure. Expand only the group you need; nested complex values follow the same pattern. Create, Clear, nested edits and Undo/Redo share one root command history.</p>
+        <section class="p-4 rounded-4 shadow-2">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <Button id="complex-property-undo" Text="Undo" Icon="@FluentIcons.ArrowUndo" OnClick="UndoComplex" disabled="@(!_complexCommands.CanUndo)" />
+                <Button id="complex-property-redo" Text="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="RedoComplex" disabled="@(!_complexCommands.CanRedo)" />
+                <Button id="complex-property-edit-street" Text="Change nested street" OnClick="ChangeNestedStreet" />
+                <Button id="complex-property-reset" Text="Reset complex sample" OnClick="ResetComplexSample" />
+                <span class="small text-secondary ms-auto property-editor-complex-status" role="status">@_complexStatus</span>
+            </div>
+            <PropertyEditor id="property-editor-complex-groups"
+                            Object="@_complexModel"
+                            Categorize="false"
+                            LabelWidth="170"
+                            CommandManager="@_complexCommands"
+                            PropertyUpdated="HandleComplexPropertyUpdated" @ref="_complexEditor" />
+
+            <section class="p-4 rounded-4 shadow-2 mt-3" dir="rtl" lang="fa-IR">
+                <h3 class="h6">گروه‌های تو‌در‌توی مشخصات</h3>
+                <p class="small text-secondary">هر بخش به‌صورت مستقل باز و بسته می‌شود.</p>
+                <PropertyEditor id="property-editor-complex-rtl" Object="@_complexRtlModel" Categorize="false" LabelWidth="140" />
+            </section></section>
+        <h2 class="h4 mt-5">Null object and empty state</h2>
+        <p class="text-secondary">An absent root object and an object with no browsable properties are different states and should be announced clearly.</p>
+        <section class="p-4 rounded-4 shadow-2 d-grid gap-3">
+            <PropertyEditor Object="@_emptyModel" />
+            <PropertyEditor Object="@_noProperties" />
+        </section>
+
+        <h2 class="h4 mt-5">Persian and RTL</h2>
+        <p class="text-secondary">Logical spacing and the host writing direction are inherited. Property metadata can be localized by the consuming model.</p>
+        <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa-IR">
+            <PropertyEditor Object="@_persianModel" Categorize="true" LabelWidth="130" />
+        </section>
+
+        <h2 class="h4 mt-5">Large collection probe</h2>
+        <p class="text-secondary">Complex nested forms remain non-virtualized because their heights vary. This custom editor virtualizes fixed-height summary rows and opens the full nested editor only for the selected item.</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+            <Button Text="Render 80 approvers" Icon="@FluentIcons.List" OnClick="ShowLargeCollection" disabled="@_showLarge" />
+            <Button Text="Hide large sample" OnClick="HideLargeCollection" disabled="@(!_showLarge)" />
+            <span class="small text-secondary" role="status">@(_showLarge ? "80 approvers available (virtualized)" : "Large sample not rendered")</span>
+        </div>
+        @if (_showLarge)
+        {
+            <section class="p-4 rounded-4 shadow-2">
+                <PropertyEditor Object="@_largeModel" Categorize="false" LabelWidth="140" CommandManager="@_largeCommands" />
+            </section>
+        }
+        <h2 class="h4 mt-5">Consumer usage</h2>
+        <pre class="p-3 rounded-3 bg-body-tertiary"><code>&lt;PropertyEditor Object="@@Model" Categorize="true" LabelWidth="150" CommandManager="@@Commands" PropertyUpdated="HandlePropertyUpdated" /&gt;</code></pre>
+        <p class="small text-secondary">Package: <code>Bluent.UI</code> · Namespace: <code>Bluent.UI.Components</code>. Register custom editor components through <code>IPropertyEditorProvider</code> and allowed derived types through <code>IPropertyEditorTypeRegistry</code> in the consuming application's service container.</p>
+    </div>
+</div>
+
+@code {
+    private readonly CommandManager _commands = new();
+    private PropertyEditorSample _model = PropertyEditorSample.Create();
+    private readonly PropertyEditorRootContext _demoRootContext = new() { DisplayName = "Workflow root - PropertyEditor sample" };
+    private Bluent.UI.Components.PropertyEditor? _apiEditor;
+    private string _apiStatus = "Ready - use the buttons to exercise the public helper API.";
+    private readonly object? _emptyModel = null;
+    private readonly EmptyPropertyEditorSample _noProperties = new();
+    private readonly PersianPropertyEditorSample _persianModel = new();
+    private readonly PropertyEditorSample _largeModel = PropertyEditorSample.CreateLarge();
+    private readonly CommandManager _largeCommands = new();
+    private readonly CommandManager _complexCommands = new();
+    private ComplexPropertyGroupsSample _complexModel = ComplexPropertyGroupsSample.Create();
+    private Bluent.UI.Components.PropertyEditor? _complexEditor;
+    private readonly ComplexRtlSample _complexRtlModel = new();
+    private string _complexStatus = "Ready - expand only the complex sections you need.";
+    private bool _showLarge;
+    private int _changeCount;
+    private string _status = "Ready";
+
+    private Task ApiSetPropertyValueGeneric()
+    {
+        _apiEditor!.SetPropertyValue(_model, "Updated through generic SetPropertyValue<T>", () => _model.Name);
+        _apiStatus = "SetPropertyValue<T> executed through the root editor and shared command history.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiSetPropertyValueByPropertyInfo()
+    {
+        _apiEditor!.SetPropertyValue(_model, "Updated through PropertyInfo", typeof(PropertyEditorSample).GetProperty(nameof(PropertyEditorSample.Name))!);
+        _apiStatus = "SetPropertyValue(object, object?, PropertyInfo[]) executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiCreateCommandGeneric()
+    {
+        if (_apiEditor!.CreateSetPropertyValueCommand(_model, "Created with the generic command factory", () => _model.Name) is { } command)
+            _apiEditor.Do(command);
+        _apiStatus = "CreateSetPropertyValueCommand<T> + Do executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiCreateCommandByPropertyInfo()
+    {
+        var command = _apiEditor!.CreateSetPropertyValueCommand(_model, "Created with the PropertyInfo command factory", typeof(PropertyEditorSample).GetProperty(nameof(PropertyEditorSample.Name))!);
+        _apiEditor.Do(command);
+        _apiStatus = "CreateSetPropertyValueCommand(object, object?, PropertyInfo[]) + Do executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiAddToCollection()
+    {
+        _apiEditor!.AddToCollection(_model.Approvers, CreateApiApprover("Direct add"));
+        _apiStatus = "AddToCollection(object, object) executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiAddCollectionCommand()
+    {
+        _apiEditor!.Do(_apiEditor.GetAddToCollectionCommand(_model.Approvers, CreateApiApprover("Command add")));
+        _apiStatus = "GetAddToCollectionCommand<T> + Do executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiRemoveFromCollection()
+    {
+        if (_model.Approvers.Count > 0)
+            _apiEditor!.RemoveFromCollection(_model.Approvers, _model.Approvers[^1]);
+        _apiStatus = "RemoveFromCollection(object, object?) executed when an item was available.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiRemoveCollectionCommand()
+    {
+        if (_model.Approvers.Count > 0)
+            _apiEditor!.Do(_apiEditor.GetRemoveFromCollectionCommand(_model.Approvers, _model.Approvers[0]));
+        _apiStatus = "GetRemoveFromCollectionCommand<T> + Do executed when an item was available.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiReorderCollection()
+    {
+        if (_model.Approvers.Count > 1)
+            _apiEditor!.ReorderCollection(_model.Approvers, _model.Approvers[0], _model.Approvers.Count - 1);
+        _apiStatus = "ReorderCollection(IEnumerable, object?, int) executed when at least two items were available.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiResetSample()
+    {
+        _model = PropertyEditorSample.Create();
+        _commands.Reset();
+        _apiStatus = "API sample reset.";
+        return Task.CompletedTask;
+    }
+
+    private static PropertyEditorApprover CreateApiApprover(string name) => new()
+    {
+        Name = $"{name} - {DateTime.Now:HH:mm:ss}",
+        Role = "Reviewer",
+        Active = true
+    };
+
+    private Task ChangeNestedStreet()
+    {
+        var property = typeof(ComplexAddress).GetProperty(nameof(ComplexAddress.Street))!;
+        _complexEditor!.SetPropertyValue(_complexModel.ShippingAddress, "88 Market Street", property);
+        _complexStatus = "Nested property changed through the root PropertyEditor command manager.";
+        return Task.CompletedTask;
+    }
+    private Task HandleComplexPropertyUpdated()
+    {
+        _complexStatus = "Unsaved complex-property changes.";
+        return Task.CompletedTask;
+    }
+
+    private Task UndoComplex()
+    {
+        if (_complexCommands.CanUndo)
+            _complexCommands.Undo();
+        _complexStatus = _complexCommands.CanUndo ? "Complex-property changes remain." : "At the beginning of complex-property history.";
+        return Task.CompletedTask;
+    }
+
+    private Task RedoComplex()
+    {
+        if (_complexCommands.CanRedo)
+            _complexCommands.Redo();
+        _complexStatus = "Complex-property history restored.";
+        return Task.CompletedTask;
+    }
+
+    private Task ResetComplexSample()
+    {
+        _complexCommands.Reset();
+        _complexModel = ComplexPropertyGroupsSample.Create();
+        _complexStatus = "Complex-property sample reset.";
+        return Task.CompletedTask;
+    }
+    private Task HandlePropertyUpdated() { _changeCount++; _status = "Unsaved changes"; return Task.CompletedTask; }
+    private Task Undo() { if (_commands.CanUndo) _commands.Undo(); _status = _commands.HasChanges ? "Unsaved changes" : "At save point"; return Task.CompletedTask; }
+    private Task Redo() { if (_commands.CanRedo) _commands.Redo(); _status = _commands.HasChanges ? "Unsaved changes" : "At save point"; return Task.CompletedTask; }
+    private Task ResetSample() { _model = PropertyEditorSample.Create(); _commands.Reset(); _changeCount = 0; _status = "Reset"; return Task.CompletedTask; }
+    private Task ShowLargeCollection() { _showLarge = true; _largeCommands.Reset(); return Task.CompletedTask; }
+    private Task HideLargeCollection() { _showLarge = false; return Task.CompletedTask; }
+
+    private sealed class PropertyEditorSample
+    {
+        [Category("General"), DisplayName("Display name")]
+        public string Name { get; set; } = "Quarterly onboarding";
+        [Category("General"), DisplayName("Description")]
+        public string Description { get; set; } = "Prepare the workspace and confirm each reviewer.";
+        [Category("General"), DisplayName("Root context cascade")]
+        public string RootContextHint { get; set; } = "Resolved by the custom editor from EditorRootObject.";
+        [Category("Metadata"), DisplayName("Polymorphic contact")]
+        public PropertyEditorContact? Contact { get; set; } = new PropertyEditorPersonContact { Name = "Jordan Lee", Phone = "+1 555 0100", Notes = "Select a different registered contact type." };
+        [Category("General"), DisplayName("Enabled")]
+        public bool Enabled { get; set; } = true;
+        [Category("General"), DisplayName("Priority")]
+        public SamplePriority Priority { get; set; } = SamplePriority.High;
+        [Category("Scheduling"), DisplayName("Estimated hours")]
+        public int EstimatedHours { get; set; } = 24;
+        [Category("Scheduling"), DisplayName("Budget")]
+        public decimal Budget { get; set; } = 1250.50m;
+        [Category("Metadata"), DisplayName("Reference"), ReadOnly(true)]
+        public string Reference => "PRJ-2026-0483";
+        [Category("Metadata"), DisplayName("Shipping address")]
+        public SampleAddress? ShippingAddress { get; set; } = new() { Street = "221B Baker Street", City = "London", PostalCode = "NW1 6XE" };
+        [Category("Reviewers"), DisplayName("Review checkpoints")]
+        public List<PropertyEditorReviewCheckpoint> ReviewCheckpoints { get; set; } =
+        [
+            new() { Name = "Confirm access scope", Owner = "Nora Patel", Completed = true },
+            new() { Name = "Validate data mapping", Owner = "Alex Chen", Completed = false },
+            new() { Name = "Review exception handling", Owner = "Sam Rivera", Completed = false },
+            new() { Name = "Check audit trail", Owner = "Mina Park", Completed = false },
+            new() { Name = "Run accessibility review", Owner = "Taylor Brooks", Completed = true },
+            new() { Name = "Approve release notes", Owner = "Jordan Lee", Completed = false }
+        ];
+        [Category("Reviewers"), DisplayName("Approvers")]
+        [XmlArrayItem("Approver", typeof(PropertyEditorApprover))]
+        public List<PropertyEditorApprover> Approvers { get; set; } =
+        [
+            new() { Name = "Nora Patel", Role = "Owner", Active = true },
+            new() { Name = "Alex Chen", Role = "Reviewer", Active = true },
+            new() { Name = "Sam Rivera", Role = "Observer", Active = false }
+        ];
+        public static PropertyEditorSample Create() => new();
+        public static PropertyEditorSample CreateLarge() => new() { Approvers = Enumerable.Range(1, 80).Select(index => new PropertyEditorApprover { Name = $"Reviewer {index:000}", Role = index % 4 == 0 ? "Owner" : "Reviewer", Active = index % 3 != 0 }).ToList() };
+    }
+
+    private sealed class PropertyEditorReviewCheckpoint
+    {
+        public PropertyEditorReviewCheckpoint() { }
+
+        [DisplayName("Checkpoint")]
+        public string Name { get; set; } = "New checkpoint";
+
+        [DisplayName("Owner")]
+        public string Owner { get; set; } = string.Empty;
+
+        [DisplayName("Completed")]
+        public bool Completed { get; set; }
+    }
+    private sealed class SampleAddress
+    {
+        [DisplayName("Street address")] public string Street { get; set; } = string.Empty;
+        public string City { get; set; } = string.Empty;
+        [DisplayName("Postal code")] public string PostalCode { get; set; } = string.Empty;
+    }
+
+
+    private enum SamplePriority { Low, Normal, High, Urgent }
+
+    private sealed class PersianPropertyEditorSample
+    {
+        [DisplayName("نام کاربر"), Category("اطلاعات عمومی")] public string Name { get; set; } = "مریم رضایی";
+        [DisplayName("توضیحات"), Category("اطلاعات عمومی")] public string Description { get; set; } = "مدیریت و بررسی درخواست‌ها";
+        [DisplayName("فعال"), Category("وضعیت")] public bool Enabled { get; set; } = true;
+        [DisplayName("تعداد پیوست‌ها"), Category("وضعیت")] public int AttachmentCount { get; set; } = 3;
+    }
+
+    private sealed class ComplexPropertyGroupsSample
+    {
+        [DisplayName("Shipping address")]
+        public ComplexAddress ShippingAddress { get; set; } = new();
+
+        [DisplayName("Billing profile")]
+        public ComplexBillingProfile BillingProfile { get; set; } = new();
+
+        [DisplayName("Emergency contact")]
+        public ComplexContact? EmergencyContact { get; set; }
+
+        [DisplayName("Audit trail"), ReadOnly(true)]
+        public ComplexAuditTrail AuditTrail { get; set; } = new();
+
+        public static ComplexPropertyGroupsSample Create() => new();
+    }
+
+    private sealed class ComplexAddress
+    {
+        [DisplayName("Street address")] public string Street { get; set; } = "42 Market Street";
+        public string City { get; set; } = "Seattle";
+        public string Region { get; set; } = "Washington";
+        [DisplayName("Postal code")] public string PostalCode { get; set; } = "98101";
+        public string Country { get; set; } = "United States";
+        [DisplayName("Delivery instructions")] public string DeliveryInstructions { get; set; } = "Leave at reception";
+        public ComplexContact Contact { get; set; } = new();
+    }
+
+    private sealed class ComplexBillingProfile
+    {
+        [DisplayName("Billing email")] public string Email { get; set; } = "billing@example.test";
+        [DisplayName("Account number")] public string AccountNumber { get; set; } = "AC-1042";
+        [DisplayName("Purchase order")] public string PurchaseOrder { get; set; } = "PO-2026-1042";
+        [DisplayName("Tax information")] public ComplexTaxInformation TaxInformation { get; set; } = new();
+    }
+
+    private sealed class ComplexTaxInformation
+    {
+        [DisplayName("Tax identifier")] public string TaxIdentifier { get; set; } = "TX-1042";
+        [DisplayName("Tax region")] public string Region { get; set; } = "WA";
+        [DisplayName("Tax category")] public string Category { get; set; } = "Standard";
+        [DisplayName("Exemption reference")] public string ExemptionReference { get; set; } = "Not exempt";
+    }
+
+    private sealed class ComplexContact
+    {
+        public string Name { get; set; } = "Ada Lovelace";
+        public string Phone { get; set; } = "+1 555 0100";
+        public string Email { get; set; } = "ada@example.test";
+    }
+
+    private sealed class ComplexAuditTrail
+    {
+        [DisplayName("Created by")] public string CreatedBy { get; set; } = "workflow-service";
+        [DisplayName("Updated by")] public string UpdatedBy { get; set; } = "audit-service";
+        [DisplayName("Created at")] public DateTime CreatedAt { get; set; } = new(2026, 12, 1, 9, 0, 0, DateTimeKind.Utc);
+        [DisplayName("Audit reference")] public string Reference { get; set; } = "AUD-2026-1042";
+    }
+    private sealed class ComplexRtlSample
+    {
+        [DisplayName("نشانی ارسال")] public ComplexRtlAddress Address { get; set; } = new();
+    }
+
+    private sealed class ComplexRtlAddress
+    {
+        [DisplayName("خیابان")] public string Street { get; set; } = "خیابان ولیعصر";
+        [DisplayName("شهر")] public string City { get; set; } = "تهران";
+        [DisplayName("کد پستی")] public string PostalCode { get; set; } = "۱۵۱۱۷";
+        [DisplayName("اطلاعات تماس")] public ComplexRtlContact Contact { get; set; } = new();
+    }
+
+    private sealed class ComplexRtlContact
+    {
+        [DisplayName("نام تماس")] public string Name { get; set; } = "مریم رضایی";
+        [DisplayName("شماره تماس")] public string Phone { get; set; } = "۰۹۱۲۱۲۳۴۵۶۷";
+    }
+    private sealed class EmptyPropertyEditorSample
+    {
+        [Browsable(false)] public string InternalMarker { get; set; } = "hidden";
+    }
+}

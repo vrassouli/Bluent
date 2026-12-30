@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "route": "http://127.0.0.1:53042/compatibility/tile-layouts-wasm",
+  "mode": "WASM",
+  "browser": "Edge",
+  "initial": {
+    "count": 18,
+    "min": "300px",
+    "gap": "1rem",
+    "direction": "ltr",
+    "frameDirection": "ltr",
+    "rootClass": "bui-tile-layout tile-layout-wasm-grid",
+    "rootRole": null,
+    "tabIndex": null
+  },
+  "configured": {
+    "width": "360px",
+    "gap": "24px",
+    "columns": "505px 505px",
+    "children": 48
+  },
+  "rtl": {
+    "dir": "rtl",
+    "computed": "rtl",
+    "first": [
+      "Workspace 1",
+      "Workspace 2"
+    ],
+    "count": 48
+  },
+  "selection": "Selected workspace 12.",
+  "desktop": {
+    "viewport": 1280,
+    "documentScroll": 1265,
+    "frame": {
+      "width": 1068,
+      "scroll": 1066,
+      "client": 1066
+    },
+    "root": {
+      "width": 1034,
+      "scroll": 1034,
+      "client": 1034,
+      "count": 48,
+      "columns": "505px 505px",
+      "gap": "24px"
+    }
+  },
+  "mobile": {
+    "viewport": 320,
+    "documentScroll": 305,
+    "frame": {
+      "width": 243.40625,
+      "client": 241,
+      "scroll": 241,
+      "columns": "none"
+    },
+    "root": {
+      "width": 209.40625,
+      "client": 209,
+      "scroll": 209,
+      "columns": "209.406px"
+    },
+    "narrowParent": {
+      "width": 243.40625,
+      "client": 241,
+      "scroll": 241,
+      "columns": "none"
+    },
+    "narrow": {
+      "width": 217.40625,
+      "client": 217,
+      "scroll": 217,
+      "columns": "217.406px"
+    },
+    "count": 48,
+    "direction": "rtl",
+    "tableResponsive": null,
+    "selection": "Selected workspace 12."
+  },
+  "accessibility": {
+    "namedActionCount": 1,
+    "hasGridRole": false
+  },
+  "screenshots": [
+    {
+      "filename": "tile-layout-wasm-edge-desktop.png",
+      "width": 1280,
+      "height": 820,
+      "bytes": 30730,
+      "sha256": "86d12c2a6eb5251837048474f990f97d480acb5a19e9f4d137780e33eb7e2c66",
+      "sampledPixels": 7488,
+      "uniqueSampleColors": 41,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "tile-layout-wasm-edge-mobile.png",
+      "width": 320,
+      "height": 820,
+      "bytes": 18217,
+      "sha256": "2d94acc3ca31d6231962256dbb9890dc32337e3c970ce8ea040688b3973b0d39",
+      "sampledPixels": 1920,
+      "uniqueSampleColors": 26,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    }
+  ]
+}

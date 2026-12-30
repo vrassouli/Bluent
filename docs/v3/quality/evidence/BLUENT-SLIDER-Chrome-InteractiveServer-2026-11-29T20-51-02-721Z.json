@@ -1,0 +1,633 @@
+{
+  "issue": 442,
+  "branch": "v3/issue-442-slider",
+  "browser": "Chrome",
+  "renderMode": "InteractiveServer",
+  "url": "http://127.0.0.1:56886/compatibility/sliders-server",
+  "timestamp": "2026-11-29T20:51:06.994Z",
+  "checks": [
+    {
+      "name": "Slider showcase loads in Chrome InteractiveServer",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:56886/compatibility/sliders-server"
+      }
+    },
+    {
+      "name": "seven independently rendered Slider controls",
+      "pass": true,
+      "detail": {
+        "count": 7,
+        "customThumb": {
+          "width": "28px"
+        },
+        "starting": {
+          "min": "10",
+          "max": "40",
+          "now": "10",
+          "output": "10"
+        },
+        "volume": {
+          "min": "0",
+          "max": "100",
+          "now": "62",
+          "output": "62"
+        },
+        "decimal": {
+          "now": "0.35"
+        },
+        "zoom": {
+          "orientation": "vertical",
+          "now": "100"
+        },
+        "disabled": {
+          "tabIndex": -1,
+          "aria": "true"
+        },
+        "balance": {
+          "label": "Audio balance",
+          "describedBy": "balance-help"
+        }
+      }
+    },
+    {
+      "name": "custom ThumbSize overrides the preset",
+      "pass": true,
+      "detail": {
+        "width": "28px"
+      }
+    },
+    {
+      "name": "unbound Slider starts visually at its nonzero Min",
+      "pass": true,
+      "detail": {
+        "min": "10",
+        "max": "40",
+        "now": "10",
+        "output": "10"
+      }
+    },
+    {
+      "name": "range, current value and visible output",
+      "pass": true,
+      "detail": {
+        "min": "0",
+        "max": "100",
+        "now": "62",
+        "output": "62"
+      }
+    },
+    {
+      "name": "vertical slider exposes vertical orientation",
+      "pass": true,
+      "detail": {
+        "orientation": "vertical",
+        "now": "100"
+      }
+    },
+    {
+      "name": "disabled Slider is excluded from Tab order",
+      "pass": true,
+      "detail": {
+        "tabIndex": -1,
+        "aria": "true"
+      }
+    },
+    {
+      "name": "caller accessible name and description reach the thumb",
+      "pass": true,
+      "detail": {
+        "label": "Audio balance",
+        "describedBy": "balance-help"
+      }
+    },
+    {
+      "name": "unbound slider starts at Min and retains its value across an event-only parent rerender",
+      "pass": true,
+      "detail": {
+        "first": {
+          "min": "10",
+          "max": "40",
+          "now": "11",
+          "text": null,
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "label": "Starts at Min",
+          "describedBy": null,
+          "output": "11",
+          "bounds": {
+            "x": 154.375,
+            "y": 347.546875,
+            "width": 494.984375,
+            "height": 20
+          }
+        },
+        "afterParentRerender": {
+          "min": "10",
+          "max": "40",
+          "now": "12",
+          "text": null,
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "label": "Starts at Min",
+          "describedBy": null,
+          "output": "12",
+          "bounds": {
+            "x": 154.375,
+            "y": 347.546875,
+            "width": 494.984375,
+            "height": 20
+          }
+        }
+      }
+    },
+    {
+      "name": "ArrowRight updates Value, ARIA and bound output",
+      "pass": true,
+      "detail": {
+        "min": "0",
+        "max": "100",
+        "now": "63",
+        "text": "63 percent",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "label": "Volume",
+        "describedBy": null,
+        "output": "63",
+        "bounds": {
+          "x": 123.25,
+          "y": 194.796875,
+          "width": 526.109375,
+          "height": 20
+        }
+      }
+    },
+    {
+      "name": "Home moves to Min",
+      "pass": true,
+      "detail": {
+        "min": "0",
+        "max": "100",
+        "now": "0",
+        "text": "0 percent",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "label": "Volume",
+        "describedBy": null,
+        "output": "0",
+        "bounds": {
+          "x": 123.25,
+          "y": 194.796875,
+          "width": 533.65625,
+          "height": 20
+        }
+      }
+    },
+    {
+      "name": "End moves to Max",
+      "pass": true,
+      "detail": {
+        "min": "0",
+        "max": "100",
+        "now": "100",
+        "text": "100 percent",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "label": "Volume",
+        "describedBy": null,
+        "output": "100",
+        "bounds": {
+          "x": 123.25,
+          "y": 194.796875,
+          "width": 518.5625,
+          "height": 20
+        }
+      }
+    },
+    {
+      "name": "decimal Step moves in 0.05 increments",
+      "pass": true,
+      "detail": {
+        "min": "0",
+        "max": "1",
+        "now": "0.39999999999999997",
+        "text": "40%",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "label": "Playback position",
+        "describedBy": null,
+        "output": "0.39999999999999997",
+        "bounds": {
+          "x": 184.328125,
+          "y": 500.296875,
+          "width": 341.234375,
+          "height": 20
+        }
+      }
+    },
+    {
+      "name": "vertical ArrowUp increases the value",
+      "pass": true,
+      "detail": {
+        "min": "25",
+        "max": "200",
+        "now": "105",
+        "text": null,
+        "orientation": "vertical",
+        "disabled": "false",
+        "tabIndex": 0,
+        "label": "Zoom",
+        "describedBy": null,
+        "output": "105",
+        "bounds": {
+          "x": 74.765625,
+          "y": 685.046875,
+          "width": 16,
+          "height": 160
+        }
+      }
+    },
+    {
+      "name": "pointer maps ClientX to value without output-width drift",
+      "pass": true,
+      "detail": {
+        "min": "0",
+        "max": "100",
+        "now": "75",
+        "text": "75 percent",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "label": "Volume",
+        "describedBy": null,
+        "output": "75",
+        "bounds": {
+          "x": 123.25,
+          "y": 194.796875,
+          "width": 526.109375,
+          "height": 20
+        }
+      }
+    },
+    {
+      "name": "computed RTL direction reaches the interactive thumb",
+      "pass": true,
+      "detail": {
+        "rootDir": "rtl",
+        "rootComputed": "rtl",
+        "controlComputed": "rtl",
+        "classes": "bui-slider ",
+        "inlineStyle": "; --progress:75%; --thumb-size:20px;"
+      }
+    },
+    {
+      "name": "RTL physical ArrowLeft increases the value",
+      "pass": true,
+      "detail": {
+        "before": {
+          "min": "0",
+          "max": "100",
+          "now": "70",
+          "text": "70 percent",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "label": "Volume",
+          "describedBy": null,
+          "output": "70",
+          "bounds": {
+            "x": 99.640625,
+            "y": 194.796875,
+            "width": 526.109375,
+            "height": 20
+          }
+        },
+        "after": {
+          "min": "0",
+          "max": "100",
+          "now": "71",
+          "text": "71 percent",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "label": "Volume",
+          "describedBy": null,
+          "output": "71",
+          "bounds": {
+            "x": 99.640625,
+            "y": 194.796875,
+            "width": 526.109375,
+            "height": 20
+          }
+        }
+      }
+    },
+    {
+      "name": "Forced Colors keeps rail, progress and thumb visible",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "rail": "rgb(255, 255, 255)",
+        "fill": "rgb(26, 235, 255)",
+        "thumb": "rgb(0, 0, 0)",
+        "border": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "name": "Slider resolves theme colors in Dark mode",
+      "pass": true,
+      "detail": {
+        "theme": "dark",
+        "foreground": "rgb(255, 255, 255)",
+        "rail": "rgb(173, 173, 173)",
+        "thumb": "rgb(79, 130, 200)"
+      }
+    },
+    {
+      "name": "360px viewport does not create Slider horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 360,
+        "documentWidth": 376,
+        "sliders": [
+          {
+            "left": 48.390625,
+            "right": 311.609375,
+            "width": 263.21875,
+            "parentRight": 327.609375
+          },
+          {
+            "left": 48.390625,
+            "right": 311.609375,
+            "width": 263.21875,
+            "parentRight": 327.609375
+          },
+          {
+            "left": 48.390625,
+            "right": 311.609375,
+            "width": 263.21875,
+            "parentRight": 327.609375
+          },
+          {
+            "left": 48.390625,
+            "right": 84.84375,
+            "width": 36.453125,
+            "parentRight": 327.609375
+          },
+          {
+            "left": 48.390625,
+            "right": 311.609375,
+            "width": 263.21875,
+            "parentRight": 327.609375
+          },
+          {
+            "left": 48.390625,
+            "right": 311.609375,
+            "width": 263.21875,
+            "parentRight": 327.609375
+          },
+          {
+            "left": 48.390625,
+            "right": 311.609375,
+            "width": 263.21875,
+            "parentRight": 327.609375
+          }
+        ]
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes seven slider roles",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Volume",
+          "value": 71
+        },
+        {
+          "name": "Starts at Min",
+          "value": 12
+        },
+        {
+          "name": "Playback position",
+          "value": 0.4000000059604645
+        },
+        {
+          "name": "Zoom",
+          "value": 105
+        },
+        {
+          "name": "Custom thumb size",
+          "value": 50
+        },
+        {
+          "name": "Locked setting",
+          "value": 35
+        },
+        {
+          "name": "Audio balance",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "component keyboard module is served as a static web asset",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "type": "text/javascript"
+      }
+    },
+    {
+      "name": "no uncaught browser console/runtime/network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "signals": [],
+  "initial": {
+    "count": 7,
+    "customThumb": {
+      "width": "28px"
+    },
+    "starting": {
+      "min": "10",
+      "max": "40",
+      "now": "10",
+      "output": "10"
+    },
+    "volume": {
+      "min": "0",
+      "max": "100",
+      "now": "62",
+      "output": "62"
+    },
+    "decimal": {
+      "now": "0.35"
+    },
+    "zoom": {
+      "orientation": "vertical",
+      "now": "100"
+    },
+    "disabled": {
+      "tabIndex": -1,
+      "aria": "true"
+    },
+    "balance": {
+      "label": "Audio balance",
+      "describedBy": "balance-help"
+    }
+  },
+  "decimalStep": {
+    "min": "0",
+    "max": "1",
+    "now": "0.39999999999999997",
+    "text": "40%",
+    "orientation": "horizontal",
+    "disabled": "false",
+    "tabIndex": 0,
+    "label": "Playback position",
+    "describedBy": null,
+    "output": "0.39999999999999997",
+    "bounds": {
+      "x": 184.328125,
+      "y": 500.296875,
+      "width": 341.234375,
+      "height": 20
+    }
+  },
+  "zoomUp": {
+    "min": "25",
+    "max": "200",
+    "now": "105",
+    "text": null,
+    "orientation": "vertical",
+    "disabled": "false",
+    "tabIndex": 0,
+    "label": "Zoom",
+    "describedBy": null,
+    "output": "105",
+    "bounds": {
+      "x": 74.765625,
+      "y": 685.046875,
+      "width": 16,
+      "height": 160
+    }
+  },
+  "pointerValue": {
+    "min": "0",
+    "max": "100",
+    "now": "75",
+    "text": "75 percent",
+    "orientation": "horizontal",
+    "disabled": "false",
+    "tabIndex": 0,
+    "label": "Volume",
+    "describedBy": null,
+    "output": "75",
+    "bounds": {
+      "x": 123.25,
+      "y": 194.796875,
+      "width": 526.109375,
+      "height": 20
+    }
+  },
+  "rtlEnvironment": {
+    "rootDir": "rtl",
+    "rootComputed": "rtl",
+    "controlComputed": "rtl",
+    "classes": "bui-slider ",
+    "inlineStyle": "; --progress:75%; --thumb-size:20px;"
+  },
+  "rtlPoint": {
+    "x": 261.4734375,
+    "y": 204.796875,
+    "target": "fill",
+    "controlDirection": "rtl"
+  },
+  "rtlBefore": {
+    "min": "0",
+    "max": "100",
+    "now": "70",
+    "text": "70 percent",
+    "orientation": "horizontal",
+    "disabled": "false",
+    "tabIndex": 0,
+    "label": "Volume",
+    "describedBy": null,
+    "output": "70",
+    "bounds": {
+      "x": 99.640625,
+      "y": 194.796875,
+      "width": 526.109375,
+      "height": 20
+    }
+  },
+  "forced": {
+    "media": true,
+    "rail": "rgb(255, 255, 255)",
+    "fill": "rgb(26, 235, 255)",
+    "thumb": "rgb(0, 0, 0)",
+    "border": "rgb(0, 0, 0)"
+  },
+  "dark": {
+    "theme": "dark",
+    "foreground": "rgb(255, 255, 255)",
+    "rail": "rgb(173, 173, 173)",
+    "thumb": "rgb(79, 130, 200)"
+  },
+  "responsive": {
+    "viewport": 360,
+    "documentWidth": 376,
+    "sliders": [
+      {
+        "left": 48.390625,
+        "right": 311.609375,
+        "width": 263.21875,
+        "parentRight": 327.609375
+      },
+      {
+        "left": 48.390625,
+        "right": 311.609375,
+        "width": 263.21875,
+        "parentRight": 327.609375
+      },
+      {
+        "left": 48.390625,
+        "right": 311.609375,
+        "width": 263.21875,
+        "parentRight": 327.609375
+      },
+      {
+        "left": 48.390625,
+        "right": 84.84375,
+        "width": 36.453125,
+        "parentRight": 327.609375
+      },
+      {
+        "left": 48.390625,
+        "right": 311.609375,
+        "width": 263.21875,
+        "parentRight": 327.609375
+      },
+      {
+        "left": 48.390625,
+        "right": 311.609375,
+        "width": 263.21875,
+        "parentRight": 327.609375
+      },
+      {
+        "left": 48.390625,
+        "right": 311.609375,
+        "width": 263.21875,
+        "parentRight": 327.609375
+      }
+    ]
+  },
+  "accessibilitySliderCount": 7
+}

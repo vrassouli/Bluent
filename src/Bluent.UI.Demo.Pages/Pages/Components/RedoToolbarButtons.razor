@@ -1,0 +1,174 @@
+@page "/components/redo-toolbar-buttons"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.Core
+@using Bluent.UI.Utilities
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveAuto
+@implements IDisposable
+
+<PageTitle>RedoToolbarButton | Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="RedoToolbarButton"
+                        Purpose="Redo the latest undone command from the active document history. The action is enabled only while that document has a redo command."
+                        Package="Bluent.UI.Utilities"
+                        Namespace="Bluent.UI.Utilities"
+                        ApiSummary="CommandManager (required), Text (optional), Tooltip (optional)."
+                        SourcePath="RedoToolbarButtons.razor"
+                        Notes="RedoToolbarButton is a thin CommandManager adapter. Toolbar owns keyboard navigation and RTL ordering; ToolbarButton owns native button behavior." />
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-3">Interactive redo playground</h2>
+            <p class="text-secondary">
+                Add an edit, undo it, then redo it. Switch documents to see the control follow the active
+                document's CommandManager rather than retaining the previous document's history.
+            </p>
+
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                <Button Text="Add an edit" Icon="@FluentIcons.Add" OnClick="@AddEdit" />
+                <Button Text="Switch document"
+                        Icon="@FluentIcons.Document"
+                        Appearance="ButtonAppearance.Subtle"
+                        OnClick="@SwitchDocument" />
+                <Button Text="Reset history"
+                        Appearance="ButtonAppearance.Subtle"
+                        OnClick="@ResetHistory" />
+                <span class="text-secondary small">Active: <strong>@_activeDocument.Name</strong></span>
+            </div>
+
+            <Toolbar aria-label="Document history actions" Class="my-3">
+                <UndoToolbarButton CommandManager="@_activeDocument.CommandManager"
+                                   Text="Undo"
+                                   Tooltip="Undo the last edit" />
+                <RedoToolbarButton CommandManager="@_activeDocument.CommandManager"
+                                   Text="Redo"
+                                   Tooltip="Redo the last undone edit" />
+            </Toolbar>
+
+            <article class="p-4 rounded-3 border">
+                <h3 class="h6">@_activeDocument.Name</h3>
+                <p class="mb-1">Value: <strong>@_activeDocument.Value</strong></p>
+                <p class="text-secondary small mb-0">
+                    Redo: @(_activeDocument.CommandManager.CanRedo ? "available" : "unavailable")
+                    · Undo: @(_activeDocument.CommandManager.CanUndo ? "available" : "unavailable")
+                </p>
+            </article>
+
+            <p class="mt-3 mb-1" role="status" aria-live="polite" aria-atomic="true">@_message</p>
+            <p class="text-secondary small mb-0">
+                A new edit clears the redo stack. Reset clears both stacks and causes Redo to return to its
+                native disabled state.
+            </p>
+        </section>
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-3">Persian RTL · icon-only action</h2>
+            <p class="text-secondary">
+                When visible Text is omitted, a meaningful localized Tooltip supplies the accessible-name fallback.
+                The parent Toolbar continues to own arrow-key navigation and RTL visual ordering.
+            </p>
+            <div dir="rtl">
+                <Toolbar aria-label="عملیات تاریخچه سند">
+                    <UndoToolbarButton CommandManager="@_activeDocument.CommandManager"
+                                       Tooltip="واگرد آخرین تغییر" />
+                    <RedoToolbarButton CommandManager="@_activeDocument.CommandManager"
+                                       Tooltip="انجام دوباره آخرین تغییر" />
+                </Toolbar>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h5">Minimal usage</h2>
+            <pre class="p-3 rounded-3 bg-body-tertiary"><code>&lt;Toolbar aria-label="Document history"&gt;
+    &lt;RedoToolbarButton CommandManager="@@Commands"
+                       Text="Redo"
+                       Tooltip="Redo last edit" /&gt;
+&lt;/Toolbar&gt;</code></pre>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h5">Ownership and behavior</h2>
+            <ul>
+                <li><code>CommandManager.CanRedo</code> is the single source of truth for availability.</li>
+                <li>The component invokes <code>CommandManager.Redo()</code>; it does not create or replay a local history.</li>
+                <li>Both <code>CommandExecuted</code> and <code>SavePointChanged</code> are observed so Reset is reflected immediately.</li>
+                <li>When the active document changes, the component detaches from the old manager and follows the new one.</li>
+                <li>Toolbar owns keyboard traversal; shared Button styles own focus, theme and disabled presentation.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private readonly DemoDocument _forecast = new("Quarterly forecast");
+    private readonly DemoDocument _budget = new("Budget proposal");
+    private DemoDocument _activeDocument = default!;
+    private bool _showForecast = true;
+    private string _message = "The document history is empty. Add an edit, then Undo to enable Redo.";
+
+    protected override void OnInitialized()
+    {
+        _activeDocument = _forecast;
+        _forecast.CommandManager.CommandExecuted += OnCommandManagerChanged;
+        _forecast.CommandManager.SavePointChanged += OnCommandManagerChanged;
+        _budget.CommandManager.CommandExecuted += OnCommandManagerChanged;
+        _budget.CommandManager.SavePointChanged += OnCommandManagerChanged;
+    }
+
+    private void OnCommandManagerChanged(object? sender, EventArgs args)
+    {
+        if (!ReferenceEquals(sender, _activeDocument.CommandManager))
+            return;
+
+        _ = InvokeAsync(() =>
+        {
+            _message = $"{_activeDocument.Name}: Undo {(_activeDocument.CommandManager.CanUndo ? "available" : "unavailable")} · Redo {(_activeDocument.CommandManager.CanRedo ? "available" : "unavailable")}.";
+            StateHasChanged();
+        });
+    }
+
+    public void Dispose()
+    {
+        _forecast.CommandManager.CommandExecuted -= OnCommandManagerChanged;
+        _forecast.CommandManager.SavePointChanged -= OnCommandManagerChanged;
+        _budget.CommandManager.CommandExecuted -= OnCommandManagerChanged;
+        _budget.CommandManager.SavePointChanged -= OnCommandManagerChanged;
+    }
+
+    private void AddEdit()
+    {
+        var document = _activeDocument;
+        var previousValue = document.Value;
+        var nextValue = previousValue + 1;
+        document.CommandManager.Do(new SetValueCommand(document, previousValue, nextValue));
+        _message = $"Added an edit to {document.Name}. Undo it to enable Redo.";
+    }
+
+    private void SwitchDocument()
+    {
+        _showForecast = !_showForecast;
+        _activeDocument = _showForecast ? _forecast : _budget;
+        _message = $"Switched to {_activeDocument.Name}; its command history is independent.";
+    }
+
+    private void ResetHistory()
+    {
+        _activeDocument.Value = 0;
+        _activeDocument.CommandManager.Reset();
+        _message = $"Cleared the history for {_activeDocument.Name}.";
+    }
+
+    private sealed class DemoDocument(string name)
+    {
+        public string Name { get; } = name;
+        public int Value { get; set; }
+        public CommandManager CommandManager { get; } = new();
+    }
+
+    private sealed class SetValueCommand(DemoDocument document, int previousValue, int nextValue) : ICommand
+    {
+        public void Do() => document.Value = nextValue;
+        public void Undo() => document.Value = previousValue;
+    }
+}

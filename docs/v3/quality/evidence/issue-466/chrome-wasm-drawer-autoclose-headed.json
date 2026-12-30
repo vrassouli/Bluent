@@ -1,0 +1,275 @@
+{
+  "browser": "Google Chrome headed via CDP",
+  "renderer": "Blazor WebAssembly",
+  "beforeOpen": {
+    "href": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+    "launcher": true,
+    "base": "http://127.0.0.1:5010/Bluent/"
+  },
+  "beforeClose": {
+    "href": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+    "launcher": true,
+    "initialFocus": "drawer-nav-stay-open",
+    "animationDuration": "0.25s",
+    "closeHref": "http://127.0.0.1:5010/Bluent/components/nav-lists#drawer-nav-auto-close"
+  },
+  "hideStarted": true,
+  "final": {
+    "href": "http://127.0.0.1:5010/Bluent/components/nav-lists#drawer-nav-auto-close",
+    "title": "Nav Lists — Bluent",
+    "launcher": true,
+    "activeId": "nav-drawer-launcher",
+    "activeTag": "BUTTON",
+    "dialog": false,
+    "events": [
+      {
+        "cancelled": "slide-in-right",
+        "target": "bui-drawer end hiding "
+      },
+      {
+        "cancelled": "fade-in",
+        "target": "bui-drawer end hiding "
+      },
+      {
+        "name": "scale-in-center",
+        "target": "tab-item vertical selected"
+      },
+      {
+        "name": "fade-in",
+        "target": "bui-overlay "
+      },
+      {
+        "name": "fade-out",
+        "target": "bui-drawer end hiding "
+      }
+    ],
+    "bodyText": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nINPUTS AND FORMS\nFields\nText fields\nMasked fiel",
+    "navlistPage": true
+  },
+  "protocolEvents": [
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "8B806584672934D3BC59103C35D4FF0C",
+        "name": "commit",
+        "timestamp": 87591.509587
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "8B806584672934D3BC59103C35D4FF0C",
+        "name": "DOMContentLoaded",
+        "timestamp": 87591.509615
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "8B806584672934D3BC59103C35D4FF0C",
+        "name": "load",
+        "timestamp": 87591.509989
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "8B806584672934D3BC59103C35D4FF0C",
+        "name": "networkAlmostIdle",
+        "timestamp": 87591.509925
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "8B806584672934D3BC59103C35D4FF0C",
+        "name": "networkIdle",
+        "timestamp": 87591.509925
+      }
+    },
+    {
+      "method": "Page.frameStartedNavigating",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "navigationType": "differentDocument"
+      }
+    },
+    {
+      "method": "Page.frameStartedLoading",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87"
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "init",
+        "timestamp": 87591.608598
+      }
+    },
+    {
+      "method": "Page.frameNavigated",
+      "params": {
+        "frame": {
+          "id": "835502C3290A886C825ADC8F55C1CC87",
+          "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+          "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+          "domainAndRegistry": "",
+          "securityOrigin": "http://127.0.0.1:5010",
+          "securityOriginDetails": {
+            "isLocalhost": true
+          },
+          "mimeType": "text/html",
+          "adFrameStatus": {
+            "adFrameType": "none"
+          },
+          "secureContextType": "SecureLocalhost",
+          "crossOriginIsolatedContextType": "NotIsolated",
+          "gatedAPIFeatures": []
+        },
+        "type": "Navigation"
+      }
+    },
+    {
+      "method": "Page.domContentEventFired",
+      "params": {
+        "timestamp": 87591.695297
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "DOMContentLoaded",
+        "timestamp": 87591.695297
+      }
+    },
+    {
+      "method": "Page.loadEventFired",
+      "params": {
+        "timestamp": 87591.695369
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "load",
+        "timestamp": 87591.695369
+      }
+    },
+    {
+      "method": "Page.frameStoppedLoading",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87"
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "firstMeaningfulPaintCandidate",
+        "timestamp": 87591.700679
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "firstContentfulPaint",
+        "timestamp": 87591.700679
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "firstPaint",
+        "timestamp": 87591.700679
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "firstMeaningfulPaintCandidate",
+        "timestamp": 87592.270523
+      }
+    },
+    {
+      "method": "Page.frameStartedLoading",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87"
+      }
+    },
+    {
+      "method": "Page.navigatedWithinDocument",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "url": "http://127.0.0.1:5010/Bluent/components/nav-lists#drawer-nav-auto-close",
+        "navigationType": "historyApi"
+      }
+    },
+    {
+      "method": "Page.frameStoppedLoading",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87"
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "networkAlmostIdle",
+        "timestamp": 87591.859377
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "firstMeaningfulPaint",
+        "timestamp": 87592.270523
+      }
+    },
+    {
+      "method": "Page.lifecycleEvent",
+      "params": {
+        "frameId": "835502C3290A886C825ADC8F55C1CC87",
+        "loaderId": "BA9DC65F542BB0D2FA1D395CFC285A9C",
+        "name": "networkIdle",
+        "timestamp": 87592.311713
+      }
+    }
+  ],
+  "documentNavigationsBeforeClose": 1,
+  "documentNavigationsAfterClose": 1,
+  "passed": true,
+  "acceptance": {
+    "normalAnimationDuration": true,
+    "fadeOutAnimationEndObserved": true,
+    "drawerDialogRemoved": true,
+    "launcherRemainsConnected": true,
+    "focusRestoredToLauncher": true,
+    "sameDocumentFragmentNavigation": true,
+    "noFullDocumentReloadAfterSelection": true,
+    "passed": true
+  }
+}

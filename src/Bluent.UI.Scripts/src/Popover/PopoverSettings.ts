@@ -8,4 +8,7 @@ export type PopoverSettings = {
     triggerEvents: string[];
     hideEvents: string[];
     sameWidth: boolean;
+    accessibleTriggerState?: boolean;
+    isTooltip?: boolean;
+    isContextMenu?: boolean;
 };

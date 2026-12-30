@@ -1,0 +1,183 @@
+{
+  "issue": 424,
+  "subtask": "M81 Chart Dataset",
+  "branch": "v3/issue-424-migration-path",
+  "sourceCommit": "b88f254d8caba3f6cafa7e7426d411a2ffc9d66a",
+  "browser": "Microsoft Edge headless CDP",
+  "renderMode": "Blazor WebAssembly Debug demo host",
+  "url": "http://127.0.0.1:5089/components/charts",
+  "capturedAt": "2026-12-23T14:03:18.420Z",
+  "assertions": [
+    {
+      "name": "Dedicated Dataset section renders a live non-empty Chart canvas",
+      "passed": true,
+      "detail": {
+        "section": true,
+        "canvas": {
+          "width": 731,
+          "height": 365,
+          "clientWidth": 731.5,
+          "role": "img",
+          "label": "Mixed chart comparing actual and forecast revenue across four reporting months; some series do not provide values for every month.",
+          "tabIndex": 0
+        },
+        "headers": [
+          "Month",
+          "Actual · USD thousands",
+          "Forecast · USD thousands"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "12.4",
+            "12.0"
+          ],
+          [
+            "Feb",
+            "13.1",
+            "—"
+          ],
+          [
+            "Mar",
+            "—",
+            "13.9"
+          ],
+          [
+            "Apr",
+            "12.8",
+            "13.2"
+          ]
+        ],
+        "button": true,
+        "tableCaption": "Actual and forecast revenue by reporting month",
+        "missingCellCount": 2,
+        "datasetChildNodes": 0
+      }
+    },
+    {
+      "name": "Canvas exposes the supplied accessible name and remains Chart-owned",
+      "passed": true,
+      "detail": {
+        "width": 731,
+        "height": 365,
+        "clientWidth": 731.5,
+        "role": "img",
+        "label": "Mixed chart comparing actual and forecast revenue across four reporting months; some series do not provide values for every month.",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Native companion table exposes month, Actual and Forecast columns",
+      "passed": true,
+      "detail": {
+        "headers": [
+          "Month",
+          "Actual · USD thousands",
+          "Forecast · USD thousands"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "12.4",
+            "12.0"
+          ],
+          [
+            "Feb",
+            "13.1",
+            "—"
+          ],
+          [
+            "Mar",
+            "—",
+            "13.9"
+          ],
+          [
+            "Apr",
+            "12.8",
+            "13.2"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Missing category keys render as gaps and em dashes in the table",
+      "passed": true,
+      "detail": {
+        "rows": [
+          [
+            "Jan",
+            "12.4",
+            "12.0"
+          ],
+          [
+            "Feb",
+            "13.1",
+            "—"
+          ],
+          [
+            "Mar",
+            "—",
+            "13.9"
+          ],
+          [
+            "Apr",
+            "12.8",
+            "13.2"
+          ]
+        ],
+        "missingCellCount": 2
+      }
+    },
+    {
+      "name": "Update action is a native button with a semantic table caption",
+      "passed": true,
+      "detail": {
+        "button": true,
+        "tableCaption": "Actual and forecast revenue by reporting month"
+      }
+    },
+    {
+      "name": "Update action replaces both typed dataset snapshots and refreshes the companion table",
+      "passed": true,
+      "detail": [
+        [
+          "Jan",
+          "13.0",
+          "12.7"
+        ],
+        [
+          "Feb",
+          "12.6",
+          "—"
+        ],
+        [
+          "Mar",
+          "—",
+          "14.4"
+        ],
+        [
+          "Apr",
+          "14.1",
+          "13.8"
+        ]
+      ]
+    },
+    {
+      "name": "Dataset example does not create page-level horizontal overflow at 320px",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "sectionWidth": 285,
+        "tableClientWidth": 253,
+        "tableScrollWidth": 253,
+        "canvasWidth": 253
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "runtimeExceptions": [],
+  "hostLogTail": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:5089\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Development\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Projects\\Bluent-issue424\\src\\Bluent.UI.Demo\r\n"
+}

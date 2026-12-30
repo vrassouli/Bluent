@@ -1,0 +1,355 @@
+{
+  "issue": 490,
+  "browser": "Chrome",
+  "renderMode": "InteractiveServer",
+  "route": "/compatibility/app-busy-indicators-server",
+  "pageUrl": "http://127.0.0.1:5184/compatibility/app-busy-indicators-server",
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.58",
+    "revision": "@dddaafb376caed960222ec039fe068737c3bb2db",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.52"
+  },
+  "debuggingPort": 53663,
+  "checks": [
+    {
+      "name": "initial state is idle",
+      "passed": true,
+      "details": {
+        "ready": "true",
+        "progressBars": [],
+        "busyValues": [
+          "false",
+          "false",
+          "false"
+        ],
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "reducedMotion": false,
+        "forcedColors": false,
+        "darkScheme": true
+      }
+    },
+    {
+      "name": "single operation renders one named indeterminate progressbar",
+      "passed": true,
+      "details": [
+        {
+          "label": "Refreshing application workspace",
+          "valueNow": null,
+          "tabIndex": -1,
+          "wrapperPointerEvents": "none",
+          "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+          "animationName": "marquee-ltr",
+          "animationDuration": "3s",
+          "animationIterationCount": "infinite",
+          "barBackground": "rgb(18, 103, 180)",
+          "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+          "forcedColorAdjust": "auto",
+          "systemHighlight": null,
+          "trackBackground": "rgb(230, 230, 230)",
+          "trackOutline": "none"
+        }
+      ]
+    },
+    {
+      "name": "visual indicator does not capture focus or pointer input",
+      "passed": true,
+      "details": {
+        "label": "Refreshing application workspace",
+        "valueNow": null,
+        "tabIndex": -1,
+        "wrapperPointerEvents": "none",
+        "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+        "animationName": "marquee-ltr",
+        "animationDuration": "3s",
+        "animationIterationCount": "infinite",
+        "barBackground": "rgb(18, 103, 180)",
+        "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+        "forcedColorAdjust": "auto",
+        "systemHighlight": null,
+        "trackBackground": "rgb(230, 230, 230)",
+        "trackOutline": "none"
+      }
+    },
+    {
+      "name": "host aria-busy is explicitly true while active",
+      "passed": true,
+      "details": [
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "browser accessibility tree exposes the named progressbar",
+      "passed": true,
+      "details": [
+        {
+          "role": "progressbar",
+          "name": "Refreshing application workspace"
+        }
+      ]
+    },
+    {
+      "name": "single operation clears progress and host aria-busy",
+      "passed": true,
+      "details": [
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "overlapping operations retain progress after the shorter operation completes",
+      "passed": true,
+      "details": {
+        "ready": "true",
+        "progressBars": [
+          {
+            "label": "Refreshing application workspace",
+            "valueNow": null,
+            "tabIndex": -1,
+            "wrapperPointerEvents": "none",
+            "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+            "animationName": "marquee-ltr",
+            "animationDuration": "3s",
+            "animationIterationCount": "infinite",
+            "barBackground": "rgb(18, 103, 180)",
+            "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+            "forcedColorAdjust": "auto",
+            "systemHighlight": null,
+            "trackBackground": "rgb(230, 230, 230)",
+            "trackOutline": "none"
+          }
+        ],
+        "busyValues": [
+          "true",
+          "false",
+          "false"
+        ],
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "reducedMotion": false,
+        "forcedColors": false,
+        "darkScheme": true
+      }
+    },
+    {
+      "name": "overlapping operations clear only after the longest operation completes",
+      "passed": true,
+      "details": [
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "Run from background thread: progress visible",
+      "passed": true,
+      "details": {
+        "ready": "true",
+        "progressBars": [
+          {
+            "label": "Refreshing application workspace",
+            "valueNow": null,
+            "tabIndex": -1,
+            "wrapperPointerEvents": "none",
+            "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+            "animationName": "marquee-ltr",
+            "animationDuration": "3s",
+            "animationIterationCount": "infinite",
+            "barBackground": "rgb(18, 103, 180)",
+            "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+            "forcedColorAdjust": "auto",
+            "systemHighlight": null,
+            "trackBackground": "rgb(230, 230, 230)",
+            "trackOutline": "none"
+          }
+        ],
+        "busyValues": [
+          "true",
+          "false",
+          "false"
+        ],
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "reducedMotion": false,
+        "forcedColors": false,
+        "darkScheme": true
+      }
+    },
+    {
+      "name": "background-thread operation clears busy state",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "local positioned host composes a second progressbar",
+      "passed": true,
+      "details": [
+        {
+          "label": "Refreshing application workspace",
+          "valueNow": null,
+          "tabIndex": -1,
+          "wrapperPointerEvents": "none",
+          "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+          "animationName": "marquee-ltr",
+          "animationDuration": "3s",
+          "animationIterationCount": "infinite",
+          "barBackground": "rgb(18, 103, 180)",
+          "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+          "forcedColorAdjust": "auto",
+          "systemHighlight": null,
+          "trackBackground": "rgb(230, 230, 230)",
+          "trackOutline": "none"
+        },
+        {
+          "label": "Loading the local preview",
+          "valueNow": null,
+          "tabIndex": -1,
+          "wrapperPointerEvents": "none",
+          "wrapperStyle": "position: absolute; inset-block-start: 0; inset-inline: 0;",
+          "animationName": "marquee-ltr",
+          "animationDuration": "3s",
+          "animationIterationCount": "infinite",
+          "barBackground": "rgb(18, 103, 180)",
+          "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+          "forcedColorAdjust": "auto",
+          "systemHighlight": null,
+          "trackBackground": "rgb(230, 230, 230)",
+          "trackOutline": "none"
+        }
+      ]
+    },
+    {
+      "name": "local host has logical inset placement",
+      "passed": true,
+      "details": [
+        "position: absolute; inset-inline: 0; inset-block-start: 0;",
+        "position: absolute; inset-block-start: 0; inset-inline: 0;"
+      ]
+    },
+    {
+      "name": "RTL host exposes a Persian named progressbar",
+      "passed": true,
+      "details": [
+        {
+          "label": "بارگذاری اطلاعات",
+          "now": null
+        }
+      ]
+    },
+    {
+      "name": "existing Fluent theme tokens resolve distinct light and dark progress colors",
+      "passed": true,
+      "details": {
+        "light": {
+          "track": "rgb(230, 230, 230)",
+          "bar": "rgb(18, 103, 180)"
+        },
+        "dark": {
+          "track": "rgb(51, 51, 51)",
+          "bar": "rgb(79, 130, 200)"
+        }
+      }
+    },
+    {
+      "name": "theme test left the host in light mode",
+      "passed": true,
+      "details": {
+        "light": {
+          "track": "rgb(230, 230, 230)",
+          "bar": "rgb(18, 103, 180)"
+        },
+        "dark": {
+          "track": "rgb(51, 51, 51)",
+          "bar": "rgb(79, 130, 200)"
+        }
+      }
+    },
+    {
+      "name": "reduced-motion media feature is active",
+      "passed": true,
+      "details": true
+    },
+    {
+      "name": "reduced motion uses one finite progress cue",
+      "passed": true,
+      "details": {
+        "label": "Refreshing application workspace",
+        "valueNow": null,
+        "tabIndex": -1,
+        "wrapperPointerEvents": "none",
+        "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+        "animationName": "progressbar-reduced-once-ltr",
+        "animationDuration": "1.2s",
+        "animationIterationCount": "1",
+        "barBackground": "rgb(18, 103, 180)",
+        "barBackgroundImage": "linear-gradient(to right, rgb(230, 230, 230) 0%, rgba(0, 0, 0, 0) 50%, rgb(230, 230, 230) 100%)",
+        "forcedColorAdjust": "auto",
+        "systemHighlight": null,
+        "trackBackground": "rgb(230, 230, 230)",
+        "trackOutline": "none"
+      }
+    },
+    {
+      "name": "forced-colors browser emulation is active",
+      "passed": true,
+      "details": true
+    },
+    {
+      "name": "forced-colors uses system outline and Highlight segment",
+      "passed": true,
+      "details": {
+        "label": "Refreshing application workspace",
+        "valueNow": null,
+        "tabIndex": -1,
+        "wrapperPointerEvents": "none",
+        "wrapperStyle": "position: absolute; inset-inline: 0; inset-block-start: 0;",
+        "animationName": "marquee-ltr",
+        "animationDuration": "3s",
+        "animationIterationCount": "infinite",
+        "barBackground": "rgba(0, 230, 255, 0.8)",
+        "barBackgroundImage": "none",
+        "forcedColorAdjust": "none",
+        "systemHighlight": "rgba(0, 230, 255, 0.8)",
+        "trackBackground": "rgb(0, 0, 0)",
+        "trackOutline": "solid"
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal document overflow",
+      "passed": true,
+      "details": {
+        "ready": "true",
+        "progressBars": [],
+        "busyValues": [
+          "false",
+          "false",
+          "false"
+        ],
+        "viewportWidth": 320,
+        "documentWidth": 320,
+        "reducedMotion": false,
+        "forcedColors": false,
+        "darkScheme": true
+      }
+    },
+    {
+      "name": "browser page has no uncaught runtime exceptions",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "browser page has no console errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "passed": 22,
+  "failed": 0
+}

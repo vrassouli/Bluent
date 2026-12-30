@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Components;
+using Bluent.UI.Diagrams.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -40,7 +40,13 @@ public abstract class DiagramPointerToolBase : IDiagramTool
 
     public void Unregister()
     {
+        OnUnregister();
         UnregisterEvents();
+    }
+
+    protected virtual void OnUnregister()
+    {
+        _pointers.Clear();
     }
 
     protected virtual void RegisterEvents()
@@ -48,6 +54,7 @@ public abstract class DiagramPointerToolBase : IDiagramTool
         Canvas.PointerMove += Canvas_OnPointerMove;
         Canvas.PointerDown += Canvas_OnPointerDown;
         Canvas.PointerUp += Canvas_OnPointerUp;
+        Canvas.PointerCancel += Canvas_OnPointerCancel;
         Canvas.PointerEnter += Canvas_OnPointerEnter;
         Canvas.PointerLeave += Canvas_OnPointerLeave;
     }
@@ -57,6 +64,7 @@ public abstract class DiagramPointerToolBase : IDiagramTool
         Canvas.PointerMove -= Canvas_OnPointerMove;
         Canvas.PointerDown -= Canvas_OnPointerDown;
         Canvas.PointerUp -= Canvas_OnPointerUp;
+        Canvas.PointerCancel -= Canvas_OnPointerCancel;
         Canvas.PointerEnter -= Canvas_OnPointerEnter;
         Canvas.PointerLeave -= Canvas_OnPointerLeave;
     }
@@ -76,6 +84,12 @@ public abstract class DiagramPointerToolBase : IDiagramTool
     private void Canvas_OnPointerMove(object? sender, PointerEventArgs e)
     {
         OnPointerMove(e);
+    }
+
+    private void Canvas_OnPointerCancel(object? sender, PointerEventArgs e)
+    {
+        ReleasePointer(e);
+        OnPointerCancel(e);
     }
 
     private void Canvas_OnPointerLeave(object? sender, PointerEventArgs e)
@@ -98,6 +112,10 @@ public abstract class DiagramPointerToolBase : IDiagramTool
     }
 
     protected virtual void OnPointerMove(PointerEventArgs e)
+    {
+    }
+
+    protected virtual void OnPointerCancel(PointerEventArgs e)
     {
     }
 

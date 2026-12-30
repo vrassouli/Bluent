@@ -1,0 +1,145 @@
+{
+  "issue": 445,
+  "capturedAt": "2026-12-01T08:44:42.822Z",
+  "browser": "Edge",
+  "mode": "Server",
+  "route": "/compatibility/badges-server",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "shared Badge page route rendered its expected heading",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:57462/compatibility/badges-server",
+        "title": "Badge | Bluent UI",
+        "heading": "Badge",
+        "preview": true,
+        "badges": 27,
+        "body": "Badge\n\nCompact, non-interactive markers for short status and category labels. A Badge does not implement counting, overflow, or live announcements.\n\nLive playground\n\nChange the parameters to preview the public Badge API.\n\nText \nAppearance \nFilled\nGhost\nOutlined\nTint\nSize \nTiny\nExtraSmall\nSmall\nMedium\nLarge\nExtraLarge\nShape \nSquare\nRounded\nCircular\nColor \nBrand\nDanger\nImportant\nInformative\nSever\nSubtle\nSuccess\nWarning\nSevere\n Drop shadow\n Animate shadow\nLive result\nApproved\nBadge · Filled · Medium · Circular\nAppearance\nFilled\nApproved\nGhost\nApproved\nOutlined\nApproved\nTint\nApproved\nSizes\nTiny\n42\nExtraSmall\n42\nSmall\n42\nMedium\n42\nLarge\n42\nExtraLarge\n42\n\nTiny and ExtraSmall are fixed dot-like markers; text is not intended to fit those sizes.\n\nShapes\nSquare\n42\nRounded\n42\nCircular\n42\nColors\nBrand\nStatus\nDanger\nSwatch only\nImportant\nStatus\nInformative\nStatus\nSever\nStatus\nSubtle\nStatus\nSuccess\nSt",
+        "blazor": true,
+        "frameworkResources": 1,
+        "wasmResources": 0
+      }
+    },
+    {
+      "name": "Blazor live Badge preview root is present",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:57462/compatibility/badges-server",
+        "title": "Badge | Bluent UI",
+        "heading": "Badge",
+        "preview": true,
+        "badges": 27,
+        "body": "Badge\n\nCompact, non-interactive markers for short status and category labels. A Badge does not implement counting, overflow, or live announcements.\n\nLive playground\n\nChange the parameters to preview the public Badge API.\n\nText \nAppearance \nFilled\nGhost\nOutlined\nTint\nSize \nTiny\nExtraSmall\nSmall\nMedium\nLarge\nExtraLarge\nShape \nSquare\nRounded\nCircular\nColor \nBrand\nDanger\nImportant\nInformative\nSever\nSubtle\nSuccess\nWarning\nSevere\n Drop shadow\n Animate shadow\nLive result\nApproved\nBadge · Filled · Medium · Circular\nAppearance\nFilled\nApproved\nGhost\nApproved\nOutlined\nApproved\nTint\nApproved\nSizes\nTiny\n42\nExtraSmall\n42\nSmall\n42\nMedium\n42\nLarge\n42\nExtraLarge\n42\n\nTiny and ExtraSmall are fixed dot-like markers; text is not intended to fit those sizes.\n\nShapes\nSquare\n42\nRounded\n42\nCircular\n42\nColors\nBrand\nStatus\nDanger\nSwatch only\nImportant\nStatus\nInformative\nStatus\nSever\nStatus\nSubtle\nStatus\nSuccess\nSt",
+        "blazor": true,
+        "frameworkResources": 1,
+        "wasmResources": 0
+      }
+    },
+    {
+      "name": "all galleries and the live playground render real Badge elements",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "optional icon is aria-hidden and text uses dir=auto",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "Tooltip-bearing Badge is in the sequential keyboard focus order",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "Button composition uses the real Badge render-fragment slot",
+      "pass": true,
+      "detail": {
+        "count": 27,
+        "iconHidden": true,
+        "textDir": "auto",
+        "tooltipTabIndex": 0,
+        "buttonBadge": "+9",
+        "inputCount": 5
+      }
+    },
+    {
+      "name": "live Appearance binding updates the Badge class",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Persian text resolves to RTL direction",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "DropShadow and AnimateShadow activate the existing pulse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "reduced motion disables the pulse but retains static shadow",
+      "pass": true,
+      "detail": {
+        "animationName": "none",
+        "boxShadow": "rgb(18, 103, 180) 0px 0px 15px 2px"
+      }
+    },
+    {
+      "name": "normal motion preserves the Badge pulse keyframe",
+      "pass": true,
+      "detail": "badge-pulse-shadow"
+    },
+    {
+      "name": "Tooltip trigger receives real browser focus",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Badge page has no horizontal overflow at 320px",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 305,
+        "body": 289
+      }
+    },
+    {
+      "name": "Button Badge composition remains within the named Button AX node",
+      "pass": true,
+      "detail": {
+        "role": "button",
+        "name": "Inbox +9"
+      }
+    },
+    {
+      "name": "no uncaught browser or console errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": []
+}

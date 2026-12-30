@@ -24,6 +24,10 @@
         </div>
     </dl>
 
+    <p class="showcase-api-base-reference">
+        <a href="@BaseApiUrl" target="_blank" rel="noreferrer">Inherited component API and cascading-context reference</a>
+    </p>
+
     <div class="showcase-notes">
         <strong>Evaluation notes</strong>
         <span>@Notes</span>
@@ -39,7 +43,11 @@
     [Parameter, EditorRequired] public string SourcePath { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string Notes { get; set; } = string.Empty;
     [Parameter] public string Eyebrow { get; set; } = "Component showcase";
+    [Parameter] public string SourceBranch { get; set; } = "Dev";
 
     private string SourceUrl =>
-        $"https://github.com/vrassouli/Bluent/blob/Dev/src/Bluent.UI.Demo.Pages/Pages/Components/{SourcePath}";
+        $"https://github.com/vrassouli/Bluent/blob/{SourceBranch}/src/Bluent.UI.Demo.Pages/Pages/Components/{SourcePath}";
+
+    private string BaseApiUrl =>
+        $"https://github.com/vrassouli/Bluent/blob/{SourceBranch}/docs/v3/components/component-base-api.md";
 }

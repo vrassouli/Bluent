@@ -1,40 +1,44 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @inherits BluentUiComponentBase
 @typeparam TValue
 
-<Popover @ref="_popover" DisplayArrow="false" Placement="DropdownPlacement">
+<Popover @ref="_popover" DisplayArrow="false" Placement="DropdownPlacement" AccessibleTriggerState="true">
     <Trigger>
-        <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-            @if (!Options.Any())
+        <div id="@Id" class="@GetComponentClass()" style="@Style">
+            @if (_options.Count > 1)
             {
-                <div class="select">
-                    <div class="text">@EmptyMessage</div>
-                </div>
-            }
-            else if (Options.Count() == 1)
-            {
-                <div class="select">
-                    <div class="text">@Options.ElementAt(0).Text</div>
-                </div>
-                @if (CanClear)
-                {
-                    <Button Appearance="ButtonAppearance.Transparent"
-                            Size="ButtonSize.Small"
-                            Icon="@FluentIcons.Dismiss"
-                            OnClick="() => ClearOption.InvokeAsync(Options.ElementAt(0).Value)" />
-                }
-            }
-            else
-            {
-                <div class="select" @onclick:stopPropagation="true">
-                    @foreach (var item in Options)
+                <div class="select selected-options">
+                    @foreach (var item in _options)
                     {
-                        <Tag Title="@item.Text" Dismissable OnDismiss="() => ClearOption.InvokeAsync(item.Value)" />
+                        <Tag @key="item.Value"
+                             Title="@item.Text"
+                             Dismissable="@CanClear"
+                             OnDismiss="() => ClearSelectedOptionAsync(item.Value)"
+                             disabled="@IsDisabled" />
                     }
                 </div>
             }
-            <Icon Value="@FluentIcons.ChevronDown" />
+
+            @* Keep one stable Button instance as the registered Popover trigger.
+               Only its presentation changes when selection moves between 0/1/many values. *@
+            <Button @ref="_triggerButton"
+                    Text="@(_options.Count <= 1 ? GetTriggerText() : null)"
+                    Icon="@FluentIcons.ChevronDown"
+                    Appearance="ButtonAppearance.Transparent"
+                    Size="@(_options.Count > 1 ? ButtonSize.Small : ButtonSize.Medium)"
+                    Class="@(_options.Count > 1 ? "dropdown-trigger icon-only" : "select dropdown-trigger")"
+                    AdditionalAttributes="GetTriggerAdditionalAttributes()" />
+
+            @if (_options.Count == 1 && CanClear)
+            {
+                <Button Icon="@FluentIcons.Dismiss"
+                        Appearance="ButtonAppearance.Transparent"
+                        Size="ButtonSize.Small"
+                        Class="dropdown-clear"
+                        OnClick="() => ClearSelectedOptionAsync(_options[0].Value)"
+                        AdditionalAttributes="GetClearButtonAttributes(_options[0])" />
+            }
         </div>
     </Trigger>
     <Surface>

@@ -1,0 +1,82 @@
+@page "/compatibility/chart-y-scale-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+@using System.Globalization
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<section class="p-6">
+    <h1>YScale WebAssembly probe</h1>
+    <p>Live Y-axis title and visibility updates on the same ChartScale and Chart.js instance.</p>
+
+    <Chart dir="rtl" role="img"
+           aria-label="InteractiveWebAssembly scatter plot of numeric measurement points."
+           aria-describedby="yscale-wasm-description">
+        <Title Text="Measurement scatter" />
+        <XScale Text="Measurement" />
+        <YScale Text="@_yScaleText" Display="@_yScaleVisible" />
+        <Dataset ChartType="ChartType.Scatter" Data="@_measurements" Label="Measurements" />
+    </Chart>
+
+    <p id="yscale-wasm-description">جدول زیر متن جایگزین معنایی نقاط عددی نمودار است.</p>
+    <table id="yscale-wasm-table" aria-describedby="yscale-wasm-description">
+        <caption>مقادیر اندازه‌گیری و مقادیر مشاهده‌شده</caption>
+        <thead>
+            <tr><th scope="col">اندازه‌گیری (X)</th><th scope="col">مقدار مشاهده‌شده (Y)</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var point in _measurements)
+            {
+                <tr>
+                    <th scope="row">@point.Value.X</th>
+                    <td>@point.Value.Y.ToString("N1", CultureInfo.InvariantCulture)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" id="yscale-wasm-toggle" @onclick="ToggleYAxis">
+            @(_yScaleVisible ? "Hide Y axis" : "Show Y axis")
+        </button>
+    </div>
+    <label for="yscale-wasm-text">عنوان محور Y</label>
+    <input id="yscale-wasm-text" @bind="_yScaleText" @bind:event="oninput" />
+
+    <p id="yscale-wasm-state"
+       data-ready="@(_interactiveReady ? "true" : "false")"
+       data-renderer="@(OperatingSystem.IsBrowser() ? "WebAssembly" : "Server")"
+       data-visible="@(_yScaleVisible ? "true" : "false")"
+       data-text="@_yScaleText"
+       aria-live="polite">
+        Y axis @(_yScaleVisible ? "visible" : "hidden") · @_yScaleText
+    </p>
+</section>
+
+@code {
+    private Dictionary<int, ScatterData<int, double>> _measurements = new()
+    {
+        [3] = new(3, 10.0),
+        [5] = new(5, 7.5),
+        [10] = new(10, 3.0),
+        [12] = new(12, 6.2),
+        [16] = new(16, 8.4)
+    };
+
+    private string _yScaleText = "مشاهده";
+    private bool _yScaleVisible = true;
+    private bool _interactiveReady;
+
+    private void ToggleYAxis() => _yScaleVisible = !_yScaleVisible;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

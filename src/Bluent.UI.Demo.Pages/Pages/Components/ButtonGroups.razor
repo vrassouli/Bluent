@@ -1,0 +1,169 @@
+@page "/components/button-groups"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<PageTitle>Button groups | Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12" style="overflow-x: clip;">
+    <header class="mb-8">
+        <h1>Button groups</h1>
+        <p class="text-muted">Join related actions into one visual cluster while each child Button keeps its own native action, state, accessible name and keyboard stop.</p>
+        <ShowcaseHeader Title="ButtonGroup"
+                        Purpose="Visually join related Button actions, including the two independent controls in a split action."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="ChildContent plus inherited Id, Class, Style, AdditionalAttributes and Tooltip parameters. Child Button owns actions, appearance, size and toggled state."
+                        SourcePath="ButtonGroups.razor"
+                        Notes="ButtonGroup is a visual and semantic group, not a Toolbar or selection model. Name the group with aria-label or aria-labelledby when needed." />
+    </header>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Interactive actions</h2>
+        <p class="text-muted">Each action is an independent native Button. Use Tab to move between child controls, then Enter or Space to activate the focused action.</p>
+        <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
+            <ButtonGroup aria-label="Editing actions" data-demo-button-group="editing">
+                <Button Icon="@FluentIcons.Cut" aria-label="Cut" OnClick="Cut" />
+                <Button Icon="@FluentIcons.Copy" aria-label="Copy" OnClick="Copy" />
+                <Button Icon="@FluentIcons.ClipboardPaste" aria-label="Paste" OnClick="Paste" />
+            </ButtonGroup>
+            <ButtonGroup aria-label="History actions" data-demo-button-group="history">
+                <Button Text="Undo" Icon="@FluentIcons.ArrowUndo" OnClick="Undo" />
+                <Button Text="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="Redo" />
+            </ButtonGroup>
+        </div>
+        <p class="small text-muted mb-1">Last action</p>
+        <p role="status" aria-live="polite" data-demo-button-group-status class="mb-0">@LastAction</p>
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Appearances</h2>
+        <p class="text-muted">Appearance belongs to the child Buttons. The group only joins their outside corners and shared borders.</p>
+        @foreach (var appearance in Enum.GetValues<ButtonAppearance>())
+        {
+            <div class="mb-4" role="region" aria-label="@($"{appearance} actions")" tabindex="0" style="max-width: 100%; overflow-x: auto;">
+                <h3 class="h6">@appearance</h3>
+                <div style="width: max-content;">
+                    <ButtonGroup aria-label="@($"{appearance} actions")" data-demo-button-group-appearance="@appearance">
+                        <Button Text="Create" Appearance="@appearance" OnClick="Create" />
+                        <Button Text="Review" Appearance="@appearance" OnClick="Review" />
+                        <Button Text="Archive" Appearance="@appearance" OnClick="Archive" />
+                    </ButtonGroup>
+                </div>
+            </div>
+        }
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Size and shape</h2>
+        <p class="text-muted">The group does not expose its own size or shape. Each child Button retains its existing values.</p>
+        <div class="d-flex flex-wrap align-items-center gap-4 mb-4">
+            <ButtonGroup aria-label="Small actions">
+                <Button Text="Small" Size="ButtonSize.Small" />
+                <Button Text="Add" Size="ButtonSize.Small" Icon="@FluentIcons.Add" />
+            </ButtonGroup>
+            <ButtonGroup aria-label="Medium actions">
+                <Button Text="Medium" />
+                <Button Text="Add" Icon="@FluentIcons.Add" />
+            </ButtonGroup>
+            <ButtonGroup aria-label="Large actions">
+                <Button Text="Large" Size="ButtonSize.Large" />
+                <Button Text="Add" Size="ButtonSize.Large" Icon="@FluentIcons.Add" />
+            </ButtonGroup>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-4">
+            <ButtonGroup aria-label="Rounded actions">
+                <Button Text="Rounded" Shape="ButtonShape.Rounded" />
+                <Button Text="Next" Shape="ButtonShape.Rounded" Icon="@FluentIcons.ChevronRight" />
+            </ButtonGroup>
+            <ButtonGroup aria-label="Square actions">
+                <Button Text="Square" Shape="ButtonShape.Square" />
+                <Button Text="Next" Shape="ButtonShape.Square" Icon="@FluentIcons.ChevronRight" />
+            </ButtonGroup>
+        </div>
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Independent toggle state</h2>
+        <p class="text-muted">A ButtonGroup does not own selection. Bind each toggle Button separately; multiple children may be on or off independently.</p>
+        <ButtonGroup aria-label="Text formatting">
+            <Button Text="Bold" Icon="@FluentIcons.TextBold" Toggled="@Bold" ToggledChanged="@(value => Bold = value)" />
+            <Button Text="Italic" Icon="@FluentIcons.TextItalic" Toggled="@Italic" ToggledChanged="@(value => Italic = value)" />
+            <Button Text="Underline" Icon="@FluentIcons.TextUnderline" Toggled="@Underline" ToggledChanged="@(value => Underline = value)" />
+        </ButtonGroup>
+        <p class="mt-3 mb-0" role="status" aria-live="polite">Bold: @Bold · Italic: @Italic · Underline: @Underline</p>
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Split action</h2>
+        <p class="text-muted">A split Button composes a main action and a separate menu trigger. Both remain independently focusable and named; Button manages its Popover and menu keyboard behavior.</p>
+        <div class="mb-4" role="region" aria-label="Save document actions" tabindex="0" style="max-width: 100%; overflow-x: auto;">
+            <div style="width: max-content;">
+                <Button Text="Save document" Icon="@FluentIcons.Save" OnClick="SaveDocument" DropdownPlacement="Placement.BottomEnd">
+                    <Dropdown>
+                        <MenuList>
+                            <MenuItem Title="Save as draft" Icon="@FluentIcons.Save" OnClick="SaveDraft" />
+                            <MenuItem Title="Save a copy" Icon="@FluentIcons.Copy" OnClick="SaveCopy" />
+                        </MenuList>
+                    </Dropdown>
+                </Button>
+            </div>
+        </div>
+        <p class="small mt-3 mb-0" role="status" aria-live="polite">@SaveStatus</p>
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Disabled children</h2>
+        <p class="text-muted">Disabled state belongs to each child. Enabled siblings remain operable and keep their place in the tab sequence.</p>
+        <ButtonGroup aria-label="Partially available actions">
+            <Button Text="Available" OnClick="Available" />
+            <Button Text="Not available" disabled />
+            <Button Text="More" OnClick="More" />
+        </ButtonGroup>
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2 mb-8">
+        <h2>Right-to-left layout</h2>
+        <p class="text-muted">The visual outside corners and shared seam mirror with writing direction. DOM order and keyboard order are not reversed.</p>
+        <div dir="rtl" class="d-block w-100" role="region" aria-label="عملیات ویرایش" tabindex="0" style="max-width: 100%; overflow-x: auto;">
+            <div style="width: max-content;">
+                <ButtonGroup aria-label="عملیات ویرایش">
+                    <Button Text="برش" Icon="@FluentIcons.Cut" OnClick="Cut" />
+                    <Button Text="کپی" Icon="@FluentIcons.Copy" OnClick="Copy" />
+                    <Button Text="جای‌گذاری" Icon="@FluentIcons.ClipboardPaste" OnClick="Paste" />
+                </ButtonGroup>
+            </div>
+        </div>
+    </section>
+
+    <section class="p-6 rounded-4 shadow-2">
+        <h2>Semantics and usage</h2>
+        <ul>
+            <li>The root uses <code>role="group"</code>; add <code>aria-label</code> or <code>aria-labelledby</code> when the set needs a spoken name.</li>
+            <li>Child Buttons keep their own accessible names, native activation and <code>aria-pressed</code> state when toggled.</li>
+            <li>There is no group-level selection, click callback, orientation, size, disabled state or roving tabindex.</li>
+            <li>Use a Toolbar pattern for arrow-key navigation and a single tab stop, or RadioGroup for a single-selection model.</li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    private string LastAction { get; set; } = "No action yet.";
+    private string SaveStatus { get; set; } = "No save action yet.";
+    private bool Bold { get; set; }
+    private bool Italic { get; set; }
+    private bool Underline { get; set; }
+
+    private void RecordAction(string action) => LastAction = $"{action} action activated.";
+    private void Cut() => RecordAction("Cut");
+    private void Copy() => RecordAction("Copy");
+    private void Paste() => RecordAction("Paste");
+    private void Undo() => RecordAction("Undo");
+    private void Redo() => RecordAction("Redo");
+    private void Create() => RecordAction("Create");
+    private void Review() => RecordAction("Review");
+    private void Archive() => RecordAction("Archive");
+    private void Available() => RecordAction("Available");
+    private void More() => RecordAction("More");
+    private void SaveDocument() => SaveStatus = "Main save action activated.";
+    private void SaveDraft() => SaveStatus = "Save as draft selected.";
+    private void SaveCopy() => SaveStatus = "Save a copy selected.";
+}

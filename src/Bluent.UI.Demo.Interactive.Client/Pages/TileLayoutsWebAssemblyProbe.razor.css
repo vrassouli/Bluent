@@ -1,0 +1,15 @@
+.tile-layout-wasm-probe { min-inline-size: 0; max-inline-size: 100%; }
+.tile-layout-wasm-frame { min-inline-size: 0; max-inline-size: 100%; padding: 1rem; border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusLarge); }
+.tile-layout-wasm-grid { min-inline-size: 0; }
+.tile-layout-wasm-card { display: flex; flex-direction: column; min-inline-size: 0; gap: var(--spacingVerticalS); padding: 1rem; border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); }
+.tile-layout-wasm-card h2, .tile-layout-wasm-card h3 { margin: 0; font-size: var(--fontSizeBase400); }
+.tile-layout-wasm-card p { margin: 0; overflow-wrap: anywhere; color: var(--colorNeutralForeground2); }
+.tile-layout-wasm-index { color: var(--colorNeutralForeground3); font-size: var(--fontSizeBase100); }
+.tile-layout-wasm-action { align-self: flex-start; max-inline-size: 100%; padding: .4rem .65rem; border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); cursor: pointer; }
+.tile-layout-wasm-action:focus-visible { outline: 2px solid var(--colorBrandBackground); outline-offset: 2px; }
+.tile-layout-wasm-narrow { inline-size: 100%; max-inline-size: 320px; min-inline-size: 0; margin-block-start: 1.5rem; padding: .75rem; border: 1px dashed var(--colorNeutralStroke1); border-radius: var(--borderRadiusMedium); }
+@media (forced-colors: active) {
+    .tile-layout-wasm-frame, .tile-layout-wasm-narrow, .tile-layout-wasm-card { border-color: CanvasText; }
+    .tile-layout-wasm-action { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+    .tile-layout-wasm-action:focus-visible { outline-color: Highlight; }
+}

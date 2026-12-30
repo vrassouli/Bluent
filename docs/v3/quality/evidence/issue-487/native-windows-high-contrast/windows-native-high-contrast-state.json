@@ -1,0 +1,31 @@
+﻿{
+    "issue":  487,
+    "capturedAt":  "2026-12-15T12:57:30.0436120Z",
+    "host":  "AIDEV01",
+    "os":  "Microsoft Windows 11 Pro",
+    "scheme":  "High Contrast Black",
+    "original":  {
+                     "success":  true,
+                     "flags":  126,
+                     "enabled":  false,
+                     "scheme":  "High Contrast White"
+                 },
+    "browser":  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "renderMode":  "Production-published InteractiveServer / headed Edge",
+    "emulatedMedia":  false,
+    "testState":  {
+                      "success":  true,
+                      "flags":  127,
+                      "enabled":  true,
+                      "scheme":  "High Contrast Black"
+                  },
+    "restored":  {
+                     "success":  true,
+                     "flags":  126,
+                     "enabled":  false,
+                     "scheme":  "High Contrast White"
+                 },
+    "restoredExactly":  true,
+    "probeExitCode":  0,
+    "finishedAt":  "2026-12-15T13:00:17.7860745Z"
+}

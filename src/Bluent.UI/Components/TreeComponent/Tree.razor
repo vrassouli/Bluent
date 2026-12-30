@@ -1,10 +1,16 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <CascadingValue Value="DndContext" IsFixed>
-        <CascadingValue Value="this" IsFixed>
-            <ul class="item-group">
+<div @attributes="GetRootAttributes()"
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@Style"
+     role="tree"
+     @onkeydown="HandleKeyDownAsync"
+     @ref="_treeElement">
+    <CascadingValue Value="DndContext">
+        <CascadingValue Value="this">
+            <ul class="item-group" role="presentation">
                 @ChildContent
             </ul>
         </CascadingValue>

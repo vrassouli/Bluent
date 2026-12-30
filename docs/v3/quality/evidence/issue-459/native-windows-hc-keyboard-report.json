@@ -1,0 +1,134 @@
+{
+  "testedAt": "2026-12-07T05:20:04.959Z",
+  "sourceCommit": "803ab42d0e6d271d9151089c060a10a9e801310f",
+  "os": "Windows 11 Pro build 28000",
+  "browser": "Edge 158.0.4370.61",
+  "nativeHighContrast": true,
+  "initial": {
+    "url": "http://127.0.0.1:5291/components/dialogs",
+    "forcedColors": true,
+    "launcher": true
+  },
+  "before": {
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledby": "f25d55abf_title",
+    "describedby": "f25d55abf_description",
+    "focusables": [
+      {
+        "tag": "BUTTON",
+        "id": "f1ec955e0",
+        "aria": "Close review details",
+        "tabIndex": 0
+      },
+      {
+        "tag": "INPUT",
+        "id": "dialog-initial-focus-field",
+        "aria": null,
+        "tabIndex": 0
+      }
+    ]
+  },
+  "axDialogs": [
+    {
+      "role": "dialog",
+      "name": "Review details",
+      "description": "Review the information, then continue or close this dialog.",
+      "modal": true
+    }
+  ],
+  "focus": {
+    "initial": {
+      "tag": "INPUT",
+      "id": "dialog-initial-focus-field",
+      "inside": true,
+      "aria": null,
+      "text": ""
+    },
+    "afterTab": {
+      "tag": "BUTTON",
+      "id": "f1ec955e0",
+      "inside": true,
+      "aria": "Close review details",
+      "text": ""
+    },
+    "afterTabWrap": {
+      "tag": "INPUT",
+      "id": "dialog-initial-focus-field",
+      "inside": true,
+      "aria": null,
+      "text": ""
+    },
+    "afterShiftWrap": {
+      "tag": "BUTTON",
+      "id": "f1ec955e0",
+      "inside": true,
+      "aria": "Close review details",
+      "text": ""
+    }
+  },
+  "checks": {
+    "initialFocus": true,
+    "tabFromFieldMovesWithinDialog": true,
+    "tabFromLastWrapsToFirst": true,
+    "shiftTabFromFirstWrapsToLast": true,
+    "escapeCloses": true,
+    "returnFocusToLauncher": true
+  },
+  "closed": {
+    "count": 0,
+    "active": {
+      "tag": "BUTTON",
+      "id": "dialog-accessible-launcher",
+      "text": "Open named accessible modal"
+    }
+  },
+  "physicalKeyboard": false,
+  "spokenNarratorNvdaVoiceOver": false,
+  "screenshots": [
+    "native-windows-hc-named-keyboard-initial-focus.png",
+    "native-windows-hc-named-keyboard-after-tab.png",
+    "native-windows-hc-named-keyboard-after-tab-wrap.png",
+    "native-windows-hc-named-keyboard-after-shift-tab-wrap.png",
+    "native-windows-hc-named-keyboard-after-escape.png"
+  ],
+  "executionMode": "Automated keyboard events sent through Microsoft Edge DevTools Protocol Input.dispatchKeyEvent while the actual Windows High Contrast Black OS scheme was enabled",
+  "scopeBoundary": "Native Windows contrast rendering with automated Edge DevTools keyboard-event injection; not physical keyboard hardware. Narrator Speech Recap partially verified spoken output for the dialog title, close button and initial field, but not the full description or continuous reading sequence.",
+  "systemStateRestored": {
+    "highContrastEnabled": false,
+    "flags": 126,
+    "highContrastScheme": "",
+    "previousHighContrastScheme": "",
+    "currentTheme": "C:\\Users\\Vahid\\AppData\\Local\\Microsoft\\Windows\\Themes\\Custom.theme",
+    "temporaryEdgeProfileClosed": true,
+    "temporaryDemoHostStopped": true
+  },
+  "narratorSpeechRecap": {
+    "nativeNarratorStarted": true,
+    "speechRecapOpened": true,
+    "observedUtterances": [
+      "Reference name, edit, Quarterly review,",
+      "Review details dialog, Close review details, button,"
+    ],
+    "verified": [
+      "Narrator announced the accessible name and role of the Dialog.",
+      "Narrator announced the accessible name and role of the close button.",
+      "Narrator announced the initial-focus field label and its current value."
+    ],
+    "notVerified": [
+      "The long dialog description was not observed in Speech Recap.",
+      "A continuous full-dialog reading sequence was not audited."
+    ],
+    "source": "Windows Narrator Speech Recap on Windows 11 Pro build 28000 while Edge 158.0.4370.61 hosted the named modal.",
+    "physicalKeyboard": false,
+    "spokenScreenReaderAcceptance": "partial: actual Narrator utterances were observed for dialog title, close button, and initial field; full speech/description audit remains open.",
+    "screenshot": "native-windows-narrator-speech-recap.png",
+    "fullSpokenAcceptance": false,
+    "nvdaVoiceOverAudited": false
+  },
+  "environmentCleanup": {
+    "narratorWasStartedByTest": true,
+    "restoreNarratorToInitialOffState": true,
+    "highContrastWasOffAndRemainedOff": true
+  }
+}

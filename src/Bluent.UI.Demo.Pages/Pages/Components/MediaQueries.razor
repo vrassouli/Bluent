@@ -1,0 +1,122 @@
+@page "/components/media-queries"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 m-auto">
+        <ShowcaseHeader Title="MediaQuery"
+                        Purpose="Observe the active Bluent viewport breakpoint and react when the browser crosses a documented threshold."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="OnChange : EventCallback<Breakpoints>; DomHelper is an injected service property. The component renders no markup."
+                        SourcePath="MediaQueries.razor"
+                        Notes="MediaQuery owns only the viewport subscription. Responsive presentation, content, data, loading and error states belong to the consuming component." />
+
+        <span class="visually-hidden" role="status" data-testid="media-query-ready">MediaQuery demo ready</span>
+
+        <section class="mb-7" aria-labelledby="media-query-current-title">
+            <h2 id="media-query-current-title">Live breakpoint observer</h2>
+            <p>Resize the browser window or use the responsive viewport controls in developer tools. The observer publishes the initial breakpoint after the interactive browser render, then only publishes a new value when the active breakpoint changes.</p>
+            <MediaQuery OnChange="HandleBreakpointChangedAsync" />
+            <div class="p-6 rounded-5 shadow-3 d-flex flex-column gap-3" data-testid="media-query-live" data-breakpoint="@(_breakpoint?.ToString() ?? "pending")">
+                <span class="text-neutral-foreground-3">Current breakpoint</span>
+                <strong class="fs-1" data-testid="media-query-current">@(_breakpoint?.ToString() ?? "Waiting for interactive browser…")</strong>
+                <p class="mb-0" aria-live="polite" data-testid="media-query-range">@RangeDescription</p>
+                <p class="small text-neutral-foreground-3 mb-0">Callback updates: @_notificationCount</p>
+            </div>
+        </section>
+
+        <section class="mb-7" aria-labelledby="media-query-boundaries-title">
+            <h2 id="media-query-boundaries-title">Breakpoint boundaries</h2>
+            <p>Every breakpoint uses an inclusive <code>min-width</code> threshold. At a shared boundary the larger breakpoint wins; below 576px the fallback is Xs.</p>
+            <div class="table-responsive">
+                <table class="table" data-testid="media-query-breakpoint-table">
+                    <thead><tr><th scope="col">Breakpoint</th><th scope="col">Minimum viewport width</th><th scope="col">Range</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in BreakpointRows)
+                        {
+                            <tr @key="item.Name" data-testid="media-query-breakpoint-row">
+                                <th scope="row">@item.Name</th><td>@item.Minimum px</td><td>@item.Range</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="mb-7" aria-labelledby="media-query-consumer-title">
+            <h2 id="media-query-consumer-title">Consumer-owned responsive content</h2>
+            <p>This sample content is ordinary consumer markup. MediaQuery does not add a grid, layout role, loading state, error surface, or data provider.</p>
+            <div class="d-flex flex-wrap gap-3">
+                <button class="btn btn-outline-secondary" type="button" @onclick="ToggleDirection">Switch consumer direction (@_direction)</button>
+            </div>
+            <div class="row g-3 mt-2" dir="@_direction" data-testid="media-query-consumer-content">
+                @foreach (var item in ConsumerItems)
+                {
+                    <article class="col-12 col-sm-6 col-lg-4" @key="item.Id">
+                        <div class="p-4 rounded-4 shadow-2 h-100">
+                            <h3 class="h5">@item.Title</h3>
+                            <p class="mb-0">@item.Description</p>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+
+        <section class="mb-7" aria-labelledby="media-query-lifecycle-title">
+            <h2 id="media-query-lifecycle-title">Lifecycle and render-mode contract</h2>
+            <ul>
+                <li>Static SSR/prerender emits no breakpoint callback because browser interop is not available before interactive rendering.</li>
+                <li>Interactive Server and WebAssembly both send the initial resolved breakpoint and subsequent changes.</li>
+                <li>Disposal removes the six media-query listeners and releases the JS object/module and .NET callback reference.</li>
+                <li>MediaQuery has no focusable DOM, keyboard model, ARIA role, density, theme, or reduced-motion behavior. Consumer controls retain their own accessibility contract.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private Breakpoints? _breakpoint;
+    private int _notificationCount;
+    private string _direction = "ltr";
+
+    private string RangeDescription => _breakpoint switch
+    {
+        null => "Waiting for the browser viewport",
+        Breakpoints.Xs => "Below 576px",
+        Breakpoints.Sm => "576px to 767px",
+        Breakpoints.Md => "768px to 991px",
+        Breakpoints.Lg => "992px to 1199px",
+        Breakpoints.Xl => "1200px to 1399px",
+        Breakpoints.Xxl => "1400px and wider",
+        _ => "Unknown range"
+    };
+
+    private static readonly (string Name, int Minimum, string Range)[] BreakpointRows =
+    [
+        ("Xs", 0, "0px–575px fallback"),
+        ("Sm", 576, "576px–767px"),
+        ("Md", 768, "768px–991px"),
+        ("Lg", 992, "992px–1199px"),
+        ("Xl", 1200, "1200px–1399px"),
+        ("Xxl", 1400, "1400px and wider")
+    ];
+
+    private static readonly (int Id, string Title, string Description)[] ConsumerItems =
+    [
+        (1, "Overview", "A compact summary card composed by the consuming page."),
+        (2, "Work queue", "A second child region with its own heading and content."),
+        (3, "Reports", "A third semantic article that follows normal document order.")
+    ];
+
+    private Task HandleBreakpointChangedAsync(Breakpoints breakpoint)
+    {
+        _breakpoint = breakpoint;
+        _notificationCount++;
+        return Task.CompletedTask;
+    }
+
+    private void ToggleDirection() => _direction = _direction == "ltr" ? "rtl" : "ltr";
+}

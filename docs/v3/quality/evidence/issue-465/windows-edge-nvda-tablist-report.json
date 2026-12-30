@@ -1,0 +1,59 @@
+{
+  "issue": 465,
+  "branch": "v3/issue-465-tablist",
+  "sourceCommit": "4916d47db38cfeff0d920270318929b3072ebdd5",
+  "capturedAt": "2026-12-10T12:21:42.8690324+00:00",
+  "environment": {
+    "os": "Microsoft Windows 11 Pro",
+    "version": "10.0.28000",
+    "build": 28000,
+    "browser": "Microsoft Edge",
+    "browserVersion": "158.0.4370.61",
+    "screenReader": "NVDA",
+    "screenReaderVersion": "2026.3.2",
+    "session": "nvda_noUIAccess",
+    "audioDeviceAvailable": false
+  },
+  "interaction": {
+    "tabControl": "Flight information",
+    "focusedTab": "Arrivals",
+    "selectedTab": "Conditions",
+    "overflowTrigger": "More tabs",
+    "overflowRole": "menu button",
+    "menuRole": "menu",
+    "overflowItems": [
+      "Departures",
+      "Conditions",
+      "First Tab"
+    ],
+    "selectedOverflowItem": "Conditions",
+    "screenReaderAnnouncements": [
+      "Flight information; tab control",
+      "Arrivals; tab; selected; 1 of 3",
+      "Departures; tab; 2 of 3",
+      "More tabs; menu button; collapsed; subMenu",
+      "expanded",
+      "Menu; menu",
+      "Departures; 1 of 3",
+      "Conditions; 2 of 3",
+      "More tabs; menu button; collapsed; subMenu",
+      "Conditions; tab; selected; 3 of 3"
+    ]
+  },
+  "assertions": {
+    "nativeUiAutomationTreeObserved": true,
+    "tabNamesAndPositionsAnnounced": true,
+    "selectedStateAnnounced": true,
+    "overflowMenuButtonAnnounced": true,
+    "overflowMenuRoleAnnounced": true,
+    "hiddenTabSelectionAnnounced": true,
+    "nvdaSpeechGenerationCaptured": true,
+    "audiblePlaybackVerified": false
+  },
+  "notes": [
+    "Actions were executed against the running Windows Edge window using native UI Automation and actual keyboard input, not a Playwright accessibility snapshot.",
+    "NVDA debug logging captured speech.speech.speak output during tab focus/selection and overflow interaction.",
+    "Windows test agent has no default audio device; synthesized speech output was generated and logged, but audible playback is not claimed.",
+    "NVDA usage-data collection was declined; no usage data opt-in was granted."
+  ]
+}

@@ -1,12 +1,24 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<li @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style"
+<li @attributes="GetItemAttributes()"
+    id="@Id"
+    class="@GetComponentClass()"
+    style="@Style"
+    role="treeitem"
+    tabindex="@Tree.GetTabIndex(this)"
+    aria-level="@Tree.GetLevel(this)"
+    aria-posinset="@Tree.GetPositionInSet(this)"
+    aria-setsize="@Tree.GetSetSize(this)"
+    aria-expanded="@GetAriaExpanded()"
+    aria-checked="@Tree.GetAriaChecked(this)"
+    @ref="_elementReference"
+    @onfocus="HandleFocus"
     @onclick:stopPropagation="true"
-    @onmouseenter:stopPropagation="true"
-    @onmouseleave:stopPropagation="true">
-    <div class="layout @GetLayoutClasses()"
-         draggable="@(IsDraggable.ToString().ToLower())"
+
+>
+    <div class="layout @GetLayoutClasses() @(Tree.CheckboxMode != TreeCheckboxMode.None ? "with-checkbox" : string.Empty)"
+         draggable="@(IsDraggable.ToString().ToLowerInvariant())"
          @ondragover:preventDefault="CanDrop"
          @ondragenter="OnDragEnter"
          @ondragleave="OnDragLeave"
@@ -14,30 +26,39 @@
          @ondragend="OnDragEnded"
          @ondrop="OnDropAsync"
          @onclick="ItemClickHandler"
-         @onmouseenter="MouseEnterHandler"
-         @onmouseleave="MouseLeaveHandler">
-        
-        <div class="expander" @onclick:stopPropagation="true">
-            @if (HasSubItems)
-            {
-                <Icon Value="@FluentIcons.ChevronRight" Class="icon" @onclick="ExpanderClickHandler" />
-            }
-        </div>
+
+>
+
+        @if (HasSubItems)
+        {
+            <button type="button"
+                    class="expander"
+                    aria-hidden="true"
+                    aria-expanded="@IsExpanded.ToString().ToLowerInvariant()"
+                    tabindex="-1"
+                    @onclick="ExpanderClickHandler"
+                    @onclick:stopPropagation="true">
+                <Icon Value="@FluentIcons.ChevronRight" Class="icon" />
+            </button>
+        }
+        else
+        {
+            <span class="expander" aria-hidden="true"></span>
+        }
 
         @if (Tree.CheckboxMode != TreeCheckboxMode.None)
         {
             var checkState = GetCheckState();
-
             <div class="check-wrapper" @onclick:stopPropagation="true">
-                @if (_mouseEntered || checkState != false || DisableCheckBox)
-                {
-                    <Checkbox TValue=bool?
-                              Value="checkState"
-                              ValueChanged="CheckboxCheckedHandler"
-                              ValueExpression="() => IsChecked"
-                              Circular="Tree.CircularCheckboxes"
-                              disabled="@DisableCheckBox"/>
-                }
+                <Checkbox TValue="bool?"
+                          Value="checkState"
+                          ValueChanged="CheckboxCheckedHandler"
+                          ValueExpression="() => IsChecked"
+                          Circular="Tree.CircularCheckboxes"
+                          disabled="@DisableCheckBox"
+                          tabindex="-1"
+                          aria-hidden="true"
+                          class="tree-checkbox-indicator" />
             </div>
         }
 
@@ -45,13 +66,12 @@
         {
             @if (ExpandedIcon.HasValue)
             {
-                <Icon Value="@ExpandedIcon" Class="expanded-icon"/>
+                <Icon Value="@ExpandedIcon" Class="expanded-icon" />
             }
-
-            <Icon Value="@Icon" Class="icon"/>
+            <Icon Value="@Icon" Class="icon" />
         }
 
-        @if (ItemTemplate != null)
+        @if (ItemTemplate is not null)
         {
             <div class="item-content" @onclick="OnClick">
                 @ItemTemplate
@@ -65,13 +85,18 @@
         }
         else
         {
-            <a class="item-content" href="@Href" @onclick="OnClick" target="@Target">
+            <a class="item-content"
+               href="@Href"
+               target="@Target"
+               tabindex="-1"
+               @onclick="OnClick">
                 @Title
             </a>
         }
+
         @if (_dndStarted && Tree.Orderable && !IsDragging && IsSibling)
         {
-            <div class="order-drop after @(_dragOverAfter ? "over" : "")"
+            <div class="order-drop after @(_dragOverAfter ? "over" : string.Empty)"
                  @ondrop="OnDropAfterAsync"
                  @ondrop:stopPropagation="true"
                  @ondragover:preventDefault="true"
@@ -82,10 +107,11 @@
             </div>
         }
     </div>
-    @if (ChildContent != null)
+
+    @if (ChildContent is not null)
     {
-        <CascadingValue Value="this" IsFixed>
-            <ul class="item-group">
+        <CascadingValue Value="this">
+            <ul class="item-group" role="group">
                 @ChildContent
             </ul>
         </CascadingValue>

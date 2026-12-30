@@ -1,0 +1,27 @@
+@page "/components/chart-colors"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>Colors | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Colors" Purpose="Enables the Chart.js colors plugin for the owning Chart. It is a declarative, no-parameter child that adds default colors to datasets that do not provide explicit colors." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="No direct component parameters. Requires a cascading Chart and registers ChartColorsPlugin during initialization; removal occurs on disposal." SourcePath="ChartColors.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Colors has no standalone renderer and no color input. Supply it inside Chart and omit per-dataset colors to observe the plugin; explicitly configured dataset colors remain consumer-owned." />
+    <h2 class="h4 mt-5">Automatic palette assignment</h2>
+    <section class="p-4 rounded-4 shadow-2"><Chart role="img" aria-label="Three data series using the Chart.js automatic colors plugin">
+        <Colors />
+        <Title Text="Automatic series palette" />
+        <Legend Position="Position.Bottom" />
+        <XScale Text="Quarter" />
+        <YScale Text="Units" />
+        <Dataset Data="@_sales" Label="Sales" ChartType="ChartType.Bar" />
+        <Dataset Data="@_returns" Label="Returns" ChartType="ChartType.Line" Smooth />
+        <Dataset Data="@_target" Label="Target" ChartType="ChartType.Line" Smooth />
+    </Chart></section>
+    <p class="small text-muted mt-4">Colors is a plugin registration child, not a color palette parameter object. The chart data table below keeps series values available without relying on color alone.</p>
+    <table class="table table-sm"><caption>Sample series values</caption><thead><tr><th>Quarter</th><th>Sales</th><th>Returns</th><th>Target</th></tr></thead><tbody>@foreach (var key in _sales.Keys) { <tr><th scope="row">@key</th><td>@_sales[key]</td><td>@_returns[key]</td><td>@_target[key]</td></tr> }</tbody></table>
+</div></div>
+@code {
+    private readonly Dictionary<string,double> _sales = new() { ["Q1"] = 32, ["Q2"] = 44, ["Q3"] = 39, ["Q4"] = 58 };
+    private readonly Dictionary<string,double> _returns = new() { ["Q1"] = 4, ["Q2"] = 5, ["Q3"] = 3, ["Q4"] = 6 };
+    private readonly Dictionary<string,double> _target = new() { ["Q1"] = 30, ["Q2"] = 38, ["Q3"] = 45, ["Q4"] = 52 };
+}

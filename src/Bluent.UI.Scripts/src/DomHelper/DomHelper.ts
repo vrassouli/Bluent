@@ -18,6 +18,7 @@ export class DomHelper {
     private _pointerUpHandlers: Map<string, any> = new Map<string, any>();
     private _pointerMoveListener: any;
     private _pointerUpListener: any;
+    private _splitPanelSeparatorKeyboardHandlers = new WeakMap<HTMLElement, (event: KeyboardEvent) => void>();
 
     constructor() {
     }
@@ -135,14 +136,37 @@ export class DomHelper {
         return 'Unknown';
     }
 
-    public getBoundingClientRect(selector: string): DOMRect | null {
+    public getBoundingClientRect(selector: string): (DOMRect & { direction: string }) | null {
         const el = document.querySelector(selector);
         if (el) {
-            return el.getBoundingClientRect();
+            return { ...el.getBoundingClientRect().toJSON(), direction: window.getComputedStyle(el).direction } as DOMRect & { direction: string };
         }
         return null;
     }
 
+    public registerSplitPanelSeparatorKeyboardHandler(element: HTMLElement) {
+        if (this._splitPanelSeparatorKeyboardHandlers.has(element))
+            return;
+
+        const handler = (event: KeyboardEvent) => {
+            if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)
+                && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing) {
+                event.preventDefault();
+            }
+        };
+
+        element.addEventListener("keydown", handler);
+        this._splitPanelSeparatorKeyboardHandlers.set(element, handler);
+    }
+
+    public unregisterSplitPanelSeparatorKeyboardHandler(element: HTMLElement) {
+        const handler = this._splitPanelSeparatorKeyboardHandlers.get(element);
+        if (!handler)
+            return;
+
+        element.removeEventListener("keydown", handler);
+        this._splitPanelSeparatorKeyboardHandlers.delete(element);
+    }
     public registerPointerMoveHandler(id: string, pointerMoveHandler: any) {
         this._pointerMoveHandlers.set(id, pointerMoveHandler);
 
@@ -167,7 +191,11 @@ export class DomHelper {
 
     public triggerPointerMoveEvent(event: PointerEvent) {
         this._pointerMoveHandlers.forEach(async handler => {
-            await handler.invokeMethodAsync('OnPointerMove', this.mapPointerEvent(event));
+            try {
+                await handler.invokeMethodAsync('OnPointerMove', this.mapPointerEvent(event));
+            } catch {
+                // Ignore race when a component disposes before async unregister completes.
+            }
         });
     }
 
@@ -187,16 +215,22 @@ export class DomHelper {
         if (this._pointerUpHandlers.size > 0 && !this._pointerUpListener) {
             this._pointerUpListener = this.triggerPointerUpEvent.bind(this);
             document.addEventListener('pointerup', this._pointerUpListener);
+            document.addEventListener('pointercancel', this._pointerUpListener);
         }
         else if (this._pointerUpHandlers.size == 0 && this._pointerUpListener) {
             document.removeEventListener('pointerup', this._pointerUpListener);
+            document.removeEventListener('pointercancel', this._pointerUpListener);
             this._pointerUpListener = null;
         }
     }
 
     public triggerPointerUpEvent(event: PointerEvent) {
         this._pointerUpHandlers.forEach(async handler => {
-            await handler.invokeMethodAsync('OnPointerUp', this.mapPointerEvent(event));
+            try {
+                await handler.invokeMethodAsync('OnPointerUp', this.mapPointerEvent(event));
+            } catch {
+                // Ignore race when a component disposes before async unregister completes.
+            }
         });
     }
 

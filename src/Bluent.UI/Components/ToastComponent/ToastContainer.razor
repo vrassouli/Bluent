@@ -1,16 +1,45 @@
-﻿@using Humanizer
-@foreach (var contextGroup in _contexts.GroupBy(x => x.Config.Placement))
-{
-    <div class="bui-toast-stack @(contextGroup.Key.ToString().Kebaberize())">
-        @foreach (var context in contextGroup)
-        {
-            <Toast @ref=context.ToastReference
-                   @key=context
-                   Duration="context.Config.Duration"
-                   Placement="context.Config.Placement"
-                   OnClose="(result)=>{ OnToastClose(result, context); }">
-                @context.Content
-            </Toast>
-        }
-    </div>
-}
+@using Humanizer
+
+<CascadingValue Value="this">
+    @foreach (var placement in StackPlacements)
+    {
+        <div class="bui-toast-stack @(placement.ToString().Kebaberize())"
+             data-toast-stack="@placement.ToString()">
+            @for (var slotIndex = 0; slotIndex < MaxVisibleToastsPerPlacement; slotIndex++)
+            {
+                var context = GetSlotContext(placement, slotIndex);
+                var isPolite = context is not null && IsPolite(context.Config.Intend);
+
+                <div class="bui-toast-slot" data-toast-slot="@slotIndex">
+                    <div class="bui-toast-slot-status @(isPolite ? "has-toast" : "is-empty")"
+                         role="status"
+                         aria-live="polite"
+                         aria-atomic="true">
+                        @if (context is not null && isPolite)
+                        {
+                            <Toast @ref=context.ToastReference
+                                   @key=context
+                                   Duration="context.Config.Duration"
+                                   Placement="context.Config.Placement"
+                                   AdditionalAttributes="@GetAnnouncementAttributes(context.Config.Intend)"
+                                   OnClose="(result) => { OnToastClose(result, context); }">
+                                @context.Content
+                            </Toast>
+                        }
+                    </div>
+                    @if (context is not null && !isPolite)
+                    {
+                        <Toast @ref=context.ToastReference
+                               @key=context
+                               Duration="context.Config.Duration"
+                               Placement="context.Config.Placement"
+                               AdditionalAttributes="@GetAnnouncementAttributes(context.Config.Intend)"
+                               OnClose="(result) => { OnToastClose(result, context); }">
+                            @context.Content
+                        </Toast>
+                    }
+                </div>
+            }
+        </div>
+    }
+</CascadingValue>

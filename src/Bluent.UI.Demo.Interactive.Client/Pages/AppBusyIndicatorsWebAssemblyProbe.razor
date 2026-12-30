@@ -1,0 +1,23 @@
+@page "/compatibility/app-busy-indicators-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+
+@* Issue #490: exercise the exact shared AppBusyIndicator showcase in a WebAssembly circuit. *@
+<AppBusyIndicators />
+<span id="app-busy-indicator-wasm-ready" data-testid="app-busy-indicator-wasm-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+
+@code {
+    private bool _ready;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}
