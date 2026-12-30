@@ -30,6 +30,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0] - 2026-12-30
+
+> This major release targets .NET 10. Check NuGet for package availability. All five packages (Bluent.UI.Core, Bluent.UI, Bluent.UI.Charts, Bluent.UI.Diagrams, Bluent.UI.Utilities) use 3.0.0. Existing 2.x packages remain available. No blanket WCAG, physical touch, all-platform spoken screen-reader or pixel-diff certification is claimed.
+
+### Added
+
+- Opt-in Fluent-inspired v3 token foundation, accessible focus and theme behavior, RTL and Persian localization including Jalali Calendar.
+- ContextMenu with native contextmenu invocation and cancellable touch long press (#768).
+- Floating DockContainer auto-focus and light-dismiss (#774); BreadcrumbItem OnClick callback (#765).
+- Canonical v3 component references, runnable demos and migration evidence.
+
+### Changed
+
+- Refreshed form, navigation, feedback, overlay, layout, chart, diagram and utility components.
+- Unified DataGrid virtualization with sticky frozen columns; true workspace-level floating dock overlays preserve center geometry (#769).
+- **Breaking:** Switch no longer inherits Checkbox; its label-position enum is SwitchLabelPosition, and inherited UncheckedLabel, IndeterminateLabel, Circular and Size parameters are removed. Consult the [migration guide](docs/v3/migration/2x-to-3x.md) and [migration impact ledger](docs/v3/design/MIGRATION-IMPACT-LEDGER.md) for all documented API, behavior and CSS/DOM changes.
+- Existing legacy aliases such as Avatar.InitialsSeperator and DataGridColumn.Freezed remain supported; prefer InitialsSeparator and Frozen respectively.
+
+### Fixed
+
+- Deferred Popover hide interop prevents WebAssembly heap-lock re-entry when closing a DockPanel with an active Tooltip; stale callbacks are cancelled on reopen/destroy/dispose (#778).
+- Corrected MDI/TabList overflow and scrolling, frozen-header alignment, compact navigation, RTL icon alignment, DateField trigger sizing and Slider decimal display (beta.2–beta.8).
+
+### Security
+
+- Remediated ten known npm build-tool dependency advisories without forced upgrades and rebuilt shipped bundles (#779).
+
 ## [3.0.0-beta.8] - 2026-12-27
 
 > **Prerelease (eta).** Incremental Bluent v3 prerelease on luent-v3, targeting .NET 10. This is not a stable 3.0.0 release.

@@ -1,6 +1,6 @@
 # Bluent v3 — Release Readiness, Channels, and Package Strategy (#427)
 
-> **Status: Proposed / Unreleased (bluent-v3).** This document defines the release channels, package synchronization, metadata audit, docs/demo version selection, Go/No-Go gates, and rollback procedures for Bluent v3. It does **not** authorize publishing NuGet packages, creating release tags, or merging into `Dev` / `main`. Every official publication requires explicit maintainer Go/No-Go approval. Existing 2.x consumers remain on the released 2.x line (`v2.1.2` on `Dev`).
+> **Status: Proposed / Unreleased (bluent-v3).** This document defines the release channels, package synchronization, metadata audit, docs/demo version selection, Go/No-Go gates, and rollback procedures for Bluent v3. It does **not** authorize publishing NuGet packages, creating release tags, or merging into `dev` / `main`. Every official publication requires explicit maintainer Go/No-Go approval. Existing 2.x consumers remain on the released 2.x line (`v2.1.2` on protected main).
 
 ## 1. Scope and Source Mapping
 
@@ -9,8 +9,8 @@ Issue [#427](https://github.com/vrassouli/Bluent/issues/427) (parent epic [#416]
 | Domain | Authoritative Source / Artifact | Current Role |
 | --- | --- | --- |
 | Baseline release policy | [`RELEASING.md`](../../RELEASING.md) | 2.x SemVer, `CHANGELOG.md`, `nuget-production` environment, and manual `publish.yml` rules |
-| Branch & protection policy | [`docs/v3/BRANCHING.md`](BRANCHING.md) | `Dev` freeze (ruleset `#24813649`), `bluent-v3` PR-only integration (ruleset `#24813657`) |
-| Automated release workflow | [`.github/workflows/publish.yml`](../../.github/workflows/publish.yml) | Manual `workflow_dispatch(version, publish)` + `Dev` PR dry-run (`0.0.0-ci.<run>`) |
+| Branch & protection policy | [`docs/v3/BRANCHING.md`](BRANCHING.md) | `main` freeze (ruleset `#24813649`), `bluent-v3` PR-only integration (ruleset `#24813657`) |
+| Automated release workflow | [`.github/workflows/publish.yml`](../../.github/workflows/publish.yml) | Manual `workflow_dispatch(version, publish)` + `dev` PR dry-run (`0.0.0-ci.<run>`) |
 | Deterministic release validator | [`scripts/release/release_tools.py`](../../scripts/release/release_tools.py) | SemVer check, 5-package alignment/metadata/README check, `CHANGELOG.md` extraction, NuGet preflight |
 | Local v3 package boundary gate | [`.github/workflows/v3-local-pack-boundary.yml`](../../.github/workflows/v3-local-pack-boundary.yml) · [`scripts/quality/check_v3_nuget_boundary.py`](../../scripts/quality/check_v3_nuget_boundary.py) | Verifies `Bluent.UI` static web assets, legacy theme bundles, opt-in v3 CSS, and allowed icon fonts |
 | PR quality & browser matrix | [`docs/v3/quality/EVIDENCE-AND-GATES.md`](quality/EVIDENCE-AND-GATES.md) | `.NET 10` zero-warning build/test, 5-package CI dry-run pack, Chrome/Edge × Server/WASM + Firefox/WebKit |
@@ -26,17 +26,17 @@ Bluent maintains strict isolation between the released 2.x line and the v3 relea
 
 | Channel | Version Format | Source Branch | Git Tag | NuGet Prerelease | GitHub Release Flag | Intended Audience & Stability |
 | --- | --- | --- | --- | --- | --- | --- |
-| **2.x Maintenance** | `2.1.x` (e.g., `2.1.3`) | `release/2.x` cut from `v2.1.2` (or `Dev` only if freeze `#24813649` is explicitly lifted) | `v2.1.x` | No (stable) | Stable | Existing 2.x production consumers; security & critical bug fixes only. Never cherry-picked from `bluent-v3`. |
+| **2.x Maintenance** | `2.1.x` (e.g., `2.1.3`) | `release/2.x` cut from `v2.1.2` | `v2.1.x` | No (stable) | Stable | Existing 2.x production consumers; security & critical bug fixes only. Never cherry-picked from `bluent-v3`. |
 | **v3 Beta** | `3.0.0-beta.N` (e.g., `3.0.0-beta.1`) | `bluent-v3` | `v3.0.0-beta.N` | Yes | `--prerelease` (auto) | Early adopters validating 2.x → 3.x migration and Fluent 2 components. Breaking API adjustments remain allowed with ledger updates. |
 | **v3 Release Candidate (RC)** | `3.0.0-rc.N` (e.g., `3.0.0-rc.1`) | `bluent-v3` | `v3.0.0-rc.N` | Yes | `--prerelease` (auto) | Production-staging validation. **Public API is frozen**; only blocker regressions, security fixes, and docs/packaging fixes are permitted. |
-| **v3 Stable (GA)** | `3.0.0` (then `3.x.y`) | `Dev` (after separate approved final integration PR from `bluent-v3`) | `v3.0.0` | No (stable) | Stable | All Bluent consumers. Full SemVer 2.0.0 compatibility guarantees apply from `3.0.0` onward. |
+| **v3 Stable (GA)** | `3.0.0` (then `3.x.y`) | `dev` (after separate approved final integration PR from `bluent-v3`) | `v3.0.0` | No (stable) | Stable | All Bluent consumers. Full SemVer 2.0.0 compatibility guarantees apply from `3.0.0` onward. |
 
 ### 2.1 Protecting 2.x Consumers During v3 Beta and RC
 
-- `Dev` remains frozen by GitHub ruleset `#24813649` throughout all `3.0.0-beta.N` and `3.0.0-rc.N` releases.
+- `main` remains frozen by GitHub ruleset `#24813649` throughout all `3.0.0-beta.N` and `3.0.0-rc.N` releases.
 - Prerelease tags (`v3.0.0-beta.N`, `v3.0.0-rc.N`) are created on exact CI-verified commits on `bluent-v3` and dispatched via `.github/workflows/publish.yml` (`workflow_dispatch` targeting that tag with `publish: true`).
 - Existing 2.x NuGet consumers (`2.1.2`) will **not** automatically upgrade to `3.0.0-beta.N` or `3.0.0-rc.N` unless they explicitly opt into prerelease packages.
-- If an urgent 2.x security or correctness fix is required while `Dev` is frozen, create a `release/2.x` branch from tag `v2.1.2`, validate against 2.x tests, tag `v2.1.3` on that branch, and publish via `publish.yml`. Never ship 2.x fixes from `bluent-v3`.
+- If an urgent 2.x security or correctness fix is required while `main` is frozen, create a `release/2.x` branch from tag `v2.1.2`, validate against 2.x tests, tag `v2.1.3` on that branch, and publish via `publish.yml`. Never ship 2.x fixes from `bluent-v3`.
 
 ---
 
@@ -85,7 +85,7 @@ Audit of all five `.csproj` files on `bluent-v3` (verified at `0cbf29cd93539b470
 
 ### 4.2 Audited Metadata Gaps (Recommended Before `3.0.0` GA, Optional for `beta.1`)
 
-None of these block `3.0.0-beta.1` dry-run validation, but the maintainer should decide which to enable in a shared `Directory.Build.props` before `3.0.0-rc.1` / `3.0.0`:
+These historical optional improvements are not required for package validity. Issue #782 verifies current metadata and keeps symbol/XML documentation and branding changes outside the GA critical path unless safely proven. All five projects already specify PackageTags.
 
 1. **Symbol packages (`.snupkg`) & SourceLink:** Neither `IncludeSymbols`/`SymbolPackageFormat=snupkg` nor `PublishRepositoryUrl`/`EmbedUntrackedSources` is currently configured. Enabling `.snupkg` + SourceLink before RC improves consumer debugging (note: `publish.yml` would also need to push `.snupkg` or rely on NuGet CLI auto-push alongside `.nupkg`).
 2. **XML documentation (`GenerateDocumentationFile`):** Currently not enabled on the 5 library projects; enabling it supplies IntelliSense tooltips for public component parameters in consumer IDEs (requires suppressing/fixing CS1591 or documenting public XML comments cleanly under `-warnaserror`).
@@ -120,8 +120,8 @@ Currently on `bluent-v3`, root `CHANGELOG.md`'s `[Unreleased]` section mixes per
 
 | Surface | During 2.x Stable & v3 Beta / RC | At `3.0.0` Stable (GA) Cutover |
 | --- | --- | --- |
-| **2.x Live Demo** | Primary GitHub Pages deployed by `.github/workflows/static.yml` from `Dev` (`v2.1.2`). Untouched during v3 beta/RC. | Transitioned to v3 when the approved final integration PR merges `bluent-v3` → `Dev`. Retain a clear link to the `v2.1.2` release tag / 2.x docs for legacy users. |
-| **v3 Live Demo** | Separate GitHub Pages site (`vrassouli/Bluent-V3-Demo`, dispatched on push to `bluent-v3` by `.github/workflows/v3-demo-dispatch.yml`). | Continues tracking `bluent-v3` (if kept as preview) or retired/redirected to the primary Pages site once `Dev` serves v3. |
+| **2.x Live Demo** | Primary GitHub Pages deployed by `.github/workflows/static.yml` from `dev` (`v2.1.2`). Untouched during v3 beta/RC. | Transitioned to v3 when the approved final integration PR merges `bluent-v3` → `dev`. Retain a clear link to the `v2.1.2` release tag / 2.x docs for legacy users. |
+| **v3 Live Demo** | Separate GitHub Pages site (`vrassouli/Bluent-V3-Demo`, dispatched on push to `bluent-v3` by `.github/workflows/v3-demo-dispatch.yml`). | Continues tracking `bluent-v3` (if kept as preview) or retired/redirected to the primary Pages site once `dev` serves v3. |
 | **Repository Documentation** | `docs/README.md` + `docs/components/*` remain authoritative for 2.x; `docs/v3/README.md`, `docs/v3/migration/2x-to-3x.md`, and `docs/v3/components/*` serve v3 prerelease adopters. | Promote v3 canonical docs as primary while preserving a clearly labeled `2.x` archive reference and keeping `docs/v3/migration/2x-to-3x.md` prominent for upgraders. |
 | **AI Skills** | `.agents/skills/` version-aware router (`docs/v3/skills/README.md`) distinguishes 2.x released APIs from v3 prerelease APIs. | Update router default to 3.x while preserving 2.x migration guidance. |
 
@@ -148,13 +148,13 @@ No prerelease or stable publication may proceed automatically. Each stage requir
 
 | Gate | `3.0.0-beta.N` (Prerelease) | `3.0.0-rc.N` (Release Candidate) | `3.0.0` (Stable GA) |
 | --- | --- | --- | --- |
-| **Branch & Protection** | `bluent-v3` (ruleset `#24813657`); `Dev` remains frozen (`#24813649`) | `bluent-v3`; `Dev` remains frozen | Separate approved final integration PR `bluent-v3` → `Dev` after maintainer lifts `#24813649` |
-| **Build, Tests & Vulnerabilities** | Full Release build (`-warnaserror`), full .NET test suite, `dotnet list package --vulnerable --include-transitive` clean | Same as Beta | Same as RC on merged `Dev` commit |
-| **Browser & Render-Mode Matrix** | Exact-head `v3-quality-gates.yml`, `v3-compatibility-browsers.yml` (Chrome/Edge × Server/WASM), Firefox, WebKit, Component Lab green | Same as Beta + zero open P0/P1 runtime regressions | Same as RC on final `Dev` SHA |
+| **Branch & Protection** | `bluent-v3` (ruleset `#24813657`); `main` remains frozen (`#24813649`) | `bluent-v3`; `main` remains frozen | Separate approved final integration PR `bluent-v3` → `dev` after maintainer approval; keep main protected |
+| **Build, Tests & Vulnerabilities** | Full Release build (`-warnaserror`), full .NET test suite, `dotnet list package --vulnerable --include-transitive` clean | Same as Beta | Same as RC on merged `dev` commit |
+| **Browser & Render-Mode Matrix** | Exact-head `v3-quality-gates.yml`, `v3-compatibility-browsers.yml` (Chrome/Edge × Server/WASM), Firefox, WebKit, Component Lab green | Same as Beta + zero open P0/P1 runtime regressions | Same as RC on final `dev` SHA |
 | **Package Dry-Run & Boundary** | `publish.yml` (`publish: false`) passes `validate-packages` (5/5 aligned), `preflight-nuget`, and `check_v3_nuget_boundary.py` | Same as Beta + clean-app install smoke (OrderDesk `After` against exact RC packages) | Same as RC against exact `3.0.0` packages |
 | **Public API Stability** | Breaking changes allowed if recorded in `MIGRATION-IMPACT-LEDGER.md` | **Public API frozen**; compiled CLR API census green with zero unapproved drift | Zero public API changes from accepted final RC |
 | **Changelog & Migration Docs** | Exact `## [3.0.0-beta.N] - YYYY-MM-DD` section in `CHANGELOG.md` + `docs/v3/migration/2x-to-3x.md` linked | Exact `## [3.0.0-rc.N] - YYYY-MM-DD` section + updated OrderDesk proof | Exact `## [3.0.0] - YYYY-MM-DD` section + root `README.md` updated for v3 |
-| **Live Demo** | `Bluent-V3-Demo` deployed from candidate SHA and smoke-checked | Same as Beta | `static.yml` deploys v3 to primary GitHub Pages after `Dev` merge and is verified live |
+| **Live Demo** | `Bluent-V3-Demo` deployed from candidate SHA and smoke-checked | Same as Beta | `static.yml` deploys v3 to primary GitHub Pages after `dev` merge and is verified live |
 | **Maintainer Go/No-Go** | Explicit written Go/No-Go + `nuget-production` environment approval | Explicit written Go/No-Go + `nuget-production` approval | Explicit written Go/No-Go + final integration PR approval + `nuget-production` approval |
 
 ### 8.2 Explicit Residual Boundaries (Not Claimed as Automated Certification)
@@ -171,7 +171,7 @@ Consistent with `docs/v3/quality/EVIDENCE-AND-GATES.md`, passing CI and dry-run 
 
 When the maintainer approves a `beta`, `rc`, or `stable` release:
 
-1. **Prepare release commit** (PR to `bluent-v3` for beta/RC; separate approved integration PR to `Dev` for `3.0.0`):
+1. **Prepare release commit** (PR to `bluent-v3` for beta/RC; separate approved integration PR to `dev` for `3.0.0`):
    - Finalize the exact dated section in root `CHANGELOG.md` (`## [<version>] - YYYY-MM-DD`).
    - Confirm all PR CI workflows pass on the exact release commit.
 2. **Run safe dry-run workflow:**
@@ -202,7 +202,7 @@ If `publish.yml` fails partway through the 5-package push (for example, `Bluent.
 2. **Record the exact published subset** from the workflow logs and NuGet.org.
 3. **Unlist the incomplete subset** on NuGet.org (Package Management → Listing → uncheck *List in search results*) so consumers do not install a broken partial graph.
 4. **If the failure was strictly transient** and the exact built `.nupkg` bits from the same validated workflow artifact are unchanged, the maintainer may push only the remaining unpushed packages manually (verifying identical SHA-256 digests) and then create/verify the GitHub Release.
-5. **If any code, metadata, or packaging fix is needed**, keep the partial version unlisted, fix on `bluent-v3` (or `Dev`), and publish the next version increment (`3.0.0-beta.2`, `3.0.0-rc.2`, or `3.0.1`).
+5. **If any code, metadata, or packaging fix is needed**, keep the partial version unlisted, fix on `bluent-v3` (or `dev`), and publish the next version increment (`3.0.0-beta.2`, `3.0.0-rc.2`, or `3.0.1`).
 
 ### 10.2 Post-Publish Regression Rollback
 
@@ -217,5 +217,5 @@ If a severe defect is discovered after all 5 packages are live:
 
 ## 11. Impact Assessment for Existing 2.x Consumers
 
-- **Immediate impact of #427:** None. Issue #427 adds documentation and dry-run release evidence exclusively on the isolated `bluent-v3` branch. No source code, `.csproj`, `.github/workflows/*`, `Dev` branch, 2.x NuGet package (`v2.1.2`), or 2.x GitHub Pages deployment is modified.
+- **Immediate impact of #427:** None. Issue #427 adds documentation and dry-run release evidence exclusively on the isolated `bluent-v3` branch. No source code, `.csproj`, `.github/workflows/*`, `dev` branch, 2.x NuGet package (`v2.1.2`), or 2.x GitHub Pages deployment is modified.
 - **Future impact when v3 ships:** All 2.x → 3.x breaking changes and behavioral deltas are already documented in [`docs/v3/design/MIGRATION-IMPACT-LEDGER.md`](design/MIGRATION-IMPACT-LEDGER.md) (M01–M129) and [`docs/v3/migration/2x-to-3x.md`](migration/2x-to-3x.md). No new breaking changes are introduced by #427.

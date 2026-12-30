@@ -3,7 +3,7 @@ name: Release packages
 on:
   pull_request:
     branches:
-      - Dev
+      - dev
   workflow_dispatch:
     inputs:
       version:
@@ -111,6 +111,19 @@ jobs:
           --commit "$REPOSITORY_COMMIT"
           --report "$RELEASE_DIRECTORY/package-validation.json"
 
+      - name: Validate exact v3 packages in migration consumers
+        if: ${{ startsWith(env.RELEASE_VERSION, '3.') }}
+        shell: bash
+        run: |
+          feed="$GITHUB_WORKSPACE/$PACKAGE_DIRECTORY"
+          cache="$RUNNER_TEMP/bluent-release-consumer-packages"
+          for project in samples/Bluent.Migration/After/Bluent.OrderDesk.csproj samples/Bluent.Migration/After.Server/Bluent.OrderDesk.Server.csproj; do
+            dotnet restore "$project" --source "$feed" --source https://api.nuget.org/v3/index.json --packages "$cache" -p:BluentMigrationVersion="$RELEASE_VERSION"
+            python3 scripts/release/verify_consumer_packages.py --feed "$feed" --version "$RELEASE_VERSION" --assets "$(dirname "$project")/obj/project.assets.json"
+            dotnet build "$project" --configuration Release --no-restore -warnaserror -p:BluentMigrationVersion="$RELEASE_VERSION"
+          done
+          python3 scripts/quality/check_v3_nuget_boundary.py "$PACKAGE_DIRECTORY/Bluent.UI.$RELEASE_VERSION.nupkg"
+
       - name: Generate deterministic release notes
         shell: bash
         env:
@@ -127,7 +140,7 @@ jobs:
             "${args[@]}"
 
       - name: Check version availability on NuGet
-        if: ${{ inputs.publish }}
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         run: >
           python3 scripts/release/release_tools.py preflight-nuget
           --version "$RELEASE_VERSION"
