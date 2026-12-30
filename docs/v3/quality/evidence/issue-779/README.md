@@ -28,7 +28,7 @@ The affected workspace is src/Bluent.UI.Scripts. src/Bluent.UI.Charts.Scripts al
 
 - Applied npm audit fix without --force.
 - package.json is unchanged; the direct dependency ranges remain unchanged.
-- Only package-lock.json and regenerated ESM/global distribution and published wwwroot JS assets are modified.
+- Build/source changes are limited to package-lock.json and regenerated ESM/global distribution and published wwwroot JS assets; evidence and Skills documentation are updated separately.
 - Key compatible transitive resolutions include webpack 5.114.5, cross-spawn 7.1.2, browserslist 4.30.0 and fast-uri 3.1.9.
 - No advisory suppression, new runtime package, or direct dependency major upgrade was introduced.
 
@@ -42,10 +42,53 @@ The affected workspace is src/Bluent.UI.Scripts. src/Bluent.UI.Charts.Scripts al
 - webpack ESM/global build: passed on webpack 5.114.5.
 - Popover JS bundle contract: passed after synchronizing dist output to Bluent.UI/wwwroot.
 
-## Integration still required
+## Final combined verification
 
-The task branch was created from bluent-v3 before PR #780 (Issue #778) merged. The final security PR must rebase onto the merged Popover fix and regenerate the ESM/global and wwwroot assets from the combined source. Then rerun the full Release build, solution tests, all npm/.NET audits, bundle parity, docs/Skills checks and exact-head hosted CI. This checkpoint is not the final merged evidence.
+The task branch was rebased onto the Popover fix merged by PR #780:
 
+- Base integration commit: 6d8b8b2653296d25b0441b72013c8edc193ca711
+- Lockfile remediation commit after rebase: 03489aa2fb1323e02fdfae14c629f5a0b86f47d9
+- package.json remains unchanged; npm audit fix was run without --force.
+- ESM/global bundles were regenerated with webpack 5.114.5 and copied to Bluent.UI/wwwroot. All four shipped JS/map assets pass the source/dist/wwwroot parity check.
+
+| Check | Result |
+|---|---:|
+| npm ci | Passed |
+| UI Scripts npm audit | 0 vulnerabilities |
+| Charts Scripts npm audit | 0 vulnerabilities |
+| npm ls --all | Valid dependency tree |
+| NuGet vulnerable packages, transitive included | 0 |
+| ESM/global webpack build | Passed |
+| Shipped JS asset parity | Passed |
+| Release solution build | 0 warnings, 0 errors |
+| Full solution tests | 1,134 / 1,134 |
+| Popover JS regression suite | 36 / 36 |
+| Popover foundation compatibility | 8 / 8 |
+| v3 docs contract | 0 findings |
+| v3 Skills contract | 8 files reviewed, 0 errors |
+| Markdown links | 727 files, no broken local links |
+| v3 public inventory | 141 candidates, 67 retrieval families; check passed |
+
+### Runtime regression after the patched toolchain build
+
+The updated generated assets were re-tested after the webpack upgrade. The real DockPanel Explorer Close Tooltip was opened before the actual click in every browser/render-mode cell; the click closed the panel and Tooltip, Explorer reopened, and no heap-lock or JavaScript runtime exception was recorded.
+
+| Browser / render mode | Assertions | Failures |
+|---|---:|---:|
+| Chrome / WebAssembly | 135 / 135 | 0 |
+| Chrome / InteractiveServer | 104 / 104 | 0 |
+| Edge / WebAssembly | 135 / 135 | 0 |
+| Edge / InteractiveServer | 104 / 104 | 0 |
+| **Total** | **478 / 478** | **0** |
+
+Four JSON reports and 22 PNG captures are retained under runtime/chrome-wasm, runtime/chrome-server, runtime/edge-wasm and runtime/edge-server. Each contains the dedicated DockPanel close/reopen screenshot. The browser runner left zero test-owned browser processes.
+
+## Review provenance and residual limits
+
+- Delegated technical/security review is AI-performed; no independent human designer or security-auditor sign-off is represented.
+- Browser-emulated forced colors are not native Windows Contrast Themes certification.
+- No spoken screen-reader session or blanket WCAG certification is claimed.
+- Hosted CI for the final PR head must be checked before moving Issue #779 to Done.
 ## Release boundary
 
 This is build-toolchain security maintenance. It does not change public APIs, component visuals, runtime dependencies, stable 2.x packages or deployments. Issue #779 must be merged into bluent-v3 before v3 GA; no stable publication is authorized by this issue.

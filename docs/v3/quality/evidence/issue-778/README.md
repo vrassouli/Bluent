@@ -69,7 +69,7 @@ The four sessions retain four JSON reports and 22 PNG captures, including the de
 
 ## Security follow-up
 
-npm audit in src/Bluent.UI.Scripts still reports 10 build-tool dependency advisories (1 critical, 4 high, 4 moderate, 1 low). This is not part of the Popover runtime fix and is tracked separately by [Issue #779](https://github.com/vrassouli/Bluent/issues/779). Do not treat Issue #778 completion as v3 GA security clearance.
+At the time PR #780 merged, npm audit in src/Bluent.UI.Scripts reported 10 build-tool dependency advisories (1 critical, 4 high, 4 moderate, 1 low), tracked separately by [Issue #779](https://github.com/vrassouli/Bluent/issues/779). The #779 task branch now has a zero-advisory local result after a compatible lockfile-only remediation; its own PR and hosted checks remain separate. Issue #778 did not claim to clear the v3 GA security gate.
 
 ## Evidence limits
 
@@ -77,4 +77,6 @@ npm audit in src/Bluent.UI.Scripts still reports 10 build-tool dependency adviso
 - No spoken screen-reader session is claimed for this issue.
 - No independent human design sign-off or screenshot pixel-diff certification is claimed.
 - This task branch and its changes target bluent-v3 only. No stable 2.x branch, package, or deployment was modified.
-- Exact implementation commit is recorded in the PR after commit creation.
+- Implementation commit: 985643bb8eb8798718b60c69173f51064bd06ada.
+- PR #780 final head: be2bae3171c62bb42c281a2cdd131cf48003bb9a; all hosted checks passed.
+- PR #780 squash-merged into bluent-v3 on 2026-12-30 as 6d8b8b2653296d25b0441b72013c8edc193ca711. Issue #778 is closed and Project #5 Status is Done.

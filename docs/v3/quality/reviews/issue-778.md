@@ -34,11 +34,11 @@
 
 ## Residual limitations
 
-- npm build-tool dependency advisories remain tracked separately in Issue #779; this PR does not clear GA security readiness.
+- At the time PR #780 merged, npm build-tool advisories remained tracked in Issue #779. The separate #779 candidate now reports zero npm and NuGet advisories locally; its own PR/hosted CI is still a separate release gate.
 - Browser-emulated contrast is not native Windows Contrast Themes certification.
 - No spoken screen-reader session or independent human designer sign-off is claimed.
-- Hosted PR checks are tracked on PR #780; this review record must not be interpreted as a claim that pending hosted checks have passed.
+- Exact PR head be2bae3171c62bb42c281a2cdd131cf48003bb9a passed all hosted checks. PR #780 squash-merged into bluent-v3 as 6d8b8b2653296d25b0441b72013c8edc193ca711 on 2026-12-30.
 
 ## Final assessment
 
-No blocking technical finding remains in the locally executable scope. The runtime regression is reproduced and the fix passes the four-cell real-browser matrix. Keep Issue #778 in Project #5 Review until the exact PR head has all required hosted checks green and is merged into `bluent-v3`.
+No blocking technical finding remained. The runtime regression was reproduced and the fix passed the four-cell real-browser matrix. Exact-head hosted checks were all green; PR #780 is merged into bluent-v3. Issue #778 is closed and Project #5 Status is Done. This remains unreleased v3 integration, not a stable NuGet publication.
