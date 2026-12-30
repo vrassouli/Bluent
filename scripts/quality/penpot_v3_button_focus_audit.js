@@ -25,4 +25,3 @@ for (const appearance of appearances) {
 const linked = preview.children.filter(x => x.name.startsWith("LINKED "));
 if (linked.length !== 10 || linked.some(x => !all.some(v => v.id === x.component()?.id))) failures.push("Missing/unlinked previews");
 return { issue: 501, page: page.id, family: family.id, variants: all.length, uniqueTuples: new Set(all.map(v => JSON.stringify(v.variantProps))).size, linkedPreviews: linked.length, pairsChecked: appearances.length, failures, pass: failures.length === 0 };
-
