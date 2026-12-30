@@ -184,3 +184,13 @@ The #418 demo Popover specimen opts in to `SurfaceRole="group"` and `SurfaceAria
 The native site-zoom probe derives the allowed executable from `CHROME_PATH` and supports both `chrome.exe` and `msedge.exe`. Its Windows cleanup filter must match both that allowlisted executable and the random per-run profile token in `CommandLine`; it must never terminate unrelated browser processes. After stopping only matching processes, poll until none remain and use bounded retries when deleting the temporary profile. Keep the four real Chrome/Edge × InteractiveServer/WebAssembly cells in the hosted matrix; verify 200% and 400% zoom, no settled horizontal overflow and `remaining=0`. The quality-contract regression test protects the executable selection and ownership filter.
 
 The 2026-12-12 local Dev01 retest passed all four cells at 72/72 each. This is local runtime evidence; exact-head hosted CI remains independently required.
+
+## npm supply-chain security maintenance — Issue #779
+
+- Use npm audit fix without --force in the affected v3 workspace. Never force a semver-major upgrade to silence an advisory.
+- Keep package.json and direct dependency ranges unchanged when the vulnerable package is transitive and a compatible lockfile resolution exists. Do not add advisory suppressions.
+- After updating package-lock.json, run npm ci from a clean install, npm audit, npm ls --all and the workspace build. Review package-lock changes and confirm no invalid peer/dependency tree.
+- Bluent.UI.Scripts emits ESM/global bundles into src/Bluent.UI.Scripts/dist. Copy the generated JS and maps to src/Bluent.UI/wwwroot, then run scripts/quality/check_v3_popover_js_bundle.py; a successful webpack build alone does not prove the published wwwroot assets are current.
+- Run npm audit in every npm workspace and dotnet list package --vulnerable --include-transitive for the full solution. A clean npm audit does not establish NuGet security, and a clean NuGet audit does not establish npm security.
+- Keep build-time toolchain updates separate from runtime dependency changes. Rebase security work onto any concurrently merged v3 JS changes before regenerating shipped assets; never publish stale bundles that omit another merged fix.
+- Issue #779 evidence: docs/v3/quality/evidence/issue-779/README.md. This remediation is not a stable 2.x release or deployment.
