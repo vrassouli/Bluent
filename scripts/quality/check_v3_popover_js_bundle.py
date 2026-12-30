@@ -134,6 +134,45 @@ def check_implementation_typescript(src:str)->None:
     for term in required:
         if term not in src:
             raise BundleContractError("Missing popover Escape/focus contract: "+term)
+    check_hide_surface_interop_deferral(src)
+
+def check_hide_surface_interop_deferral(src: str) -> None:
+    callback = "this._dotNetRef.invokeMethodAsync('HideSurface', settings)"
+    helper_start = src.find("private scheduleHideSurfaceInterop(")
+    if helper_start < 0:
+        raise BundleContractError("Popover HideSurface interop must be deferred beyond DOM event dispatch")
+    helper_end = src.find("\n    private ", helper_start + 1)
+    helper_body = src[helper_start:helper_end if helper_end >= 0 else len(src)]
+    deferred = "return Promise.resolve().then(() =>"
+    if deferred not in helper_body or callback not in helper_body or helper_body.index(deferred) > helper_body.index(callback):
+        raise BundleContractError("Popover HideSurface interop must be deferred beyond DOM event dispatch")
+    if src.count(callback) != 1:
+        raise BundleContractError("Popover HideSurface .NET callback must exist only inside the deferred helper")
+    if "this._pendingHideInterop.get(triggerId) !== requestId" not in helper_body:
+        raise BundleContractError("Popover deferred hide must reject stale acknowledgements")
+    if "surface.classList.contains('show')" not in helper_body:
+        raise BundleContractError("Popover deferred hide must not dismiss a reopened surface")
+    show_start = src.find("public async showSurface(settings: PopoverSettings)")
+    show_end = src.find("\n    public ", show_start + 1)
+    show_body = src[show_start:show_end if show_end >= 0 else len(src)]
+    if "this.cancelPendingHideInterop(settings.triggerId)" not in show_body:
+        raise BundleContractError("Popover reopen must cancel a pending hide acknowledgement")
+    destroy_start = src.find("public destroyPopover(triggerId: string)")
+    destroy_end = src.find("\n    public ", destroy_start + 1)
+    destroy_body = src[destroy_start:destroy_end if destroy_end >= 0 else len(src)]
+    if "this.cancelPendingHideInterop(triggerId)" not in destroy_body:
+        raise BundleContractError("Popover destroy must cancel a pending hide acknowledgement")
+    dispose_start = src.find("public dispose(): void")
+    dispose_end = src.find("\n    public ", dispose_start + 1)
+    dispose_body = src[dispose_start:dispose_end if dispose_end >= 0 else len(src)]
+    if "this._pendingHideInterop.clear()" not in dispose_body:
+        raise BundleContractError("Popover dispose must clear pending hide acknowledgements")
+    hide_start = src.find("private doHideSurface(settings: PopoverSettings, surface: HTMLElement)")
+    hide_end = src.find("\n    private ", hide_start + 1)
+    hide_body = src[hide_start:hide_end if hide_end >= 0 else len(src)]
+    if "const hideTask = this.scheduleHideSurfaceInterop(settings, surface);" not in hide_body:
+        raise BundleContractError("Popover hide must use the deferred .NET acknowledgement")
+
 
 def check_popover_reduced_motion_style(authored: str, compiled: str, minified: str) -> None:
     if "@media (prefers-reduced-motion: reduce)" not in authored:

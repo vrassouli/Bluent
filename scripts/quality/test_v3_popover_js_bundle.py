@@ -10,6 +10,24 @@ class PopoverBundleGateTests(unittest.TestCase):
         same_generated_assets(ROOT/"src/Bluent.UI.Scripts/dist",ROOT/"src/Bluent.UI/wwwroot")
         check_implementation_typescript((ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig"))
 
+    def test_hide_surface_interop_is_deferred_and_stale_acknowledgements_are_cancelled(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        check_implementation_typescript(authored)
+        self.assertEqual(authored.count("this._dotNetRef.invokeMethodAsync('HideSurface', settings)"), 1)
+        self.assertIn("return Promise.resolve().then(() =>", authored)
+        self.assertIn("this.cancelPendingHideInterop(settings.triggerId)", authored)
+        self.assertIn("this.cancelPendingHideInterop(triggerId)", authored)
+        self.assertIn("this._pendingHideInterop.clear()", authored)
+
+    def test_synchronous_hide_surface_interop_is_rejected(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        start=authored.index("private scheduleHideSurfaceInterop(")
+        end=authored.index("\n    private ", start+1)
+        helper=authored[start:end]
+        changed=authored[:start]+helper.replace("return Promise.resolve().then(() =>", "return Promise.resolve()", 1)+authored[end:]
+        with self.assertRaisesRegex(BundleContractError, "deferred"):
+            check_implementation_typescript(changed)
+
     def test_compiled_and_minified_popover_reduced_motion_styles(self):
         authored=(ROOT/"src/Bluent.UI/Styles/Components/_popover.scss").read_text(encoding="utf-8-sig")
         compiled=(ROOT/"src/Bluent.UI/Styles/Components/components.css").read_text(encoding="utf-8-sig")

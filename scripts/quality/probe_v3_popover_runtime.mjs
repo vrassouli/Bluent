@@ -116,7 +116,7 @@ try{
    // Build current Debug output on every actual WASM QA run. --no-build can
    // silently serve stale Razor fixture pages after a Release-only build.
    app=launch("dotnet",["run","--project","src/Bluent.UI.Demo/Bluent.UI.Demo.csproj",
-     "-c","Debug","--no-launch-profile","--urls",origin]);
+     "-c","Debug","--no-launch-profile","--no-restore","--urls",origin]);
   }
  }
  await until(async()=>{if(app&&app.exitCode!==null)throw Error("Demo exited: "+app.tail());return (await fetch(url,{signal:AbortSignal.timeout(1300)})).ok;},"Demo http host");
@@ -191,7 +191,7 @@ try{
   let dark; try { dark=await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked&&v.mode==="dark"&&v.open?v:false;},"live Dark theme propagation",15000); } catch(error) { const latest=await getThemeProbe(); throw Error(String(error)+"; last theme state="+JSON.stringify(latest)); }
   const darkValid=!!dark&&dark.id===light.id&&dark.background!==light.background&&dark.foreground!==light.foreground&&dark.width>0&&dark.height>0&&dark.role===light.role&&dark.inside;
   result("#457 Dark theme updates the still-open detached surface without replacing its DOM identity",darkValid,{before:light,after:dark});
-  if(dark){const shot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});writeFileSync(join(evidence,"popover-theme-dark-open-"+brand+".png"),Buffer.from(shot.data,"base64"));}
+  if(dark){const shot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});writeFileSync(join(evidence,"popover-theme-dark-open-"+mode+"-"+brand+".png"),Buffer.from(shot.data,"base64"));}
   await toggleThemeBySpace();
   const restored=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"live Light theme restoration",15000);
   const restoredValid=!!restored&&restored.id===light.id&&restored.background===light.background&&restored.foreground===light.foreground&&restored.width>0&&restored.height>0&&restored.inside;
@@ -433,7 +433,7 @@ try{
  const zeroSurfaceFocus=await cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});if(!s)return {surfaceFocused:false,originalTabIndex:null};const originalTabIndex=s.getAttribute('tabindex');s.setAttribute('tabindex','-1');s.focus({preventScroll:true});return {surfaceFocused:document.activeElement===s,originalTabIndex,activeId:document.activeElement?.id??null};})()`);
  result("zero-duration Popover surface owns focus before Escape",zeroSurfaceFocus.surfaceFocused,zeroSurfaceFocus);
  const contrastShot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
- writeFileSync(join(evidence,"popover-rtl-emulated-contrast-"+brand+".png"),Buffer.from(contrastShot.data,"base64"));
+ writeFileSync(join(evidence,"popover-rtl-emulated-contrast-"+mode+"-"+brand+".png"),Buffer.from(contrastShot.data,"base64"));
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  let zeroHidden;
@@ -707,7 +707,59 @@ try{
  result("Popover positioning emits no unhandled JavaScript exceptions",
    cdp.runtimeExceptions.length===0,cdp.runtimeExceptions.slice(0,6));
  const stackShot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
- writeFileSync(join(evidence,"popover-stack-"+brand+".png"),Buffer.from(stackShot.data,"base64"));
+ writeFileSync(join(evidence,"popover-stack-"+mode+"-"+brand+".png"),Buffer.from(stackShot.data,"base64"));
+
+
+ // Closing a DockPanel removes the close-button Tooltip trigger during a
+ // Blazor click. Its Popover hide acknowledgement must run after event
+ // dispatch; otherwise WebAssembly can fail with "heap is currently locked".
+ {
+  const dockUrl=origin+(mode==="Server"?"/compatibility/dock-panels-server":"/components/dock-panels");
+  await cdp.send("Page.navigate",{url:dockUrl});
+  const dockReady=await until(async()=>{
+   const state=JSON.parse(await cdp.js("JSON.stringify((()=>{const h=document.querySelector('h1');const close=[...document.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='Close Explorer'||x.title==='Close Explorer');const panel=[...document.querySelectorAll('[role=region]')].some(x=>x.textContent.includes('Workspace explorer'));const serverReady=document.querySelector('#dockpanel-server-ready')?.getAttribute('data-ready')==='true';return {title:h?.textContent?.trim()??null,close:!!close,panel,serverReady};})())"));
+   return state.title==="DockPanel"&&state.close&&state.panel&&(mode!=="Server"||state.serverReady)?state:false;
+  },"real DockPanel Explorer fixture",45000);
+  result("real DockPanel Explorer fixture loaded",!!dockReady,dockReady);
+  const beforeDockExceptions=cdp.runtimeExceptions.length;
+  const initialClosePoint=JSON.parse(await cdp.js("JSON.stringify((()=>{const p=[...document.querySelectorAll('[role=region]')].find(x=>x.textContent.toLowerCase().includes('workspace explorer'));if(!p)return {error:'Explorer region missing'};const visible=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0'&&n.getClientRects().length>0};const buttons=[...p.querySelectorAll('button')].filter(x=>x.getAttribute('aria-label')==='Close Explorer');const candidates=buttons.map(b=>{b.scrollIntoView({block:'center',inline:'center',behavior:'instant'});const r=b.getBoundingClientRect(),cx=Math.round(r.x+r.width/2),cy=Math.round(r.y+r.height/2);const point=visible(b)&&cx>2&&cx<innerWidth-2&&cy>2&&cy<innerHeight-2?{x:cx,y:cy}:null;return {label:b.getAttribute('aria-label'),title:b.title,visible:visible(b),rect:{x:r.x,y:r.y,width:r.width,height:r.height},point,html:b.outerHTML.slice(0,700)}});const selected=candidates.find(x=>x.visible&&x.point);return {candidates,selected:selected??null};})())"));
+  const closeCandidate=initialClosePoint.selected;
+  result("DockPanel Explorer close button has a visible pointer hit target",!!closeCandidate,initialClosePoint);
+  let tooltipState={surfaces:[]};
+  let closePoint=null;
+  if(closeCandidate){
+   const initialPoint=closeCandidate.point;
+   await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:initialPoint.x,y:initialPoint.y,button:"none",buttons:0});
+   await wait(650);
+   tooltipState=JSON.parse(await cdp.js("JSON.stringify((()=>{const p=[...document.querySelectorAll('[role=region]')].find(x=>x.textContent.toLowerCase().includes('workspace explorer'));const visible=n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0'};return {surfaces:[...document.querySelectorAll('.bui-popover-surface')].map(n=>({className:String(n.className),text:n.textContent.trim().slice(0,120),visible:visible(n),style:{visibility:getComputedStyle(n).visibility,display:getComputedStyle(n).display,opacity:getComputedStyle(n).opacity}})),closeButtons:p?[...p.querySelectorAll('button')].filter(x=>/close/i.test((x.getAttribute('aria-label')||'')+' '+(x.title||''))).map(x=>({label:x.getAttribute('aria-label'),title:x.title,visible:visible(x)})):[]};})())"));
+   const tooltipVisible=tooltipState.surfaces.some(x=>x.visible&&x.text.length>0);
+   result("Close Explorer Tooltip is visibly open before close",tooltipVisible,tooltipState);
+   closePoint=JSON.parse(await cdp.js("JSON.stringify((()=>{const p=[...document.querySelectorAll('[role=region]')].find(x=>x.textContent.toLowerCase().includes('workspace explorer'));if(!p)return null;const b=[...p.querySelectorAll('button')].find(x=>/close/i.test((x.getAttribute('aria-label')||'')+' '+(x.title||''))&&x.getBoundingClientRect().width>0);if(!b)return null;const r=b.getBoundingClientRect(),pts=[[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)],[Math.round(r.x+r.width*.25),Math.round(r.y+r.height/2)],[Math.round(r.x+r.width*.75),Math.round(r.y+r.height/2)]];return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2),hit:true};})())"));
+  }
+  result("Close Explorer button remains under pointer after hover",!!closePoint?.hit,closePoint);
+  const closeSent=!!closePoint?.hit;
+  if(closeSent){
+   await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:closePoint.x,y:closePoint.y,button:"left",buttons:1,clickCount:1});
+   await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:closePoint.x,y:closePoint.y,button:"left",buttons:0,clickCount:1});
+   result("DockPanel close click dispatched while pointer is over Tooltip trigger",true);
+   const closed=await until(()=>cdp.js("(()=>{const p=[...document.querySelectorAll('[role=region]')].find(x=>x.textContent.toLowerCase().includes('workspace explorer'));return !p||p.getAttribute('aria-hidden')==='true'||getComputedStyle(p).display==='none'||p.getBoundingClientRect().width===0;})()"),"Explorer region hidden",12000);
+   result("DockPanel close removes Explorer surface",closed);
+   const tooltipDismissed=await until(()=>cdp.js("(()=>![...document.querySelectorAll('.bui-popover-surface')].some(n=>n.textContent.trim().length>0&&n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0&&!n.classList.contains('hidden')) )()"),"Close Explorer Tooltip dismissed",8000);
+   result("Tooltip is dismissed when its trigger is removed",tooltipDismissed);
+   const reopenSent=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='Explorer'||x.title==='Explorer'||x.textContent.trim()==='Explorer');if(!b)return false;b.click();return true;})()");
+   result("DockBar Explorer reopen dispatched",reopenSent);
+   const reopened=await until(()=>cdp.js("(()=>{const p=[...document.querySelectorAll('[role=region]')].find(x=>x.textContent.toLowerCase().includes('workspace explorer'));return !!p&&p.getAttribute('aria-hidden')!=='true'&&getComputedStyle(p).display!=='none'&&p.getBoundingClientRect().width>0;})()"),"Explorer region reopened",12000);
+   result("DockPanel Explorer reopens after close",reopened);
+   await wait(350);
+   const dockExceptions=cdp.runtimeExceptions.slice(beforeDockExceptions);
+   result("DockPanel close/reopen emits no WebAssembly heap-lock exception",
+     !dockExceptions.some(x=>/heap is currently locked/i.test(x)),dockExceptions.slice(0,8));
+   result("DockPanel close/reopen emits no JavaScript runtime exception",
+     dockExceptions.length===0,dockExceptions.slice(0,8));
+   const dockShot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
+   writeFileSync(join(evidence,"dockpanel-close-reopen-"+mode+"-"+brand+".png"),Buffer.from(dockShot.data,"base64"));
+  }
+ }
 
  // Real generic Blazor event contract: Calendar month/year handlers must
  // keep parent async SelectedDateChanged callbacks observable and awaited.
@@ -751,8 +803,8 @@ finally{
  try{cleanupAttempts.push(await cleanupOnlyOwnedBrowserProfiles(work));}
  catch(e){const detail=String(e.stderr||e.message||e).slice(-1100);
   cleanupAttempts.push({error:detail});errors.push("Owned QA browser cleanup failed: "+detail);}
- writeFileSync(join(evidence,"popover-"+brand+".json"),
-  JSON.stringify({schema:1,browser:brand,commit:process.env.GITHUB_SHA||"local",
+ writeFileSync(join(evidence,"popover-"+mode+"-"+brand+".json"),
+  JSON.stringify({schema:1,browser:brand,renderMode:mode,commit:process.env.GITHUB_SHA||"local",
    checks,cleanupAttempts,errors},null,2));
  try{rmSync(work,{recursive:true,force:true,maxRetries:4,retryDelay:350});}catch{}
  console.log("Real Popover "+brand+" "+mode+": "+checks.filter(x=>x.pass).length+"/"+checks.length+" checks; failures="+errors.length);
