@@ -24,6 +24,13 @@
 - The ZIP contains 139 entries; all 132 manifest reference paths resolve inside it. No absolute paths, `bin`/`obj`, `node_modules` or Python cache artifacts were packaged.
 - Project-scope installer smoke test for the shared Codex/Cursor `.agents/skills` destination and Claude `.claude/skills` destination passed.
 
+## GitHub Actions evidence
+
+- Consumer Skills Quality run `53185813069` on PR head `073a513b5e7e52eb55b2f3df342c7f62271c8daa`: **success**.
+- Repository Quality run `53185813134` on the same PR head: **success**, including solution build/tests, canonical task examples, Consumer Skill coverage, release tooling, package validation, Markdown links, workflow YAML, basic accessibility and whitespace checks.
+- Repository Release packages run `53185813080`: **success**. NuGet publication and GitHub Release creation were skipped because this PR does not create a release tag.
+- The dedicated Consumer Skills release-tag workflow has not been run; no Skill release tag has been created.
+
 ## Runtime evidence
 
 No end-to-end browser/runtime verification of every component example was performed as part of this Consumer Skills workstream. The component route ledger is source/API and route-mapping evidence, not a runtime navigation test. Do not infer runtime, accessibility or visual acceptance from the static validator or compile fixture.
