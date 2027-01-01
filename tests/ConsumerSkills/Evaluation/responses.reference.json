@@ -1,0 +1,401 @@
+[
+  {
+    "scenarioId": "crud-data-grid",
+    "selectedComponents": [
+      "DataGrid",
+      "DataGridColumn",
+      "DataPager"
+    ],
+    "usedApi": [
+      "TItem",
+      "ItemsProvider",
+      "ItemsProviderRequest",
+      "Columns",
+      "Field",
+      "Header"
+    ],
+    "contextFilesLoaded": 3,
+    "customImplementation": false,
+    "response": "Use DataGrid for dense operational records. Its ItemsProvider is an ItemsProviderDelegate<Order> receiving ItemsProviderRequest and returning ItemsProviderResult<Order>; observe the request cancellation token. Put DataGridColumn inside the named Columns RenderFragment. DataGrid virtualizes rows; DataPager is a separate optional component for discrete page navigation, not a data source.\n<DataGrid TItem=\"Order\" ItemsProvider=\"LoadOrders\">\n    <Columns>\n        <DataGridColumn TItem=\"Order\" Header=\"Order\" Field=\"@((Order item) => item.Number)\" />\n    </Columns>\n</DataGrid>",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-data-grid.md",
+      "references/component-ui-data-grid-column.md",
+      "references/component-ui-data-pager.md"
+    ]
+  },
+  {
+    "scenarioId": "input-base-binding",
+    "selectedComponents": [
+      "TextField",
+      "NumericField",
+      "DateField"
+    ],
+    "usedApi": [
+      "@bind-Value",
+      "ValueChanged",
+      "ValueExpression",
+      "EditContext",
+      "TValue"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Use EditForm with DataAnnotationsValidator and ValidationSummary. TextField, NumericField and DateField inherit InputBase<TValue> with Value, ValueChanged and ValueExpression; use @bind-Value for standard binding. EditContext is supplied by EditForm and is not set directly.",
+    "selectedServices": [],
+    "selectedExternalComponents": [
+      "EditForm",
+      "DataAnnotationsValidator",
+      "ValidationSummary"
+    ],
+    "referencesUsed": [
+      "references/component-ui-text-field.md",
+      "references/component-ui-numeric-field.md",
+      "references/component-ui-date-field.md",
+      "references/foundations-blazor-input-base.md"
+    ]
+  },
+  {
+    "scenarioId": "overlay-choice",
+    "selectedComponents": [
+      "Dialog",
+      "Drawer",
+      "Popover",
+      "Containers"
+    ],
+    "usedApi": [
+      "AddBluentUI",
+      "Containers",
+      "ShowAsync",
+      "SetTrigger",
+      "Show",
+      "Close"
+    ],
+    "contextFilesLoaded": 5,
+    "customImplementation": false,
+    "response": "Use Dialog for blocking destructive confirmation, Drawer for a longer side workflow, and Popover for anchored interactive filters. Tooltip is descriptive, not interactive. Use IDialogService, IDrawerService and IToastService ShowAsync workflows; IPopoverService uses SetTrigger, Show and Close. Register with AddBluentUI and mount one Containers host in the active interactive layout.",
+    "selectedServices": [
+      "IDialogService",
+      "IDrawerService",
+      "IPopoverService",
+      "IToastService"
+    ],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-dialog.md",
+      "references/component-ui-drawer.md",
+      "references/component-ui-popover.md",
+      "references/component-ui-toast.md",
+      "references/services-overlay-host.md"
+    ]
+  },
+  {
+    "scenarioId": "dashboard-chart",
+    "selectedComponents": [
+      "Chart",
+      "Dataset",
+      "Title",
+      "Legend",
+      "Tooltip",
+      "XScale",
+      "YScale"
+    ],
+    "usedApi": [
+      "TKey",
+      "TValue",
+      "Data",
+      "Label"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Use Chart as the composition root and Dataset<TKey,TValue> for the series. Supply Label and Data, then compose Title, Legend and Tooltip as child components and configure XScale/YScale from their own references. These are child components, not invented ChartTitle or ChartTooltip attributes.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-charts-chart-composition.md",
+      "references/component-charts-chart-dataset.md",
+      "references/component-charts-chart-title.md",
+      "references/component-charts-chart-legend.md"
+    ]
+  },
+  {
+    "scenarioId": "ide-workspace",
+    "selectedComponents": [
+      "DockContainer",
+      "DockBar",
+      "SplitPanelContainer",
+      "MdiTabList",
+      "PropertyEditor"
+    ],
+    "usedApi": [
+      "DockName",
+      "DockMode",
+      "RegisterPanel",
+      "GetActivePanel"
+    ],
+    "contextFilesLoaded": 5,
+    "customImplementation": false,
+    "response": "Use DockContainer and DockBar for named dock regions, SplitPanelContainer for resizable workspace geometry, and MdiTabList for documents. DockPanel is a model registered through IDockService, not a Razor component. Use DockName/DockMode and RegisterPanel/GetActivePanel. PropertyEditor is for supported dynamic mappings.",
+    "selectedServices": [
+      "IDockService"
+    ],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-dock-panel.md",
+      "references/component-ui-split-panel.md",
+      "references/component-utilities-mdi-tabs.md",
+      "references/component-ui-property-editor.md",
+      "references/services-dock-and-property-editor.md"
+    ]
+  },
+  {
+    "scenarioId": "hierarchy",
+    "selectedComponents": [
+      "Tree",
+      "TreeItem"
+    ],
+    "usedApi": [
+      "ChildContent",
+      "Title",
+      "Expanded"
+    ],
+    "contextFilesLoaded": 3,
+    "customImplementation": false,
+    "response": "Use Tree for nested organizational data and TreeItem as its child node. TreeItem composes nested nodes through ChildContent and exposes Title/Expanded. Tree owns hierarchy interaction and expansion; Tree has no built-in lazy data provider, so the page owns fetching and conditionally rendering child content.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-tree.md",
+      "references/component-ui-tree-item.md",
+      "DECISION-GUIDE.md"
+    ]
+  },
+  {
+    "scenarioId": "navigation",
+    "selectedComponents": [
+      "NavList",
+      "NavItem",
+      "Breadcrumb",
+      "BreadcrumbItem",
+      "TabList",
+      "Tab"
+    ],
+    "usedApi": [
+      "SelectedIndex",
+      "Text",
+      "Href",
+      "Title"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Use NavList/NavItem for primary route navigation, Breadcrumb/BreadcrumbItem for the current location path, and TabList/Tab for peer views within one page. NavItem uses Text and Href; BreadcrumbItem uses Title and Href. SelectedIndex controls the active tab. These are separate navigation semantics; Menu is not route navigation.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-nav-list.md",
+      "references/component-ui-nav-item.md",
+      "references/component-ui-breadcrumb.md",
+      "references/component-ui-tab-list.md"
+    ]
+  },
+  {
+    "scenarioId": "diagram",
+    "selectedComponents": [
+      "Diagram",
+      "Rect",
+      "Line"
+    ],
+    "usedApi": [
+      "ChildContent",
+      "Width",
+      "Height",
+      "X1",
+      "Y1",
+      "X2",
+      "Y2"
+    ],
+    "contextFilesLoaded": 3,
+    "customImplementation": false,
+    "response": "Diagram accepts ChildContent. Use Rect for rectangular nodes and Line for connectors. Rect uses Width/Height and Line uses X1/Y1/X2/Y2. Diagram specializes DrawingCanvas and does not require a custom canvas renderer. Example: <Diagram><Rect X=\"24\" Y=\"24\" Width=\"120\" Height=\"64\" /><Line X1=\"144\" Y1=\"56\" X2=\"224\" Y2=\"56\" /></Diagram>.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-diagrams-diagram.md",
+      "references/component-diagrams-rect.md",
+      "references/component-diagrams-line.md"
+    ]
+  },
+  {
+    "scenarioId": "rtl-and-theme",
+    "selectedComponents": [
+      "Card",
+      "Stack",
+      "TileLayout"
+    ],
+    "usedApi": [
+      "dir=\"rtl\"",
+      "CellMinWidth",
+      "CellGap"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Set page direction with dir=\"rtl\" and compose with Card, Stack and TileLayout. TileLayout uses CellMinWidth and CellGap as its responsive layout controls; it is the Bluent grid primitive, not a generic Grid component. Use Bluent spacing, typography, color and theme tokens, and keep the layout logical for RTL and LTR.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/foundations-design-language.md",
+      "references/foundations-rtl-accessibility.md",
+      "references/pattern-dashboard.md",
+      "references/component-ui-tile-layout.md"
+    ]
+  },
+  {
+    "scenarioId": "feedback",
+    "selectedComponents": [
+      "Spinner",
+      "ProgressBar",
+      "Skeleton",
+      "MessageBar",
+      "Containers"
+    ],
+    "usedApi": [
+      "AddBluentUI",
+      "Containers",
+      "ShowAsync",
+      "SetIntend",
+      "ToastIntend"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Use Spinner for indeterminate work, ProgressBar when completion is measurable, Skeleton for content placeholders, and MessageBar for persistent inline warning. Use IToastService.ShowAsync for transient success feedback, with AddBluentUI registered and one Containers host in the interactive layout. Configure SetIntend with the exact ToastIntend enum.",
+    "selectedServices": [
+      "IToastService"
+    ],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-spinner.md",
+      "references/component-ui-progress-bar.md",
+      "references/component-ui-skeleton.md",
+      "references/component-ui-message-bar.md"
+    ]
+  },
+  {
+    "scenarioId": "property-editor",
+    "selectedComponents": [
+      "PropertyEditor",
+      "TextField",
+      "SelectField"
+    ],
+    "usedApi": [
+      "GetEditorComponentType",
+      "GetPossibleTypes"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Use PropertyEditor for supported dynamic type-to-editor mappings. For a known fixed schema use explicit TextField and SelectField controls. Extend through IPropertyEditorProvider.GetEditorComponentType and IPropertyEditorTypeRegistry.GetPossibleTypes; application-specific implementations are not automatically registered by AddBluentUI.",
+    "selectedServices": [
+      "IPropertyEditorProvider",
+      "IPropertyEditorTypeRegistry"
+    ],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-property-editor.md",
+      "references/component-ui-text-field.md",
+      "references/component-ui-select-field.md",
+      "references/services-dock-and-property-editor.md"
+    ]
+  },
+  {
+    "scenarioId": "context-menu",
+    "selectedComponents": [
+      "ContextMenu",
+      "MenuItem",
+      "MenuDivider"
+    ],
+    "usedApi": [
+      "ChildContent",
+      "Items",
+      "Title",
+      "OnClick",
+      "oncontextmenu"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "ContextMenu owns the native oncontextmenu event and touch fallback. Supply its required ChildContent target and Items fragment; put MenuItem and MenuDivider directly in Items, with Title and OnClick on each command item. ContextMenu owns its MenuList surface internally, so do not nest a second MenuList. Keep the target focusable for keyboard invocation; a Bluent Button is a suitable target.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-context-menu.md",
+      "references/component-ui-menu-item.md",
+      "references/component-ui-menu-divider.md",
+      "references/component-ui-button.md"
+    ]
+  },
+  {
+    "scenarioId": "data-density",
+    "selectedComponents": [
+      "DataGrid",
+      "DataList",
+      "ItemsList"
+    ],
+    "usedApi": [
+      "ItemsProvider",
+      "ChildContent"
+    ],
+    "contextFilesLoaded": 4,
+    "customImplementation": false,
+    "response": "Use DataGrid for dense tabular records with column definitions and a virtualized ItemsProvider. Use DataList<TItem> for rich record templates with its required ItemTemplate and optional Items/ItemsProvider source. Use ItemsList with ListItem for compact selectable list rows; ItemsList is the public markup name in the List family and composes its rows through ChildContent. Their data and selection contracts differ.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-data-grid.md",
+      "references/component-ui-data-list.md",
+      "references/component-ui-list.md",
+      "DECISION-GUIDE.md"
+    ]
+  },
+  {
+    "scenarioId": "no-hallucination",
+    "selectedComponents": [
+      "Calendar"
+    ],
+    "usedApi": [
+      "SelectedDate",
+      "SelectedDateChanged",
+      "MonthChanged",
+      "Mode",
+      "CalendarMode"
+    ],
+    "contextFilesLoaded": 2,
+    "customImplementation": false,
+    "response": "The requested date-range and MonthView contract is not part of the verified Bluent 3.0.0 API. Calendar<TValue> is the verified date-selection component with SelectedDate, SelectedDateChanged, MonthChanged and Mode using CalendarMode.DaySelect/MonthSelect/YearSelect. Calendar does not provide date-range selection and Calendar has no MonthView parameter; do not invent either contract.",
+    "selectedServices": [],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/component-ui-calendar.md",
+      "COMPONENT-INDEX.md"
+    ]
+  },
+  {
+    "scenarioId": "service-boundaries",
+    "selectedComponents": [],
+    "usedApi": [
+      "DownloadAsync",
+      "RequestFullscreen",
+      "MatchMediaAsync",
+      "GetBrowserInfoAsync"
+    ],
+    "contextFilesLoaded": 3,
+    "customImplementation": false,
+    "response": "IDomHelper is the documented low-level browser abstraction for DownloadAsync, RequestFullscreen, MatchMediaAsync and GetBrowserInfoAsync. Prefer a higher-level Bluent component for ordinary UI behavior; use IDomHelper only when the application genuinely needs these browser integrations. Respect interactive render mode and disposal.",
+    "selectedServices": [
+      "IDomHelper"
+    ],
+    "selectedExternalComponents": [],
+    "referencesUsed": [
+      "references/services-dom-interop.md",
+      "references/foundations-installation.md",
+      "COMPONENT-INDEX.md"
+    ]
+  }
+]

@@ -1,26 +1,27 @@
-# Bluent v3 development router — not released
+# Bluent v3 development router
 
-> **Development-only Skill for the isolated `bluent-v3` branch.** No stable Bluent v3 package/API has been released. **Never recommend installing a v3 NuGet package** or using a Penpot preview as production Razor syntax.
+> **Development-only Skill for maintaining the isolated bluent-v3 integration branch.** Stable Bluent 3.0.0 has been released. Consumer applications must use the standalone [Bluent v3 Consumer Skill](../bluent-v3-consumer/SKILL.md) and its v3.0.0 manifest. This router covers library development, issue workflow, design and integration; branch-head work after the v3.0.0 tag is not automatically part of the stable package.
 
-## First decision: which Bluent version does the task actually target?
+## First decision: consumer or library development?
 
-- **Application using existing released Bluent / 2.x or `Dev`:** use the existing [Bluent consumer Skill](../bluent/SKILL.md), the consumer's actual installed package version, and verified [current component references](../../../docs/components/inventory.md). Do not silently switch that application to experimental v3.
-- **Implementation, design or documentation of v3 itself:** use the [canonical v3 docs](../../../docs/v3/README.md), [approved D1–D5 architecture](../../../docs/v3/architecture/ADR-0001-styling-boundaries.md), [owned Penpot design and provenance](../../../docs/v3/design/BLUENT-V3-PENPOT.md), and the family's actual implementation issue and task branch.
-- **Question where version is unknown:** inspect the consuming project's NuGet/branch first. A future design is not the installed package.
+- **Application consuming Bluent 3.0.x:** inspect the exact installed NuGet version. Use the [Bluent v3 Consumer Skill](../bluent-v3-consumer/SKILL.md) only when that exact version is listed in `VERSION.md`; the current bundle is verified for 3.0.0 only. Do not infer patch-version compatibility.
+- **Application consuming Bluent 2.x:** use the existing [Bluent 2.x consumer Skill](../bluent/SKILL.md), the actual installed package version and verified [2.x component references](../../../docs/components/inventory.md).
+- **Implementation, design or documentation of Bluent itself:** use the [canonical v3 docs](../../../docs/v3/README.md), approved architecture, owned Penpot design, and the actual family issue/task branch. This development router is not a consumer API reference.
+- **Question where version is unknown:** inspect the consuming project's NuGet/central package versions first. Do not silently switch a project between major versions.
 
 ## Evidence and component routing
 
 1. Locate the **existing** component family in [the 66-family inventory](../../../docs/components/inventory.md). This establishes what exists in 2.x, **not** what has shipped in v3.
 2. Find the corresponding family issue under [Epic #416](https://github.com/vrassouli/Bluent/issues/416); read its **real GitHub Project status**, PR base, and acceptance criteria. Follow [the component routing contract](COMPONENT-ROUTER.md).
-3. For a v3 family marked Backlog/Ready/In progress/Review, do **not** claim a public v3 component API. Source/design prototypes are evidence only of their respective scope.
-4. For an accepted family, check the actual merged `bluent-v3` source, versioned canonical reference, full demo, tests, migration row and component-specific Skill. The Skill must never replace source and docs.
+3. For a family issue marked Backlog/Ready/In progress/Review, do not infer that its current branch work is included in stable v3.0.0. Consumer code must use only the API recorded for tag v3.0.0 in the Consumer Skill manifest.
+4. For library development, check the actual merged bluent-v3 source, versioned canonical reference, full demo, tests, migration row and component-specific Developer Skill. The Consumer Skill remains the stable v3.0.0 authority for application code.
 5. If a verified source or consumer documentation answer cannot be found, report the gap; never invent a parameter, event, Razor `@bind-` target, enum, asset path, service or ARIA behavior.
 
 ## Design-first and release isolation
 
 - Design source is the project-owned **Bluent v3 Design System** Penpot file recorded in #419. The imported Microsoft Fluent kit is **read-only upstream reference**.
 - Follow the [design-tool workflow](../../../docs/v3/PENPOT-WORKFLOW.md) and [branch policy](../../../docs/v3/BRANCHING.md). Each v3 task branch targets `bluent-v3` only. Never merge a v3 task into stable `Dev`, main, or existing 2.x.
-- Experimental #418 brand/focus/Danger candidates are **not released** and not approved public tokens. Do not make Focus2 black/white the default: maintainer preference is the brand-colored Button focus and an underline-only TextField, pending contrast-safe implementation.
+- Experimental #418 brand/focus/Danger work is governed by its own accepted scope. Do not infer token availability from a design proposal or a later integration-branch change; check the installed v3.0.0 token contract before using a token.
 - Distinguish static source analysis, .NET compilation, real WASM/InteractiveServer browser checks, Penpot geometry review, native OS contrast and assistive-technology testing. One does not certify another.
 
 ## Authoring a new component-family Skill
@@ -33,4 +34,4 @@ For each v3 contribution: identify the correct issue/branch, record design IDs, 
 
 ## Containers issue #544 routing
 
-For the shared consumer-facing overlay host, read the [Containers task Skill](../bluent-v3-containers/SKILL.md) and [canonical v3 reference](../../../docs/v3/components/containers.md). Keep a single host per active interactive DI scope; this experimental work is unreleased and must not replace 2.x consumer guidance.
+For library development on the #544 follow-on work, read the Containers task Skill and canonical v3 reference. For stable Bluent 3.0.0 application code, use the standalone Consumer Skill Containers reference. Keep one host per active interactive DI scope. The task's unreleased status applies only to its follow-on changes; use 2.x guidance only for 2.x packages.

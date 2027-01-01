@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "components": 107,
+    "families": 67,
+    "publicConsumerFamilies": 65,
+    "services": 12,
+    "frameworkBaseContracts": 1,
+    "sharedBaseContracts": 8,
+    "enums": 65,
+    "dispositions": 141,
+    "componentReferenceFiles": 101,
+    "referenceFiles": 130,
+    "manifestEntryPoints": 2
+  }
+}

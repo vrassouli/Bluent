@@ -2,7 +2,19 @@
 
 > **Status: mandatory for all tasks under [Epic #416](https://github.com/vrassouli/Bluent/issues/416).**
 >
-> **Version 2.x is frozen with respect to v3 work. No v3 commit, feature, docs/skill update, CI change or prerelease is to be merged into the current `dev` (integration), `main`, a stable/release branch, or published as a stable 2.x update before explicit maintainer-approved v3 completion.**
+> **Version 2.x is frozen with respect to pre-GA v3 work. The post-GA policy below governs Epic #786 and later post-GA work.**
+
+## Post-GA policy (Bluent 3.0+; Epic #786 and later)
+
+This policy is authoritative for work created after the stable Bluent 3.0.0 release. The branch topology and issue flow below are retained as the historical pre-GA Epic #416 process; they do not govern post-GA Consumer Skills work.
+
+- **Immutable baseline:** create post-GA task branches from tag `v3.0.0`, commit `1886403f11e4c547d9b394b0d269e743c15f3dd5`. Never move, recreate or amend this tag.
+- **Task branch:** use `v3/issue-<number>-<topic>` based on the exact tag, not the historical `bluent-v3` branch.
+- **Integration:** open the task PR against `dev`, the post-GA integration branch anchored at the GA commit. Do not target `bluent-v3`; it is the pre-GA integration history.
+- **Protection:** keep the `main` freeze and all repository rulesets intact. Integrate only through the protected `dev` PR flow; do not force-push or bypass branch protections.
+- **Independent Skill release:** use a distinct `bluent-consumer-skill-v<version>` tag and GitHub Release assets. Skill bundle versioning is independent of Bluent NuGet versioning; documentation/Skill work must not publish or modify NuGet packages.
+
+
 
 ## Branch topology
 

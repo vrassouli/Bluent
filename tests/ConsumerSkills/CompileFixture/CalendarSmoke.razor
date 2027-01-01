@@ -1,0 +1,6 @@
+<Calendar TValue="DateTime?" SelectedDate="@_selectedDate" SelectedDateChanged="OnSelectedDateChanged" MonthChanged="OnMonthChanged" Mode="CalendarMode.DaySelect" />
+@code {
+    private DateTime? _selectedDate = DateTime.Today;
+    private Task OnSelectedDateChanged(DateTime? value) { _selectedDate = value; return Task.CompletedTask; }
+    private Task OnMonthChanged(DateOnly visibleMonthDate) => Task.CompletedTask;
+}

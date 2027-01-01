@@ -1,0 +1,12 @@
+<Chart>
+    <Dataset TKey="string" TValue="double" Label="Revenue" Data="@Revenue" />
+</Chart>
+
+@code {
+    private readonly KeyValuePair<string, double>[] Revenue =
+    [
+        new("Jan", 120),
+        new("Feb", 145),
+        new("Mar", 132)
+    ];
+}

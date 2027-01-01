@@ -1,0 +1,89 @@
+name: Bluent Consumer Skills Quality
+
+on:
+  push:
+    branches:
+      - dev
+      - v3/issue-787-consumer-skill-manifest
+  pull_request:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consumer-skills-quality
+  cancel-in-progress: true
+
+jobs:
+  consumer-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/skills/requirements-quality.txt
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install quality dependencies
+        run: python -m pip install -r scripts/skills/requirements-quality.txt
+
+      - name: Generate consumer bundle
+        run: python scripts/skills/build_bluent_consumer_bundle.py
+
+      - name: Validate bundle and compiled public contracts
+        run: python scripts/skills/validate_bluent_consumer_bundle.py
+
+      - name: Verify generated bundle is deterministic and current
+        run: python scripts/skills/build_bluent_consumer_bundle.py --check
+
+      - name: Run positive and negative quality tests
+        run: python -m unittest scripts.skills.test_bluent_consumer_quality -v
+
+      - name: Test evaluation scorer
+        run: python -m unittest tests.ConsumerSkills.Evaluation.test_score_responses -v
+
+      - name: Validate scenario and response fixtures
+        run: |
+          python -m json.tool tests/ConsumerSkills/Evaluation/scenarios.json > /dev/null
+          python -m json.tool tests/ConsumerSkills/Evaluation/responses.reference.json > /dev/null
+          python tests/ConsumerSkills/Evaluation/score_responses.py --responses tests/ConsumerSkills/Evaluation/responses.reference.json --execution-kind reference-fixture --report tests/ConsumerSkills/Evaluation/report.reference-fixture.json
+
+      - name: Validate workflow YAML
+        run: python -c "import yaml; [yaml.load(open(p, encoding='utf-8'), Loader=yaml.BaseLoader) for p in ['.github/workflows/consumer-skills-quality.yml','.github/workflows/consumer-skills-release.yml']]"
+
+      - name: Restore independent consumer fixture
+        run: dotnet restore tests/ConsumerSkills/CompileFixture/CompileFixture.csproj
+
+      - name: Build independent consumer fixture against NuGet 3.0.0
+        run: dotnet build tests/ConsumerSkills/CompileFixture/CompileFixture.csproj --configuration Release --no-restore --nologo -warnaserror
+
+      - name: Package standalone Skill bundle
+        run: |
+          python scripts/skills/build_bluent_consumer_bundle.py --zip
+          sha256sum dist/skills/*.zip > /tmp/consumer-skill-first.sha256
+          python scripts/skills/build_bluent_consumer_bundle.py --zip
+          sha256sum -c /tmp/consumer-skill-first.sha256
+
+      - name: Upload Skill bundle and quality evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: bluent-v3-consumer-skill
+          path: |
+            dist/skills/bluent-v3-consumer-*.zip
+            dist/skills/*.zip.sha256
+            docs/v3/skills/consumer-quality-report.json
+            tests/ConsumerSkills/Evaluation/report.reference-fixture.json
+          if-no-files-found: error
+          retention-days: 30

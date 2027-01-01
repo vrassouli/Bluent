@@ -1,0 +1,70 @@
+name: Publish Bluent Consumer Skill
+
+on:
+  push:
+    tags:
+      - "bluent-consumer-skill-v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bluent-consumer-skill-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install quality dependencies
+        run: python -m pip install -r scripts/skills/requirements-quality.txt
+
+      - name: Verify Skill release tag matches VERSION.md
+        run: python scripts/skills/verify_skill_release_tag.py
+
+      - name: Generate and validate bundle
+        run: |
+          python scripts/skills/build_bluent_consumer_bundle.py
+          python scripts/skills/validate_bluent_consumer_bundle.py
+          python scripts/skills/build_bluent_consumer_bundle.py --check
+
+      - name: Run bundle quality and evaluation scorer tests
+        run: |
+          python -m unittest scripts.skills.test_bluent_consumer_quality -v
+          python -m unittest tests.ConsumerSkills.Evaluation.test_score_responses -v
+          python tests/ConsumerSkills/Evaluation/score_responses.py --responses tests/ConsumerSkills/Evaluation/responses.reference.json --execution-kind reference-fixture --report tests/ConsumerSkills/Evaluation/report.reference-fixture.json
+
+      - name: Restore independent consumer fixture
+        run: dotnet restore tests/ConsumerSkills/CompileFixture/CompileFixture.csproj
+
+      - name: Build independent consumer fixture against published NuGet 3.0.0
+        run: dotnet build tests/ConsumerSkills/CompileFixture/CompileFixture.csproj --configuration Release --no-restore --nologo -warnaserror
+
+      - name: Package standalone Skill and verify checksum
+        run: |
+          python scripts/skills/build_bluent_consumer_bundle.py --zip
+          cd dist/skills && sha256sum -c *.zip.sha256
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/skills/bluent-v3-consumer-*.zip
+            dist/skills/*.zip.sha256
+            .agents/skills/bluent-v3-consumer/manifest.json
+            docs/v3/skills/consumer-quality-report.json

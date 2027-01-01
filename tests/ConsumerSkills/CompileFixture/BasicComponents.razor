@@ -1,0 +1,21 @@
+<div class="consumer-skill-smoke">
+    <Button Text="Save" Appearance="ButtonAppearance.Primary" OnClick="SaveAsync" />
+    <Button Text="View orders" Href="/orders" />
+    <TextField @bind-Value="Name" />
+    <Card Appearance="CardAppearance.Outline" Href="/orders">
+        <span>Orders</span>
+    </Card>
+    <TabList SelectedIndex="0">
+        <Tab Text="Overview" />
+        <Tab Text="Details" />
+    </TabList>
+</div>
+
+@code {
+    private string Name { get; set; } = string.Empty;
+
+    private Task SaveAsync()
+    {
+        return Task.CompletedTask;
+    }
+}
