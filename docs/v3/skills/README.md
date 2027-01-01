@@ -4,6 +4,8 @@
 
 Bluent 3.0.0 is a released, stable consumer API. For application development with the 3.0.0 NuGet packages, use the standalone [Bluent v3 Consumer Skill](../../../.agents/skills/bluent-v3-consumer/SKILL.md), its [Component Index](../../../.agents/skills/bluent-v3-consumer/COMPONENT-INDEX.md), [Decision Guide](../../../.agents/skills/bluent-v3-consumer/DECISION-GUIDE.md), [version record](../../../.agents/skills/bluent-v3-consumer/VERSION.md), [installation guide](../../../.agents/skills/bluent-v3-consumer/INSTALL.md) and [machine-readable manifest](../../../.agents/skills/bluent-v3-consumer/manifest.json).
 
+**Download the distributable bundle:** [Bluent Consumer Skill 1.0.0 (.zip)](https://github.com/vrassouli/Bluent/releases/download/bluent-consumer-skill-v1.0.0/bluent-v3-consumer-1.0.0.zip) · [SHA-256](https://github.com/vrassouli/Bluent/releases/download/bluent-consumer-skill-v1.0.0/bluent-v3-consumer-1.0.0.zip.sha256) · [Release notes and assets](https://github.com/vrassouli/Bluent/releases/tag/bluent-consumer-skill-v1.0.0)
+
 The consumer bundle is independently versioned and distributed. Its current compatibility declaration is exact Bluent v3.0.0; do not infer compatibility for another 3.0.x patch without an explicit version update and revalidation. It does not require cloning the Bluent repository and must not load issue/PR history or library-maintainer Skills. See the [architecture and release process](CONSUMER-SKILLS-ARCHITECTURE.md), [machine-readable quality report](consumer-quality-report.json), [quality and evidence report](CONSUMER-SKILLS-QUALITY-REPORT.md) and [changelog](CONSUMER-SKILLS-CHANGELOG.md).
 
 ## Developer Skills and historical task handoffs
