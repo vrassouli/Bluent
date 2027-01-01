@@ -1,0 +1,14 @@
+<ContextMenu aria-label="Document actions">
+    <ChildContent><Button Text="Project document" /></ChildContent>
+    <Items>
+        <MenuItem Title="Open" OnClick="OpenDocument" />
+        <MenuItem Title="Rename" OnClick="RenameDocument" />
+        <MenuDivider />
+        <MenuItem Title="Delete" OnClick="DeleteDocument" />
+    </Items>
+</ContextMenu>
+@code {
+    private Task OpenDocument() => Task.CompletedTask;
+    private Task RenameDocument() => Task.CompletedTask;
+    private Task DeleteDocument() => Task.CompletedTask;
+}

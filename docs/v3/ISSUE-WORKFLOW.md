@@ -2,6 +2,16 @@
 
 **Mandatory** for every issue under [Epic #416](https://github.com/vrassouli/Bluent/issues/416). The **Status field in [Bluent Project #5](https://github.com/users/vrassouli/projects/5)** is the authoritative issue workflow state (not labels, branch names, nor GitHub open/closed alone).
 
+## Post-GA issue flow (Epic #786 and later)
+
+For post-GA work, including the Consumer Skills workstream, use the immutable `v3.0.0` tag (`1886403f11e4c547d9b394b0d269e743c15f3dd5`) as the task-branch base. Create `v3/issue-<number>-<slug>` from that exact tag and open the PR against `dev`, the post-GA integration branch. Do not base new post-GA work on or target the historical pre-GA `bluent-v3` branch. Keep `main` protected and do not change the immutable GA tag.
+
+The required VHD-Penpot artifact for a design/documentation workstream is part of its deliverable. Record the exact owned file, page and board IDs, the authored design decisions, and the review status. Do not claim design acceptance until the editable artifact is actually created and inspected.
+
+A Skill bundle release uses its own `bluent-consumer-skill-v<version>` tag and GitHub Release assets. It is independent of NuGet publication. Keep the actual AI-agent evaluation distinct from static contract tests and curated reference fixtures.
+
+The pre-GA Epic #416 workflow below remains unchanged for historical #416 tasks only; it does not govern post-GA Epic #786 work.
+
 ## Design-first gate: VHD-Penpot is mandatory
 
 **Every Epic #416 task must use a verifiable editable artifact in the owned Bluent v3 Penpot file through the VHD-Penpot plugin/MCP integration**, per [PENPOT-WORKFLOW.md](PENPOT-WORKFLOW.md). Figma is not an approved design tool or fallback unless the maintainer explicitly reauthorizes it. If VHD-Penpot cannot access the correct editable file, record the concrete technical blocker and keep the task Blocked; do not switch tools. Design-dependent implementation follows Penpot design review. Review/Done require a concrete Penpot file/page/board and evidence of design-to-code parity. For a library-creation task, the Penpot artifact is the deliverable rather than a prior prerequisite. Existing Figma artifacts in older issue records are historical provenance only and must not be extended or treated as the current source of truth.

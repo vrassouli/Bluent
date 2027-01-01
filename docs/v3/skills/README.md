@@ -1,8 +1,18 @@
 # Bluent v3 Skills authoring and routing
 
-The canonical v3 development router is [`.agents/skills/bluent-v3/SKILL.md`](../../../.agents/skills/bluent-v3/SKILL.md). It selects the correct package/version and distinguishes the already-supported 2.x consumer experience from v3 prototype work. There is **no released v3 public API** merely because this Skill exists.
+## Consumer Skills — stable v3.0.0
 
-The [component router](../../../.agents/skills/bluent-v3/COMPONENT-ROUTER.md) defines routing by the actual GitHub Project status. The [family Skill template](../../../.agents/skills/bluent-v3/FAMILY-SKILL-TEMPLATE.md) describes the source/demo/a11y/migration evidence required before any individual component-specific Skill is accepted.
+Bluent 3.0.0 is a released, stable consumer API. For application development with the 3.0.0 NuGet packages, use the standalone [Bluent v3 Consumer Skill](../../../.agents/skills/bluent-v3-consumer/SKILL.md), its [Component Index](../../../.agents/skills/bluent-v3-consumer/COMPONENT-INDEX.md), [Decision Guide](../../../.agents/skills/bluent-v3-consumer/DECISION-GUIDE.md), [version record](../../../.agents/skills/bluent-v3-consumer/VERSION.md), [installation guide](../../../.agents/skills/bluent-v3-consumer/INSTALL.md) and [machine-readable manifest](../../../.agents/skills/bluent-v3-consumer/manifest.json).
+
+The consumer bundle is independently versioned and distributed. Its current compatibility declaration is exact Bluent v3.0.0; do not infer compatibility for another 3.0.x patch without an explicit version update and revalidation. It does not require cloning the Bluent repository and must not load issue/PR history or library-maintainer Skills. See the [architecture and release process](CONSUMER-SKILLS-ARCHITECTURE.md), [machine-readable quality report](consumer-quality-report.json), [quality and evidence report](CONSUMER-SKILLS-QUALITY-REPORT.md) and [changelog](CONSUMER-SKILLS-CHANGELOG.md).
+
+## Developer Skills and historical task handoffs
+
+The canonical [v3 development router](../../../.agents/skills/bluent-v3/SKILL.md) and [component router](../../../.agents/skills/bluent-v3/COMPONENT-ROUTER.md) are for maintaining the Bluent library, not for writing consumer applications. Use them for source changes, issue lifecycle, Penpot, tests and integration work.
+
+The task-specific handoffs below preserve the historical status and evidence from the time each task was completed. Any statement in an older handoff that v3 was not released describes that historical stage and is superseded for consumer applications by stable Bluent 3.0.0. Do not use a task handoff as the API authority for the released package.
+
+
 
 The [Label implementation handoff](../../../.agents/skills/bluent-v3-label/SKILL.md) is the task-branch handoff for #430, currently In progress. It records the native association, accessible Info action, visual-only Required/Disabled semantics and shared Popover ownership; the existing 2.x Label remains the consumer authority until an accepted v3 implementation and release.
 

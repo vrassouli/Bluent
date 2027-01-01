@@ -1,0 +1,20 @@
+<DataGrid TItem="Order" ItemsProvider="LoadOrders" aria-label="Orders">
+    <DataGridColumn TItem="Order" Header="Order" Field="@((Order item) => item.Number)" />
+</DataGrid>
+
+@code {
+    private readonly List<Order> _orders =
+    [
+        new("SO-1001"),
+        new("SO-1002")
+    ];
+
+    private ValueTask<ItemsProviderResult<Order>> LoadOrders(ItemsProviderRequest request)
+    {
+        request.CancellationToken.ThrowIfCancellationRequested();
+        var page = _orders.Skip(request.StartIndex).Take(request.Count).ToArray();
+        return ValueTask.FromResult(new ItemsProviderResult<Order>(page, _orders.Count));
+    }
+
+    private sealed record Order(string Number);
+}

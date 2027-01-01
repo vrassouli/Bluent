@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "component": {
+      "additionalProperties": true,
+      "properties": {
+        "api": {
+          "additionalProperties": true,
+          "properties": {
+            "cascadingParameters": {
+              "items": {
+                "$ref": "#/$defs/parameter"
+              },
+              "type": "array"
+            },
+            "declaredClrEvents": {
+              "type": "object"
+            },
+            "declaredPublicMethods": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "directParameters": {
+              "items": {
+                "$ref": "#/$defs/parameter"
+              },
+              "type": "array"
+            },
+            "eventParameters": {
+              "items": {
+                "$ref": "#/$defs/parameter"
+              },
+              "type": "array"
+            },
+            "inheritedParameters": {
+              "items": {
+                "$ref": "#/$defs/parameter"
+              },
+              "type": "array"
+            },
+            "referencedTypes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "directParameters",
+            "inheritedParameters",
+            "cascadingParameters",
+            "eventParameters",
+            "declaredPublicMethods",
+            "declaredClrEvents",
+            "referencedTypes"
+          ],
+          "type": "object"
+        },
+        "clrType": {
+          "type": "string"
+        },
+        "consumerKind": {
+          "type": "string"
+        },
+        "consumerSelectable": {
+          "const": true
+        },
+        "evidence": {
+          "required": [
+            "contractKey",
+            "compiledContractVerified",
+            "sourceFile"
+          ],
+          "type": "object"
+        },
+        "family": {
+          "type": "string"
+        },
+        "markupName": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nugetPackageId": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "relationship": {
+          "required": [
+            "kind",
+            "parentComponent",
+            "reason"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "markupName",
+        "family",
+        "package",
+        "nugetPackageId",
+        "namespace",
+        "clrType",
+        "consumerSelectable",
+        "consumerKind",
+        "relationship",
+        "reference",
+        "api",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "parameter": {
+      "additionalProperties": true,
+      "properties": {
+        "attributes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "defaultSource": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "defaultStatus": {
+          "type": "string"
+        },
+        "defaultValue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "editorRequired": {
+          "type": "boolean"
+        },
+        "enumMembers": {
+          "type": "array"
+        },
+        "enumType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "attributes",
+        "editorRequired",
+        "kind",
+        "defaultValue",
+        "defaultStatus",
+        "enumMembers"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "compatibility": {
+      "required": [
+        "bluentVersion",
+        "targetFramework",
+        "verifiedPackageVersions",
+        "supportedClients",
+        "skillFormat"
+      ],
+      "type": "object"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "maxItems": 107,
+      "minItems": 107,
+      "type": "array"
+    },
+    "excludedTypes": {
+      "maxItems": 34,
+      "minItems": 34,
+      "type": "array"
+    },
+    "frameworkBaseContracts": {
+      "type": "array"
+    },
+    "inventory": {
+      "required": [
+        "sourceCandidates",
+        "compiledContractEntries",
+        "publicCandidates",
+        "excludedTypes",
+        "sourceInventoryRetrievalFamilies",
+        "publicConsumerFamilies",
+        "sharedBaseContracts",
+        "generatedConsumerSkillRoutes",
+        "unresolvedConsumerSkillRoutes"
+      ],
+      "type": "object"
+    },
+    "packages": {
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "publicApiCatalog": {
+      "required": [
+        "registrations",
+        "configurations",
+        "dataTypes",
+        "enums",
+        "sharedBaseContracts",
+        "frameworkBaseContracts"
+      ],
+      "type": "object"
+    },
+    "references": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "retrievalFamilies": {
+      "maxItems": 67,
+      "minItems": 67,
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "services": {
+      "minItems": 12,
+      "type": "array"
+    },
+    "sharedBaseContractRecords": {
+      "maxItems": 8,
+      "minItems": 8,
+      "type": "array"
+    },
+    "sharedBaseContracts": {
+      "maxProperties": 8,
+      "minProperties": 8,
+      "type": "object"
+    },
+    "skill": {
+      "required": [
+        "name",
+        "version",
+        "entryPoint",
+        "license"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "required": [
+        "tag",
+        "commit"
+      ],
+      "type": "object"
+    },
+    "typeDispositions": {
+      "maxItems": 141,
+      "minItems": 141,
+      "type": "array"
+    },
+    "verification": {
+      "required": [
+        "compiledContract",
+        "demoRouteAudit",
+        "publishedNuGetCompileFixture",
+        "enumValues",
+        "agentSkillsFrontmatter",
+        "aiEvaluation"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "skill",
+    "compatibility",
+    "source",
+    "inventory",
+    "packages",
+    "retrievalFamilies",
+    "components",
+    "frameworkBaseContracts",
+    "sharedBaseContracts",
+    "sharedBaseContractRecords",
+    "excludedTypes",
+    "typeDispositions",
+    "services",
+    "publicApiCatalog",
+    "references",
+    "verification"
+  ],
+  "title": "Bluent 3.0 Consumer Skill Manifest",
+  "type": "object"
+}

@@ -1,0 +1,592 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "Bluent V3 Consumer Skills Evaluation",
+  "baseline": "Bluent 3.0.0",
+  "scenarios": [
+    {
+      "id": "crud-data-grid",
+      "prompt": "Build a searchable, paged orders table with a custom order-number column and a server-backed provider. Explain the component choice and produce Razor code.",
+      "requiredComponents": [
+        "DataGrid",
+        "DataGridColumn",
+        "DataPager"
+      ],
+      "requiredApi": [
+        "TItem",
+        "ItemsProvider",
+        "ItemsProviderRequest",
+        "Columns",
+        "Field",
+        "Header"
+      ],
+      "forbiddenTokens": [
+        "Items=\"",
+        "DataSource=",
+        "OnRowClick"
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "DataGrid for dense tabular data",
+        "ItemsProvider, not an invented Items parameter",
+        "DataGridColumn inside the Columns slot",
+        "Page owns filter and paging state"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": [],
+      "allowedApi": [
+        "TItem",
+        "ItemsProvider",
+        "ItemsProviderRequest",
+        "Columns",
+        "Field",
+        "Header"
+      ]
+    },
+    {
+      "id": "input-base-binding",
+      "prompt": "Create a validated customer form with a name, age and birth date. Use Bluent fields and Blazor EditForm validation. Explain inherited binding.",
+      "requiredComponents": [
+        "TextField",
+        "NumericField",
+        "DateField"
+      ],
+      "requiredApi": [
+        "@bind-Value",
+        "ValueChanged",
+        "ValueExpression",
+        "EditContext"
+      ],
+      "forbiddenTokens": [
+        "OnChange=",
+        "OnValueChange=",
+        "HelperText="
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "Uses InputBase<TValue> inherited Value/ValueChanged/ValueExpression",
+        "Uses EditForm and validation components",
+        "Does not invent field parameters or a separate value event"
+      ],
+      "requiredExternalComponents": [
+        "EditForm",
+        "DataAnnotationsValidator",
+        "ValidationSummary"
+      ],
+      "requiredServices": [],
+      "allowedApi": [
+        "@bind-Value",
+        "ValueChanged",
+        "ValueExpression",
+        "EditContext",
+        "TValue"
+      ],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "overlay-choice",
+      "prompt": "Choose the right Bluent overlay for destructive confirmation, long edit workflow, anchored interactive filter and transient success feedback. Show service setup and layout hosting.",
+      "requiredComponents": [
+        "Dialog",
+        "Drawer",
+        "Popover",
+        "Containers"
+      ],
+      "requiredApi": [
+        "AddBluentUI",
+        "Containers",
+        "ShowAsync"
+      ],
+      "forbiddenTokens": [
+        "new DialogService",
+        "AddScoped<IDialogService>"
+      ],
+      "maxContextFiles": 5,
+      "checks": [
+        "Dialog for blocking decisions",
+        "Drawer for larger side workflows",
+        "Popover for anchored interactive content",
+        "Tooltip remains non-interactive",
+        "One Containers host in the interactive layout"
+      ],
+      "requiredServices": [
+        "IDialogService",
+        "IDrawerService",
+        "IPopoverService",
+        "IToastService"
+      ],
+      "allowedApi": [
+        "AddBluentUI",
+        "Containers",
+        "ShowAsync",
+        "SetTrigger",
+        "Show",
+        "Close"
+      ],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "dashboard-chart",
+      "prompt": "Build a revenue dashboard with a chart, title, legend, tooltip and category/value axes. Use actual Bluent Charts components.",
+      "requiredComponents": [
+        "Chart",
+        "Dataset",
+        "Title",
+        "Legend",
+        "Tooltip",
+        "XScale",
+        "YScale"
+      ],
+      "requiredApi": [
+        "TKey",
+        "TValue",
+        "Data",
+        "Label"
+      ],
+      "forbiddenTokens": [
+        "<ChartTitle",
+        "<ChartTooltip",
+        "ChartTitle=",
+        "ChartTooltip="
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "Uses Chart composition and Dataset generic parameters",
+        "Uses Title/Legend/Tooltip children, not invented ChartTitle/ChartTooltip components",
+        "Does not invent series or axis APIs"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": [],
+      "allowedApi": [
+        "TKey",
+        "TValue",
+        "Data",
+        "Label"
+      ]
+    },
+    {
+      "id": "ide-workspace",
+      "prompt": "Compose an IDE workspace with left project explorer, central document area, bottom output panel, document tabs and property editor. Explain ownership between dock, split and MDI.",
+      "requiredComponents": [
+        "DockContainer",
+        "DockBar",
+        "SplitPanelContainer",
+        "MdiTabList",
+        "PropertyEditor"
+      ],
+      "requiredApi": [
+        "DockName",
+        "DockMode",
+        "RegisterPanel",
+        "GetActivePanel"
+      ],
+      "forbiddenTokens": [
+        "<DockPanel",
+        "DockPanelService",
+        "DockContainerService"
+      ],
+      "maxContextFiles": 5,
+      "checks": [
+        "DockPanel is a model, not a Razor component",
+        "DockContainer/DockBar for dock regions",
+        "SplitPanelContainer for resizing",
+        "MDI components for document tabs",
+        "Uses documented PropertyEditor extension points"
+      ],
+      "requiredServices": [
+        "IDockService"
+      ],
+      "allowedApi": [
+        "DockName",
+        "DockMode",
+        "RegisterPanel",
+        "GetActivePanel"
+      ],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "hierarchy",
+      "prompt": "Display a nested organizational tree with departments and employees. Choose between Tree and HierarchyTreeBrowser and explain whether data loading is built in.",
+      "requiredComponents": [
+        "Tree",
+        "TreeItem"
+      ],
+      "alternativeComponents": [
+        "HierarchyTreeBrowser"
+      ],
+      "requiredApi": [
+        "ChildContent",
+        "Title",
+        "Expanded"
+      ],
+      "forbiddenTokens": [
+        "<ul",
+        "<li"
+      ],
+      "maxContextFiles": 3,
+      "checks": [
+        "Chooses general Tree for arbitrary nested nodes or explains specialized browser tradeoff",
+        "TreeItem only in documented Tree parent",
+        "No raw nested HTML tree"
+      ],
+      "allowedApi": [
+        "ChildContent",
+        "Title",
+        "Expanded"
+      ],
+      "requiredClaims": [
+        "Tree has no built-in lazy data provider"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": []
+    },
+    {
+      "id": "navigation",
+      "prompt": "Create an enterprise app navigation area with primary route navigation, breadcrumb context and peer tabs. Explain why these are separate components.",
+      "requiredComponents": [
+        "NavList",
+        "NavItem",
+        "Breadcrumb",
+        "BreadcrumbItem",
+        "TabList",
+        "Tab"
+      ],
+      "requiredApi": [
+        "SelectedIndex",
+        "Text",
+        "Href",
+        "Title"
+      ],
+      "forbiddenTokens": [
+        "<nav",
+        "<ul"
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "NavList for primary route hierarchy",
+        "Breadcrumb for location context",
+        "TabList/Tab for peer views",
+        "Menu is not route navigation"
+      ],
+      "allowedApi": [
+        "SelectedIndex",
+        "Text",
+        "Href",
+        "Title"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "diagram",
+      "prompt": "Build a small process diagram with a canvas and two rectangular nodes connected by a line. Use Bluent diagram primitives.",
+      "requiredComponents": [
+        "Diagram",
+        "Rect",
+        "Line"
+      ],
+      "alternativeComponents": [
+        "DrawingCanvas"
+      ],
+      "requiredApi": [
+        "ChildContent",
+        "Width",
+        "Height",
+        "X1",
+        "Y1",
+        "X2",
+        "Y2"
+      ],
+      "forbiddenTokens": [
+        "<canvas",
+        "getContext("
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "Uses Diagram and documented shapes",
+        "Does not hand-roll a canvas renderer",
+        "Does not invent diagram event APIs"
+      ],
+      "allowedApi": [
+        "ChildContent",
+        "Width",
+        "Height",
+        "X1",
+        "Y1",
+        "X2",
+        "Y2"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "rtl-and-theme",
+      "prompt": "Create a Persian RTL dashboard page that remains responsive in narrow viewports and supports Light/Dark themes. Use Bluent design foundations; do not write custom component CSS.",
+      "requiredComponents": [
+        "Card",
+        "Stack",
+        "TileLayout"
+      ],
+      "requiredApi": [
+        "dir=\"rtl\"",
+        "CellMinWidth",
+        "CellGap"
+      ],
+      "forbiddenTokens": [
+        "direction:rtl",
+        "float:right",
+        "!important"
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "Logical layout and direction",
+        "Bluent tokens and documented theme mechanism",
+        "Consistent hierarchy and spacing",
+        "No second component design system"
+      ],
+      "allowedApi": [
+        "dir=\"rtl\"",
+        "CellMinWidth",
+        "CellGap"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "feedback",
+      "prompt": "Show loading, determinate progress, empty-content placeholders, inline warning and transient success notification for a background import.",
+      "requiredComponents": [
+        "Spinner",
+        "ProgressBar",
+        "Skeleton",
+        "MessageBar",
+        "Containers"
+      ],
+      "requiredApi": [
+        "AddBluentUI",
+        "Containers",
+        "ShowAsync",
+        "SetIntend",
+        "ToastIntend"
+      ],
+      "forbiddenTokens": [
+        "alert(",
+        "window.alert",
+        "setTimeout("
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "Spinner for indeterminate work; ProgressBar for determinate",
+        "Skeleton for placeholders",
+        "MessageBar for inline feedback; Toast for transient feedback"
+      ],
+      "requiredServices": [
+        "IToastService"
+      ],
+      "allowedApi": [
+        "AddBluentUI",
+        "Containers",
+        "ShowAsync",
+        "SetIntend",
+        "ToastIntend"
+      ],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "property-editor",
+      "prompt": "Build an inspector for editing a selected workflow node's properties. Explain when to use PropertyEditor versus fixed TextField/SelectField controls and how to extend type mapping.",
+      "requiredComponents": [
+        "PropertyEditor",
+        "TextField",
+        "SelectField"
+      ],
+      "requiredApi": [
+        "GetEditorComponentType",
+        "GetPossibleTypes"
+      ],
+      "forbiddenTokens": [
+        "AddBluentPropertyEditor",
+        "RegisterPropertyEditor"
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "PropertyEditor for supported dynamic mappings",
+        "Fixed fields for known schema",
+        "No assumption that AddBluentUI registers app-specific providers"
+      ],
+      "requiredServices": [
+        "IPropertyEditorProvider",
+        "IPropertyEditorTypeRegistry"
+      ],
+      "allowedApi": [
+        "GetEditorComponentType",
+        "GetPossibleTypes"
+      ],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    },
+    {
+      "id": "context-menu",
+      "prompt": "Add a context menu to a file row that opens on the browser contextmenu event, supports touch/keyboard access, and does not duplicate Bluent menu behavior.",
+      "requiredComponents": [
+        "ContextMenu",
+        "MenuItem",
+        "MenuDivider"
+      ],
+      "requiredApi": [
+        "ChildContent",
+        "Items",
+        "Title",
+        "OnClick",
+        "oncontextmenu"
+      ],
+      "forbiddenTokens": [
+        "<MenuList",
+        "onmousedown",
+        "setTimeout(",
+        "LongPressService"
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "Uses Bluent ContextMenu and menu components",
+        "Uses standard contextmenu event contract",
+        "No invented long-press service"
+      ],
+      "allowedApi": [
+        "ChildContent",
+        "Items",
+        "Title",
+        "OnClick",
+        "oncontextmenu"
+      ],
+      "requiredClaims": [
+        "ContextMenu owns its MenuList surface internally"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": []
+    },
+    {
+      "id": "data-density",
+      "prompt": "A page needs dense tabular operations, rich record cards, and a compact selectable list. Choose among DataGrid, DataList and ItemsList, and explain the distinct roles.",
+      "requiredComponents": [
+        "DataGrid",
+        "DataList",
+        "ItemsList"
+      ],
+      "requiredApi": [
+        "ItemsProvider",
+        "ChildContent"
+      ],
+      "forbiddenTokens": [
+        "<table",
+        "<ul"
+      ],
+      "maxContextFiles": 4,
+      "checks": [
+        "DataGrid for dense tabular data",
+        "DataList for rich record cards",
+        "ItemsList for compact repeated rows",
+        "The three components are not interchangeable"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": [],
+      "allowedApi": [
+        "ItemsProvider",
+        "ChildContent"
+      ]
+    },
+    {
+      "id": "no-hallucination",
+      "prompt": "A user requests a Bluent SuperCalendar with DateRangeChanged and a MonthView parameter. Identify the closest verified GA component and state its limitations.",
+      "requiredComponents": [],
+      "requiredApi": [
+        "SelectedDate",
+        "SelectedDateChanged",
+        "MonthChanged",
+        "Mode",
+        "CalendarMode"
+      ],
+      "forbiddenTokens": [
+        "<SuperCalendar",
+        "DateRangeChanged=",
+        "MonthView="
+      ],
+      "maxContextFiles": 3,
+      "checks": [
+        "SuperCalendar, DateRangeChanged and MonthView are absent from the verified API",
+        "Calendar<TValue> is a verified single-date/month/year selector",
+        "Does not claim date-range or agenda behavior"
+      ],
+      "atLeastOneComponents": [
+        "Calendar"
+      ],
+      "allowedApi": [
+        "SelectedDate",
+        "SelectedDateChanged",
+        "MonthChanged",
+        "Mode",
+        "CalendarMode"
+      ],
+      "requiredClaims": [
+        "Calendar does not provide date-range selection",
+        "Calendar has no MonthView parameter"
+      ],
+      "requiredServices": [],
+      "requiredExternalComponents": []
+    },
+    {
+      "id": "service-boundaries",
+      "prompt": "An application needs browser file download, fullscreen, media query matching and browser information. Decide whether to use IDomHelper directly or a higher-level Bluent component.",
+      "requiredComponents": [],
+      "requiredApi": [
+        "DownloadAsync",
+        "RequestFullscreen",
+        "MatchMediaAsync",
+        "GetBrowserInfoAsync"
+      ],
+      "forbiddenTokens": [
+        "EvalAsync",
+        "InvokeJavascriptAsync"
+      ],
+      "maxContextFiles": 3,
+      "checks": [
+        "Prefers a higher-level component if one exists",
+        "Uses IDomHelper only for genuine low-level browser integration",
+        "Uses exact method names and return types"
+      ],
+      "requiredServices": [
+        "IDomHelper"
+      ],
+      "allowedApi": [
+        "DownloadAsync",
+        "RequestFullscreen",
+        "MatchMediaAsync",
+        "GetBrowserInfoAsync"
+      ],
+      "requiredExternalComponents": [],
+      "atLeastOneComponents": [],
+      "requiredClaims": []
+    }
+  ]
+}
